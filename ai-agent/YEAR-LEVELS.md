@@ -26,5 +26,5 @@
 - [x] Year 5: add Data Safari and Paragraph Patch and five new levels mapped to ACARA v9 and NSW Stage 3. Add Bunny’s Garden and a surprise game picker at all supported levels.
 - [x] Verified the public Year 5 entry and new modules.
 - [x] Year 6: Garden Market, Comma Press, and five progression levels built against selected ACARA v9 Year 6 and NSW Stage 3 outcomes. Earlier practice is labelled, not silently re-levelled.
-- [ ] Verify the public Year 6 hosting output.
+- [x] Verified the public Year 6 entry and new modules against the tested build.
 - Physical-phone and learner play testing is still unverified.
