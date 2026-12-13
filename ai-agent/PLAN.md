@@ -53,4 +53,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Solid Lab: shape features, block construction, nets and cross-sections, plus clearly labelled NSW cubic-volume practice. Spelling Studio: repair a word and apply a year-specific pattern to a second example.
 - [x] Place Value Lab and Info Quest add digit/decimal practice and finding/evaluating information.
 - [x] Angle Lab and Story Sounds add angle measurement and reasoning, rhythm and literary effects.
-- [~] Build practical mathematical modelling and a distinct dialogue and punctuation game. Human-led requirements remain visible and are not claimed as covered.
+- [x] Plan Lab adds guided modelling and estimation; Dialogue Studio adds Year 3–5 speech and punctuation with labelled earlier-year revision in Year 6.
+- [~] Test number rules and machines in Maths; address the four remaining Year 3 English game gaps via paragraph/verb and word-building activities. Human-led requirements remain visible and are not claimed as covered.

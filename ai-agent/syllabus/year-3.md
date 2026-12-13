@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 15 | 1 | 5 | 1 |
-| English | 12 | 2 | 5 | 9 |
+| Maths | 18 | 1 | 2 | 1 |
+| English | 13 | 2 | 4 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -20,8 +20,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Equal shares and making a whole | AC9M3N02 | [x] Game ready | Fraction Trail | Hop on a divided trail, compare unit fractions and find the missing fifths. |
 | Number | Adding and subtracting in columns | AC9M3N03 | [x] Game ready | Column Maths | Bundle or split counters, then write hundreds, tens and ones in paper order. |
 | Number | Multiplying and dividing equal groups | AC9M3N04 | [x] Game ready | Berry Baskets, Area Lab | Build equal rows of tiles, find how many rows fit, share berries and pack trays. |
-| Number | Estimating quantities and checking answers | AC9M3N05 | [ ] Game needed | — | Estimate a jar count in groups of ten, then pick a reasonable sum. |
-| Number | Solving everyday number problems | AC9M3N06 | [ ] Game needed | — | Pack supplies for a picnic by choosing the steps and checking the quantities. |
+| Number | Estimating quantities and checking answers | AC9M3N05 | [x] Game ready | Plan Lab | Estimate a collection of stars, regroup into tens and compare rounded calculations with exact counts. |
+| Number | Solving everyday number problems | AC9M3N06 | [x] Game ready | Plan Lab | Choose operations for fair supplies and badge change, then check whether the amount is enough. |
 | Number | Step-by-step number rules | AC9M3N07 | [~] Partial | Pattern Pop | Fixed skip sequences only. Next: arrange instructions and add a decision. |
 | Algebra | Missing values in addition and subtraction | AC9M3A01 | [x] Game ready | Missing Number | Find a missing part or starting number, then check by reversing the operation. |
 | Algebra | Mental addition and subtraction facts | AC9M3A02 | [x] Game ready | Missing Number, Maths Match | Make ten or twenty, find complements and pair short sums with answers. |
@@ -30,7 +30,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Seconds, minutes, hours and days | AC9M3M03 | [ ] Game needed | — | Build a timeline and match everyday activities to sensible durations. |
 | Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Read both hands, build a digital time and move a clock to an exact minute. |
 | Measurement | Turns and right angles | AC9M3M05 | [x] Game ready | Angle Lab | Open a gate or door and compare it with a square corner. Turn a spinner by one, two and three quarters. |
-| Measurement | Dollars and cents | AC9M3M06 | [ ] Game needed | — | Make the same Australian price with two different combinations of coins. |
+| Measurement | Dollars and cents | AC9M3M06 | [x] Game ready | Plan Lab | Make one fee with two different Australian coin mixes and count change from a dollar. |
 | Space | Solid shapes and their uses | AC9M3SP01 | [x] Game ready | Solid Lab | Build models in layers. Choose a solid for rolling or stacking and explain which feature helps. |
 | Space | Landmarks on simple maps | AC9M3SP02 | [ ] Game needed | — | Place landmarks relative to one another and draw a map of a playground. |
 | Statistics | Collecting and recording counts | AC9M3ST01 | [x] Game ready | Data Lab | Record animal visits and shell counts, including zero, in a tally table. |
@@ -53,7 +53,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Past, present and future | AC9E3LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Move a sentence along a timeline and choose the action word that matches the new day. |
 | Language | Clues only the picture gives | AC9E3LA09, EN2-RECOM-01 | [x] Game ready | Picture Studio | Read the caption, then tap the pictured detail that tells you more than the words. |
 | Language | What a word means here | AC9E3LA10, EN2-VOCAB-01 | [x] Game ready | Word Garden, Story Sleuth | Match a word to different meanings in two settings, including music, mapping, science or maths. |
-| Language | Apostrophes for shortcuts and owners | AC9E3LA11, EN2-CWT-02 | [ ] Game needed | — | Join two words or show who owns an item. Move the mark for one owner or many. |
+| Language | Apostrophes for shortcuts and owners | AC9E3LA11, EN2-CWT-02 | [x] Game ready | Dialogue Studio | Replace a missing letter with an apostrophe, then move the mark when one owner becomes two or two become one. |
 | Literature | Stories from different communities | AC9E3LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian author alongside another Australian or world author. Compare where the characters live and what happens. |
 | Literature | A character and me | AC9E3LE02, EN2-UARL-01 | [~] Practise together | — | Tell someone about a time you felt like a character. Explain which part you liked. |
 | Literature | Characters, setting and mood | AC9E3LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer a character’s feelings from story clues. Next, compare two illustrations of the same place. |
@@ -86,8 +86,8 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3N02 | Model halves, thirds, quarters, fifths and tenths; combine like parts into wholes. | Playable practice linked | Fraction Trail |
 | AC9M3N03 | Regroup two- and three-digit sums and differences by place, without a calculator. | Playable practice linked | Column Maths |
 | AC9M3N04 | Use arrays, diagrams and equations to multiply and divide one- or two-digit numbers. | Playable practice linked | Berry Baskets, Area Lab |
-| AC9M3N05 | Estimate collections and calculations to judge whether answers make sense. | Game needed | — |
-| AC9M3N06 | Model practical and money problems with operations, then explain the answers. | Game needed | — |
+| AC9M3N05 | Estimate collections and calculations to judge whether answers make sense. | Playable practice linked | Plan Lab |
+| AC9M3N06 | Model practical and money problems with operations, then explain the answers. | Playable practice linked | Plan Lab |
 | AC9M3N07 | Design and follow decision steps to discover patterns in numbers. | Partial practice linked | Pattern Pop |
 | AC9M3A01 | Use inverse addition and subtraction to split numbers and solve unknowns. | Playable practice linked | Missing Number |
 | AC9M3A02 | Extend facts within 20 to larger mental sums and differences. | Playable practice linked | Missing Number, Maths Match |
@@ -97,7 +97,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3M03 | Estimate and compare durations by relating days, hours, minutes and seconds. | Game needed | — |
 | AC9M3M04 | Connect the two clock hands and read analogue and digital times to a minute. | Playable practice linked | Clock Quest |
 | AC9M3M05 | Judge everyday turns against a square corner. | Playable practice linked | Angle Lab |
-| AC9M3M06 | Exchange dollars and cents and show one amount several ways. | Game needed | — |
+| AC9M3M06 | Exchange dollars and cents and show one amount several ways. | Playable practice linked | Plan Lab |
 | AC9M3SP01 | Build and sort solid objects; explain how features suit their uses. | Playable practice linked | Solid Lab |
 | AC9M3SP02 | Draw and interpret local maps using relative positions and landmarks. | Game needed | — |
 | AC9M3ST01 | Gather categories and counts for a question; organise frequencies in tables or spreadsheets. | Playable practice linked | Data Lab |
@@ -113,13 +113,13 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3N01 | Write a five-digit number name independently, without a supplied phrase. |
 | AC9M3N02 | Compose a whole from matching denominators other than the existing fifths task. |
 | AC9M3N03 | Compare mental partitioning with the written algorithm; the columns game teaches one representation. |
-| AC9M3N05 | Estimate a collection and separately use estimation to catch a wrong calculation. |
-| AC9M3N06 | Choose operations for a cost or quantity, write the equation and explain the answer in context. |
+| AC9M3N05 | Select a benchmark and rounding place for a large unfamiliar collection without provided choices. |
+| AC9M3N06 | Construct a problem from scratch and justify the chosen numbers and calculation strategy in your own words. |
 | AC9M3N07 | Create a sequence with a decision, rather than only completing a fixed pattern. |
 | AC9M3M01 | Choose a familiar benchmark and estimate an everyday mass or capacity, not only length. |
 | AC9M3M02 | Use actual labelled instruments, compare containers and explain the readings. This differs from choosing a unit. |
 | AC9M3M03 | Compare the duration of events across seconds, minutes, hours and days. Reading a clock is a different skill. |
-| AC9M3M06 | Make equivalent dollar and cent amounts with different coin combinations. |
+| AC9M3M06 | Make and check change with unfamiliar amounts and physical coins, without a displayed list of denominations. |
 | AC9M3SP01 | Sort a collection of unfamiliar objects by a rule you choose and explain where each belongs. |
 | AC9M3ST03 | Ask and investigate a real question rather than classifying supplied records. |
 
@@ -139,7 +139,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA08 | Use verb tense to locate an event in time. | Playable practice linked | Sentence Workshop |
 | AC9E3LA09 | Identify information an illustration adds to the words. | Playable practice linked | Picture Studio |
 | AC9E3LA10 | Build subject and technical vocabulary; infer which meaning of a word fits its setting. | Playable practice linked | Word Garden, Story Sleuth |
-| AC9E3LA11 | Mark omitted letters in contractions and ownership by one or several people or things. | Game needed | — |
+| AC9E3LA11 | Mark omitted letters in contractions and ownership by one or several people or things. | Playable practice linked | Dialogue Studio |
 | AC9E3LE01 | Discuss people, events and places in works by First Nations Australian, other Australian and international writers and illustrators. | Practise together | — |
 | AC9E3LE02 | Connect a character’s experience with your own and share reading preferences. | Practise together | — |
 | AC9E3LE03 | Explore how words and pictures portray people and places, and how setting and events shape mood. | Partial practice linked | Story Sleuth |
@@ -166,6 +166,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA05 | Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader. |
 | AC9E3LA07 | Include verbs for speaking and relating as well as actions, thoughts and feelings. Contrast “says”, “has” and “is” in context. |
 | AC9E3LA10 | Transfer a technical word to an original spoken or written example after matching its meaning in context. |
+| AC9E3LA11 | Check contractions and possession independently in a draft. Include irregular plurals such as children and less common contractions. |
 | AC9E3LE01 | Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators. |
 | AC9E3LE03 | Compare the words and artwork used to set a mood, not just clues about a character’s feelings. |
 | AC9E3LE04 | Discuss rhythm and sound words in whole poems and prose. Compare how changing the pattern changes a reader’s response. |

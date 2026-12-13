@@ -282,6 +282,7 @@ function clockBoard(q, change) {
 }
 
 const journeyNames = {
+  'plan-lab':['Plan Lab','Fair plans ready!'],
   'angle-lab':['Angle Lab','Turns complete!'],
   'place-lab':['Place Value Lab','Cards complete!'],
   'solid-lab':['Solid Lab','Models complete!'],

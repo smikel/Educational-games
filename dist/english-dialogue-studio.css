@@ -1,0 +1,39 @@
+.dialogue-studio-game {
+  --en-accent:#246056; --en-edge:#8bbab2; --en-paper:#e7f6f3;
+  --ds-ink:#214e49; --ds-berry:#72375b;
+}
+.dialogue-studio-game .english-question { margin:.55rem 0; font-size:1.09rem; line-height:1.29; }
+.dialogue-studio-game .english-coach { font-size:.96rem; margin:.36rem 0; }
+.ds-bubble { position:relative; background:var(--en-paper); color:var(--ds-ink); padding:.48rem .8rem .58rem; border:1px solid var(--en-edge); border-radius:1rem 1rem 1rem .2rem; margin-bottom:.82rem; }
+.ds-bubble::after { content:""; position:absolute; left:1rem; bottom:-.37rem; width:.65rem; height:.65rem; background:inherit; border-bottom:1px solid var(--en-edge); border-right:1px solid var(--en-edge); transform:rotate(45deg); }
+.ds-bubble small { font-size:.91rem; font-weight:720; }
+.ds-bubble p { font-size:1.08rem; margin:.12rem 0 0; font-weight:550; line-height:1.31; }
+.ds-draft { margin:.45rem 0 .6rem; padding:.6rem .78rem; background:#fff5d6; color:#553512; border-radius:.69rem; border:1px solid #deb769; font-size:1.16rem; line-height:1.33; font-weight:700; }
+.ds-form { display:grid; gap:.55rem; }
+.ds-label { display:block; color:var(--ds-ink); font-size:.96rem; line-height:1.27; margin-bottom:.24rem; }
+.ds-options { display:flex; gap:.4rem; flex-wrap:wrap; }
+.ds-options button { flex:1 0 auto; }
+.ds-field.ds-fix { outline:2px solid #c37914; outline-offset:3px; border-radius:.51rem; }
+.ds-tabs,.dialogue-studio-game[data-phase=names] .ds-form { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; }
+.ds-tabs { margin:.6rem 0; }
+#game .dialogue-studio-game button { min-height:46px; min-width:44px; padding:.47rem .63rem; line-height:1.25; }
+#game .dialogue-studio-game .ds-option { color:var(--ds-ink); background:var(--en-paper); border:1px solid var(--en-edge); border-bottom-width:3px; font-size:1.04rem; }
+#game .dialogue-studio-game:is([data-phase=contract],[data-phase=owner]) .ds-option { font-size:1.26rem; }
+#game .dialogue-studio-game .ds-option[aria-pressed=true] { color:#fff; background:var(--en-accent); border-color:#194b46; }
+#game .dialogue-studio-game .ds-symbol { font-size:1.45rem; padding:.12rem .48rem .26rem; line-height:1; }
+.ds-symbol small { display:block; font-size:.87rem; line-height:1.13; font-weight:620; margin-top:.19rem; }
+#game .dialogue-studio-game .game-actions button:disabled { opacity:.54; }
+.ds-last { margin:.66rem 0 0; }
+.ds-last summary { min-height:46px; cursor:pointer; color:var(--en-accent); font-weight:720; padding:.65rem .16rem; }
+.ds-correct { border-radius:.65rem; background:#e6f6ec; border:1px solid #96c0a7; color:#174c36; padding:.59rem .72rem; margin-bottom:.58rem; }
+.ds-correct strong { font-size:1.09rem; line-height:1.3; }
+.ds-correct p { margin:.32rem 0 0; line-height:1.3; }
+.ds-pair .ds-correct + .ds-correct { background:#fbecf5; color:var(--ds-berry); border-color:#d7abc5; }
+.dialogue-studio-game .english-feedback { scroll-margin-top:5rem; }
+@media (max-width:22rem) {
+  .ds-form { gap:.46rem; }
+  .ds-options { gap:.32rem; }
+  #game .dialogue-studio-game button { padding-inline:.41rem; }
+  #game .dialogue-studio-game .ds-symbol { flex-basis:0; padding-inline:.2rem; }
+  .ds-symbol small { font-size:.83rem; }
+}

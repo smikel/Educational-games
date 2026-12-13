@@ -1,0 +1,37 @@
+/* A compact planning desk, with real buttons for sign tiles and coins. */
+.pl-board{background:#eef3f8;border-color:#b5c9d5;font-variant-numeric:tabular-nums}
+.pl-board>*+*{margin-top:.42rem}
+.pl-label,.pl-guide,.pl-status{color:#294c48;font-size:.96rem;font-weight:720;line-height:1.22}
+.pl-guide{padding:.44rem;border-radius:.55rem;background:#fff6d9;color:#554319}
+#game .y3-maths .pl-board .y3-row{margin-top:.28rem;gap:.3rem}
+#game .y3-maths .pl-board button{min-height:44px;min-width:44px;font-size:1rem;line-height:1.15;padding:.3rem .14rem}
+#game .y3-maths .pl-board button:active:not(:disabled){scale:none}
+.pl-sentence,.pl-answer,.pl-changes{display:flex;align-items:center;justify-content:center;gap:.38rem}
+.pl-sentence{font-size:1.28rem;font-weight:790}
+#game .pl-sentence button,#game .pl-board [aria-label="Choose a sign"] button{font-size:1.36rem;line-height:1;padding:0}
+#game .pl-sentence button[aria-pressed=true]{background:#ffdc89;border:2px solid #8e5022}
+.pl-readout{flex:1;font-size:1.1rem;background:#fff6d9;color:#554319;border:1px dashed #ad8445;border-radius:.6rem;padding:.42rem;text-align:center;font-weight:780}
+#game .pl-answer button:last-child,#game .pl-changes button{padding-inline:.53rem}
+#game .pl-answer button[aria-label="Decimal point"]{font-size:1.5rem;line-height:.7}
+.pl-keys{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));max-width:25rem;gap:.27rem;margin-inline:auto}
+.pl-changes{justify-content:space-between}
+#game .pl-board button.pl-tray{display:flex;width:100%;align-items:center;gap:.3rem;padding:.28rem}
+#game .pl-board button.pl-tray[aria-pressed=true]{background:#fff3d1;border-color:#97612c;box-shadow:inset 0 0 0 1px #97551f}
+.pl-count{min-width:3.45rem;font-size:.92rem}
+.pl-strip{display:flex;flex-wrap:wrap;gap:.17rem}
+.pl-strip i{font-size:.93rem;font-weight:580;margin-left:.4rem}
+.pl-strip span{display:grid;place-items:center;background:#ebeff5;color:#253b4b;border:1px solid #6b838d;border-radius:50%;width:2rem;height:2rem;font-size:.87rem}
+#game .pl-coins button{background:#ebeff5;border-color:#8c9cab}
+#game .pl-coins button:first-child,.pl-strip span.pl-gold{background:#fed87e;border-color:#ae7423;color:#583508}
+.pl-mat{display:grid;grid-template-columns:repeat(8,1fr);gap:.1rem;max-width:18rem;margin-inline:auto;background:#fffef8;border-radius:.55rem;padding:.3rem}
+.pl-mat span{display:grid;place-items:center;background:#dfefe6;border-radius:.25rem;font-weight:790;font-size:1.12rem}
+.pl-mat .pl-point{background:#ffda84;color:#5a3403}
+.pl-mat .pl-pad{background:transparent;border:1px dashed #82aa98;color:#3d6350}
+.pl-stars{display:grid;grid-template-columns:repeat(10,1fr);grid-template-rows:repeat(6,1.13rem);gap:.14rem .1rem;max-width:17rem;margin-inline:auto;border-radius:.6rem;padding:.38rem;background:#fffef8}
+.pl-stars i{font-style:normal;line-height:1;color:#9c5704;text-align:center;font-size:1.1rem}
+@media(max-width:360px){
+ .pl-readout,.pl-sentence{font-size:1rem}
+ .pl-sentence,.pl-answer{gap:.25rem}
+ .pl-label,.pl-status,.pl-guide,#game .y3-maths .pl-board .y3-row button{font-size:.92rem}
+}
+.pl-board .pl-pair{display:grid;grid-template-columns:1fr 1fr}

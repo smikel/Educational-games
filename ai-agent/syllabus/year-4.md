@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 15 | 3 | 4 | 1 |
-| English | 14 | 3 | 2 | 9 |
+| Maths | 17 | 3 | 2 | 1 |
+| English | 16 | 3 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -22,8 +22,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Fractions beyond one whole | AC9M4N04 | [x] Game ready | Fraction Trail | Read and build mixed numbers between one and two. |
 | Number | Multiplying and dividing by tens | AC9M4N05 | [x] Game ready | Place Value Lab | Double then shift for ×20. Reverse two place shifts to divide a whole number by 100. |
 | Number | Efficient calculation with four operations | AC9M4N06 | [~] Partial | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) | Split arrays and use exact division. Addition and subtraction still use Year 3 revision. |
-| Number | Rounding to check a calculation | AC9M4N07 | [ ] Game needed | — | Estimate a receipt using nearby tens, then flag a total that cannot be right. |
-| Number | Everyday costs and quantities | AC9M4N08 | [ ] Game needed | — | Plan a class stall, match a story to operations and check the change. |
+| Number | Rounding to check a calculation | AC9M4N07 | [x] Game ready | Plan Lab | Round to tens while keeping group counts exact. Check costs and change against a target. |
+| Number | Everyday costs and quantities | AC9M4N08 | [x] Game ready | Plan Lab | Plan fair seating, share decorations and decide whether a budget covers transport. |
 | Number | Building rules with decisions | AC9M4N09 | [~] Partial | Pattern Pop (Year 3 revision) | Year 3 skip patterns only. Next: build a rule that branches before adding or multiplying. |
 | Algebra | Unknowns and equal expressions | AC9M4A01 | [~] Partial | Missing Number (Year 3 revision) | Year 3 missing parts only. Next: balance two expressions with an unknown. |
 | Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) | Build products up to 10 × 10, split rows at five and work out missing factors and divisors. |
@@ -50,12 +50,12 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Connecting and ordering ideas | AC9E4LA04, EN2-RECOM-01 | [~] Partial | Clause Quest | Use before and after to link events. A paragraph with conditions and related words is the next step. |
 | Language | Finding information online | AC9E4LA05, EN2-RECOM-01 | [x] Game ready | Info Quest | Explore a drop-down menu, headline previews and labelled picture links. Identify how each helps a reader. |
 | Language | Joining ideas with time or reason | AC9E4LA06, EN2-CWT-02 | [x] Game ready | Clause Quest, Sentence Workshop | Use a time, reason or condition to frame a main event. Compare how the opening changes the meaning. |
-| Language | Direct and reported speech | AC9E4LA07, EN2-CWT-01 | [ ] Game needed | — | Turn a speech bubble into a report by changing the pronouns and time words. |
+| Language | Direct and reported speech | AC9E4LA07, EN2-CWT-01 | [x] Game ready | Dialogue Studio | Keep a speaker’s exact words, then retell the message later by changing pronouns, time words and tense. |
 | Language | Details of how, when and where | AC9E4LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Change the final detail to show how, when or where the event happened. |
 | Language | Keeping time consistent | AC9E4LA09, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Revise the action for a finished event, a regular routine or a future plan. |
 | Language | Framing and visual focus | AC9E4LA10, EN2-RECOM-01 | [x] Game ready | Picture Studio | Move the frame and change the zoom to emphasise a subject or show its surroundings. |
 | Language | Synonyms and opposites | AC9E4LA11, EN2-VOCAB-01 | [x] Game ready | Word Garden | Read a word in context and plant a near synonym and an opposite for that particular sense. |
-| Language | Punctuating dialogue | AC9E4LA12, EN2-CWT-01 | [ ] Game needed | — | Put speech marks around the spoken words. Repair the capital, comma and ending mark. |
+| Language | Punctuating dialogue | AC9E4LA12, EN2-CWT-01 | [x] Game ready | Dialogue Studio | Repair a quote with a capital, speech marks, a comma and the right ending for a statement or question. |
 | Literature | Similar plots in different settings | AC9E4LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian story and another Australian or world story. Compare how relationships shape similar events. |
 | Literature | Explaining a response to a story | AC9E4LE02, EN2-UARL-01 | [~] Practise together | — | Tell a partner how an opening or repeated phrase affected you and support your view with a passage. |
 | Literature | What makes a story gripping? | AC9E4LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer what a character means. Next, compare how illustrations and plot details build tension. |
@@ -89,8 +89,8 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4N04 | Count in fractional steps and place mixed numbers on a line. | Playable practice linked | Fraction Trail |
 | AC9M4N05 | Scale whole numbers mentally using place value, powers of ten and their multiples. | Playable practice linked | Place Value Lab |
 | AC9M4N06 | Choose efficient methods across all four operations, including exact division and digital tools. | Partial practice linked | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) |
-| AC9M4N07 | Explain estimates and rounding checks, including money transactions. | Game needed | — |
-| AC9M4N08 | Model everyday costs and quantities with equations, choose methods and interpret results. | Game needed | — |
+| AC9M4N07 | Explain estimates and rounding checks, including money transactions. | Playable practice linked | Plan Lab |
+| AC9M4N08 | Model everyday costs and quantities with equations, choose methods and interpret results. | Playable practice linked | Plan Lab |
 | AC9M4N09 | Write branching steps to generate addition or multiplication patterns. | Partial practice linked | Pattern Pop (Year 3 revision) |
 | AC9M4A01 | Use operation properties to solve missing terms in addition and subtraction equations. | Partial practice linked | Missing Number (Year 3 revision) |
 | AC9M4A02 | Use facts through 10 × 10 and their inverses for larger mental calculations. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) |
@@ -114,7 +114,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4N04 | Count repeatedly across several wholes, not only read one mixed number. |
 | AC9M4N05 | Choose and explain a strategy for unfamiliar multiples of ten beyond ×20 and ÷100. |
 | AC9M4N06 | Choose between strategies for all operations. Year 3 additive revision is not a Year 4 strategy lesson. |
-| AC9M4N07 | Estimate a purchase and check an amount paid or change received against a rounded total. |
+| AC9M4N07 | Choose and justify a rounding place without a supplied direction and compare alternative strategies for the same bill. |
 | AC9M4N09 | Write a branching addition or multiplication rule and explain the resulting pattern. |
 | AC9M4A01 | Use addition and subtraction properties to locate unknown terms on either side of an equation. |
 | AC9M4M02 | Choose your own benchmark to estimate a real enclosed space in metres and square metres, then check it. |
@@ -135,12 +135,12 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA04 | Trace how time and condition links and related topic words order and connect ideas. | Partial practice linked | Clause Quest |
 | AC9E4LA05 | Identify how headings, menus, links, graphics and layout help readers navigate online. | Playable practice linked | Info Quest |
 | AC9E4LA06 | Show how a main clause and one or more dependent clauses express links such as time or cause using conjunctions. | Playable practice linked | Clause Quest, Sentence Workshop |
-| AC9E4LA07 | Compare quoting a speaker’s exact words with reporting their meaning. | Game needed | — |
+| AC9E4LA07 | Compare quoting a speaker’s exact words with reporting their meaning. | Playable practice linked | Dialogue Studio |
 | AC9E4LA08 | Explore how adverb groups and prepositional phrases add details such as when, where or how. | Playable practice linked | Sentence Workshop |
 | AC9E4LA09 | Explain how choosing past, present or future tense changes meaning. | Playable practice linked | Sentence Workshop |
 | AC9E4LA10 | Explore how framing, placement and visual prominence shape still and moving images. | Playable practice linked | Picture Studio |
 | AC9E4LA11 | Grow vocabulary through synonyms, antonyms and words gathered from varied sources. | Playable practice linked | Word Garden |
-| AC9E4LA12 | Write dialogue with quotation marks, capitals, commas and suitable sentence endings. | Game needed | — |
+| AC9E4LA12 | Write dialogue with quotation marks, capitals, commas and suitable sentence endings. | Playable practice linked | Dialogue Studio |
 | AC9E4LE01 | Trace shared plots, ideas and relationships across settings in First Nations Australian, other Australian and world literature. | Practise together | — |
 | AC9E4LE02 | Explain how structure and language affect your response when sharing a view of a literary work. | Practise together | — |
 | AC9E4LE03 | Discuss how writers and illustrators build interest through characters, settings and dramatic tension. | Partial practice linked | Story Sleuth |
@@ -165,9 +165,11 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA03 | Identify the stages and language of complete texts in several subjects, not only the two missing sections of a brief. |
 | AC9E4LA04 | Trace conditional links and networks of related words through a paragraph, beyond ordering events in time. |
 | AC9E4LA05 | Compare unfamiliar sites and explain how changing the layout, headlines, menus or graphics affects readability. |
+| AC9E4LA07 | Read complete exchanges and decide when it helps to quote or summarise. Try more than one way of reporting a speaker’s meaning. |
 | AC9E4LA08 | Distinguish adverb groups from prepositional phrases and explain how each adds circumstances. |
 | AC9E4LA10 | Compare how placement and framing direct attention in a moving scene as well as a still picture. |
 | AC9E4LA11 | Gather words from varied reading and use them in new contexts rather than only selecting a synonym and opposite. |
+| AC9E4LA12 | Write a conversation with changing speakers, paragraph breaks and varied tags. Edit complete dialogue without a supplied palette. |
 | AC9E4LE03 | Discuss how an illustrator’s choices, character development and plot build tension together. |
 | AC9E4LE04 | Find deliberate wordplay beyond double meanings. Explain its effect in varied poems and longer literary texts. |
 | AC9E4LY01 | Compare real accounts intended for similar audiences, including a source from a different period. Fictional school reports only model the comparison. |

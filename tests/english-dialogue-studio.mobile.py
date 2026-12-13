@@ -1,0 +1,166 @@
+"""Play Dialogue Studio through the real app and Skill Map with Chromium touch input."""
+import json
+import os
+from pathlib import Path
+import runpy
+import shutil
+import subprocess
+from playwright.sync_api import sync_playwright
+
+ROOT = Path(__file__).resolve().parents[1]
+serve = runpy.run_path(str(ROOT / 'tests' / 'garden.mobile.py'))['serve']
+
+
+def run(browser, width):
+    draw = 0 if width == 320 else .99999
+    decks = json.loads(subprocess.check_output([
+        'node', '--input-type=module', '-e', """
+        import {dialogueRound,captionDraft,initialEdit} from './dist/english-dialogue-studio-rounds.mjs';
+        const d={};
+        for(const y of [3,4,5]) {
+          d[y]=dialogueRound(y,()=>Number(process.argv[1]));
+          for(const q of d[y]) for(const step of q.steps) {
+            step.clean=captionDraft(step,step.fields.map(f=>f.key));
+            step.draft=captionDraft(step,initialEdit(step));
+          }
+        }
+        console.log(JSON.stringify(d));
+        """, str(draw)
+    ], cwd=ROOT))
+    ctx = browser.new_context(viewport={'width':width,'height':700 if width==320 else 844},
+                             is_mobile=True,has_touch=True,reduced_motion='reduce')
+    page = ctx.new_page()
+    page.set_default_timeout(4500)
+    page.add_init_script('Math.random=()=>'+str(draw))
+    errors = []
+    page.on('pageerror',lambda error: errors.append(str(error)))
+    page.on('console',lambda msg: errors.append(msg.text) if msg.type=='error' else None)
+    page.on('requestfailed',lambda req: errors.append(req.url))
+    page.on('request',lambda req: errors.append(req.url) if not req.url.startswith('https://dialogue.test/') else None)
+    page.route('https://dialogue.test/**',serve)
+    panel = page.locator('.dialogue-studio-game')
+    carrots = stars = 0
+
+    def button(label):
+        return page.get_by_role('button',name=label,exact=True)
+
+    def tap(label):
+        button(label).tap()
+
+    def layout(phase):
+        assert panel.get_attribute('data-phase') == phase
+        assert page.evaluate('document.documentElement.scrollWidth') == width
+        assert panel.locator('button:visible,summary:visible').evaluate_all(
+            '(nodes)=>nodes.length>0 && nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>=44 && r.height>=44})')
+
+    def capture(name):
+        if os.getenv('DIALOGUE_SCREENSHOTS'):
+            page.screenshot(path=str(Path(os.environ['DIALOGUE_SCREENSHOTS'])/f'dialogue-{width}-{name}.png'),full_page=True)
+
+    for year in [3,4,5]:
+        page.goto(f'https://dialogue.test/?year={year}')
+        if width==320:
+            page.get_by_role('link',name='Skills by Year',exact=True).tap()
+            tap('English')
+            tap('Play now')
+            page.get_by_role('link',name='Dialogue Studio',exact=True).first.tap()
+        else:
+            page.locator('#home a[href="#dialogue-studio"]').tap()
+        panel.wait_for()
+        assert page.locator('#game-title').inner_text() == 'Dialogue Studio'
+        assert page.locator('#game-level-note').is_hidden()
+        for i,q in enumerate(decks[str(year)]):
+            for n,s in enumerate(q['steps']):
+                layout(s['kind'])
+                assert panel.locator('.ds-bubble p').inner_text()==s['bubble']
+                assert panel.locator('.ds-draft').inner_text()==s['draft']
+                assert button('Check').is_disabled() and button('Undo').is_disabled()
+                assert panel.locator('.ds-field').count()==len(s['fields'])
+                if n==1:
+                    summary = panel.locator('summary')
+                    summary.tap()
+                    assert q['steps'][0]['clean']==panel.locator('.ds-last strong').inner_text()
+                    summary.tap()
+                fields = panel.locator('.ds-field')
+                names = s['kind']=='names'
+
+                def pick(j,v):
+                    b=fields.nth(j).locator('button').nth(0 if names else s['fields'][j]['options'].index(v))
+                    if j==0 and i==2:
+                        b.press('Enter')
+                    else:
+                        b.tap()
+
+                first = s['fields'][0]
+                pick(0,first['key'])
+                assert button('Undo').is_enabled()
+                tap('Undo')
+                assert button('Undo').is_disabled() and button('Check').is_disabled()
+                assert panel.locator('.ds-draft').inner_text()==s['draft']
+                if width==320 and i==1 and n==0:
+                    tap('Hint')
+                    assert first['hint']==panel.locator('.english-feedback').inner_text()
+                wrong = i==0 or (i==2 and width==320 and n==1)
+                for j,f in enumerate(s['fields']):
+                    v = f['key']
+                    if j==0 and wrong:
+                        v = next(x for x in f['options'] if x!=v)
+                    if not names or v:
+                        pick(j,v)
+                assert button('Check').is_enabled()
+                if wrong:
+                    tap('Check')
+                    assert button('Check').is_disabled()
+                    assert panel.locator('.ds-fix').get_attribute('aria-label')==first['label']
+                    assert panel.locator('.english-feedback').inner_text()==first['hint']
+                    assert int(page.locator('#buddy-carrots').inner_text())==carrots
+                    pick(0,first['key'])
+                assert panel.locator('.ds-draft').inner_text()==s['clean']
+                assert button('Check').is_enabled()
+                layout(s['kind'])
+                if i==2 or i==0:
+                    capture(s['kind'])
+                assert int(page.locator('#buddy-carrots').inner_text())==carrots
+                tap('Check')
+            layout('done')
+            assert panel.locator('.ds-correct strong').all_inner_texts()==[s['clean'] for s in q['steps']]
+            carrots+=1
+            assert int(page.locator('#buddy-carrots').inner_text())==carrots
+            assert int(page.locator('#buddy-stars').inner_text())==stars
+            tap('Start the checks' if i==0 else 'Next scene' if i<3 else 'See my scenes')
+        layout('review')
+        stars+=1
+        assert int(page.locator('#buddy-stars').inner_text())==stars
+        assert ('1 of 3' if width==320 else '3 of 3') in page.locator('.english-end').inner_text()
+        assert page.locator('.gear-dialogue-studio').is_visible()==(width==390)
+        for q in decks[str(year)]:
+            tap(q['title'])
+            assert panel.locator('.ds-correct strong').all_inner_texts()==[s['clean'] for s in q['steps']]
+            assert panel.locator('.ds-correct p').all_inner_texts()==[s['rule'] for s in q['steps']]
+        tap('Play again')
+        assert 'Practice' in panel.locator('.play-status').inner_text()
+        page.locator('#back').tap()
+        page.locator('#home').wait_for()
+    page.goto('https://dialogue.test/?year=6')
+    page.locator('#home a[href="#dialogue-studio"]').tap()
+    panel.wait_for()
+    layout('comma')
+    assert page.locator('#game-level-note').inner_text()=='Year 5 practice'
+    page.reload()
+    panel.wait_for()
+    assert page.locator('#game-level-note').inner_text()=='Year 5 practice'
+    assert int(page.locator('#buddy-stars').inner_text())==3
+    assert int(page.locator('#buddy-carrots').inner_text())==12
+    assert not errors, errors
+    ctx.close()
+    print(f'{width}px Dialogue Studio: native levels, touch edits, undo, report, Year 6 revision label, awards and reload passed.')
+
+
+if __name__ == '__main__':
+    with sync_playwright() as api:
+        browser = api.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or shutil.which('chromium'))
+        try:
+            run(browser,320)
+            run(browser,390)
+        finally:
+            browser.close()

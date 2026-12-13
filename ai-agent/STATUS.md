@@ -113,3 +113,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Story Sounds: mark a rhythm, change a line of wordplay, add an image or a sound effect in original writing, and support a choice of writer with a style clue. Four more English concepts have year-specific games; no oral performance or speed requirement.
 - Integrated verification: 156 Node tests, both new games and Skills by Year in Chromium.
 - The practice map has 119 playable concepts, 17 partial, 25 gaps and 35 adult-led. The complete official inventories remain linked. Next: practical modelling and dialogue/punctuation. No physical learner test.
+
+## Syllabus coverage pass: practical planning and dialogue
+
+- Plan Lab: estimate, choose operations, calculate and make a practical decision using materials, quantities and classroom-fair contexts. Guided choices are not proof of independent modelling.
+- Dialogue Studio: repair speech punctuation, report what a character said and show ownership, with native Years 3–5 and labelled Year 5 review in Year 6. Comma Press remains separate.
+- Integrated verification: 168 Node tests plus Plan Lab, Dialogue Studio and Skills by Year in Chromium.
+- The practice map has 131 playable concepts, 16 partial, 14 gaps and 35 adult-led. The four remaining English game gaps are all in Year 3 and listed separately from the remaining subskills or person-led work.
+- Next: number rules, paragraph groups and verb meaning, and building words. No physical learner test.

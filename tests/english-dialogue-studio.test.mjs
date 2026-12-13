@@ -1,0 +1,173 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {dialogueRound,initialEdit,checkDialogue,captionDraft} from '../dist/english-dialogue-studio-rounds.mjs';
+import {mountDialogueStudio} from '../dist/english-dialogue-studio.mjs';
+import {englishCoverage} from '../dist/english-coverage.mjs';
+import {englishScopeGaps} from '../dist/english-curriculum-inventory.mjs';
+import {gameYear} from '../dist/year-level.mjs';
+
+// Independent complete captions, not rendered from the exercise fields.
+const expected = {
+  'Treasure hunt':['I’m ready to start.','Don’t forget the map.'],
+  'Pet show':['She’s grooming a pony.','We’re brushing the dog.'],
+  'Music practice':['They’re learning a tune.','He’s playing a drum.'],
+  'Tinkling bell':['The cat’s bell rang.','The cats’ bell rang.'],
+  'Soup time':['The dog’s bowl was full.','The dogs’ bowl was full.'],
+  'A high home':['The bird’s nest was in a gum tree.','The birds’ nest was in a gum tree.'],
+  'Warm shelter':['The hens’ house kept out the rain.','The hen’s house kept out the rain.'],
+  'Open gate':['The goats’ gate swung open.','The goat’s gate swung open.'],
+  'Tree hollow':['The owls’ hollow was deep.','The owl’s hollow was deep.'],
+  'Practice run':['Nina said, ‘I will sing on stage tomorrow.’','Nina said that she would sing on stage the next day.'],
+  'A surprise':['Kai said, ‘I will bring a present tomorrow.’','Kai said that he would bring a present the next day.'],
+  'Star club':['Ella said, ‘I will pack a telescope tomorrow.’','Ella said that she would pack a telescope the next day.'],
+  'Bike shop':['Ari asked, ‘Is my bike ready?’','Ari asked if his bike was ready.'],
+  'Market day':['Tia asked, ‘Is my stall ready?’','Tia asked if her stall was ready.'],
+  'Game day':['Ben asked, ‘Is my uniform ready?’','Ben asked if his uniform was ready.'],
+  'Paper boat':['‘My boat is afloat now,’ said Ivy.','Ivy said that her boat was afloat then.'],
+  'Art class':['‘My painting is dry now,’ said Noah.','Noah said that his painting was dry then.'],
+  'Lunch break':['‘My lunch is cold now,’ said Mei.','Mei said that her lunch was cold then.'],
+  'Harbour trip':['At the end of the wooden jetty, we spotted one net.','At the end of the wooden jetty, we spotted Bo and Lulu’s net.'],
+  'Band night':['Behind the tall school curtain, I found one drum.','Behind the tall school curtain, I found Tom and Ali’s drum.'],
+  'Autumn fair':['Near the busiest stall at the fair, we admired one kite.','Near the busiest stall at the fair, we admired Rae and Ned’s kite.'],
+  'Race finish':['Beyond the last bend in the track, I saw two bikes.','Beyond the last bend in the track, I saw Kim’s and Max’s bikes.'],
+  'Watercolour class':['On the long table by the window, we found two brushes.','On the long table by the window, we found May’s and Sol’s brushes.'],
+  'Music club':['After the final song of the concert, we collected two flutes.','After the final song of the concert, we collected Ira’s and Lou’s flutes.'],
+  'Camping gear':['Under the back seat of the van, we found two tents.','Under the back seat of the van, we found Nell and Jay’s tents.'],
+  'Garden club':['Beside the garden shed at school, I counted two spades.','Beside the garden shed at school, I counted Ash and Fran’s spades.'],
+  'Book sale':['Inside the box by the library door, we saw two books.','Inside the box by the library door, we saw Sid and Eve’s books.']
+};
+
+const levels = [3,4,5];
+function* draws(year) {
+  let seed=185;
+  const rng=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
+  for (const random of [()=>0,()=>.999999,...Array(100).fill(rng)]) yield dialogueRound(year,random);
+}
+function bank(year) {
+  const rows = new Map();
+  for (const deck of draws(year)) for (const q of deck) rows.set(q.title,q);
+  assert.equal(rows.size,9);
+  return [...rows.values()];
+}
+function* edits([f,...remaining]) {
+  if (!f) { yield []; return; }
+  for (const value of f.options) for (const rest of edits(remaining)) yield [value,...rest];
+}
+const answer=s=>s.fields.map(f=>f.key);
+
+test('Dialogue Studio has three exact levels; Year 6 is revision, not new Comma Press credit',()=>{
+  assert.equal(typeof mountDialogueStudio,'function');
+  for (const bad of [0,2,6,7,4.5,'3',null,undefined,NaN]) assert.throws(()=>dialogueRound(bad),RangeError);
+  const codes={3:['AC9E3LA11'],4:['AC9E4LA07','AC9E4LA12'],5:['AC9E5LA09']};
+  for (const year of levels) {
+    assert.equal(gameYear('dialogue-studio',year),year);
+    const rows=englishCoverage[year].filter(r=>r.games.includes('dialogue-studio'));
+    assert.deepEqual(rows.map(r=>r.evidence[0]),codes[year]);
+    for (const row of rows) {
+      assert.equal(row.status,'playable');
+      assert.ok(englishScopeGaps[year].some(([code,text])=>code===row.evidence[0] && text.length>65));
+    }
+  }
+  assert.equal(gameYear('dialogue-studio',6),5);
+  assert.ok(englishCoverage[6].every(r=>!r.games.includes('dialogue-studio')));
+  assert.deepEqual(englishCoverage[6].find(r=>r.evidence[0]==='AC9E6LA09').games,['press']);
+});
+
+test('Four different scenes include coaching and three shuffled skills, with fresh fields',()=>{
+  for (const year of levels) {
+    const order=new Set();
+    for (const deck of draws(year)) {
+      assert.deepEqual(deck.map(q=>q.practice),[true,false,false,false]);
+      assert.equal(deck[0].group,0);
+      assert.equal(new Set(deck.map(q=>q.title)).size,4);
+      const checked=deck.slice(1).map(q=>q.group);
+      order.add(checked.join(':'));
+      assert.deepEqual(checked.sort(),[0,1,2]);
+      for (const q of deck) {
+        assert.equal(q.year,year);
+        assert.equal(q.steps.length,2);
+        for (const s of q.steps) {
+          const start=initialEdit(s);
+          assert.notEqual(initialEdit(s),start);
+          assert.equal(checkDialogue(s,start).ready,false);
+          for (const f of s.fields) {
+            assert.equal(new Set(f.options).size,f.options.length);
+            assert.ok(f.options.includes(f.key) && f.hint.length>14);
+          }
+        }
+      }
+    }
+    assert.equal(order.size,6);
+  }
+});
+
+test('All 508 option combinations: exactly one complete solution for each of 54 captions',()=>{
+  let checked=0;
+  for (const year of levels) for (const q of bank(year)) {
+    for (const [i,s] of q.steps.entries()) {
+      const correct=expected[q.title][i];
+      const solutions=[];
+      for (const values of edits(s.fields)) {
+        checked++;
+        const draft=captionDraft(s,values);
+        const result=checkDialogue(s,values);
+        assert.equal(result.correct,draft===correct,draft);
+        if (result.correct) {
+          assert.equal(result.note,s.rule);
+          solutions.push(values);
+        } else if (result.ready) {
+          assert.equal(result.miss,values.findIndex((v,j)=>v!==s.fields[j].key));
+          assert.equal(result.note,s.fields[result.miss].hint);
+        }
+      }
+      assert.deepEqual(solutions,[answer(s)]);
+      const sparse=answer(s);
+      delete sparse[0];
+      for (const bad of [null,{},[],sparse,answer(s).slice(1),[...answer(s),'?'],['?',...answer(s).slice(1)]]) {
+        assert.equal(checkDialogue(s,bad).ready,false);
+        assert.equal(checkDialogue(s,bad).correct,false);
+      }
+    }
+  }
+  assert.equal(checked,508);
+});
+
+test('Year 3: each contraction omits one letter; shifting singular and plural possession preserves the rest',()=>{
+  for (const q of bank(3)) {
+    for (const s of q.steps) {
+      const result=captionDraft(s,answer(s));
+      if (s.kind==='contract') {
+        const restored=result.replace('’',answer(s)[0]);
+        assert.equal(restored,s.bubble.replace(' ',''));
+      } else {
+        assert.equal(result.replace('’',''),captionDraft(s,initialEdit(s)));
+        assert.ok(result.includes(s.bubble.startsWith('One')?'’s ':'s’ '));
+      }
+    }
+    if (q.group) assert.equal(expected[q.title][0].replace('’',''),expected[q.title][1].replace('’',''));
+  }
+});
+
+test('Year 4: exact speech stays inside single marks and becomes a past-tense report',()=>{
+  for (const q of bank(4)) {
+    const [a,b]=q.steps;
+    const quote=captionDraft(a,answer(a)).match(/‘([^’]+)’/)[1].replace(/,$/,'.');
+    assert.equal(quote,a.bubble);
+    assert.equal(a.bubble,b.bubble);
+    const report=captionDraft(b,answer(b));
+    assert.doesNotMatch(report,/[‘’?]/);
+    assert.match(report,/\b(would|was)\b/);
+    assert.ok(report.endsWith('.'));
+  }
+});
+
+test('Year 5: opening phrase is retained; one shared set and separate objects need different apostrophes',()=>{
+  for (const q of bank(5)) {
+    const [a,b]=q.steps;
+    assert.equal(a.opening,b.opening);
+    for (const s of q.steps) assert.ok(captionDraft(s,answer(s)).startsWith(s.opening+', '+s.action));
+    const count=captionDraft(b,answer(b)).split('’s').length-1;
+    assert.equal(count,q.group===1?2:1);
+    if (q.group===2) assert.match(b.bubble,/share both/);
+  }
+});

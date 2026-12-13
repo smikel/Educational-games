@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 18 | 1 | 4 | 1 |
-| English | 13 | 2 | 1 | 8 |
+| Maths | 20 | 1 | 2 | 1 |
+| English | 14 | 2 | 0 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -23,8 +23,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Adding and subtracting related fractions | AC9M5N05 | [x] Game ready | Fraction Trail | Rename a jump in smaller parts before moving forwards or back. |
 | Number | Multiplying by one or two digits | AC9M5N06 | [x] Game ready | Berry Baskets | Split a two-digit by two-digit array after ten rows and combine the partial products. |
 | Number | Division and interpreting remainders | AC9M5N07 | [x] Game ready | Berry Baskets | Choose full trays to sell versus trays to carry everything, then share leftover juice as fractions. |
-| Number | Checking sensible answers | AC9M5N08 | [ ] Game needed | — | Round a shopping basket two ways and decide whether the receipt makes sense. |
-| Number | Planning quantities and costs | AC9M5N09 | [ ] Game needed | — | Compare supply packs for a school event and explain which plan fits the budget. |
+| Number | Checking sensible answers | AC9M5N08 | [x] Game ready | Plan Lab | Compare a rounded estimate with an exact result and explain why to round up when reserving money. |
+| Number | Planning quantities and costs | AC9M5N09 | [x] Game ready | Plan Lab | Build two-step plans for stall fees, sharing badges and show earnings. Check each decision in context. |
 | Number | Testing divisibility rules | AC9M5N10 | [ ] Game needed | — | Build a number filter, run it on several inputs and explain what passes. |
 | Algebra | Multiplication and division families | AC9M5A01 | [x] Game ready | Berry Baskets | Turn an array and connect its multiplication to division using the same three numbers. |
 | Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
@@ -53,7 +53,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Expanding noun groups | AC9E5LA06, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Add a describing word and a phrase around a noun until a friend can identify one item on the shelf. |
 | Language | How picture order changes a story | AC9E5LA07, EN3-RECOM-01 | [x] Game ready | Picture Studio | Put three pictures in order to show a change. Try the reverse order to change the ending. |
 | Language | Precise vocabulary and word history | AC9E5LA08, EN3-VOCAB-01 | [x] Game ready | Word Garden | Choose the precise term for an example, then trace a different word to a blend, a borrowed term or a name. |
-| Language | Opening phrases and shared ownership | AC9E5LA09, EN3-CWT-01 | [ ] Game needed | — | Punctuate an opening phrase, then place apostrophes to show whether people share an item or own separate ones. |
+| Language | Opening phrases and shared ownership | AC9E5LA09, EN3-CWT-01 | [x] Game ready | Dialogue Studio | Mark the end of a long opening phrase. Add ’s to one or both names for shared and separate belongings. |
 | Literature | Time, place and community in stories | AC9E5LE01, EN3-UARL-02 | [~] Practise together | — | Read First Nations Australian and other Australian or world authors. Compare what the settings reveal about everyday life. |
 | Literature | Literary opinions with evidence | AC9E5LE02, EN3-UARL-02 | [~] Practise together | — | Explain how a writer’s technique affected you. Ask a partner for a different reading and compare evidence. |
 | Literature | Narrator and point of view | AC9E5LE03, EN3-UARL-01 | [~] Practise together | — | Retell a scene through another character’s eyes. Discuss which facts or feelings changed. |
@@ -87,8 +87,8 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N05 | Choose strategies for adding and subtracting fractions with related denominators. | Playable practice linked | Fraction Trail |
 | AC9M5N06 | Multiply larger numbers by one or two digits, choose efficient methods and check. | Playable practice linked | Berry Baskets |
 | AC9M5N07 | Choose division methods and interpret leftovers as whole, decimal or fractional answers. | Playable practice linked | Berry Baskets |
-| AC9M5N08 | Justify estimates and check practical answers, including financial calculations. | Game needed | — |
-| AC9M5N09 | Plan an everyday or financial model, select operations and explain the result. | Game needed | — |
+| AC9M5N08 | Justify estimates and check practical answers, including financial calculations. | Playable practice linked | Plan Lab |
+| AC9M5N09 | Plan an everyday or financial model, select operations and explain the result. | Playable practice linked | Plan Lab |
 | AC9M5N10 | Build digital decision rules to explore factors, multiples, divisibility and patterns. | Game needed | — |
 | AC9M5A01 | Explain the multiplication–division inverse using families of facts. | Playable practice linked | Berry Baskets |
 | AC9M5A02 | Solve missing values in products and divisions using number properties. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision) |
@@ -113,7 +113,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N03 | Order a set of mixed fractions using related denominators and justify placements on one line. |
 | AC9M5N06 | Estimate and verify larger products, including multiplication by one digit, beyond the split-array example. |
 | AC9M5N07 | Choose between a whole, decimal and fraction result based on what a leftover means. |
-| AC9M5N08 | Choose and defend a suitable estimate for a receipt, change or project cost. |
+| AC9M5N08 | Explain a self-chosen estimation strategy for a new budget without provided reasons or rounded alternatives. |
 | AC9M5N10 | Run and revise a branching number algorithm; finding factors alone does not test this. |
 | AC9M5M02 | Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid. |
 | AC9M5M04 | Align a real protractor independently on sloping arms and construct angles between ten-degree marks. |
@@ -135,7 +135,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LA06 | Expand noun groups in different ways to describe people, places, things and ideas more fully. | Playable practice linked | Sentence Workshop |
 | AC9E5LA07 | Explain how changing image order affects meaning on paper, in digital media and in film. | Playable practice linked | Picture Studio |
 | AC9E5LA08 | Choose precise subject and technical terms; investigate the histories of words. | Playable practice linked | Word Garden |
-| AC9E5LA09 | Set off prepositional phrases with commas and use apostrophes for multiple ownership. | Game needed | — |
+| AC9E5LA09 | Set off prepositional phrases with commas and use apostrophes for multiple ownership. | Playable practice linked | Dialogue Studio |
 | AC9E5LE01 | Find clues to history, society and culture in First Nations Australian, other Australian and international literature. | Practise together | — |
 | AC9E5LE02 | Share an opinion using terms for literary techniques, structure and language, then consider other interpretations. | Practise together | — |
 | AC9E5LE03 | Explain how viewpoint influences readers’ reactions to events and characters. | Practise together | — |
@@ -159,6 +159,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LA02 | Develop a supported position that responds to a competing view and explains why a source is trustworthy. |
 | AC9E5LA03 | Compare the stages, smaller phases and language of a speech, written explanation and mixed-media version. |
 | AC9E5LA07 | Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels. |
+| AC9E5LA09 | Compare different placements of prepositional phrases and edit a full draft for clarity. Include varied examples of joint and separate possession. |
 | AC9E5LE01 | Discuss the historical, social and cultural clues in complete works by First Nations Australian, other Australian and world authors. |
 | AC9E5LE04 | Explain how imagery and sound interact across full stories, songs and poems. Compare techniques beyond initial sound repetition. |
 | AC9E5LY01 | Describe time and place in your own words using evidence from a real source. A clue in a fictional note does not establish historical fact. |
