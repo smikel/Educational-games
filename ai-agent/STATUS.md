@@ -84,3 +84,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - [Year and NSW stage checklists](syllabus/README.md) now show every national code separately, 62 distinct NSW outcomes, and specific skills missing or incompletely represented by the games. Three NSW English outcomes not represented in prior Markdown are now explicit: digital creation in Stage 2 and handwriting and digital creation in Stage 3.
 - Tables distinguish game practice from the curriculum. NSW stage focus areas and material residuals are listed and linked; every individual NSW content point, national elaboration and achievement standard is not transcribed. No mastery claims.
 - No gameplay or saved rewards changed in this audit.
+
+## Syllabus coverage pass: area and paired evidence
+
+- Area Lab: build, estimate, measure and trace from grid arrays into area and perimeter tasks, with a year-appropriate progression. Three previously uncovered maths concepts now have games; volume and physical measuring are not claimed.
+- Text Trails: link evidence using pairs of complete short original texts. Four new English concepts have same-year games and examples about historical and media contexts remain partial. The descriptions and scope flags explain the limits.
+- The game practice map now has 93 playable concepts, 20 partial, 48 gaps and 35 adult-led. The two inventories still list every national description and NSW stage outcome.
+- Integrated verification: 123 Node tests plus Area Lab, Text Trails and Skills by Year in Chromium.
+- Next: solid geometry/volume and a dedicated spelling mini-game. No physical learner test.

@@ -1,0 +1,51 @@
+.text-trails-game { --en-accent:#18585e; --en-edge:#8db8ba; --en-paper:#e3f5ef; }
+.text-trails-game .tt-map svg { display:block; max-width:100%; height:auto; }
+.text-trails-game .play-status .tt-map { width:46%; max-width:10.5rem; }
+.text-trails-game .play-status { margin:.12rem 0 .33rem; }
+.text-trails-game .english-coach { padding:.45rem .6rem; border-left:.22rem solid var(--en-edge); background:var(--en-paper); border-radius:.3rem; margin-bottom:.36rem; }
+.text-trails-game .english-question { margin:.36rem 0 .14rem; font-size:1.22rem; }
+.tt-instruction { margin:0; font-weight:690; scroll-margin-top:5rem; }
+.tt-step { margin:.12rem 0 .36rem; color:var(--en-accent); font-size:.95rem; }
+.tt-pages { display:grid; grid-template-columns:minmax(0,1fr); gap:.52rem; }
+.tt-page { --paper:#f1f5ff; --ink:#264b79; --line:#a0bbdc; --pin:#d0e5ff;
+  background:var(--paper); border:1px solid var(--line); border-radius:.85rem; padding:.2rem; }
+.tt-page:nth-child(2) { --paper:#fff5e4; --ink:#784815; --line:#d7ad77; --pin:#ffe0a3; }
+.tt-page h4,.tt-join h4 { font-size:.96rem; color:var(--ink); margin:0; }
+.tt-page h4 { display:flex; align-items:center; gap:.3rem; justify-content:space-between; padding:.16rem .36rem .29rem; }
+.tt-badge { font-size:.78rem; color:var(--ink); }
+#game .text-trails-game button { min-height:46px; min-width:44px; line-height:1.26; padding:.43rem .54rem; }
+#game .text-trails-game .tt-line { display:grid; width:100%; align-items:center; gap:.36rem; grid-template-columns:1.38rem minmax(0,1fr); text-align:left; font-weight:510; border:1px solid transparent; border-radius:.55rem; background:#fffefb; color:#203035; padding:.31rem .37rem; }
+#game .tt-page .tt-line + .tt-line { margin-top:.12rem; }
+.tt-mark,.tt-clip b { background:var(--paper); color:var(--ink); width:1.38rem; height:1.38rem; display:grid; place-items:center; border-radius:50%; font:750 .85rem/1 system-ui,sans-serif; }
+#game .text-trails-game .tt-line[aria-pressed=true] { border-color:var(--ink); background:var(--pin); }
+#game .text-trails-game .tt-line[aria-pressed=true] .tt-mark { background:var(--ink); color:white; }
+#game .text-trails-game .tt-line:not(:disabled):hover { border-color:var(--line); }
+.tt-join,.tt-notes { scroll-margin-top:5rem; margin:.55rem 0; padding:.56rem; border-radius:.8rem; border:1px solid var(--en-edge); background:var(--en-paper); }
+.tt-join h4 { font-size:1.03rem; color:var(--en-accent); margin:0 0 .42rem; }
+.tt-clip { position:relative; display:grid; gap:.42rem; grid-template-columns:1.38rem minmax(0,1fr); align-items:start; margin:0; font-size:.99rem; }
+.tt-clip:first-child { padding-bottom:.4rem; }
+.tt-clip:first-child::before { content:""; position:absolute; border-left:2px dashed #678384; top:1.38rem; bottom:0; left:.635rem; }
+.tt-clip b { background:#264b79; color:white; }
+.tt-clip:last-child b { background:#784815; }
+.tt-choices,.tt-stops { display:grid; gap:.34rem; grid-template-columns:minmax(0,1fr); margin-top:.5rem; }
+#game .text-trails-game .tt-option { text-align:left; border-color:var(--en-edge); color:var(--en-accent); font-weight:690; }
+#game .text-trails-game .tt-option[aria-pressed=true],#game .text-trails-game .tt-stop[aria-pressed=true] { background:#18585e; color:#fff; border-color:#18585e; }
+#game .text-trails-game .tt-option[aria-pressed=true]::before { content:"● "; }
+.text-trails-game .game-actions { gap:.4rem; }
+#game .text-trails-game .game-actions button:disabled { opacity:.56; }
+.tt-conclusion { display:block; color:var(--en-accent); padding-top:.43rem; margin-top:.4rem; border-top:1px dashed var(--en-edge); }
+.text-trails-game .english-feedback { scroll-margin-top:5rem; }
+.text-trails-game .english-end .tt-map svg { margin:.48rem auto; width:min(100%,15rem); }
+.text-trails-game .english-end p,.tt-notes p:last-child:not(.tt-clip) { margin:.38rem 0 0; }
+.tt-stops { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media (min-width:37rem) {
+  .tt-pages { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:22rem) {
+  #game .text-trails-game button { padding-inline:.4rem; }
+  .tt-page h4 { font-size:.9rem; }
+}
+@media (prefers-reduced-motion:no-preference) {
+  .tt-conclusion { animation:trail-finish .24s ease-out; }
+  @keyframes trail-finish { from { opacity:.3; transform:translateY(.32rem); } }
+}

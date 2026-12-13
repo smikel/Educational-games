@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 10 | 4 | 8 | 1 |
-| English | 10 | 3 | 6 | 9 |
+| Maths | 11 | 4 | 7 | 1 |
+| English | 11 | 4 | 4 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -28,7 +28,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Algebra | Unknowns and equal expressions | AC9M4A01 | [~] Partial | Missing Number (Year 3 revision) | Year 3 missing parts only. Next: balance two expressions with an unknown. |
 | Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) | Build products up to 10 × 10, split rows at five and work out missing factors and divisors. |
 | Measurement | Reading partly marked scales | AC9M4M01 | [x] Game ready | Measure Lab | Read ruler ticks, pour to a mark and compare masses, temperatures and times. |
-| Measurement | Perimeter and area | AC9M4M02 | [ ] Game needed | — | Fence the outside of a garden, then cover the inside with equal tiles. |
+| Measurement | Perimeter and area | AC9M4M02 | [x] Game ready | Area Lab | Trace a fence and tile inside it. Estimate clipped corners and compare equal areas with different perimeters. |
 | Measurement | Elapsed time and time units | AC9M4M03 | [x] Game ready | Clock Quest | Convert hours and minutes, cross noon and count back to a departure. |
 | Measurement | Comparing and naming turns | AC9M4M04 | [ ] Game needed | — | Rotate a pointer and classify turns from acute angles to full revolutions. |
 | Space | Combining familiar shapes | AC9M4SP01 | [ ] Game needed | — | Build a house outline from simpler pieces, then find a second construction. |
@@ -45,7 +45,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Language | Friendly and formal language | AC9E4LA01, EN2-OLC-01 | [~] Practise together | — | Make the same invitation to a friend and a visiting principal. Ask what changed. |
-| Language | Facts and feelings | AC9E4LA02, EN2-RECOM-01 | [ ] Game needed | — | Highlight a checkable fact, then replace opinion words to make a report neutral. |
+| Language | Facts and feelings | AC9E4LA02, EN2-RECOM-01 | [x] Game ready | Text Trails | Pin how two school reports describe a result. Decide which gives a checkable detail and which adds a judgement. |
 | Language | Different jobs for different texts | AC9E4LA03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Fit a headline and final detail, a problem and solution, or a claim and request around a middle section. |
 | Language | Connecting and ordering ideas | AC9E4LA04, EN2-RECOM-01 | [~] Partial | Clause Quest | Use before and after to link events. A paragraph with conditions and related words is the next step. |
 | Language | Finding information online | AC9E4LA05, EN2-RECOM-01 | [ ] Game needed | — | Use menus, headlines, pictures and links on a pretend site to trace a short information hunt. |
@@ -61,7 +61,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | What makes a story gripping? | AC9E4LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer what a character means. Next, compare how illustrations and plot details build tension. |
 | Literature | Wordplay and literary effects | AC9E4LE04, EN2-UARL-01 | [ ] Game needed | — | Match two meanings to a pun, then test how changing one word alters a poem. |
 | Literature | Developing a character and plot | AC9E4LE05, EN2-CWT-01 | [~] Practise together | — | Write a scene where a character has a problem. Ask a reader what motivated the character and revise. |
-| Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [ ] Game needed | — | Pair old and recent accounts of a similar event and mark which details changed with the times. |
+| Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [~] Partial | Text Trails | Compare a detail that changes or stays the same in imagined reports from two periods. Next: compare actual reports from different times. |
 | Literacy | Listen, follow and build on a point | AC9E4LY02, EN2-OLC-01 | [~] Practise together | — | Follow a partner’s instructions, repeat the key idea, then add a related suggestion. |
 | Literacy | How a writer meets a purpose | AC9E4LY03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Select the opening and ending that make a piece fiction, factual reporting or an appeal. |
 | Literacy | Fluent reading and self-correction | AC9E4LY04, EN2-REFLU-01 | [~] Practise together | — | Read an unfamiliar paragraph aloud. Pause where meaning breaks down, correct it and read again. |
@@ -95,7 +95,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4A01 | Use operation properties to solve missing terms in addition and subtraction equations. | Partial practice linked | Missing Number (Year 3 revision) |
 | AC9M4A02 | Use facts through 10 × 10 and their inverses for larger mental calculations. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) |
 | AC9M4M01 | Read incomplete scales and digital tools for length, mass, capacity, temperature and duration. | Playable practice linked | Measure Lab |
-| AC9M4M02 | Estimate and measure boundaries and enclosed areas with standard or informal units. | Game needed | — |
+| AC9M4M02 | Estimate and measure boundaries and enclosed areas with standard or informal units. | Playable practice linked | Area Lab |
 | AC9M4M03 | Calculate intervals across am and pm and change time units. | Playable practice linked | Clock Quest |
 | AC9M4M04 | Estimate and name turns from acute to full revolutions relative to right angles. | Game needed | — |
 | AC9M4SP01 | Approximate composite figures and objects with simpler shapes and solids. | Game needed | — |
@@ -117,7 +117,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4N07 | Estimate a purchase and check an amount paid or change received against a rounded total. |
 | AC9M4N09 | Write a branching addition or multiplication rule and explain the resulting pattern. |
 | AC9M4A01 | Use addition and subtraction properties to locate unknown terms on either side of an equation. |
-| AC9M4M02 | Distinguish boundary length from area; approximate both with informal and standard units. |
+| AC9M4M02 | Choose your own benchmark to estimate a real enclosed space in metres and square metres, then check it. |
 | AC9M4M04 | Include reflex angles and complete turns when comparing with right angles. |
 | AC9M4SP02 | Construct a reference grid, not only navigate one already supplied. |
 | AC9M4SP03 | Make, rather than just identify, both mirror and rotational symmetry. |
@@ -130,7 +130,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
 | AC9E4LA01 | Explore how formal and informal language builds relationships. | Practise together | — |
-| AC9E4LA02 | Distinguish personal opinions and feelings from neutral factual reporting. | Game needed | — |
+| AC9E4LA02 | Distinguish personal opinions and feelings from neutral factual reporting. | Playable practice linked | Text Trails |
 | AC9E4LA03 | Identify how texts across subjects use characteristic stages and language to achieve their aims. | Playable practice linked | Bunny Post, Story Sleuth |
 | AC9E4LA04 | Trace how time and condition links and related topic words order and connect ideas. | Partial practice linked | Clause Quest |
 | AC9E4LA05 | Identify how headings, menus, links, graphics and layout help readers navigate online. | Game needed | — |
@@ -146,7 +146,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LE03 | Discuss how writers and illustrators build interest through characters, settings and dramatic tension. | Partial practice linked | Story Sleuth |
 | AC9E4LE04 | Examine how authors and poets use wordplay and literary techniques to shape meaning. | Game needed | — |
 | AC9E4LE05 | Develop plot, characters and setting when writing and revising literature. | Practise together | — |
-| AC9E4LY01 | Compare accounts from different periods written for similar readers and purposes; notice how events are portrayed. | Game needed | — |
+| AC9E4LY01 | Compare accounts from different periods written for similar readers and purposes; notice how events are portrayed. | Partial practice linked | Text Trails |
 | AC9E4LY02 | Listen for key details to complete tasks, acknowledge others and extend relevant ideas in discussion. | Practise together | — |
 | AC9E4LY03 | Identify how stories, factual texts and arguments use different features to achieve their purpose. | Playable practice linked | Bunny Post, Story Sleuth |
 | AC9E4LY04 | Combine sounds, meaning and grammar for accurate, fluent reading across text types; reread and self-correct. | Practise together | — |
@@ -168,6 +168,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA10 | Compare how placement and framing direct attention in a moving scene as well as a still picture. |
 | AC9E4LA11 | Gather words from varied reading and use them in new contexts rather than only selecting a synonym and opposite. |
 | AC9E4LE03 | Discuss how an illustrator’s choices, character development and plot build tension together. |
+| AC9E4LY01 | Compare real accounts intended for similar audiences, including a source from a different period. Fictional school reports only model the comparison. |
 | AC9E4LY02 | Follow spoken instructions, acknowledge a contrasting view and extend it on topic. A partner should check the exchange. |
 | AC9E4LY05 | Practise predicting, visualising, summarising, questioning, repairing confusion and evaluating a longer text, not just finding clues. |
 | AC9E4LY06 | Take each of a story, report and argument through to publication. Review the images, links between ideas, tense, word choice and spelling of long words. |

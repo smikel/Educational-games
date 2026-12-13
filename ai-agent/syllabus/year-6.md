@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 11 | 4 | 8 | 1 |
-| English | 12 | 2 | 4 | 5 |
+| Maths | 12 | 4 | 7 | 1 |
+| English | 13 | 2 | 3 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -29,7 +29,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Algebra | Unknowns with brackets and operations | AC9M6A02 | [ ] Game needed | — | Undo a chain of operations, then put the answer back into the original expression. |
 | Algebra | Algorithms and their output | AC9M6A03 | [ ] Game needed | — | Arrange decision blocks, test boundary cases and explain the sequence they produce. |
 | Measurement | Metric conversions with decimals | AC9M6M01 | [x] Game ready | Measure Lab | Move the decimal point to convert lengths, masses and capacities, then solve a parcel, trail or juice problem. |
-| Measurement | Rectangle area and missing sides | AC9M6M02 | [ ] Game needed | — | Cover a rectangle in rows, build its area rule and recover a missing side. |
+| Measurement | Rectangle area and missing sides | AC9M6M02 | [x] Game ready | Area Lab | Build the area rule from rows, find a missing side, cost turf and subtract a shed from a yard. |
 | Measurement | Interpreting timetables | AC9M6M03 | [x] Game ready | Clock Quest | Plan a transfer, compare journey times and find every trip that meets two limits. |
 | Measurement | Missing angles | AC9M6M04 | [ ] Game needed | — | Use a straight line, a full turn or opposite angles to recover a hidden angle. |
 | Space | Cross-sections of prisms | AC9M6SP01 | [ ] Game needed | — | Slice a virtual solid at different heights and compare the parallel sections. |
@@ -55,15 +55,15 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Emotive words and vivid comparisons | AC9E6LA08, EN3-VOCAB-01 | [x] Game ready | Word Garden, Story Sleuth | Match comparisons, personification, idioms and exaggeration to their effects in two-line poems. |
 | Language | Editing commas | AC9E6LA09, EN3-CWT-01 | [x] Game ready | Comma Press | Fix lists, opening clauses and dialogue, then see the four corrected stories in Bunny’s paper. |
 | Literature | How context shapes a reader’s response | AC9E6LE01, EN3-UARL-02 | [~] Practise together | — | Read First Nations Australian and other Australian or world authors. Discuss responses to characters with the setting in mind. |
-| Literature | Comparing themes and plots | AC9E6LE02, EN3-UARL-02 | [ ] Game needed | — | Pair scenes from two short stories and mark where they handle a shared theme differently. |
+| Literature | Comparing themes and plots | AC9E6LE02, EN3-UARL-02 | [x] Game ready | Text Trails | Pin what two characters do. Compare how two short stories develop a similar theme or solve a shared problem. |
 | Literature | An author’s distinctive style | AC9E6LE03, EN3-UARL-01 | [ ] Game needed | — | Group short passages by rhythm, word choice or narrative voice and highlight the clues. |
 | Literature | How poetry sounds and feels | AC9E6LE04, EN3-UARL-01 | [x] Game ready | Word Garden | Pair a word picture with its meaning and a repeated or imitated sound with its effect in a short poem. |
 | Literature | Reworking a literary text | AC9E6LE05, EN3-UARL-01 | [~] Practise together | — | Adapt the plot of a familiar tale and experiment with imagery. Ask a reader how the new version feels. |
-| Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth | Notice whose interests an advert serves. Next, compare how place and time shape media accounts. |
+| Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth, Text Trails | Compare invented media accounts of one event from different places and periods. Next: check real reporting against its context. |
 | Literacy | Testing arguments respectfully | AC9E6LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s argument, challenge one reason with a question and check you understood the reply. |
 | Literacy | Influencing an audience | AC9E6LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Pair an opening and closing strategy, then identify how their placement and wording influence a named audience. |
 | Literacy | Choosing a route through a text | AC9E6LY04, EN3-RECOM-01 | [ ] Game needed | — | Use contents, subheadings and a glossary to find a fact. Compare two possible routes to the answer. |
-| Literacy | Comparing sources and perspectives | AC9E6LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Match a reading of two voices to the strongest line of evidence. |
+| Literacy | Comparing sources and perspectives | AC9E6LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth, Text Trails | Test two viewpoints by selecting evidence from both texts and choosing the link the clues support. |
 | Literacy | Editing and publishing a complete text | AC9E6LY06, EN3-CWT-01 | [~] Partial | Comma Press, Paragraph Patch | Revise punctuation and cohesion in supplied text. Independent planning, drafting and reader feedback still need practice. |
 | Literacy | Presenting a clear case | AC9E6LY07, EN3-OLC-01 | [~] Practise together | — | Plan a short presentation with a supporting visual. Rehearse, take questions and adapt it for a second audience. |
 | Literacy | Uncommon sound and letter patterns | AC9E6LY08, EN3-SPELL-01 | [ ] Game needed | — | Untangle a difficult word into sounds, then rebuild it with the less familiar spelling for each sound. |
@@ -92,7 +92,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6A02 | Resolve missing values with brackets and mixed operations. | Game needed | — |
 | AC9M6A03 | Build branching rules for number sets and explain the patterns they produce. | Game needed | — |
 | AC9M6M01 | Choose decimal measurements and convert metric lengths, masses and capacities. | Playable practice linked | Measure Lab |
-| AC9M6M02 | Derive the rectangle area rule and use it in real situations. | Game needed | — |
+| AC9M6M02 | Derive the rectangle area rule and use it in real situations. | Playable practice linked | Area Lab |
 | AC9M6M03 | Plan from timetables and itineraries and calculate elapsed times. | Playable practice linked | Clock Quest |
 | AC9M6M04 | Explain missing angles on lines, around a point and at intersections. | Game needed | — |
 | AC9M6SP01 | Compare parallel slices through solids and relate them to right prisms. | Game needed | — |
@@ -117,7 +117,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6N08 | Estimate rational and percentage amounts in varied contexts. A rounded sale-price task is only one example. |
 | AC9M6N09 | Write and justify a model with chosen assumptions instead of selecting among preset offers. |
 | AC9M6A02 | Reason about an unknown in a bracketed equation with mixed operations. |
-| AC9M6M02 | Build the rectangle rule from rows and columns, then solve a practical area problem. |
+| AC9M6M02 | Explain in your own words why the rectangle rule works, without a supplied tile diagram. |
 | AC9M6SP01 | Compare slices of different solids to the constant cross-section of a right prism. |
 | AC9M6ST02 | Investigate the source, sample and argument of a real media claim with an adult. |
 
@@ -137,15 +137,15 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LA08 | Recognise vivid or emotive choices, including metaphor, simile, personification, idioms, imagery and exaggeration. | Playable practice linked | Word Garden, Story Sleuth |
 | AC9E6LA09 | Place commas in lists, between dependent and main clauses where needed, and in dialogue. | Playable practice linked | Comma Press |
 | AC9E6LE01 | Identify responses to characters and events in historical, social or cultural settings across First Nations Australian, other Australian and world literature. | Practise together | — |
-| AC9E6LE02 | Compare literature with related subjects, themes or storylines. | Game needed | — |
+| AC9E6LE02 | Compare literature with related subjects, themes or storylines. | Playable practice linked | Text Trails |
 | AC9E6LE03 | Recognise and explain the hallmarks of an individual author’s style. | Game needed | — |
 | AC9E6LE04 | Explain how poets combine sound and imagery to shape meaning and effect. | Playable practice linked | Word Garden |
 | AC9E6LE05 | Create and revise literature by adapting plots, characters, settings or ideas and trying literary techniques. | Practise together | — |
-| AC9E6LY01 | Examine how texts, including media accounts, reflect their circumstances when representing events or ideas. | Partial practice linked | Story Sleuth |
+| AC9E6LY01 | Examine how texts, including media accounts, reflect their circumstances when representing events or ideas. | Partial practice linked | Story Sleuth, Text Trails |
 | AC9E6LY02 | Adapt formality in discussion; paraphrase, clarify, probe, build arguments and evaluate information, experience and opinion. | Practise together | — |
 | AC9E6LY03 | Analyse how organisation and language work together to achieve a purpose and engage or sway readers. | Playable practice linked | Bunny Post, Story Sleuth |
 | AC9E6LY04 | Select and navigate texts for different goals, check understanding and evaluate aids such as headings, chapters, contents pages and glossaries. | Game needed | — |
-| AC9E6LY05 | Visualise, predict, connect, summarise, monitor and question to understand stated and implied meaning and compare multiple sources. | Playable practice linked | Story Sleuth |
+| AC9E6LY05 | Visualise, predict, connect, summarise, monitor and question to understand stated and implied meaning and compare multiple sources. | Playable practice linked | Story Sleuth, Text Trails |
 | AC9E6LY06 | Plan, compose, edit and publish stories, information and arguments in writing and mixed media. Combine paragraphs, varied complex sentences, expanded verb groups, tense, vivid subject words, spelling, punctuation and visuals. | Partial practice linked | Comma Press, Paragraph Patch |
 | AC9E6LY07 | Prepare, rehearse and present a developed theme through evidence, detail and argument, using precise subject terms, controlled delivery and digital or visual supports. | Practise together | — |
 | AC9E6LY08 | Use common and unusual letter–sound correspondences to read and write increasingly complex words. | Game needed | — |
@@ -160,7 +160,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LA07 | Compare a table, picture and graph with the surrounding text. Explain what each contributes rather than just locating a detail. |
 | AC9E6LE01 | Compare readers’ responses to characters and events across historical, social and cultural contexts, including First Nations Australian writing. |
 | AC9E6LE04 | Explain how sound and imagery interact across a whole poem rather than only matching effects in a pair of lines. |
-| AC9E6LY01 | Compare accounts of one event from different places and periods. Explain the influence of context beyond an advert’s immediate interest. |
+| AC9E6LY01 | Compare authentic archived and current reports. Check the circumstances of publication and separate evidence from assumptions about each community. |
 | AC9E6LY02 | Respond in a live discussion, adjusting formality while probing claims, developing counterarguments and evaluating experiences and evidence. |
 | AC9E6LY05 | Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision. |
 | AC9E6LY06 | Plan, draft, edit and publish original written and mixed-media work for each purpose. Check paragraph links, syntax, tense, imagery, visuals, punctuation and spelling. |

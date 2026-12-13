@@ -1,0 +1,36 @@
+/* Green tiles are area, ochre sides are perimeter. Shapes also use dots and line weight. */
+.al-board{font-variant-numeric:tabular-nums;background:#f6f4df;border-color:#cdbb86}
+.al-caption,.al-status{text-align:center;font-weight:700;line-height:1.3;color:#2a5240}
+.al-status{margin:.34rem auto 0;font-size:.93rem;min-height:1.3em}
+.al-picture{max-width:16rem;margin:.34rem auto;display:grid;place-items:center}
+.al-picture svg{display:block;width:100%;height:auto;max-height:10.4rem;overflow:visible}
+.al-flex{height:10.3rem}
+.al-pair{display:grid;gap:.4rem;grid-template-columns:repeat(2,minmax(0,1fr));margin:.5rem auto;text-align:center}
+.al-pair>div{padding:.3rem .1rem;background:#fffdf4;border:1px solid #b1caba;border-radius:.7rem}
+.al-pair .al-picture{margin:.08rem auto}
+.al-grid{display:grid;gap:0;grid-template-columns:repeat(var(--across),1fr);max-width:calc(3.25rem * var(--across));margin:.55rem auto .3rem;border:1px solid #b08b68}
+#game .al-grid button.al-cell{display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:44px;min-height:44px;border:1px solid #a6b19d;border-radius:0;background:#fffcde;color:#835529;font-size:1.55rem;font-weight:700;line-height:1;padding:0;box-shadow:none;touch-action:manipulation}
+#game .al-grid button.al-path{background:repeating-linear-gradient(135deg,#efead7 0 6px,#cecab0 6px 9px)}
+#game .al-grid button.al-cell[aria-pressed=true]{background:#b7e39a;color:#184d40}
+#game .al-grid button.al-path[aria-pressed=true]{background:#ffd2c4;color:#90392c}
+#game .al-grid button.al-cell.al-side-0{border-top:4px solid #86461b}
+#game .al-grid button.al-cell.al-side-1{border-right:4px solid #86461b}
+#game .al-grid button.al-cell.al-side-2{border-bottom:4px solid #86461b}
+#game .al-grid button.al-cell.al-side-3{border-left:4px solid #86461b}
+#game .al-grid button.al-cell:focus-visible{z-index:1;outline-offset:-4px}
+#game .al-board button:active:not(:disabled){scale:none;transform:none}
+#game .y3-maths .al-board .y3-row button{min-width:44px;min-height:44px;padding:.3rem .08rem;font-size:1rem}
+#game .al-board .al-controls{gap:.2rem;max-width:22rem;margin:.35rem auto 0}
+#game .al-board .al-controls button:not(:last-child){font-size:1.4rem}
+#game .al-board .al-controls button:last-child{flex-grow:1.2;font-size:.9rem}
+#game .al-board .al-stepper{max-width:20rem;margin:.28rem auto;justify-content:center}
+#game .al-board .al-stepper strong{text-align:center;min-width:7.6rem}
+#game .al-board .al-stepper button{font-size:1.23rem}
+#game .al-board .al-wide{display:grid;grid-template-columns:minmax(0,1fr);gap:.28rem}
+@media(max-width:360px) {
+  #game .y3-maths .al-board .y3-row button{font-size:.94rem}
+  #game .al-board .al-controls button:last-child{font-size:.84rem}
+  .al-status{font-size:.85rem}
+  .al-picture svg{max-height:8.7rem}
+  .al-flex{height:8.85rem}
+}

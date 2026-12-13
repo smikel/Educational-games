@@ -4,6 +4,8 @@
 
 The [independent inventory](../dist/maths-curriculum-inventory.mjs) gives each national description and NSW outcome its own ID and short summary. These are original summaries, not official wording. The tables below record **examples** of work not yet taught or demonstrated by the games at this snapshot. They are not an assessment of a child or an exhaustive list of teaching activities.
 
+**Later update: [Area Lab](maths-coverage.md)** adds playable practice for AC9M4M02, AC9M5M02 and AC9M6M02. The tables below preserve the original audit. See the [live scope notes](../dist/maths-curriculum-inventory.mjs) for remaining gaps, including physical estimates and cubic volume.
+
 ## National cross-check
 
 | Year | AC v9 descriptions | Game-index rows | Playable | Partial | No game | Together | Elaborations excluded |

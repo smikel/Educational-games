@@ -8,7 +8,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
 | Maths | 12 | 1 | 8 | 1 |
-| English | 8 | 2 | 9 | 9 |
+| English | 9 | 2 | 8 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -19,7 +19,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Numbers beyond 10,000 | AC9M3N01 | [ ] Game needed | — | Build five-digit numbers with place cards, then place them on a number line. |
 | Number | Equal shares and making a whole | AC9M3N02 | [x] Game ready | Fraction Trail | Hop on a divided trail, compare unit fractions and find the missing fifths. |
 | Number | Adding and subtracting in columns | AC9M3N03 | [x] Game ready | Column Maths | Bundle or split counters, then write hundreds, tens and ones in paper order. |
-| Number | Multiplying and dividing equal groups | AC9M3N04 | [x] Game ready | Berry Baskets | Plant equal rows, share berries one at a time or in rounds, then pack full trays. |
+| Number | Multiplying and dividing equal groups | AC9M3N04 | [x] Game ready | Berry Baskets, Area Lab | Build equal rows of tiles, find how many rows fit, share berries and pack trays. |
 | Number | Estimating quantities and checking answers | AC9M3N05 | [ ] Game needed | — | Estimate a jar count in groups of ten, then pick a reasonable sum. |
 | Number | Solving everyday number problems | AC9M3N06 | [ ] Game needed | — | Pack supplies for a picnic by choosing the steps and checking the quantities. |
 | Number | Step-by-step number rules | AC9M3N07 | [~] Partial | Pattern Pop | Fixed skip sequences only. Next: arrange instructions and add a decision. |
@@ -44,7 +44,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Language | Taking turns in different settings | AC9E3LA01, EN2-OLC-01 | [~] Practise together | — | Practise joining a game, then asking a teacher a question. Swap roles and wait for a reply. |
-| Language | Strong and gentle opinions | AC9E3LA02, EN2-CWT-03 | [ ] Game needed | — | Slide might, should and must along a scale to soften or strengthen a request. |
+| Language | Strong and gentle opinions | AC9E3LA02, EN2-VOCAB-01 | [x] Game ready | Text Trails | Pin a line in each note and compare the strength of a request, prediction or feeling. |
 | Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [~] Partial | Bunny Post | Compare clues that tell you why two short notes were written. Next: explain how whole sections fit the purpose. |
 | Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [ ] Game needed | — | Move sentence strips into topic baskets, then give each paragraph a heading. |
 | Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [ ] Game needed | — | Follow a heading, a link or a back button to find a hidden fact on a mock page. |
@@ -85,7 +85,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3N01 | Read, write and order whole numbers past 10,000. | Game needed | — |
 | AC9M3N02 | Model halves, thirds, quarters, fifths and tenths; combine like parts into wholes. | Playable practice linked | Fraction Trail |
 | AC9M3N03 | Regroup two- and three-digit sums and differences by place, without a calculator. | Playable practice linked | Column Maths |
-| AC9M3N04 | Use arrays, diagrams and equations to multiply and divide one- or two-digit numbers. | Playable practice linked | Berry Baskets |
+| AC9M3N04 | Use arrays, diagrams and equations to multiply and divide one- or two-digit numbers. | Playable practice linked | Berry Baskets, Area Lab |
 | AC9M3N05 | Estimate collections and calculations to judge whether answers make sense. | Game needed | — |
 | AC9M3N06 | Model practical and money problems with operations, then explain the answers. | Game needed | — |
 | AC9M3N07 | Design and follow decision steps to discover patterns in numbers. | Partial practice linked | Pattern Pop |
@@ -130,7 +130,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
 | AC9E3LA01 | Take turns and cooperate using language suited to a casual or formal situation. | Practise together | — |
-| AC9E3LA02 | Make feelings or judgements sound stronger or gentler, including with modal verbs. | Game needed | — |
+| AC9E3LA02 | Make feelings or judgements sound stronger or gentler, including with modal verbs. | Playable practice linked | Text Trails |
 | AC9E3LA03 | Explain how purpose shapes structure and language across school subjects. | Partial practice linked | Bunny Post |
 | AC9E3LA04 | Group related ideas in paragraphs within each part of a text. | Game needed | — |
 | AC9E3LA05 | Explain how layout and navigation labels guide readers on paper and screens. | Game needed | — |

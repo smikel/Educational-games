@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 14 | 1 | 8 | 1 |
-| English | 9 | 2 | 5 | 8 |
+| Maths | 15 | 1 | 7 | 1 |
+| English | 10 | 2 | 4 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -29,7 +29,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Algebra | Multiplication and division families | AC9M5A01 | [x] Game ready | Berry Baskets | Turn an array and connect its multiplication to division using the same three numbers. |
 | Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
 | Measurement | Precision and mixed metric units | AC9M5M01 | [x] Game ready | Measure Lab | Choose finer units on zoomed scales and combine big and small units to match a measurement. |
-| Measurement | Area and perimeter of irregular shapes | AC9M5M02 | [ ] Game needed | — | Split a garden into rectangles, tile it and count only exposed edges. |
+| Measurement | Area and perimeter of regular and irregular shapes | AC9M5M02 | [x] Game ready | Area Lab | Tile a square, trace a notched plot and design a garden to match both area and fence length. |
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
 | Measurement | Measuring angles in degrees | AC9M5M04 | [ ] Game needed | — | Line up a virtual protractor, read the correct scale and construct a target angle. |
 | Space | Nets and solid objects | AC9M5SP01 | [ ] Game needed | — | Predict which faces will meet, then fold a net to test the prediction. |
@@ -59,7 +59,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Narrator and point of view | AC9E5LE03, EN3-UARL-01 | [~] Practise together | — | Retell a scene through another character’s eyes. Discuss which facts or feelings changed. |
 | Literature | Figurative language and sound | AC9E5LE04, EN3-UARL-01 | [ ] Game needed | — | Pair a line with a vivid image, then swap in a simile, metaphor or personification to change its effect. |
 | Literature | Experimenting with a familiar story | AC9E5LE05, EN3-UARL-01 | [~] Practise together | — | Rewrite a scene with a new character and an original comparison. Ask a reader which image stayed with them. |
-| Literacy | Clues to a text’s time and place | AC9E5LY01, EN3-RECOM-01 | [ ] Game needed | — | Match short notices to a setting or period using details of travel, technology and daily life. |
+| Literacy | Clues to a text’s time and place | AC9E5LY01, EN3-RECOM-01 | [x] Game ready | Text Trails | Use travel, local conditions and technology in paired fictional messages to explain a clue to time or place. |
 | Literacy | Clarify and justify an opinion | AC9E5LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s idea, ask a question and give a reason for your own view. |
 | Literacy | How a text achieves its purpose | AC9E5LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post | Cut a stray sentence and match a new ending to its effect in an adventure, explanation or appeal. |
 | Literacy | Skim, scan and confirm | AC9E5LY04, EN3-RECOM-01 | [ ] Game needed | — | Pick a heading quickly, scan for a detail and check it against a second part of the page. |
@@ -93,7 +93,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5A01 | Explain the multiplication–division inverse using families of facts. | Playable practice linked | Berry Baskets |
 | AC9M5A02 | Solve missing values in products and divisions using number properties. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision) |
 | AC9M5M01 | Select finer or mixed metric units for precise length, mass and capacity. | Playable practice linked | Measure Lab |
-| AC9M5M02 | Find perimeter and area of regular and irregular shapes in metric units. | Game needed | — |
+| AC9M5M02 | Find perimeter and area of regular and irregular shapes in metric units. | Playable practice linked | Area Lab |
 | AC9M5M03 | Solve time problems by converting between 12-hour and 24-hour clocks. | Playable practice linked | Clock Quest |
 | AC9M5M04 | Estimate, measure and construct angles with a protractor and classify them. | Game needed | — |
 | AC9M5SP01 | Match nets to solids and reason about how they fold into objects. | Game needed | — |
@@ -115,7 +115,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N07 | Choose between a whole, decimal and fraction result based on what a leftover means. |
 | AC9M5N08 | Choose and defend a suitable estimate for a receipt, change or project cost. |
 | AC9M5N10 | Run and revise a branching number algorithm; finding factors alone does not test this. |
-| AC9M5M02 | Cover regular as well as irregular figures, keeping boundary and area units distinct. |
+| AC9M5M02 | Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid. |
 | AC9M5M04 | Estimate and construct angles as well as reading and naming them. |
 | AC9M5SP01 | Actually fold or model a net while predicting which faces meet. |
 | AC9M5SP02 | Create a coordinate grid and describe movement rather than relying on earlier grid references. |
@@ -141,7 +141,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LE03 | Explain how viewpoint influences readers’ reactions to events and characters. | Practise together | — |
 | AC9E5LE04 | Examine how similes, metaphors, personification and sound shape stories, poems and songs. | Game needed | — |
 | AC9E5LE05 | Write and revise literature by experimenting with figurative language, plots, characters and settings from reading. | Practise together | — |
-| AC9E5LY01 | Describe how a text reflects the place and period of its creation. | Game needed | — |
+| AC9E5LY01 | Describe how a text reflects the place and period of its creation. | Playable practice linked | Text Trails |
 | AC9E5LY02 | Paraphrase and ask questions to check meaning; relate ideas to experience and justify a view. | Practise together | — |
 | AC9E5LY03 | Explain how features of stories, informative texts and arguments serve their aims. | Playable practice linked | Bunny Post |
 | AC9E5LY04 | Read with a goal, skimming, scanning and checking that information makes sense. | Game needed | — |
@@ -161,6 +161,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LA07 | Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels. |
 | AC9E5LE01 | Discuss the historical, social and cultural clues in complete works by First Nations Australian, other Australian and world authors. |
 | AC9E5LE04 | Compare how sound and figurative imagery work in stories, songs and verse. Explain the distinct effect of each. |
+| AC9E5LY01 | Describe time and place in your own words using evidence from a real source. A clue in a fictional note does not establish historical fact. |
 | AC9E5LY02 | Paraphrase another speaker, ask for clarification and connect a personal experience to a reasoned view. |
 | AC9E5LY05 | Choose and monitor strategies for a longer text. Revise a prediction, summarise and explain what changed the interpretation. |
 | AC9E5LY06 | Write and publish across the three purposes with visuals, connective choices, expanded noun groups, technical terms and punctuated dialogue where appropriate. |

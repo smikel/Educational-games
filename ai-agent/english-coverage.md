@@ -4,11 +4,11 @@
 
 | Year and itemised matrix | AC v9 descriptions and achievement standard (QCAA) | Playable | Partial | Gap | Together |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 8 | 2 | 9 | 9 |
-| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 10 | 3 | 6 | 9 |
-| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 9 | 2 | 5 | 8 |
-| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 12 | 2 | 4 | 5 |
-| **Total** | **103** | **39** | **9** | **24** | **31** |
+| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 9 | 2 | 8 | 9 |
+| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 11 | 4 | 4 | 9 |
+| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 10 | 2 | 4 | 8 |
+| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 13 | 2 | 3 | 5 |
+| **Total** | **103** | **43** | **10** | **19** | **31** |
 
 **Interpretation.** Playable means meaningful practice of the named skill at that year, not mastery of every requirement. Partial means a narrower skill; the activity names the limit. Gap means the proposed game is not built. Together gives an off-screen activity for a partner or adult. All playable links use that year's actual material. For example, the Year 5 Clause Quest revision in the Year 6 menu does not count as Year 6 provision. Word Detective remains available without being treated as explicit, year-specific spelling instruction. The existing banks and rationale are in the [Year 3](english-year3.md), [4](english-year4.md), [5](english-year5.md) and [6](english-year6.md) notes.
 
@@ -71,8 +71,22 @@ Year 5 origin checks:
 - Japanese borrowings: NOAA on [tsunami](https://www.noaa.gov/jetstream/tsunamis), Smithsonian Learning Lab on [origami](https://learninglab.si.edu/collections/ky8FkTbDT9EpUP1i) and Oxford on [emoji](https://www.oxfordlearnersdictionaries.com/definition/english/emoji).
 - Names: NIST on [Celsius](https://www.nist.gov/si-redefinition/kelvin/kelvin-history), Australian Braille Authority on [braille](https://brailleaustralia.org/about-braille/international-honour/) and The Met on [Sax](https://www.metmuseum.org/exhibitions/listings/2014/celebrating-sax).
 
+## Fifth gap family: Text Trails
+
+`#text-trails` gives the reader both complete short texts, not a sentence to edit or a single clue to pick after guessing an answer. Pin a line in each, compare the two clippings, then choose the link they support. Either pin can be changed without losing the other. A correct link without its evidence cannot score. One guided pair precedes three new pairs, one from each comparison type. A hint or retry marks that check as assisted. A final trail map reopens each evidence pair and explanation. The shared Bunny rewards include the Bookmark charm for three independent checks.
+
+| Year | Practice | Boundary |
+| --- | --- | --- |
+| 3 | AC9E3LA02: compare how strongly writers suggest, predict or express emotion. | Reading modal and feeling words, not composing or evaluating a spoken argument. |
+| 4 | AC9E4LA02: distinguish checkable detail from personal judgement. AC9E4LY01: find a change or continuity in paired reports aimed at similar readers. | LY01 is partial. The dates and reports are invented, not archival. |
+| 5 | AC9E5LY01: connect place, technology and local needs with the content of messages. | Recognise context from evidence. An independent description based on a real source is still needed. |
+| 6 | AC9E6LE02: compare decisions and themes in micro-stories. AC9E6LY05: weigh evidence in both sources. AC9E6LY01: compare local and retrospective angles on an event. | LY01 remains partial: simulated reports cannot replace authentic media. LY05 already had practice; no double counting. |
+
+Nine pairs per year, 36 in all. All 72 three-sentence texts are original. They are neither historical evidence nor a substitute for longer texts, speaking, writing or the annual range of literature. See the [national and NSW inventory](../dist/english-curriculum-inventory.mjs) and NESA’s [Stage 2 vocabulary](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-2/fa79b6a626), [Stage 2 comprehension](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-2/fa1a4b4b76), [Stage 3 comprehension](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-3/faf9b789d3) and [Stage 3 literature](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-3/fa1b401200).
+
 ## Verification and next step
 
+- Text Trails checks test all 972 evidence/link combinations plus incomplete inputs and bank integrity. `python tests/english-text-trails.mobile.py` passed with the root HTML at 320 and 390 px, including Skills by Year, home, re-pinning both sources, hints, retries, keyboard choice, clue review, 44 px minimum targets, awards and saved progress.
 - `node --test tests/*.test.mjs` passed in the combined working copy. The English tests check the 103 IDs, allowed links and all answer combinations for 45 visual briefs and 36 editorial briefs, including both reader orders.
 - Word Garden tests check all 51 topic/term-pair cases, including every seed assignment and incomplete or duplicate inputs. `python tests/english-word-garden.mobile.py` passed via the home and Skills by Year routes in 320 and 390 px touch Chromium, including seed movements, correction, undo, flower review, rewards and reload.
 - The Sentence Workshop tests exercise all 39 briefs and check agreement, tense, joining, dual qualifiers and relative-clause position. `python tests/english-sentences.mobile.py` passed through the root menu and Skill Map in 320 and 390 px touch Chromium, with undo, correction, keyboard, comparison, saved rewards and reload.

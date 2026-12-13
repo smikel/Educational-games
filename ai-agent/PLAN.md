@@ -49,4 +49,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [ ] Keep adult-led performance, conversation and longer writing visibly separate from game coverage. Make substantial milestones available at the established GitHub Pages site, with evidence and outstanding gaps recorded.
 
 - [x] Independently audit all 197 national description codes and 62 distinct NSW outcomes for the two subjects. Generated year and stage files separate curriculum scope from games, identify specific untested subskills, and preserve links to full official content.
-- [ ] Prioritise a next playable family using the audit: area/perimeter and volume in Maths; evidence-based comparisons across complete short texts in English. Human-led requirements remain visible and are not claimed as covered.
+- [x] Area Lab: square tiles, area and perimeter; cubic volume remains separate. Text Trails: paired evidence and comparisons in short texts.
+- [~] Handle solid geometry/volume and practise spelling patterns not already in Word Detective and Word Workshop. Human-led requirements remain visible and are not claimed as covered.
