@@ -1,6 +1,6 @@
 # Little Thinkers
 
-Four gentle, phone-friendly games for age eight. **Missing Number** asks children to make an equation true, with multi-step challenges and a gentler warm-up. **Word Detective** uses letter feedback and optional clues to solve a short secret word. **Maths Match** pairs equations with their answers, and **Pattern Pop** asks players to spot the rule in a number sequence. Use the in-game touch controls or a keyboard. Word Detective offers the standard five-letter, six-guess format. There is no timer, player account, third-party tracker, or server-side player record.
+Five gentle, phone-friendly games for age eight. **Missing Number** asks children to make an equation true, with multi-step challenges and a gentler warm-up. **Word Detective** uses letter feedback and optional clues to solve a short secret word. **Maths Match** pairs equations with their answers, and **Pattern Pop** asks players to spot the rule in a number sequence. **Column Maths** teaches right-to-left carrying and borrowing with working boxes and a number pad, including subtraction through zero. Use the in-game touch controls or a keyboard. Word Detective offers the standard five-letter, six-guess format. There is no timer, player account, third-party tracker, or server-side player record.
 
 ## Run locally
 
@@ -16,6 +16,6 @@ Open http://localhost:8000. Browser module imports require HTTP rather than doub
 
 The first release deliberately exposes only age eight. Add age-specific number builders and word banks as separate content modules before adding an age picker. Keep difficulty choices short and stay within the same phone-friendly game shell.
 
-Bunny’s expression changes as you play. Correct solutions give a carrot and completed rounds give a star. First-try maths and pattern rounds, a solved word, and a matching round with no misses unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
+Bunny’s expression changes as you play. Correct solutions give a carrot and completed rounds give a star. First-try maths, columns and pattern rounds, a solved word, and a matching round with no misses unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
 
 Run engine tests with `node --test tests/*.test.mjs`.

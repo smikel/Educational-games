@@ -2,6 +2,7 @@ import { mountMath } from './math.mjs';
 import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
 import { mountPattern } from './pattern.mjs';
+import { mountColumns } from './columns.mjs';
 import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
 const home = document.getElementById('home');
@@ -10,8 +11,8 @@ const game = document.getElementById('game');
 const gameTitle = document.getElementById('game-title');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: (host, options) => mountMatch(host, { ...options, mode: 'mixed' }), pattern: mountPattern };
-const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop' };
+const games = { maths: mountMath, spelling: mountSpelling, match: (host, options) => mountMatch(host, { ...options, mode: 'mixed' }), pattern: mountPattern, columns: mountColumns };
+const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths' };
 let unmount = null;
 let previousRoute = '';
 let count = 0;

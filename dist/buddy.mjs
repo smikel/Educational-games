@@ -1,4 +1,4 @@
-const accessories = Object.freeze({ maths:'Coral scarf', spelling:'Golden crown', match:'Mint bow', pattern:'Star glasses' });
+const accessories = Object.freeze({ maths:'Coral scarf', spelling:'Golden crown', match:'Mint bow', pattern:'Star glasses', columns:'Flower clip' });
 const idList = Object.keys(accessories);
 const saturate = (n, max = 999999) => Number.isSafeInteger(n) ? Math.max(0, Math.min(n, max)) : 0;
 export const outfitNames = accessories;
