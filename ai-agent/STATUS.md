@@ -145,3 +145,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Integrated verification: 208 Node tests; Clock Quest duration, original Picture Studio, picture stories and Skills by Year ran in Chromium.
 - 151 playable concepts, 10 partial, no wholly unserved game rows, and 35 adult-led activities. Coverage status means practice, not mastery or entire descriptions covered. Official checklists retain their detailed gaps. No physical learner test.
 - Next: deeper practice for Year 4 strategies/equations and paragraph cohesion.
+
+## Syllabus coverage pass: balances and paragraph cohesion
+
+- Missing Number now has a native Year 4 balance round: fill either side of an equality and use efficient place-value strategies, including exact division. Original Year 3 rounds stay unchanged.
+- Clause Quest adds Year 4 Paragraph trails: trace recurring words, follow time and conditions, then select an ending that makes the paragraph cohere. The original clause mode remains available.
+- Combined checks: 218 Node tests, balance at two phone widths and desktop, both Clause Quest paths and the Skills by Year map at 320px and 390px. No physical learner test.
+- The map now has 154 playable concepts, 7 partial, 0 game gaps and 35 adult-led. Next: Year 6 fraction ordering and operations, and Year 5 claim evaluation.

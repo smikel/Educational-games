@@ -170,7 +170,7 @@ export const englishScopeGaps = {
   ],
   4: [
     ['AC9E4LA03', 'Identify the stages and language of complete texts in several subjects, not only the two missing sections of a brief.'],
-    ['AC9E4LA04', 'Trace conditional links and networks of related words through a paragraph, beyond ordering events in time.'],
+    ['AC9E4LA04', 'Trace related terms and time or condition links across several paragraphs in a new text. Explain the links in your own words, then use them in your writing.'],
     ['AC9E4LA05', 'Compare unfamiliar sites and explain how changing the layout, headlines, menus or graphics affects readability.'],
     ['AC9E4LA07', 'Read complete exchanges and decide when it helps to quote or summarise. Try more than one way of reporting a speaker’s meaning.'],
     ['AC9E4LA08', 'Distinguish adverb groups from prepositional phrases and explain how each adds circumstances.'],

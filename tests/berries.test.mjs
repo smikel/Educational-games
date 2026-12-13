@@ -55,12 +55,15 @@ function* rounds(year) {
   }
 }
 
-test('The planner links nine year-specific skills; four-operation strategies remain partial',()=>{
+test('The planner links ten skills; Year 4 strategies need Missing Number alongside Berry Baskets',()=>{
   const rows=Object.values(mathsCoverage).flat().filter(r=>r.games.includes('berries'));
   assert.deepEqual(rows.filter(r=>r.status==='playable').map(r=>r.id).sort(),[
-    'm3-facts','m3-groups','m4-facts','m5-divide','m5-factors','m5-inverse','m5-multiply','m5-unknowns','m6-primes'
+    'm3-facts','m3-groups','m4-facts','m4-strategies','m5-divide','m5-factors','m5-inverse','m5-multiply','m5-unknowns','m6-primes'
   ]);
-  assert.deepEqual(rows.filter(r=>r.status!=='playable').map(r=>[r.id,r.status]),[['m4-strategies','partial']]);
+  assert.deepEqual(rows.filter(r=>r.status!=='playable'),[]);
+  const strategies=rows.find(r=>r.id==='m4-strategies');
+  assert.deepEqual(strategies.evidence,['AC9M4N06']);
+  assert.deepEqual(strategies.games,['maths','berries']);
 });
 
 test('Each move conserves stock, handles uneven baskets and preserves snapshots for undo',()=>{

@@ -1,6 +1,6 @@
 # Maths coverage audit · Years 3–6
 
-**13 December 2026 · Clock Quest durations source baseline `fc8a458`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
+**13 December 2026 · Missing Number balance source baseline `8ed9791`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
 
 ## How the audit works
 
@@ -11,7 +11,7 @@
 | Year | Ready | Partial | Game needed | Together | Year-specific references |
 | --- | ---: | ---: | ---: | ---: | --- |
 | 3 | 21 | 0 | 0 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
-| 4 | 20 | 2 | 0 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
+| 4 | 22 | 0 | 0 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
 | 5 | 23 | 0 | 0 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
 | 6 | 21 | 2 | 0 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
 
@@ -206,8 +206,6 @@ These tasks practise selected skills from [NSW Stage 2 Geometric measure B](http
 
 ## Clock Quest · How long? · #clock · Year 3
 
-**85 playable, 4 partial, 0 wholly unserved and 4 adult investigations** across 93 maths rows. This describes available activities, **not** complete instruction or assessment of every outcome.
-
 - **AC9M3M03:** choose **How long?** in Year 3 Clock Quest. Estimate the combined length of two activities, advance a simulated elapsed-time display in jumps, then compare the result with a minute, hour or day. Plan an exact one- or two-minute break and order mixed-unit events. Each round has a worked example and five independent challenges. Nothing counts down. Speed is never assessed.
 - **AC9M3M04:** the default **Clock hands** activity still covers reading and setting times to the minute. Switching activities keeps the current board, hints and retries until leaving Clock Quest. The two activities share the Pocket watch unlock. Other years keep their original Clock Quest levels.
 - The [national workbook](https://www.australiancurriculum.edu.au/content/dam/en/curriculum/ac-version-9/downloads/curriculum-workbook.xlsx) distinguishes duration from reading a clock. See [Mathematics Hub: Time and duration](https://www.mathematicshub.edu.au/planning-tool/3/measurement/time-and-duration/) and [NSW Stage 2 Non-spatial measure B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa6271aa71). Independently estimating an unfamiliar activity and timing it with a real device are still [separate tasks](../dist/maths-curriculum-inventory.mjs).
@@ -217,10 +215,24 @@ These tasks practise selected skills from [NSW Stage 2 Geometric measure B](http
 - [x] `node --test tests/*.test.mjs`: **204/204** on an isolated copy of wave 11 integration `1bfd5a8`. Across 1,002 rounds, tests check 60/60/24 rollovers, unique nearest estimates, short jump paths, shorter/same/longer, every exact break pair and all 24 orderings of each deck. The official offline inventory check matched all 94 AC descriptions, 43 NSW stage outcomes and 40 focus parts.
 - [x] `python tests/clock-duration.mobile.py`: **8/8 rounds** in the two activities on locally served root and dist entries. Tested both random boundaries at 320×640 touch, assisted 390×844 touch and 1280×900 desktop. The first narrow-phone run exposed a pressed-state target below 44 px. Kept the Year 3 hit areas at 44 px or larger. Confirmed feedback, undo/reset, mode switching without duplicate rewards, first-try counts, Pocket watch, and 12 carrots/two stars per profile after reload.
 - [x] Existing `tests/year4-maths.mobile.py`, `tests/year5-maths.mobile.py` and `tests/year6-maths.mobile.py` passed at all three sizes with saved rewards and earlier year restoration. Browser scripts require Python Playwright and accept an optional `CHROMIUM` path. Not tested on a physical device or with learners.
+- [x] Integrated with interactive picture stories in local wave 12 source `9c66b21`.
+
+## Missing Number · #maths · Year 4
+
+**87 playable, 2 partial, 0 wholly unserved and 4 adult investigations** across 93 maths rows. This is a map of available practice, not a claim of complete teaching or learner assessment.
+
+- **AC9M4A01, [national workbook](https://www.australiancurriculum.edu.au/content/dam/en/curriculum/ac-version-9/downloads/curriculum-workbook.xlsx), Learning areas row 17591:** [find an unknown](https://www.mathematicshub.edu.au/planning-tool/4/algebra/find-unknown-values/) on either pan. Moving one addend up and the other down preserves the sum. Moving both numbers the same way preserves their difference. Practise both missing parts of a subtraction. The symbol and scale respond to each move. Learners enter the common value separately.
+- **AC9M4N06, same workbook row 17568:** use the [digital balance to simplify calculations](https://www.mathematicshub.edu.au/planning-tool/4/number/efficient-strategies/). Bridge a hundred, change a product to use ten by doubling one factor and halving the other, then double or halve both numbers in an exact division. Even incorrect moves keep division exact. Berry Baskets adds splitting arrays and sharing. The older Column Maths game is Year 3 revision, not the basis for this Year 4 claim.
+- This practises selected skills from NSW Stage 2 [Additive relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379) and [Multiplicative relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fad59f2055). See also [Math mobiles](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/mathematics-curriculum-resources-k-12/thinking-mathematically-resources/mathematics-s2-math-mobiles). Independently inventing equivalent equations, justifying them aloud and choosing between tools for a new problem remain [separate tasks](../dist/maths-curriculum-inventory.mjs).
+- Select Year 4 and open **Missing Number**. A worked example precedes five challenges. Exploring the scale does not spend an attempt. Check submits the current equation and value. Only independent challenges count towards a perfect round. The original Year 3 modes are unchanged. Older pupils see this as labelled Year 4 practice.
+
+### Verification and handoff
+
+- [x] `node --test tests/*.test.mjs`: **213/213** on an isolated copy of wave 13 shell `c9ec0d9`. Across 1,002 generated rounds, independently evaluated every reachable pan position, compared both orientations, and verified one solution within four moves, reversible controls, whole-number trials and incorrect entries. Updated the historical Berry Baskets catalogue assertion: it now requires both named routes for the newly playable strategy row. No gameplay checks were removed. The offline source comparisons matched all 94 AC descriptions, 43 NSW stage outcomes and 40 focus parts.
+- [x] `python tests/equation-balance.mobile.py`: **8/8 complete rounds** on locally served root and dist entries. Both 320×640 touch boundaries, assisted 390×844 touch and 1280×900 desktop. Checked tilt and text labels, 44 px targets, keyboard activation, reset, erase, wrong pan and value, hints, slot positions, Coral scarf, Year 3 originals, Year 4 revision labels in 5/6, and 11 carrots/two stars after reload. Existing garden, skill-map and Year 4 maths browser suites passed. Browser tests require Python Playwright (`CHROMIUM`, or `CHROMIUM_PATH` for garden and skills). No physical phone, assistive technology or learner trial.
 - [ ] Integration owner: regenerate annual and stage docs and verify the combined release.
 
 ## Priorities after this milestone
 
-1. **Year 4 partial rows (AC9M4N06 and AC9M4A01):** compare efficient calculation strategies and balance expressions with an unknown.
-2. **Year 6 partial rows (AC9M6N03 and AC9M6N05):** order and justify several fractions, then solve multi-step fraction problems using equivalent forms.
-3. **Adult investigations:** preserve real observations and discussion separately from game practice.
+1. **Year 6 partial rows (AC9M6N03 and AC9M6N05):** order and justify several fractions, then solve multi-step fraction problems using equivalent forms.
+2. **Adult investigations:** preserve real observations and discussion separately from game practice.

@@ -1,3 +1,6 @@
+import {makeTrailRound} from './english-clause-trails.mjs';
+import {showTrail,trailBook} from './english-clause-trails-view.mjs';
+
 // Clause Quest. The order in the data is semantic: [event, reason] or [earlier, later].
 // The puzzle accepts either clause first, including both before/after equivalents.
 export const clauseBank = {
@@ -135,24 +138,43 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
   function button(cls, label, click) {
     const node = el('button', cls, label);
     node.type = 'button';
-    node.addEventListener('click', click);
+    node.addEventListener('click',()=>{ if (host.contains(root) && root.contains(node) && !node.disabled) click(); });
     return node;
   }
   const root = el('section', 'english-game clause-game');
   root.setAttribute('aria-label', 'Clause Quest');
-  let deck, step, firstTry, total;
+  let deck, step, firstTry, total, trails=false;
+
+  function modes() {
+    const box=el('div','trail-tabs');
+    box.setAttribute('role','group');
+    box.setAttribute('aria-label','Clause Quest activities');
+    ['Join clauses','Paragraph trails'].forEach((label,i)=>{
+      const tab=button('trail-tab',label,()=>{
+        trails=Boolean(i);
+        start();
+      });
+      tab.disabled=trails===Boolean(i);
+      tab.setAttribute('aria-pressed',String(tab.disabled));
+      box.append(tab);
+    });
+    return box;
+  }
   function start() {
-    deck = year >= 5 ? makeClauseRound5(rng, clausePack) : makeClauseRound(rng, clausePack);
+    deck = trails ? makeTrailRound(year,rng) :
+      year >= 5 ? makeClauseRound5(rng, clausePack) : makeClauseRound(rng, clausePack);
     step = firstTry = 0;
     total = deck.filter(q => !q.practice).length;
     onRoundStart?.();
     show();
   }
   function finish() {
-    const title = el('h2', '', 'Sentences joined!');
+    const title = el('h2', '', trails ? 'Trails complete!' : 'Sentences joined!');
     const card = el('div', 'prompt-card round-end english-end');
     card.append(title, el('p', '', firstTry + ' of ' + total + ' checks solved without help.'));
+    if (trails) card.append(trailBook(deck,el,button));
     root.replaceChildren(card, button('primary-btn', 'Play again', start));
+    if (year===4) root.append(modes());
     onComplete?.({ game: 'clause', solved: total, total, firstTry });
     title.tabIndex = -1;
     title.focus();
@@ -160,8 +182,33 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
 
   function show() {
     const q = deck[step];
-    const status = el('div', 'play-status', q.practice ? 'Practice · ' + (step + 1) + ' of 2'
-      : 'Check ' + (step - 1) + ' of ' + total);
+    const paths=year===4 && step===0 ? modes() : null;
+    const practice=trails?'Practice':'Practice · ' + (step + 1) + ' of 2';
+    const status = el('div', 'play-status', q.practice ? practice :
+      'Check ' + (trails ? step : step-1) + ' of ' + total);
+    const current = () => host.contains(root) && deck[step] === q;
+    function advance(controls) {
+      const last = step === deck.length - 1;
+      const label=last ? 'Finish' : deck[step+1].practice ? 'Next sentence' :
+        q.practice ? 'Start the checks' : trails ? 'Next trail' : 'Next sentence';
+      const next=button('primary-btn',label,()=>{
+        if (!current()) return;
+        step++;
+        if (last) finish();
+        else show();
+      });
+      controls.replaceChildren(next);
+      next.focus();
+    }
+    if (trails) {
+      showTrail(q,{el,button,root,status,modes:paths,onAttempt,complete:(assisted,actions)=>{
+        if (!current()) return;
+        if (!q.practice && !assisted) firstTry++;
+        onAttempt?.(true);
+        advance(actions);
+      }});
+      return;
+    }
     const title = el('h3', 'english-question', q.prompt);
     const directions = el('p', 'english-coach', q.directions ?? (q.practice
       ? q.reason ? 'Join two actions with “because” to give a reason. Try “We ran because it rained.”'
@@ -176,7 +223,6 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
     tray.setAttribute('aria-label', 'Tap two actions and one joining word in sentence order');
     const instruction = el('p', 'clause-instruction', 'Tap the pieces in order. Use one joining word.');
     const controls = el('div', 'game-actions clause-controls');
-    const current = () => host.contains(root) && deck[step] === q;
     const pieces = [];
     let solved = false, supported = false;
     const undo = button('outline-btn', 'Undo', () => {
@@ -214,20 +260,13 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
       feedback.className = 'english-feedback solved';
       feedback.textContent = result.advice;
       tray.hidden = instruction.hidden = true;
-      const last = step === deck.length - 1;
-      const next = button('primary-btn', last ? 'Finish' : step === 1 ? 'Start the checks' : 'Next sentence', () => {
-        if (!current() || !solved) return;
-        step++;
-        if (last) finish();
-        else show();
-      });
-      controls.replaceChildren(next);
-      next.focus();
+      advance(controls);
     });
     const buttons = [...q.parts, ...q.joins].map(piece => {
       const join = q.joins.includes(piece);
       const pick = button(join ? 'clause-join' : 'clause-part', piece, () => {
         if (!current() || solved || pick.disabled) return;
+        paths?.remove();
         pieces.push(piece);
         refresh();
         if (!check.disabled) check.focus({preventScroll:true});
@@ -256,6 +295,7 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
     tray.append(...buttons);
     controls.append(undo, clear, hint, check);
     root.replaceChildren(status, directions, title, build, instruction, tray, feedback, controls);
+    if (paths) status.after(paths);
     refresh();
     if (step > 0) {
       status.tabIndex = -1;

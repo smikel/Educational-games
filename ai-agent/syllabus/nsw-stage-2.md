@@ -37,7 +37,7 @@ For English, the published requirements for selecting a range of quality texts a
 | --- | --- |
 | [Representing numbers using place value A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3867d7b8) | Use several different non-standard bundles for the same four-digit value and justify them independently. |
 | [Representing numbers using place value B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1dbb9271) | Regroup six-digit numbers and explain how a three-place shift changes a digit’s value. |
-| [Additive relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379) | Balance equations with expressions on both sides and justify equivalence in your own words. |
+| [Additive relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379) | Make your own two-sided equation on a physical balance and justify the moves in your own words. |
 | [Additive relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa62ff3cf3) | Solve shopping, change and budgeting problems using flexible addition or subtraction beyond 1,000. |
 | [Multiplicative relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3feef933) | Explain the last-digit test independently; investigate multiplying by zero and one. |
 | [Multiplicative relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fad59f2055) | Compare related multiples, scale facts by tens and write equations from word problems. |

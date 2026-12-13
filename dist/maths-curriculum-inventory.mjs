@@ -188,11 +188,11 @@ export const mathsScopeGaps = {
   4: [
     ["AC9M4N04", "Count repeatedly across several wholes, not only read one mixed number."],
     ["AC9M4N05", "Choose and explain a strategy for unfamiliar multiples of ten beyond ×20 and ÷100."],
-    ["AC9M4N06", "Choose between strategies for all operations. Year 3 additive revision is not a Year 4 strategy lesson."],
+    ["AC9M4N06", "Choose your own digital tool or mental strategy for a new problem and compare it with a second method."],
     ["AC9M4N07", "Choose and justify a rounding place without a supplied direction and compare alternative strategies for the same bill."],
     ["AC9M4N02", "Justify subtraction cases and general parity rules beyond the supplied addition and multiplication examples."],
     ["AC9M4N09", "Create your own branch condition and explain a pattern without choosing from supplied reasons."],
-    ["AC9M4A01", "Use addition and subtraction properties to locate unknown terms on either side of an equation."],
+    ["AC9M4A01", "Write and explain a new equal-sum or equal-difference equation without a supplied friendly number."],
     ["AC9M4M02", "Choose your own benchmark to estimate a real enclosed space in metres and square metres, then check it."],
     ["AC9M4M04", "Find reflex angles inside unfamiliar shapes and compare them with a folded paper corner."],
     ["AC9M4SP02", "Construct a reference grid, not only navigate one already supplied."],
@@ -238,7 +238,7 @@ export const nswMathsFocusAreas = {
   2: [
     ["Representing numbers using place value A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3867d7b8", "Use several different non-standard bundles for the same four-digit value and justify them independently."],
     ["Representing numbers using place value B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1dbb9271", "Regroup six-digit numbers and explain how a three-place shift changes a digit’s value."],
-    ["Additive relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379", "Balance equations with expressions on both sides and justify equivalence in your own words."],
+    ["Additive relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379", "Make your own two-sided equation on a physical balance and justify the moves in your own words."],
     ["Additive relations B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa62ff3cf3", "Solve shopping, change and budgeting problems using flexible addition or subtraction beyond 1,000."],
     ["Multiplicative relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3feef933", "Explain the last-digit test independently; investigate multiplying by zero and one."],
     ["Multiplicative relations B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fad59f2055", "Compare related multiples, scale facts by tens and write equations from word problems."],

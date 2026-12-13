@@ -283,6 +283,7 @@ function clockBoard(q, change) {
 }
 
 const journeyNames = {
+  maths:['Missing Number','All pans balanced!'],
   'map-maker':['Map Maker','Designs complete!'],
   'number-machines':['Number Machines','Machines ready!'],
   'plan-lab':['Plan Lab','Fair plans ready!'],

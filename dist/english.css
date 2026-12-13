@@ -119,3 +119,28 @@
 }
 .stitch-unused { color:var(--muted); font-weight:700; }
 #game .stitch-strips .stitch-option:disabled { background:#eeeae2; color:#575b57; border-color:#c9c7c0; border-style:dashed; }
+
+/* Clause Quest: Year 4 paragraph trails. The whole paragraph stays in view
+   rather than breaking it into loose words or separate sentence cards. */
+.trail-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; margin:.52rem 0; }
+#game .clause-game :is(.trail-tab,.trail-word,.trail-link,.trail-ending) { min-width:44px; min-height:46px; padding:.4rem .55rem; line-height:1.25; color:#20553d; border:1px solid var(--en-edge); }
+#game .clause-game .trail-tab[aria-pressed=true] { background:var(--en-accent); border-color:var(--en-accent); color:#fff; opacity:1; }
+.trail-task { margin:.35rem 0; font-weight:700; color:#1c563b; line-height:1.35; }
+.trail-tip { margin:.3rem 0; font-size:.96rem; }
+.trail-tip:empty,.trail-options:empty { display:none; }
+.trail-paper { background:#fffdf4; padding:.6rem; border:1px solid #dfceb2; border-radius:.75rem; text-align:left; }
+.trail-paper .trail-copy { margin:0; font-size:1rem; line-height:1.6; }
+.trail-topic,.trail-signal,.trail-finish,.trail-preview { border-radius:.21rem; padding:.03rem .06rem; }
+.trail-topic { background:#d1edd1; color:#1b5337; font-weight:750; }
+.trail-signal { background:#ffe59e; color:#704301; text-decoration:underline; }
+.trail-preview { background:#f4e8ff; color:#583778; }
+.trail-finish { color:#185343; }
+#game .clause-game :is(.trail-word,.trail-link) { display:inline-block; vertical-align:middle; margin:.12rem 0; padding:.37rem; border-radius:.46rem; border-style:dashed; }
+#game .clause-game .trail-word[aria-pressed=true] { border-style:solid; border-color:var(--en-accent); background:var(--en-accent); color:white; text-decoration:underline; text-underline-offset:.17em; }
+#game .clause-game .trail-link { color:#633607; border-color:#ae6f21; background:#ffefc7; }
+#game .clause-game .trail-link:disabled { text-decoration:line-through; }
+.trail-thread { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:.26rem; font-size:.95rem; font-weight:780; color:#286047; margin:.48rem 0; }
+.trail-thread span { min-width:2rem; background:#e2f2e3; padding:.27rem .4rem; border-radius:1rem; text-align:center; }
+.trail-options { display:grid; gap:.36rem; }
+#game .clause-game .trail-ending { text-align:left; font-weight:580; }
+#game .clause-game .trail-ending[aria-pressed=true] { border-color:#694485; border-width:2px; background:#f4e8ff; color:#582f75; }

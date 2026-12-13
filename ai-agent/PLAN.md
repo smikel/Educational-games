@@ -57,4 +57,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Number Machines trials and predicts two-step maths rules; Paragraph Garden and Word Builders address the final four previously unserved Year 3 English rows.
 - [x] Map Maker adds maps, coordinates and transformations. Bunny Post adds whole-text structure in Years 3 and 5; authentic spoken comparison remains partial.
 - [x] Clock Quest now offers untimed Year 3 duration practice; Picture Studio adds illustrated storytelling for Years 3–4. All national concept rows now have at least playable, partial or person-led practice.
-- [~] Deepen remaining partial skills: Year 4 balance/strategy and paragraph cohesion. Keep human-led performance and broader scope gaps explicit.
+- [x] Year 4 balances, efficient arithmetic and paragraph cohesion have verified playable activities.
+- [~] Deepen Year 6 fraction ordering and operations; improve Year 5 claim evaluation without claiming full critical judgement.

@@ -27,7 +27,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Planning quantities and costs | AC9M5N09 | [x] Game ready | Plan Lab | Build two-step plans for stall fees, sharing badges and show earnings. Check each decision in context. |
 | Number | Testing divisibility rules | AC9M5N10 | [x] Game ready | Number Machines | Build and run two-test filters for factors and multiples. Check matches, exceptions and patterns. |
 | Algebra | Multiplication and division families | AC9M5A01 | [x] Game ready | Berry Baskets | Turn an array and connect its multiplication to division using the same three numbers. |
-| Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
+| Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 4 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
 | Measurement | Precision and mixed metric units | AC9M5M01 | [x] Game ready | Measure Lab | Choose finer units on zoomed scales and combine big and small units to match a measurement. |
 | Measurement | Area and perimeter of regular and irregular shapes | AC9M5M02 | [x] Game ready | Area Lab | Tile a square, trace a notched plot and design a garden to match both area and fence length. |
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
@@ -91,7 +91,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N09 | Plan an everyday or financial model, select operations and explain the result. | Playable practice linked | Plan Lab |
 | AC9M5N10 | Build digital decision rules to explore factors, multiples, divisibility and patterns. | Playable practice linked | Number Machines |
 | AC9M5A01 | Explain the multiplication–division inverse using families of facts. | Playable practice linked | Berry Baskets |
-| AC9M5A02 | Solve missing values in products and divisions using number properties. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision) |
+| AC9M5A02 | Solve missing values in products and divisions using number properties. | Playable practice linked | Berry Baskets, Missing Number (Year 4 revision) |
 | AC9M5M01 | Select finer or mixed metric units for precise length, mass and capacity. | Playable practice linked | Measure Lab |
 | AC9M5M02 | Find perimeter and area of regular and irregular shapes in metric units. | Playable practice linked | Area Lab |
 | AC9M5M03 | Solve time problems by converting between 12-hour and 24-hour clocks. | Playable practice linked | Clock Quest |

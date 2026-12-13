@@ -1,3 +1,6 @@
+import {makeBalanceRound,renderBalance} from './equation-balance.mjs';
+import {mountJourney} from './year3-maths.mjs';
+
 // Hide one operand. For two-step puzzles, apply the outer operation last.
 const pick = (rng, lo, hi) => lo + Math.floor(rng() * (hi - lo + 1));
 
@@ -137,7 +140,11 @@ export function equationGroups(q) {
     : [[...inner, '=', q.total]];
 }
 
-export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'year3', rng = Math.random} = {}) {
+export function mountMath(host, options = {}) {
+  if (options.year === 4 && options.mode === undefined) {
+    return mountJourney(host, 'maths', makeBalanceRound, renderBalance, options);
+  }
+  let {onComplete, onAttempt, onRoundStart, mode = 'year3', rng = Math.random} = options;
   const doc = host.ownerDocument;
   const make = (tag, cls, text) => {
     const el = doc.createElement(tag);
@@ -283,4 +290,3 @@ export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'ye
   start(mode, false);
   return () => root.remove();
 }
-

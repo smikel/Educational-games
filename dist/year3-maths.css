@@ -147,3 +147,36 @@
  .cd-story,.cd-guide,.cd-label,#game .y3-maths .cd-board button{font-size:.91rem}
  .cd-deck button span:last-child{font-size:.89rem}
 }
+
+/* Missing Number, Year 4. The heavier expression sits on the lower pan. */
+.eb-board{background:#e4f2f2;color:#194b42;font-variant-numeric:tabular-nums}
+.eb-guide,.eb-report{font-weight:690;font-size:1rem;line-height:1.25}
+.eb-guide{background:#fff7da;border-radius:.6rem;padding:.5rem}
+.eb-scale{position:relative;display:grid;grid-template-columns:1fr 1.45rem 1fr;align-items:center;margin:.84rem auto 0;padding-bottom:2.2rem;max-width:23rem}
+.eb-pan,.eb-sign{text-align:center;font-size:clamp(1rem,4.7vw,1.4rem);font-weight:760;white-space:nowrap;line-height:1.6}
+.eb-pan{border:1px solid #80b3a3;padding:.42rem 0;border-radius:.7rem;background:#fffef8;box-shadow:0 4px 0 #377158}
+.eb-sign{font-size:1.34rem}
+.eb-blank{background:#ffe290;color:#533b1a;border-radius:.3rem;padding:.12rem .16rem}
+.eb-pivot{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:56%;height:2.2rem}
+.eb-pivot:before{content:'';position:absolute;bottom:0;left:calc(50% - .85rem);border:solid transparent;border-width:0 .85rem 1.33rem;border-bottom-color:#2c634f}
+.eb-pivot:after{content:'';position:absolute;inset:0;border:solid #377158;border-width:0 .24rem .24rem;height:.8rem;border-radius:0 0 .28rem .28rem}
+.eb-scale[data-heavier=left] .eb-pivot:after{transform:skewY(-5deg)}
+.eb-scale[data-heavier=right] .eb-pivot:after{transform:skewY(5deg)}
+.eb-scale[data-heavier=left] .eb-pan:first-child,.eb-scale[data-heavier=right] .eb-pan:nth-child(3){transform:translateY(.42rem)}
+.eb-scale[data-heavier=left] .eb-pan:nth-child(3),.eb-scale[data-heavier=right] .eb-pan:first-child{transform:translateY(-.42rem)}
+.eb-scale[data-heavier=equal] .eb-pan{background:#d4f4cc;border-color:#559553}
+.eb-report{text-align:center;font-size:.95rem;min-height:2.55em;display:grid;place-items:center}
+.eb-controls,.eb-value,.eb-keypad{display:grid;gap:.31rem}
+.eb-controls{grid-template-columns:1fr 1fr 1fr}
+.eb-value{margin:.6rem 0 .33rem;grid-template-columns:1.35fr 1fr 1fr;align-items:center;font-weight:740}
+.eb-value output{text-align:center;font-size:1.35rem;background:#204f46;color:#fff5be;border-radius:.51rem;padding:.29rem 0}
+.eb-keypad{grid-template-columns:repeat(5,1fr)}
+#game .y3-maths .eb-board button{min-width:44px;min-height:44px;padding:.27rem .15rem;font-size:1.05rem;touch-action:manipulation}
+#game .y3-maths .eb-controls button:not(:last-child){background:#ffdf89;color:#51360a;border-color:#bc9349}
+#game .y3-maths .eb-board .eb-keypad button{font-size:1.23rem}
+#game .y3-maths .eb-board button:active:not(:disabled),#game .y3-maths .eb-board+.y3-row button:active:not(:disabled){scale:none}
+@media(max-width:360px){
+ .eb-value,.eb-guide,.eb-report{font-size:.92rem}
+ .eb-scale{grid-template-columns:1fr 1.2rem 1fr}
+ .eb-sign{font-size:1.12rem}
+}
