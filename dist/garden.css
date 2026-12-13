@@ -1,0 +1,20 @@
+.garden{padding:.2rem 0 1.25rem}
+.garden-intro{margin:.15rem 0 .7rem;max-width:38ch;color:var(--muted)}
+.garden-art{border-radius:1rem;overflow:hidden;border:1px solid #78a88b;background:#e4f7f2}
+.garden-scene{display:block;width:100%;height:auto}
+.garden-progress{font-weight:800;color:var(--strong);margin:.85rem 0 .5rem}
+.garden-list{display:grid;gap:.55rem;grid-template-columns:1fr 1fr}
+.garden-item{display:flex;align-items:center;gap:.45rem;min-height:54px;padding:.4rem .55rem;border:1px solid #75ab8b;border-radius:.65rem;color:var(--ink);text-align:left;background:#fffdf7}
+.garden-item[aria-pressed=true]{background:#e8f6e5;border-color:#508264}
+.garden-locked{border-style:dashed;background:#faf8f1;color:var(--muted)}
+.garden-icon{font-size:1.35rem;line-height:1;flex:none}
+.garden-label{font-size:.88rem;line-height:1.2}
+.garden-label small{display:block;margin-top:.15rem;color:#4d6455}
+.quick-pick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;margin:.35rem 0 .85rem}
+.quick-pick a,.quick-pick button,.buddy-prize a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.35rem .7rem;border:1px solid #7caa8f;border-radius:.6rem;background:#eef8e8;color:var(--strong);font-weight:750;text-decoration:none}
+.quick-pick button{background:#fff8e2;border-color:#c1a76a;color:#5a461c}
+.quick-pick small{flex-basis:100%;color:var(--muted)}
+.buddy-prize a{margin-top:.3rem;font-size:.9rem}
+.buddy-prize a.garden-discovery{border-color:#997428;background:#fff3c5;animation:garden-pop .43s ease-out}
+@keyframes garden-pop{0%{transform:scale(.92)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.buddy-prize a.garden-discovery{animation:none}}

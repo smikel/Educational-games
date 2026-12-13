@@ -1,3 +1,4 @@
+import {makeFractionRound5, makeClockRound5, makeSafariRound, renderFraction5, renderClock5, renderSafari5} from './year5-maths.mjs';
 import {makeFractionRound4, makeClockRound4, makeMapRound, renderFraction4, renderClock4, renderMap4} from './year4-maths.mjs';
 
 // A guided example and five independent challenges. Nothing is saved by this
@@ -282,7 +283,7 @@ function clockBoard(q, change) {
 function mountJourney(host, game, generate, draw, options = {}) {
   const {onComplete, onRoundStart, onAttempt, rng = Math.random} = options;
   const root = element('section', 'y3-maths');
-  root.setAttribute('aria-label', game === 'map' ? 'Treasure Map' : game === 'clock' ? 'Clock Quest' : 'Fraction Trail');
+  root.setAttribute('aria-label', game === 'safari' ? 'Data Safari' : game === 'map' ? 'Treasure Map' : game === 'clock' ? 'Clock Quest' : 'Fraction Trail');
   let round, index, firstTry, total;
   function start(focus) {
     round = generate(rng);
@@ -293,7 +294,7 @@ function mountJourney(host, game, generate, draw, options = {}) {
   }
   function finish() {
     const end = element('div', 'prompt-card round-end');
-    const heading = element('h2', '', game === 'map' ? 'Treasure found!' : game === 'clock' ? 'Clock quest complete!' : 'Trail complete!');
+    const heading = element('h2', '', game === 'safari' ? 'Survey complete!' : game === 'map' ? 'Treasure found!' : game === 'clock' ? 'Clock quest complete!' : 'Trail complete!');
     heading.tabIndex = -1;
     end.append(heading, element('p', '', 'All ' + total + ' challenges solved! ' + firstTry + ' without hints or retries.'));
     root.replaceChildren(end, button('Play again', () => start(true), 'primary-btn'));
@@ -367,13 +368,18 @@ function mountJourney(host, game, generate, draw, options = {}) {
 }
 
 export function mountFractions(host, options) {
+  if (options?.year === 5) return mountJourney(host, 'fractions', makeFractionRound5, renderFraction5, options);
   if (options?.year === 4) return mountJourney(host, 'fractions', makeFractionRound4, renderFraction4, options);
   return mountJourney(host, 'fractions', makeFractionRound, fractionBoard, options);
 }
 export function mountClock(host, options) {
+  if (options?.year === 5) return mountJourney(host, 'clock', makeClockRound5, renderClock5, options);
   if (options?.year === 4) return mountJourney(host, 'clock', makeClockRound4, renderClock4, options);
   return mountJourney(host, 'clock', makeClockRound, clockBoard, options);
 }
 export function mountMap(host, options) {
   return mountJourney(host, 'map', makeMapRound, renderMap4, options);
+}
+export function mountSafari(host, options) {
+  return mountJourney(host, 'safari', makeSafariRound, renderSafari5, options);
 }

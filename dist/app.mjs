@@ -3,9 +3,10 @@ import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
 import { mountPattern } from './pattern.mjs';
 import { mountColumns } from './columns.mjs';
-import { mountFractions, mountClock, mountMap } from './year3-maths.mjs';
-import { mountWorkshop, mountSleuth, mountClause } from './english.mjs';
+import { mountFractions, mountClock, mountMap, mountSafari } from './year3-maths.mjs';
+import { mountWorkshop, mountSleuth, mountClause, mountStitch } from './english.mjs';
 import { availableYears, availableAt, chooseYear, yearStorageKey } from './year-level.mjs';
+import { mountGarden, readGarden, readGardenGames, earnedGarden, newGarden, gardenRewards, gardenKey, gardenGamesKey, surpriseRoute } from './garden.mjs';
 import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
 const home = document.getElementById('home');
@@ -14,8 +15,8 @@ const game = document.getElementById('game');
 const gameTitle = document.getElementById('game-title');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause };
-const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth', map:'Treasure Map', clause:'Clause Quest' };
+const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, garden: mountGarden };
+const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth', map:'Treasure Map', clause:'Clause Quest', safari:'Data Safari', stitch:'Paragraph Patch', garden:'Bunny’s Garden' };
 const yearSelect = document.getElementById('year-level');
 const yearBadge = document.getElementById('year-badge');
 let savedYear;
@@ -65,8 +66,31 @@ const buddyPrize = document.getElementById('buddy-prize');
 const buddyPrizeDetail = document.getElementById('buddy-prize-detail');
 const closet = document.getElementById('buddy-closet');
 const outfitSelect = document.getElementById('bunny-outfit');
+const gardenHomeStatus = document.getElementById('garden-home-status');
+const gardenResultLink = document.getElementById('buddy-garden-link');
+let gardenHidden = [];
+let gardenGames = [];
+let lastPlayed = '';
 let bunny = loadBuddy(null);
-try { bunny = loadBuddy(localStorage.getItem(buddyKey)); } catch {}
+try {
+  bunny = loadBuddy(localStorage.getItem(buddyKey));
+  gardenHidden = readGarden(localStorage.getItem(gardenKey));
+  gardenGames = readGardenGames(localStorage.getItem(gardenGamesKey), Object.keys(games));
+} catch {}
+const gardenTotals = () => ({ stars:bunny.stars, carrots:bunny.carrots, games:gardenGames.length });
+let gardenAtRoundStart = gardenTotals();
+function paintGardenHome() {
+  const unlocked = earnedGarden(gardenTotals()).length;
+  gardenHomeStatus.textContent = unlocked ? unlocked + ' of ' + gardenRewards.length + ' decorations earned' : 'Finish a round to plant your first flowers.';
+}
+function saveGarden(hidden) {
+  gardenHidden = readGarden(hidden);
+  try { localStorage.setItem(gardenKey, JSON.stringify(gardenHidden)); } catch {}
+}
+document.getElementById('surprise-game').addEventListener('click', () => {
+  const next = surpriseRoute(Object.keys(games).filter(route => availableAt(route, year)), lastPlayed);
+  if (next) location.hash = next;
+});
 function paintBunny() {
   const expression = buddyExpression(bunny.mood);
   buddy.dataset.mood = expression;
@@ -100,6 +124,7 @@ outfitSelect.addEventListener('change', () => {
 function setUpRound() {
   bunny = {...bunny, mood:0};
   buddyPrize.hidden = true;
+  gardenAtRoundStart = gardenTotals();
   paintBunny();
 }
 function attempt(correct) {
@@ -126,6 +151,14 @@ function showProgress() {
 function completed(result) {
   const reward = finishBuddy(bunny, previousRoute, result);
   bunny = reward.state;
+  if (Object.hasOwn(games, previousRoute) && previousRoute !== 'garden' && !gardenGames.includes(previousRoute)) {
+    gardenGames.push(previousRoute);
+    try { localStorage.setItem(gardenGamesKey, JSON.stringify(gardenGames)); } catch {}
+  }
+  const discoveries = newGarden(gardenAtRoundStart, gardenTotals());
+  gardenResultLink.textContent = discoveries.length ?
+    'See what grew: ' + discoveries.map(item => item.label).join(' and ') : 'Visit Bunny’s Garden';
+  gardenResultLink.classList.toggle('garden-discovery', discoveries.length > 0);
   paintBunny();
   saveBunny();
   buddyPrizeDetail.textContent = reward.unlocked ? 'Perfect round! Unlocked: ' + outfitNames[reward.unlocked] + '.' : 'One more star for Bunny.';
@@ -143,10 +176,18 @@ function showRoute(moveFocus) {
   game.replaceChildren();
   const isHome = route === 'home';
   home.hidden = !isHome;
+  if (isHome) paintGardenHome();
   play.hidden = isHome;
   document.documentElement.dataset.game = route;
   if (!isHome) gameTitle.textContent = titles[route];
-  if (!isHome) unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year });
+  if (route === 'garden') {
+    paintBunny();
+    buddyPrize.hidden = true;
+    unmount = mountGarden(game, { gardenTotals: gardenTotals(), gardenHidden, onGardenChange: saveGarden });
+  } else if (!isHome) {
+    lastPlayed = route;
+    unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year });
+  }
   previousRoute = route;
   showProgress();
   document.title = (isHome ? '' : titles[route] + ' · ') + 'Little Thinkers';

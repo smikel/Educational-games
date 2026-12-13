@@ -1,9 +1,11 @@
 import * as year3 from './english-year3.mjs';
 import * as year4 from './english-year4.mjs';
+import * as year5 from './english-year5.mjs';
+export { mountStitch } from './english-stitch.mjs';
 export { mountClause } from './english-clause.mjs';
 
 // Future years can register independent material without changing the Year 3 pool.
-const books = { 3: year3, 4: year4 };
+const books = { 3: year3, 4: year4, 5: year5 };
 const pick = (rows, rng) => rows[Math.floor(rng() * rows.length)];
 
 function shuffled(rows, rng) {
@@ -54,6 +56,16 @@ function wordCheck([text, answer, distractors, hint, explain, base, ending], rng
 
 export function makeWorkshopRound(rng = Math.random, book = year3) {
   if (typeof book === 'number') book = books[book] ?? year3;
+  if (book.wordPools) {
+    const [family, plural, ...checks] = book.wordPools;
+    return [family, plural, ...shuffled(checks, rng)].map((group, i) => {
+      const [text, answer, wrong, hint, explain, base] = pick(group, rng);
+      const many = i === 1 || book.wordPools.indexOf(group) >= 4;
+      return { text, answer, choices: shuffled([answer, ...wrong], rng), hint, explain, base,
+        practice: i < 2, word: answer, kind: many ? 'plural' : 'family',
+        question: many ? 'Which spelling means more than one?' : 'Which form fits the sentence?' };
+    });
+  }
   if (book.words) {
     const { warmSound, warmEnding, sound, meaning, change, family } = book.words;
     const plan = [warmSound, warmEnding, ...shuffled([sound, meaning, change, family], rng)];
@@ -181,10 +193,13 @@ function mount(host, options, route, build) {
     status.append(dots);
     const instructions = el('p', 'english-coach');
     if (q.practice) {
-      if (q.kind === 'sound') instructions.textContent = 'Homophones sound alike. Read the whole sentence to decide which meaning and spelling you need.';
+      if (q.kind === 'family') instructions.textContent = 'A word can change jobs. For example, decide is an action, but a decision names the result.';
+      else if (q.kind === 'plural') instructions.textContent = 'Not every plural just adds s. A tooth becomes teeth, but one sheep and two sheep look the same.';
+      else if (q.kind === 'sound') instructions.textContent = 'Homophones sound alike. Read the whole sentence to decide which meaning and spelling you need.';
       else if (q.kind === 'ending') instructions.textContent = 'Check the join. In happy + ly, y becomes i. In slow + ly, keep the whole base word.';
       else if (isPrefix) instructions.textContent = 'A prefix goes first. re- = again, un- = not or undo, pre- = before, mis- = wrongly.';
       else if (isWord) instructions.textContent = 'Add -ing at the end. Drop a silent e (dance → dancing). After one short vowel and one final consonant, often double it (rub → rubbing).';
+      else if (book.wordPools) instructions.textContent = isClue ? 'Choose the evidence, not a repeated claim.' : 'Compare the claim with the observations. Which details support it, and what are the limits?';
       else instructions.textContent = isClue ? 'Choose the sentence that helped you work it out.' : book.storyPools ? 'Read the whole text. Ask what it is trying to tell you. Look past details that describe only one small part.' : 'Read all three lines. Use what you know to work out what the story doesn’t say.';
     }
     const card = el('div', 'english-card');
@@ -203,7 +218,9 @@ function mount(host, options, route, build) {
       const sentence = el('p', 'english-context');
       sentence.append(before, blank, after);
       card.append(sentence);
-      if (q.base) {
+      if (q.kind === 'family' || q.kind === 'plural') {
+        card.append(el('p', 'english-base', 'Start with: ' + q.base));
+      } else if (q.base) {
         equation.append(el('span', isPrefix ? 'part' : 'base', isPrefix ? '?' : q.base), ' + ',
           el('span', isPrefix ? 'base' : 'part', isPrefix ? q.base : (q.ending ?? 'ing')));
         card.append(equation);

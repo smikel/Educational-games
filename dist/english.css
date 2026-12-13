@@ -63,3 +63,32 @@
 .clause-game .clause-controls { gap: .4rem; }
 #game .clause-controls button { min-height: 2.85rem; padding-inline: .57rem; }
 #game .clause-game .clause-controls .primary-btn:disabled { opacity: .57; }
+
+/* Year 5: short, re-orderable sentence strips with a numbered, locked prefix. */
+.stitch-tile { --mini-bg: #fff2ce; --mini-line: #d6b978; }
+.buddy[data-outfit=stitch] .gear-stitch { display: inline; }
+.english-card .english-base { color: var(--en-accent); font-weight: 740; text-align:center; margin-top: .6rem; }
+.stitch-game { --en-accent: #674418; --en-edge: #d7b46d; --en-paper: #fff3d9; }
+.stitch-game .english-question { margin-bottom: .35rem; }
+.stitch-instruction { color: var(--muted); margin-bottom: .5rem; }
+.stitch-strips { display: grid; gap: .45rem; }
+#game .stitch-strips .stitch-option, .stitch-line { padding: .6rem .7rem; line-height: 1.35; border: 1px solid var(--en-edge); text-align: left; border-radius: .7rem; }
+#game .stitch-strips .stitch-option { font-weight: 620; }
+.stitch-line { display: flex; align-items: center; gap:.65rem; background: var(--en-paper); margin: 0; }
+.stitch-line b { color: var(--en-accent); }
+.stitch-line.confirmed { background: #d8f3df; border-color: #6b9f79; }
+.stitch-game .stitch-controls { gap: .4rem; }
+#game .stitch-controls button { min-height: 2.85rem; padding-inline: .57rem; }
+#game .stitch-game .stitch-controls button:disabled { opacity: .6; }
+.stitch-quilt { display:inline-grid; grid-template-columns:repeat(4,1.65rem); gap:2px; flex:none; }
+.stitch-quilt span { display:grid; place-items:center; aspect-ratio:1; border:1px dashed #ad9167; border-radius:5px; color:#846645; font-size:1.02rem; line-height:1; }
+.stitch-quilt .sewn { background:#f8df94; color:#795211; border-color:#9d7334; }
+.stitch-quilt .sewn:nth-child(2) { background:#f6c7d7; color:#913d61; border-color:#ac5477; }
+.stitch-quilt .sewn:nth-child(3) { background:#b9deeb; color:#225571; border-color:#4e849e; }
+.stitch-quilt .sewn:nth-child(4) { background:#bde7ca; color:#1c6044; border-color:#397457; }
+.stitch-quilt.finished { display:grid; grid-template-columns:repeat(2,3.9rem); margin:.8rem auto 1rem; width:max-content; padding:.28rem; gap:.15rem; background:#fff7e2; border:2px solid #9e794e; border-radius:.65rem; transform:rotate(-4deg); box-shadow:2px 4px 0 #c6d6bf; }
+.stitch-quilt.finished .sewn { font-size:2rem; border-width:2px; }
+@media (prefers-reduced-motion:no-preference) {
+  .stitch-quilt.finished, .stitch-game .stitch-line:last-of-type { animation: stitch-land .2s ease-out; }
+  @keyframes stitch-land { from { opacity:.5; translate:0 -.3rem; } to { opacity:1; translate:0 0; } }
+}

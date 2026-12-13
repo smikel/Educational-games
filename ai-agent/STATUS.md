@@ -29,3 +29,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Added Treasure Map and Clause Quest at Year 4. Fraction Trail, Clock Quest, Word Workshop and Story Sleuth have separate Year 4 progressions; Year 3 question banks are preserved. The new selector defaults to Year 3, remembers a local choice and supports a direct `?year=4` link.
 - See [maths agent evidence](maths-year4.md) and [English agent evidence](english-year4.md). The combined build passed 39 Node tests, nine Year 4 Maths browser rounds and six Year 4 English touch rounds with navigation, retries and reward checks. No physical phone or child playtest yet.
 - Next: Year 5 maths and English from this release, then Year 6, with an additional game and levels in established games where useful. See [Years 3–6 checklist](YEAR-LEVELS.md).
+
+## Year 5 and Bunny’s Garden
+
+- Added Data Safari (read and tap a line graph, compare sightings and find the mode) and Paragraph Patch (build paragraphs one sentence at a time). Year 5 has new Fraction Trail, Clock Quest, Word Workshop, Story Sleuth and Clause Quest levels. See [Maths](maths-year5.md) and [English](english-year5.md) for curriculum mapping and agent test evidence.
+- Each game still gives its normal carrots, stars and outfits. At any year level, those rewards now unlock six garden decorations that can be shown or shelved; three different finished game routes unlock the butterflies. Existing carrots, stars and outfits carry across without assuming which games were finished before the change. No accounts, timers, spending, streaks or data transmission. The optional Surprise me button avoids immediately repeating the last game.
+- Integrated verification: 49 Node tests, nine complete Maths mobile/desktop rounds, eight English touch rounds, and two Garden journeys with a real finished round, legacy rewards, reload and direct decoration controls. No physical phone or classroom test.
+- Next: Year 6 against ACARA v9 Year 6 and NSW Stage 3; retain prior years, use a distinct mechanic and add deeper levels where appropriate. Keep plan and evidence current on `dot`.

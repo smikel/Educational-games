@@ -36,6 +36,50 @@ function mix(list, rng) {
   return copy;
 }
 
+// Year 5 focuses on which idea leads and which clause gives the condition or contrast.
+export const clauseBank5 = {
+  condition: [
+    ['we will play outside', 'the rain stops'],
+    ['the seeds will sprout', 'the soil stays damp'],
+    ['the club will buy new nets', 'the fundraiser succeeds'],
+    ['the lantern will glow', 'the battery has power'],
+    ['the rescue boat will sail', 'the harbour is safe'],
+    ['the class will visit the museum', 'the bus arrives on time'],
+    ['the dog will fetch the toy', 'we throw it'],
+    ['the race will go ahead', 'the track dries out']
+  ],
+  contrast: [
+    ['the team kept playing', 'the rain was heavy'],
+    ['the crowd stayed quiet', 'the finish was thrilling'],
+    ['the sleepy puppy refused to nap', 'its eyes kept closing'],
+    ['the kite stayed in the air', 'the breeze was weak'],
+    ['the class solved the puzzle', 'several clues were missing'],
+    ['the boat stayed dry inside', 'the waves were high'],
+    ['the runner finished the race', 'one shoe came loose'],
+    ['the concert went ahead', 'the lights had failed']
+  ]
+};
+
+export function makeClauseRound5(rng = Math.random, bank = clauseBank5) {
+  const [conditions, contrasts] = [bank.condition, bank.contrast].map(rows => mix(rows, rng).slice(0, 3));
+  const tasks = conditions.flatMap((pair, i) => [pair, contrasts[i]]);
+  return tasks.map(([a,b], i) => {
+    const condition = i % 2 === 0;
+    const link = condition ? 'if' : 'although';
+    const relation = condition ? 'condition' : 'contrast';
+    return {
+      practice: i < 2, a, b, link, relation,
+      prompt: 'Keep “' + a + '” as the main clause.',
+      directions: i < 2 ? condition
+        ? 'A main clause makes sense on its own. Use “if” to add a condition, as in “We will go if the rain stops.”'
+        : 'Use “although” to add a surprising contrast: “We went although it was raining.”'
+        : condition ? 'Add a condition to the main idea.' : 'Add a surprising contrast to the main idea.',
+      parts: mix([a,b], rng), joins: mix(['if','although','because'], rng),
+      hint: 'Put “' + link + '” directly before “' + b + '”. The main idea can come first or last.'
+    };
+  });
+}
+
 export function makeClauseRound(rng = Math.random, bank = clauseBank) {
   const [why, when] = [bank.why, bank.when].map(group => mix(group, rng).slice(0, 3));
   return [why[0], when[0], why[1], when[1], why[2], when[2]].map((pair, index) => {
@@ -61,6 +105,13 @@ export function checkClause(q, pieces) {
   }
   const dependent = pieces[idx + 1];
   const sentence = capital(pieces.map((word, i) => idx === 0 && i === 1 ? word + ',' : word).join(' ')) + '.';
+  if (q.link) {
+    if (join !== q.link) return { correct: false, sentence,
+      advice: 'That word changes the meaning. We need a ' + q.relation + '.' };
+    if (dependent !== q.b) return { correct: false, sentence,
+      advice: 'The joining word belongs with the extra idea. Keep the main clause on its own.' };
+    return { correct: true, sentence, advice: '“' + capital(join) + '” introduces the ' + q.relation + '.' };
+  }
   if (q.reason !== (join === 'because')) return {
     correct: false, sentence, advice: q.reason ? 'That gives a time. This time, show why it happened.'
       : 'That gives a reason. Show which event came first instead.'
@@ -73,7 +124,7 @@ export function checkClause(q, pieces) {
     : '“' + capital(q.a) + '” happened first.' };
 }
 
-export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = Math.random, clausePack } = {}) {
+export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = Math.random, clausePack, year = 4 } = {}) {
   const doc = host.ownerDocument;
   function el(tag, cls, label = '') {
     const node = doc.createElement(tag);
@@ -91,7 +142,7 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
   root.setAttribute('aria-label', 'Clause Quest');
   let deck, step, firstTry, total;
   function start() {
-    deck = makeClauseRound(rng, clausePack);
+    deck = year >= 5 ? makeClauseRound5(rng, clausePack) : makeClauseRound(rng, clausePack);
     step = firstTry = 0;
     total = deck.filter(q => !q.practice).length;
     onRoundStart?.();
@@ -112,10 +163,10 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
     const status = el('div', 'play-status', q.practice ? 'Practice · ' + (step + 1) + ' of 2'
       : 'Check ' + (step - 1) + ' of ' + total);
     const title = el('h3', 'english-question', q.prompt);
-    const directions = el('p', 'english-coach', q.practice
+    const directions = el('p', 'english-coach', q.directions ?? (q.practice
       ? q.reason ? 'Join two actions with “because” to give a reason. Try “We ran because it rained.”'
         : 'Use “before” or “after” to show order. “We ran before it rained” means we ran first.'
-      : q.reason ? 'Show a reason, not just a time.' : 'Show the order, not a reason.');
+      : q.reason ? 'Show a reason, not just a time.' : 'Show the order, not a reason.'));
     const build = el('p', 'english-card clause-build');
     build.setAttribute('role', 'status');
     const feedback = el('p', 'english-feedback');
