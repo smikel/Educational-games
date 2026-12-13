@@ -2,6 +2,7 @@ import { mountMath } from './math.mjs';
 import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
 import { mountPattern } from './pattern.mjs';
+import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
 const home = document.getElementById('home');
 const play = document.getElementById('play');
@@ -14,6 +15,66 @@ const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths
 let unmount = null;
 let previousRoute = '';
 let count = 0;
+const buddyKey = 'little-thinkers-bunny-v1';
+const buddy = document.getElementById('buddy');
+const buddyMood = document.getElementById('buddy-mood');
+const buddyCarrots = document.getElementById('buddy-carrots');
+const buddyStars = document.getElementById('buddy-stars');
+const buddyPop = document.getElementById('buddy-pop');
+const buddyPrize = document.getElementById('buddy-prize');
+const buddyPrizeDetail = document.getElementById('buddy-prize-detail');
+const closet = document.getElementById('buddy-closet');
+const outfitSelect = document.getElementById('bunny-outfit');
+let bunny = loadBuddy(null);
+try { bunny = loadBuddy(localStorage.getItem(buddyKey)); } catch {}
+function paintBunny() {
+  const expression = buddyExpression(bunny.mood);
+  buddy.dataset.mood = expression;
+  buddy.dataset.outfit = bunny.outfit;
+  buddy.querySelector('svg').setAttribute('aria-label', expression + ' bunny');
+  buddyMood.textContent = expression === 'disappointed' || expression === 'sad' ? 'Hoping for the next one' : expression === 'thrilled' ? 'Over the moon!' : expression === 'happy' ? 'Feeling happy' : expression === 'pleased' ? 'Perking up' : 'Ready to play';
+  buddyCarrots.textContent = bunny.carrots;
+  buddyCarrots.setAttribute('aria-label', bunny.carrots + ' carrots');
+  buddyStars.textContent = bunny.stars;
+  buddyStars.setAttribute('aria-label', bunny.stars + ' golden stars');
+  closet.hidden = bunny.closet.length === 0;
+  if (outfitSelect.options.length !== bunny.closet.length + 1) {
+    outfitSelect.replaceChildren();
+    for (const id of ['',...bunny.closet]) {
+      const option = document.createElement('option');
+      option.value = id;
+      option.textContent = outfitNames[id] || 'No accessory';
+      outfitSelect.append(option);
+    }
+  }
+  outfitSelect.value = bunny.outfit;
+}
+function saveBunny() {
+  try { localStorage.setItem(buddyKey, JSON.stringify(bunny)); } catch {}
+}
+outfitSelect.addEventListener('change', () => {
+  bunny = dressBuddy(bunny, outfitSelect.value);
+  paintBunny();
+  saveBunny();
+});
+function setUpRound() {
+  bunny = {...bunny, mood:0};
+  buddyPrize.hidden = true;
+  paintBunny();
+}
+function attempt(correct) {
+  bunny = answerBuddy(bunny, correct);
+  paintBunny();
+  if (correct) {
+    buddyPop.classList.remove('popping');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      void buddyPop.offsetWidth;
+      buddyPop.classList.add('popping');
+    }
+    saveBunny();
+  }
+}
+
 try {
   const n = Number(localStorage.getItem(storageKey));
   if (Number.isSafeInteger(n) && n >= 0 && n < 100000) count = n;
@@ -22,7 +83,13 @@ function showProgress() {
   rounds.hidden = count === 0;
   rounds.textContent = count === 1 ? '★  1 puzzle round played' : '★  ' + count + ' puzzle rounds played';
 }
-function completed() {
+function completed(result) {
+  const reward = finishBuddy(bunny, previousRoute, result);
+  bunny = reward.state;
+  paintBunny();
+  saveBunny();
+  buddyPrizeDetail.textContent = reward.unlocked ? 'Perfect round! Unlocked: ' + outfitNames[reward.unlocked] + '.' : 'One more star for Bunny.';
+  buddyPrize.hidden = false;
   count += 1;
   showProgress();
   try { localStorage.setItem(storageKey, String(count)); } catch {}
@@ -39,7 +106,7 @@ function showRoute(moveFocus) {
   play.hidden = isHome;
   document.documentElement.dataset.game = route;
   if (!isHome) gameTitle.textContent = titles[route];
-  if (!isHome) unmount = games[route](game, { onComplete: completed });
+  if (!isHome) unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound });
   previousRoute = route;
   showProgress();
   document.title = (isHome ? '' : titles[route] + ' · ') + 'Little Thinkers';

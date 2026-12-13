@@ -136,7 +136,7 @@ export function submitGuess(round, word) {
   return { round: { ...round, rows, keys, outcome } };
 }
 
-export function mountSpelling(host, { onComplete, rng = Math.random, hard = false } = {}) {
+export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng = Math.random, hard = false } = {}) {
   const doc = host.ownerDocument;
   const make = (tag, cls, label = '') => {
     const node = doc.createElement(tag);
@@ -215,6 +215,7 @@ export function mountSpelling(host, { onComplete, rng = Math.random, hard = fals
     let at = Math.floor(rng() * deck.length);
     if (round?.answer === deck[at]) at = (at + 1) % deck.length;
     round = createRound(deck.splice(at, 1)[0], hard);
+    onRoundStart?.();
     typed = '';
     rejected = false;
     render();
@@ -284,6 +285,7 @@ export function mountSpelling(host, { onComplete, rng = Math.random, hard = fals
       }
       rejected = false;
       round = result.round;
+      onAttempt?.(round.outcome === 'won');
       typed = '';
       const last = round.rows.at(-1);
       const exact = last.states.filter(s => s === 'right').length;

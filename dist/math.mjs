@@ -120,7 +120,7 @@ export function equationGroups(q) {
     : [[...inner, '=', q.total]];
 }
 
-export function mountMath(host, {onComplete, mode = 'challenge', rng = Math.random} = {}) {
+export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'challenge', rng = Math.random} = {}) {
   const doc = host.ownerDocument;
   const make = (tag, cls, text) => {
     const el = doc.createElement(tag);
@@ -153,6 +153,7 @@ export function mountMath(host, {onComplete, mode = 'challenge', rng = Math.rand
     mode = nextMode;
     round = makeRound(mode, rng);
     index = firstTry = 0;
+    onRoundStart?.();
     showQuestion(focus);
   }
 
@@ -214,6 +215,7 @@ export function mountMath(host, {onComplete, mode = 'challenge', rng = Math.rand
       const chosen = event.currentTarget;
       if (solved || chosen.disabled) return;
       const check = checkAnswer(q, value);
+      onAttempt?.(check.correct);
       if (!check.correct) {
         tried = true;
         chosen.classList.add('retry');

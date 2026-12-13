@@ -48,7 +48,7 @@ export function patternHint(q) {
   return 'Look at the jumps. From ' + sequence[0] + ' to ' + sequence[1] + ' is ' + move + ' ' + Math.abs(jumps[0]) + '. Keep going!';
 }
 
-export function mountPattern(host, { onComplete, rng = Math.random } = {}) {
+export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = Math.random } = {}) {
   function make(tag, cls, text) {
     const el = host.ownerDocument.createElement(tag);
     el.className = cls;
@@ -76,6 +76,7 @@ export function mountPattern(host, { onComplete, rng = Math.random } = {}) {
 
   function start(focus) {
     round = makePatternRound(rng);
+    onRoundStart?.();
     index = firstTry = 0;
     show(focus);
   }
@@ -123,6 +124,7 @@ export function mountPattern(host, { onComplete, rng = Math.random } = {}) {
     const buttons = q.choices.map(item => {
       const el = button('number-choice pattern-choice', item, () => {
         if (solved || el.disabled) return;
+        onAttempt?.(item === q.answer);
         if (item !== q.answer) {
           tried = true;
           el.classList.add('retry');

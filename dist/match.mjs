@@ -52,7 +52,7 @@ export function flipCard(state, i) {
   };
 }
 
-export function mountMatch(host, { onComplete, mode = 'basic', rng = Math.random } = {}) {
+export function mountMatch(host, { onComplete, onAttempt, onRoundStart, mode = 'basic', rng = Math.random } = {}) {
   const el = (tag, cls, text) => {
     const node = host.ownerDocument.createElement(tag);
     node.className = cls;
@@ -115,6 +115,7 @@ export function mountMatch(host, { onComplete, mode = 'basic', rng = Math.random
   function reset(nextMode, focus) {
     if (!active) return;
     state = makeMatch(nextMode, rng);
+    onRoundStart?.();
     back = critters[Math.floor(rng() * critters.length)];
     switchMode.textContent = nextMode === 'mixed' ? 'Try plus and minus' : 'Mix in times tables';
     render();
@@ -126,6 +127,7 @@ export function mountMatch(host, { onComplete, mode = 'basic', rng = Math.random
     if (!active) return;
     const next = flipCard(state, i);
     if (next === state) return;
+    if (next.turns > state.turns) onAttempt?.(next.matched.length > state.matched.length);
     state = next;
     render();
     const { face, spoken } = state.deck[i];

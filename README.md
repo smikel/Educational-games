@@ -16,6 +16,6 @@ Open http://localhost:8000. Browser module imports require HTTP rather than doub
 
 The first release deliberately exposes only age eight. Add age-specific number builders and word banks as separate content modules before adding an age picker. Keep difficulty choices short and stay within the same phone-friendly game shell.
 
-The browser stores only the total count of completed rounds locally. It does not save names, guesses, or answers.
+Bunny’s expression changes as you play. Correct solutions give a carrot and completed rounds give a star. First-try maths and pattern rounds, a solved word, and a matching round with no misses unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
 
 Run engine tests with `node --test tests/*.test.mjs`.

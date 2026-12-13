@@ -4,4 +4,4 @@ Age-eight release is implemented. The maths game defaults to two-digit arithmeti
 
 **Verification:** The Node test suite covers generation, maths answers, matching, repeated letters, dictionary validation, Hard mode, completion and local module links. Desktop Chrome exercised the four games. The spelling board and card interactions were also checked in 320px and 390px preview frames; this was not a physical phone playtest.
 
-Only completed-round counts are saved locally. No account or gameplay data is collected by the game code. Additional age bands are still planned, not yet built.
+Completed-round counts, Bunny’s carrots, golden stars and wardrobe are saved locally. The bunny responds to checked answers; completing a round gives a star, and each game can unlock an accessory. Desktop browser checks verified retry, exactly one carrot per correct answer, a perfect-round outfit, and persistence after reload. No account or gameplay data is collected by the game code. Additional age bands are still planned, not yet built.

@@ -41,7 +41,38 @@
     </section>
     <p class="rounds" id="rounds" hidden></p>
   </section>
-  <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">All games</a><div class="game-shell"><h1 id="game-title"></h1><div id="game"></div></div></section>
+  <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">All games</a><div class="game-shell"><h1 id="game-title"></h1>
+      <aside class="buddy" id="buddy" data-mood="calm" data-outfit="" aria-label="Your bunny">
+        <svg class="buddy-rabbit" viewBox="0 0 92 80" role="img" aria-label="Calm bunny">
+          <defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fff0d7"/></linearGradient></defs>
+          <ellipse cx="46" cy="70" rx="30" ry="5" fill="#efc99e" opacity=".45"/>
+          <g class="buddy-ears" stroke="#75483a" stroke-width="1.8">
+            <path d="M32 42C18 31 14 10 22 7c8-3 19 17 17 32Z" fill="#fff5e6"/>
+            <path d="M52 39C52 25 64 4 72 8c7 4-1 25-12 36Z" fill="#fff5e6"/>
+            <path d="M32 35C23 24 22 14 24 13c3-1 10 12 10 21M56 35c3-11 10-21 13-21 2 1-2 12-10 22" fill="#f8b6bf" stroke="none"/>
+          </g>
+          <path d="M19 52c0-14 13-25 27-25s27 11 27 25c0 12-10 17-27 17s-27-5-27-17Z" fill="url(#fur)" stroke="#75483a" stroke-width="1.8"/>
+          <g fill="#f9b5b6"><ellipse cx="28" cy="54" rx="5.4" ry="2.8"/><ellipse cx="64" cy="54" rx="5.4" ry="2.8"/></g>
+          <g class="buddy-eyes" fill="#523229"><ellipse cx="35" cy="48" rx="2.5" ry="3.6"/><ellipse cx="57" cy="48" rx="2.5" ry="3.6"/></g>
+          <path class="buddy-smile-eyes" d="M32 49q3-6 6 0m16 0q3-6 6 0" stroke="#523229" fill="none" stroke-linecap="round" stroke-width="2"/>
+          <path class="buddy-brows" d="M31 44l7-2m16 0 7 2" stroke="#75483a" fill="none" stroke-linecap="round" stroke-width="1.7"/>
+          <path d="M42 53q4-3 8 0l-4 3Z" fill="#a05655"/>
+          <path class="buddy-mouth calm-mouth" d="M42 58q4 3 8 0" stroke="#75483a" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+          <path class="buddy-mouth smile-mouth" d="M40 57q6 11 12 0Z" fill="#a05655"/>
+          <path class="buddy-mouth sad-mouth" d="M42 61q4-6 8 0" stroke="#75483a" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+          <path class="gear gear-maths" d="M24 62q22 8 44 0l-2 8q-22 8-42 0Zm31 8 2 8 7-2-3-7" fill="#ed745f" stroke="#9d4c4b" stroke-width="1.4"/>
+          <path class="gear gear-spelling" d="m32 34-4-13 11 4 7-11 7 11 11-4-4 13Z" fill="#fbc75e" stroke="#a06630" stroke-width="1.6"/>
+          <path class="gear gear-match" d="M64 28 58 19l-4 10 8 4-8 4 4 10 8-10 10 4 1-9-1-9Z" fill="#8fdbc0" stroke="#4a8b76" stroke-width="1.5"/>
+          <g class="gear gear-pattern" stroke="#8860ab" fill="#e8d8fe" stroke-width="1.35"><path d="m35 41 2 5 6 .4-4 3.5.9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-3.5 6-.4Z"/><path d="m57 41 2 5 6 .4-4 3.5.9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-3.5 6-.4Z"/><path d="M42 49h8" stroke-width="1.6"/></g>
+          <g class="buddy-sparks" fill="#f8be59"><path d="M12 36q2 5 7 7-5 2-7 7-2-5-7-7 5-2 7-7ZM78 23q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/></g>
+        </svg>
+        <div class="buddy-copy"><strong>Bunny</strong><span id="buddy-mood">Feels calm</span></div>
+        <div class="buddy-totals"><span><span aria-hidden="true">🥕</span> <span id="buddy-carrots" aria-label="0 carrots">0</span></span><span><span aria-hidden="true">⭐</span> <span id="buddy-stars" aria-label="0 stars">0</span></span></div>
+        <span id="buddy-pop" class="buddy-pop" aria-hidden="true">+1 🥕</span>
+      </aside>
+      <details class="buddy-closet" id="buddy-closet" hidden><summary>Bunny’s wardrobe</summary><label for="bunny-outfit">Wear</label> <select id="bunny-outfit"></select></details>
+      <div class="buddy-prize" id="buddy-prize" hidden role="status"><span class="prize-stars" aria-hidden="true">✦ ⭐ ✦</span><div><strong>Golden star earned!</strong><span id="buddy-prize-detail">One more star for Bunny.</span></div></div>
+      <div id="game"></div></div></section>
   </main>
   <footer>Little puzzles. Big ideas.</footer>
 </div>
