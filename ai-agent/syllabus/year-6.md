@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 13 | 4 | 6 | 1 |
-| English | 14 | 2 | 2 | 5 |
+| Maths | 15 | 3 | 5 | 1 |
+| English | 15 | 2 | 1 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -16,12 +16,12 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
-| Number | Integers on lines and grids | AC9M6N01 | [~] Partial | Treasure Map | Signed coordinates are playable. Next: plot temperatures and balances on a number line. |
+| Number | Integers on lines and grids | AC9M6N01 | [x] Game ready | Place Value Lab, Treasure Map | Place a debt and a change in temperature on signed lines. Use Treasure Map for signed coordinate pairs. |
 | Number | Prime, composite and square numbers | AC9M6N02 | [x] Game ready | Berry Baskets | Test factor pairs, build the largest square and classify primes, composites, squares and one. |
 | Number | Ordering and justifying fractions | AC9M6N03 | [~] Partial | Fraction Trail (Year 5 revision) | Year 5 pairs only. Next: order several fractions on one line and justify the order. |
 | Number | Adding and subtracting decimals | AC9M6N04 | [~] Partial | Garden Market | Prices and change only. Next: align decimal places and estimate before calculating. |
 | Number | Solving fraction problems by equivalence | AC9M6N05 | [~] Partial | Fraction Trail (Year 5 revision) | Year 5 trail jumps only. Next: choose a denominator to solve a multi-step recipe. |
-| Number | Scaling decimals by multiples of ten | AC9M6N06 | [ ] Game needed | — | Move place-value counters and check a product or quotient against a rough estimate. |
+| Number | Scaling decimals by multiples of ten | AC9M6N06 | [x] Game ready | Place Value Lab | Round to estimate, double or halve, then shift digits to solve ×20, ÷20 and ×100 with decimals. |
 | Number | Fractions and percentages of quantities | AC9M6N07 | [x] Game ready | Garden Market | Find a quarter or percentage discount and pay the remaining price. |
 | Number | Estimating discounts | AC9M6N08 | [x] Game ready | Garden Market | Round a price first, then estimate the amount payable after the discount. |
 | Number | Comparing offers and staying on budget | AC9M6N09 | [x] Game ready | Garden Market | Compare savings, optimise a two-pack basket and account for a single delivery fee. |
@@ -62,7 +62,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth, Text Trails | Compare invented media accounts of one event from different places and periods. Next: check real reporting against its context. |
 | Literacy | Testing arguments respectfully | AC9E6LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s argument, challenge one reason with a question and check you understood the reply. |
 | Literacy | Influencing an audience | AC9E6LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Pair an opening and closing strategy, then identify how their placement and wording influence a named audience. |
-| Literacy | Choosing a route through a text | AC9E6LY04, EN3-RECOM-01 | [ ] Game needed | — | Use contents, subheadings and a glossary to find a fact. Compare two possible routes to the answer. |
+| Literacy | Choosing a route through a text | AC9E6LY04, EN3-RECOM-01 | [x] Game ready | Info Quest | Choose the right publisher and edition, locate a detail and judge how the contents, subheadings or glossary helped. |
 | Literacy | Comparing sources and perspectives | AC9E6LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth, Text Trails | Test two viewpoints by selecting evidence from both texts and choosing the link the clues support. |
 | Literacy | Editing and publishing a complete text | AC9E6LY06, EN3-CWT-01 | [~] Partial | Comma Press, Paragraph Patch | Revise punctuation and cohesion in supplied text. Independent planning, drafting and reader feedback still need practice. |
 | Literacy | Presenting a clear case | AC9E6LY07, EN3-OLC-01 | [~] Practise together | — | Plan a short presentation with a supporting visual. Rehearse, take questions and adapt it for a second audience. |
@@ -79,12 +79,12 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
-| AC9M6N01 | Use signed numbers in contexts including finance, on lines and on coordinate grids. | Partial practice linked | Treasure Map |
+| AC9M6N01 | Use signed numbers in contexts including finance, on lines and on coordinate grids. | Playable practice linked | Place Value Lab, Treasure Map |
 | AC9M6N02 | Use properties of primes, composites and squares to simplify calculations and solve problems. | Playable practice linked | Berry Baskets |
 | AC9M6N03 | Order equivalent fractions, including halves, thirds and quarters, together on a line and justify. | Partial practice linked | Fraction Trail (Year 5 revision) |
 | AC9M6N04 | Add and subtract decimals by place value; check by rounding and estimation. | Partial practice linked | Garden Market |
 | AC9M6N05 | Use equivalence to solve fraction sums and differences. | Partial practice linked | Fraction Trail (Year 5 revision) |
-| AC9M6N06 | Scale decimals mentally by multiples of powers of ten; estimate to verify. | Game needed | — |
+| AC9M6N06 | Scale decimals mentally by multiples of powers of ten; estimate to verify. | Playable practice linked | Place Value Lab |
 | AC9M6N07 | Find fractional, decimal and percentage shares of amounts, including discounts. | Playable practice linked | Garden Market |
 | AC9M6N08 | Estimate with rational numbers and percentages, including money. | Playable practice linked | Garden Market |
 | AC9M6N09 | Model practical and financial problems with rational numbers and percentages; justify decisions. | Playable practice linked | Garden Market |
@@ -108,11 +108,11 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
-| AC9M6N01 | Represent balances and debts on a number line, not just signed coordinate points. |
+| AC9M6N01 | Choose where to put zero and label an unmarked line for a set of signed balances. |
 | AC9M6N02 | Use a number property to shorten a calculation, beyond identifying primes and squares. |
 | AC9M6N03 | Place several equivalent fractions together and justify their order. |
 | AC9M6N04 | Align decimals of different precision and check sums and differences by rounding. |
-| AC9M6N06 | Scale decimals by multiples of powers of ten and estimate the result, not only metric shifts. |
+| AC9M6N06 | Generalise to other multiples, such as ×300 and ÷40, and justify a useful rounding choice. |
 | AC9M6N07 | Find decimal and fractional shares beyond the discount setting. |
 | AC9M6N08 | Estimate rational and percentage amounts in varied contexts. A rounded sale-price task is only one example. |
 | AC9M6N09 | Write and justify a model with chosen assumptions instead of selecting among preset offers. |
@@ -144,7 +144,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LY01 | Examine how texts, including media accounts, reflect their circumstances when representing events or ideas. | Partial practice linked | Story Sleuth, Text Trails |
 | AC9E6LY02 | Adapt formality in discussion; paraphrase, clarify, probe, build arguments and evaluate information, experience and opinion. | Practise together | — |
 | AC9E6LY03 | Analyse how organisation and language work together to achieve a purpose and engage or sway readers. | Playable practice linked | Bunny Post, Story Sleuth |
-| AC9E6LY04 | Select and navigate texts for different goals, check understanding and evaluate aids such as headings, chapters, contents pages and glossaries. | Game needed | — |
+| AC9E6LY04 | Select and navigate texts for different goals, check understanding and evaluate aids such as headings, chapters, contents pages and glossaries. | Playable practice linked | Info Quest |
 | AC9E6LY05 | Visualise, predict, connect, summarise, monitor and question to understand stated and implied meaning and compare multiple sources. | Playable practice linked | Story Sleuth, Text Trails |
 | AC9E6LY06 | Plan, compose, edit and publish stories, information and arguments in writing and mixed media. Combine paragraphs, varied complex sentences, expanded verb groups, tense, vivid subject words, spelling, punctuation and visuals. | Partial practice linked | Comma Press, Paragraph Patch |
 | AC9E6LY07 | Prepare, rehearse and present a developed theme through evidence, detail and argument, using precise subject terms, controlled delivery and digital or visual supports. | Practise together | — |
@@ -162,6 +162,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LE04 | Explain how sound and imagery interact across a whole poem rather than only matching effects in a pair of lines. |
 | AC9E6LY01 | Compare authentic archived and current reports. Check the circumstances of publication and separate evidence from assumptions about each community. |
 | AC9E6LY02 | Respond in a live discussion, adjusting formality while probing claims, developing counterarguments and evaluating experiences and evidence. |
+| AC9E6LY04 | Choose and compare real texts for different purposes. Judge how alternative structures help or hinder finding and checking meaning. |
 | AC9E6LY05 | Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision. |
 | AC9E6LY06 | Plan, draft, edit and publish original written and mixed-media work for each purpose. Check paragraph links, syntax, tense, imagery, visuals, punctuation and spelling. |
 | AC9E6LY07 | Develop a theme in a rehearsed spoken and mixed-media presentation using arguments, precise language and controlled delivery. |

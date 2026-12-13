@@ -151,6 +151,7 @@ export const nswEnglishOutcomes = {
 export const englishScopeGaps = {
   3: [
     ['AC9E3LA03', 'Go beyond the purpose of short notes: describe how a science explanation, story and request organise their sections differently.'],
+    ['AC9E3LA05', 'Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader.'],
     ['AC9E3LA07', 'Include verbs for speaking and relating as well as actions, thoughts and feelings. Contrast “says”, “has” and “is” in context.'],
     ['AC9E3LA10', 'Transfer a technical word to an original spoken or written example after matching its meaning in context.'],
     ['AC9E3LE01', 'Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators.'],
@@ -165,6 +166,7 @@ export const englishScopeGaps = {
   4: [
     ['AC9E4LA03', 'Identify the stages and language of complete texts in several subjects, not only the two missing sections of a brief.'],
     ['AC9E4LA04', 'Trace conditional links and networks of related words through a paragraph, beyond ordering events in time.'],
+    ['AC9E4LA05', 'Compare unfamiliar sites and explain how changing the layout, headlines, menus or graphics affects readability.'],
     ['AC9E4LA08', 'Distinguish adverb groups from prepositional phrases and explain how each adds circumstances.'],
     ['AC9E4LA10', 'Compare how placement and framing direct attention in a moving scene as well as a still picture.'],
     ['AC9E4LA11', 'Gather words from varied reading and use them in new contexts rather than only selecting a synonym and opposite.'],
@@ -185,6 +187,7 @@ export const englishScopeGaps = {
     ['AC9E5LE04', 'Compare how sound and figurative imagery work in stories, songs and verse. Explain the distinct effect of each.'],
     ['AC9E5LY01', 'Describe time and place in your own words using evidence from a real source. A clue in a fictional note does not establish historical fact.'],
     ['AC9E5LY02', 'Paraphrase another speaker, ask for clarification and connect a personal experience to a reasoned view.'],
+    ['AC9E5LY04', 'Read a longer text for a purpose you choose. Explain how you noticed and repaired a misunderstanding without supplied choices.'],
     ['AC9E5LY05', 'Choose and monitor strategies for a longer text. Revise a prediction, summarise and explain what changed the interpretation.'],
     ['AC9E5LY06', 'Write and publish across the three purposes with visuals, connective choices, expanded noun groups, technical terms and punctuated dialogue where appropriate.'],
     ['AC9E5LY07', 'Rehearse a sequenced spoken and digital presentation. Check elaboration, precision of terms, complex sentences, voice and timing.'],
@@ -199,6 +202,7 @@ export const englishScopeGaps = {
     ['AC9E6LE04', 'Explain how sound and imagery interact across a whole poem rather than only matching effects in a pair of lines.'],
     ['AC9E6LY01', 'Compare authentic archived and current reports. Check the circumstances of publication and separate evidence from assumptions about each community.'],
     ['AC9E6LY02', 'Respond in a live discussion, adjusting formality while probing claims, developing counterarguments and evaluating experiences and evidence.'],
+    ['AC9E6LY04', 'Choose and compare real texts for different purposes. Judge how alternative structures help or hinder finding and checking meaning.'],
     ['AC9E6LY05', 'Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision.'],
     ['AC9E6LY06', 'Plan, draft, edit and publish original written and mixed-media work for each purpose. Check paragraph links, syntax, tense, imagery, visuals, punctuation and spelling.'],
     ['AC9E6LY07', 'Develop a theme in a rehearsed spoken and mixed-media presentation using arguments, precise language and controlled delivery.'],

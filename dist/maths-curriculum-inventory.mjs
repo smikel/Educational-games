@@ -171,7 +171,7 @@ export const nswMathsOutcomes = {
 // gaps at e73394b, not a second set of content descriptions or a mastery score.
 export const mathsScopeGaps = {
   3: [
-    ["AC9M3N01", "Read and write number names as well as ordering numerals above 10,000."],
+    ["AC9M3N01", "Write a five-digit number name independently, without a supplied phrase."],
     ["AC9M3N02", "Compose a whole from matching denominators other than the existing fifths task."],
     ["AC9M3N03", "Compare mental partitioning with the written algorithm; the columns game teaches one representation."],
     ["AC9M3N05", "Estimate a collection and separately use estimation to catch a wrong calculation."],
@@ -186,7 +186,7 @@ export const mathsScopeGaps = {
   ],
   4: [
     ["AC9M4N04", "Count repeatedly across several wholes, not only read one mixed number."],
-    ["AC9M4N05", "Generalise to powers and multiples of ten and reverse the place-value shift."],
+    ["AC9M4N05", "Choose and explain a strategy for unfamiliar multiples of ten beyond ×20 and ÷100."],
     ["AC9M4N06", "Choose between strategies for all operations. Year 3 additive revision is not a Year 4 strategy lesson."],
     ["AC9M4N07", "Estimate a purchase and check an amount paid or change received against a rounded total."],
     ["AC9M4N09", "Write a branching addition or multiplication rule and explain the resulting pattern."],
@@ -198,7 +198,7 @@ export const mathsScopeGaps = {
     ["AC9M4ST03", "Run an original survey, choose how to record it and communicate the findings."]
   ],
   5: [
-    ["AC9M5N01", "Plot and order decimals beyond hundredths on both sides of one."],
+    ["AC9M5N01", "Choose a scale and label a blank number line for decimals of different precision."],
     ["AC9M5N03", "Order a set of mixed fractions using related denominators and justify placements on one line."],
     ["AC9M5N06", "Estimate and verify larger products, including multiplication by one digit, beyond the split-array example."],
     ["AC9M5N07", "Choose between a whole, decimal and fraction result based on what a leftover means."],
@@ -211,11 +211,11 @@ export const mathsScopeGaps = {
     ["AC9M5ST01", "Build and validate a spreadsheet from observations. Cleaning preset tickets is partial practice only."]
   ],
   6: [
-    ["AC9M6N01", "Represent balances and debts on a number line, not just signed coordinate points."],
+    ["AC9M6N01", "Choose where to put zero and label an unmarked line for a set of signed balances."],
     ["AC9M6N02", "Use a number property to shorten a calculation, beyond identifying primes and squares."],
     ["AC9M6N03", "Place several equivalent fractions together and justify their order."],
     ["AC9M6N04", "Align decimals of different precision and check sums and differences by rounding."],
-    ["AC9M6N06", "Scale decimals by multiples of powers of ten and estimate the result, not only metric shifts."],
+    ["AC9M6N06", "Generalise to other multiples, such as ×300 and ÷40, and justify a useful rounding choice."],
     ["AC9M6N07", "Find decimal and fractional shares beyond the discount setting."],
     ["AC9M6N08", "Estimate rational and percentage amounts in varied contexts. A rounded sale-price task is only one example."],
     ["AC9M6N09", "Write and justify a model with chosen assumptions instead of selecting among preset offers."],
@@ -230,8 +230,8 @@ export const mathsScopeGaps = {
 // Part A/B is not a year prescription. Never infer full coverage from one task.
 export const nswMathsFocusAreas = {
   2: [
-    ["Representing numbers using place value A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3867d7b8", "Order thousands, then show four-digit values using non-standard bundles."],
-    ["Representing numbers using place value B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1dbb9271", "Regroup six-digit numbers and explain ×10, ×100 and ×1000 shifts, including zero placeholders."],
+    ["Representing numbers using place value A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3867d7b8", "Use several different non-standard bundles for the same four-digit value and justify them independently."],
+    ["Representing numbers using place value B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1dbb9271", "Regroup six-digit numbers and explain how a three-place shift changes a digit’s value."],
     ["Additive relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379", "Balance both sides of an equation and show the same money value with different coins."],
     ["Additive relations B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa62ff3cf3", "Solve shopping, change and budgeting problems using flexible addition or subtraction beyond 1,000."],
     ["Multiplicative relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3feef933", "Use final digits to prove parity; investigate multiplying by zero and one."],
@@ -252,12 +252,12 @@ export const nswMathsFocusAreas = {
     ["Chance B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/face5c0f2c", "Explain everyday paired events where the first outcome does or does not affect the next."]
   ],
   3: [
-    ["Represents numbers A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa87632ef7", "Order millions, rename numbers to a billion and place thousandths on a number line."],
-    ["Represents numbers B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa0a18f458", "Locate negative integers on a line and explain when subtraction crosses zero."],
+    ["Represents numbers A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa87632ef7", "Order millions and rename numbers up to a billion in several ways."],
+    ["Represents numbers B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa0a18f458", "Choose examples and explain when a subtraction crosses zero, including a change from positive to negative."],
     ["Additive relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/faf843e1ab", "Compare strategies for sums with three or more terms; estimate to expose place-value errors."],
     ["Additive relations B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa2ebf6217", "Model multistep decimal addition and subtraction to thousandths and justify a strategy."],
     ["Multiplicative relations A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fafab309e2", "Tackle four-digit by one-digit products and three-digit division; estimate before calculating."],
-    ["Multiplicative relations B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1ff4d43b", "Use brackets and operation order, generate multiples and scale decimals outside unit conversions."],
+    ["Multiplicative relations B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1ff4d43b", "Use brackets and operation order, generate multiples and select an efficient scaling strategy independently."],
     ["Representing quantity fractions A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fac8227f10", "Identify the reference whole and model ordering unit fractions and like-denominator word problems."],
     ["Representing quantity fractions B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1618803c", "Rebuild a whole from a non-unit part; find fractional shares with decimal leftovers."],
     ["Geometric measure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa35c41b81", "Measure a perimeter from real lengths and use both scales of a protractor."],

@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 13 | 1 | 7 | 1 |
-| English | 10 | 2 | 7 | 9 |
+| Maths | 14 | 1 | 6 | 1 |
+| English | 11 | 2 | 6 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -16,7 +16,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
-| Number | Numbers beyond 10,000 | AC9M3N01 | [ ] Game needed | — | Build five-digit numbers with place cards, then place them on a number line. |
+| Number | Numbers beyond 10,000 | AC9M3N01 | [x] Game ready | Place Value Lab | Build five-digit numbers from names and expanded form. Trade thousands for hundreds, order cards and place a flag on a line. |
 | Number | Equal shares and making a whole | AC9M3N02 | [x] Game ready | Fraction Trail | Hop on a divided trail, compare unit fractions and find the missing fifths. |
 | Number | Adding and subtracting in columns | AC9M3N03 | [x] Game ready | Column Maths | Bundle or split counters, then write hundreds, tens and ones in paper order. |
 | Number | Multiplying and dividing equal groups | AC9M3N04 | [x] Game ready | Berry Baskets, Area Lab | Build equal rows of tiles, find how many rows fit, share berries and pack trays. |
@@ -47,7 +47,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Strong and gentle opinions | AC9E3LA02, EN2-VOCAB-01 | [x] Game ready | Text Trails | Pin a line in each note and compare the strength of a request, prediction or feeling. |
 | Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [~] Partial | Bunny Post | Compare clues that tell you why two short notes were written. Next: explain how whole sections fit the purpose. |
 | Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [ ] Game needed | — | Move sentence strips into topic baskets, then give each paragraph a heading. |
-| Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [ ] Game needed | — | Follow a heading, a link or a back button to find a hidden fact on a mock page. |
+| Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [x] Game ready | Info Quest | Follow contents, an A to Z index or home links to bookmark a fact. Explain what the navigation words do. |
 | Language | Subjects and matching verbs | AC9E3LA06, EN2-CWT-02 | [x] Game ready | Sentence Workshop | Switch between a singular and a plural subject. Repair the matching verb, including in a second joined clause. |
 | Language | Verbs for actions, thoughts and feelings | AC9E3LA07, EN2-CWT-01 | [ ] Game needed | — | Sort verbs by what they express, then swap a thinking verb for a speaking verb. |
 | Language | Past, present and future | AC9E3LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Move a sentence along a timeline and choose the action word that matches the new day. |
@@ -82,7 +82,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
-| AC9M3N01 | Read, write and order whole numbers past 10,000. | Game needed | — |
+| AC9M3N01 | Read, write and order whole numbers past 10,000. | Playable practice linked | Place Value Lab |
 | AC9M3N02 | Model halves, thirds, quarters, fifths and tenths; combine like parts into wholes. | Playable practice linked | Fraction Trail |
 | AC9M3N03 | Regroup two- and three-digit sums and differences by place, without a calculator. | Playable practice linked | Column Maths |
 | AC9M3N04 | Use arrays, diagrams and equations to multiply and divide one- or two-digit numbers. | Playable practice linked | Berry Baskets, Area Lab |
@@ -110,7 +110,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
-| AC9M3N01 | Read and write number names as well as ordering numerals above 10,000. |
+| AC9M3N01 | Write a five-digit number name independently, without a supplied phrase. |
 | AC9M3N02 | Compose a whole from matching denominators other than the existing fifths task. |
 | AC9M3N03 | Compare mental partitioning with the written algorithm; the columns game teaches one representation. |
 | AC9M3N05 | Estimate a collection and separately use estimation to catch a wrong calculation. |
@@ -133,7 +133,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA02 | Make feelings or judgements sound stronger or gentler, including with modal verbs. | Playable practice linked | Text Trails |
 | AC9E3LA03 | Explain how purpose shapes structure and language across school subjects. | Partial practice linked | Bunny Post |
 | AC9E3LA04 | Group related ideas in paragraphs within each part of a text. | Game needed | — |
-| AC9E3LA05 | Explain how layout and navigation labels guide readers on paper and screens. | Game needed | — |
+| AC9E3LA05 | Explain how layout and navigation labels guide readers on paper and screens. | Playable practice linked | Info Quest |
 | AC9E3LA06 | Find the usual subject and verb in a clause and check that they agree. | Playable practice linked | Sentence Workshop |
 | AC9E3LA07 | Distinguish actions, feelings, thoughts, speech and relationships expressed by verbs. | Game needed | — |
 | AC9E3LA08 | Use verb tense to locate an event in time. | Playable practice linked | Sentence Workshop |
@@ -163,6 +163,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | Not yet evidenced in a game |
 | --- | --- |
 | AC9E3LA03 | Go beyond the purpose of short notes: describe how a science explanation, story and request organise their sections differently. |
+| AC9E3LA05 | Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader. |
 | AC9E3LA07 | Include verbs for speaking and relating as well as actions, thoughts and feelings. Contrast “says”, “has” and “is” in context. |
 | AC9E3LA10 | Transfer a technical word to an original spoken or written example after matching its meaning in context. |
 | AC9E3LE01 | Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators. |

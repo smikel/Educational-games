@@ -35,8 +35,8 @@ For English, the published requirements for selecting a range of quality texts a
 
 | Focus area and official content | Skills not yet evidenced in the games |
 | --- | --- |
-| [Representing numbers using place value A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3867d7b8) | Order thousands, then show four-digit values using non-standard bundles. |
-| [Representing numbers using place value B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1dbb9271) | Regroup six-digit numbers and explain ×10, ×100 and ×1000 shifts, including zero placeholders. |
+| [Representing numbers using place value A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3867d7b8) | Use several different non-standard bundles for the same four-digit value and justify them independently. |
+| [Representing numbers using place value B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1dbb9271) | Regroup six-digit numbers and explain how a three-place shift changes a digit’s value. |
 | [Additive relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa361e2379) | Balance both sides of an equation and show the same money value with different coins. |
 | [Additive relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa62ff3cf3) | Solve shopping, change and budgeting problems using flexible addition or subtraction beyond 1,000. |
 | [Multiplicative relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3feef933) | Use final digits to prove parity; investigate multiplying by zero and one. |

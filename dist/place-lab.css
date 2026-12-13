@@ -1,0 +1,38 @@
+/* One row of labelled places. The decimal point stays still as digits move. */
+.pv-board{background:#eef5f3;border-color:#b7ceca;font-variant-numeric:tabular-nums}
+.pv-board>*+*{margin-top:.55rem}
+.pv-board .pv-label,.pv-board .pv-status,.pv-board .pv-note{line-height:1.28;font-weight:720;color:#264b41}
+.pv-board .pv-status{font-size:.97rem;text-align:center}
+.pv-board .pv-note{font-size:.95rem;background:#fff7d9;color:#554119;border-radius:.5rem;padding:.45rem}
+.pv-rack{display:flex;justify-content:center;align-items:end;gap:.32rem;max-width:24rem;margin-inline:auto}
+.pv-slot{flex:1;max-width:5rem;min-width:44px;text-align:center}
+.pv-unit{display:block;font-size:.94rem;font-weight:770;line-height:1.3;margin-bottom:.25rem;white-space:nowrap}
+.pv-point{font-size:2rem;line-height:.9;font-weight:900}
+#game .pv-board .pv-card{display:grid;place-items:center;border:1px solid #7ca79b;border-bottom-width:3px;border-radius:.6rem;background:#d4eee2;min-width:44px;min-height:3.2rem;width:100%;padding:0;font-size:1.45rem;font-weight:810}
+#game .pv-board .pv-card.pv-empty{background:#fffdf6;border:1px dashed #63877b}
+#game .pv-board button.pv-card[aria-pressed=true]{color:#4c320e;background:#ffdf95;border-color:#926125;box-shadow:inset 0 0 0 2px #926125}
+.pv-keys,.pv-order{display:grid;grid-template-columns:repeat(var(--cards,5),minmax(44px,1fr));gap:.35rem;max-width:24rem;margin-inline:auto}
+#game .pv-board .pv-keys button{padding:.1rem;min-width:44px;min-height:46px;font-size:1.18rem}
+#game .pv-board .pv-order button,.pv-order .pv-token{display:grid;place-items:center;font-size:1.1rem;padding:.35rem .05rem;min-height:46px;border-radius:.65rem}
+.pv-order .pv-token{background:#fff7da;color:#563a09;border:1px dashed #b38649;font-weight:790}
+#game .y3-maths .pv-board button{min-height:44px;min-width:44px;line-height:1.2}
+#game .y3-maths .pv-board .y3-row{margin-top:.32rem;gap:.32rem}
+#game .y3-maths .pv-board .y3-row button{font-size:1rem}
+#game .pv-board button:active:not(:disabled){scale:none}
+.pv-grid{display:grid;margin-inline:auto;grid-template-columns:repeat(10,1fr);gap:2px;padding:3px;max-width:8.4rem;aspect-ratio:1;background:#97b6af;border-radius:.3rem}
+.pv-grid i{display:block;min-width:0;border-radius:1px;background:white}
+.pv-grid .pv-shaded{background:#20574a}
+.pv-line{display:grid;position:relative;grid-template-columns:repeat(5,1fr);padding-block:.3rem;background:#fffdf4;border-radius:.7rem}
+.pv-line:before{position:absolute;content:'';top:2.6rem;height:3px;left:10%;right:10%;background:#425952}
+#game .y3-maths .pv-line button{position:relative;height:4.6rem;border:0;border-radius:.4rem;padding:0;background:transparent;color:#17352c}
+#game .y3-maths .pv-line button:before{content:'';position:absolute;top:1.85rem;left:calc(50% - 1.5px);width:3px;height:1.12rem;background:#425952}
+.pv-tick-label{position:absolute;left:50%;transform:translateX(-50%);bottom:.1rem;font-size:1rem;white-space:nowrap}
+.pv-flag{position:absolute;left:50%;top:1.825rem;transform:translateX(-50%);width:1rem;height:1rem;border-radius:50%;border:2px solid #365e52;background:#fffdf4}
+[aria-pressed=true]>.pv-flag{background:#1a5f4c;box-shadow:0 0 0 3px #ffce66}
+[aria-pressed=true]>.pv-flag:after{content:'';position:absolute;bottom:.5rem;left:calc(50% - 2px);width:1rem;height:1.5rem;border-left:3px solid #203f36;background:linear-gradient(#f2aa44 0 62%,transparent 62%)}
+@media(max-width:360px){
+ .pv-rack{gap:.24rem}
+ .pv-unit,.pv-tick-label{font-size:.87rem}
+ #game .pv-board .pv-order button,.pv-order .pv-token{font-size:.95rem;letter-spacing:-.015em}
+ #game .y3-maths .pv-board .y3-row button{font-size:.94rem}
+}

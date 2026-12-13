@@ -36,12 +36,12 @@ For English, the published requirements for selecting a range of quality texts a
 
 | Focus area and official content | Skills not yet evidenced in the games |
 | --- | --- |
-| [Represents numbers A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa87632ef7) | Order millions, rename numbers to a billion and place thousandths on a number line. |
-| [Represents numbers B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa0a18f458) | Locate negative integers on a line and explain when subtraction crosses zero. |
+| [Represents numbers A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa87632ef7) | Order millions and rename numbers up to a billion in several ways. |
+| [Represents numbers B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa0a18f458) | Choose examples and explain when a subtraction crosses zero, including a change from positive to negative. |
 | [Additive relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/faf843e1ab) | Compare strategies for sums with three or more terms; estimate to expose place-value errors. |
 | [Additive relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa2ebf6217) | Model multistep decimal addition and subtraction to thousandths and justify a strategy. |
 | [Multiplicative relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fafab309e2) | Tackle four-digit by one-digit products and three-digit division; estimate before calculating. |
-| [Multiplicative relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1ff4d43b) | Use brackets and operation order, generate multiples and scale decimals outside unit conversions. |
+| [Multiplicative relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1ff4d43b) | Use brackets and operation order, generate multiples and select an efficient scaling strategy independently. |
 | [Representing quantity fractions A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fac8227f10) | Identify the reference whole and model ordering unit fractions and like-denominator word problems. |
 | [Representing quantity fractions B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1618803c) | Rebuild a whole from a non-unit part; find fractional shares with decimal leftovers. |
 | [Geometric measure A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa35c41b81) | Measure a perimeter from real lengths and use both scales of a protractor. |

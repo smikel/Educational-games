@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 12 | 4 | 6 | 1 |
-| English | 12 | 3 | 4 | 9 |
+| Maths | 14 | 3 | 5 | 1 |
+| English | 13 | 3 | 3 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -16,11 +16,11 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
-| Number | Tenths and hundredths | AC9M4N01 | [~] Partial | Fraction Trail | Match fifths to decimal tenths. Next: build hundredths on a grid. |
+| Number | Tenths and hundredths | AC9M4N01 | [x] Game ready | Place Value Lab, Fraction Trail | Read a hundredths grid, build decimals with zeros, trade a tenth for ten hundredths and order the values. |
 | Number | Odd and even numbers | AC9M4N02 | [ ] Game needed | — | Pair counters and test which combinations of odd and even totals leave one spare. |
 | Number | Equivalent fractions and decimals | AC9M4N03 | [x] Game ready | Fraction Trail | Align equal lengths with different divisions, then match a decimal. |
 | Number | Fractions beyond one whole | AC9M4N04 | [x] Game ready | Fraction Trail | Read and build mixed numbers between one and two. |
-| Number | Multiplying and dividing by tens | AC9M4N05 | [ ] Game needed | — | Shift counters between place columns and reverse a multiplication by 10 or 100. |
+| Number | Multiplying and dividing by tens | AC9M4N05 | [x] Game ready | Place Value Lab | Double then shift for ×20. Reverse two place shifts to divide a whole number by 100. |
 | Number | Efficient calculation with four operations | AC9M4N06 | [~] Partial | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) | Split arrays and use exact division. Addition and subtraction still use Year 3 revision. |
 | Number | Rounding to check a calculation | AC9M4N07 | [ ] Game needed | — | Estimate a receipt using nearby tens, then flag a total that cannot be right. |
 | Number | Everyday costs and quantities | AC9M4N08 | [ ] Game needed | — | Plan a class stall, match a story to operations and check the change. |
@@ -48,7 +48,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Facts and feelings | AC9E4LA02, EN2-RECOM-01 | [x] Game ready | Text Trails | Pin how two school reports describe a result. Decide which gives a checkable detail and which adds a judgement. |
 | Language | Different jobs for different texts | AC9E4LA03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Fit a headline and final detail, a problem and solution, or a claim and request around a middle section. |
 | Language | Connecting and ordering ideas | AC9E4LA04, EN2-RECOM-01 | [~] Partial | Clause Quest | Use before and after to link events. A paragraph with conditions and related words is the next step. |
-| Language | Finding information online | AC9E4LA05, EN2-RECOM-01 | [ ] Game needed | — | Use menus, headlines, pictures and links on a pretend site to trace a short information hunt. |
+| Language | Finding information online | AC9E4LA05, EN2-RECOM-01 | [x] Game ready | Info Quest | Explore a drop-down menu, headline previews and labelled picture links. Identify how each helps a reader. |
 | Language | Joining ideas with time or reason | AC9E4LA06, EN2-CWT-02 | [x] Game ready | Clause Quest, Sentence Workshop | Use a time, reason or condition to frame a main event. Compare how the opening changes the meaning. |
 | Language | Direct and reported speech | AC9E4LA07, EN2-CWT-01 | [ ] Game needed | — | Turn a speech bubble into a report by changing the pronouns and time words. |
 | Language | Details of how, when and where | AC9E4LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Change the final detail to show how, when or where the event happened. |
@@ -83,11 +83,11 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
-| AC9M4N01 | Read and represent tenths and hundredths with decimal place value. | Partial practice linked | Fraction Trail |
+| AC9M4N01 | Read and represent tenths and hundredths with decimal place value. | Playable practice linked | Place Value Lab, Fraction Trail |
 | AC9M4N02 | Reason about odd and even numbers and their properties. | Game needed | — |
 | AC9M4N03 | Match equivalent fractions with related denominators and connect them to decimals. | Playable practice linked | Fraction Trail |
 | AC9M4N04 | Count in fractional steps and place mixed numbers on a line. | Playable practice linked | Fraction Trail |
-| AC9M4N05 | Scale whole numbers mentally using place value, powers of ten and their multiples. | Game needed | — |
+| AC9M4N05 | Scale whole numbers mentally using place value, powers of ten and their multiples. | Playable practice linked | Place Value Lab |
 | AC9M4N06 | Choose efficient methods across all four operations, including exact division and digital tools. | Partial practice linked | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) |
 | AC9M4N07 | Explain estimates and rounding checks, including money transactions. | Game needed | — |
 | AC9M4N08 | Model everyday costs and quantities with equations, choose methods and interpret results. | Game needed | — |
@@ -112,7 +112,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | Not yet evidenced in a game |
 | --- | --- |
 | AC9M4N04 | Count repeatedly across several wholes, not only read one mixed number. |
-| AC9M4N05 | Generalise to powers and multiples of ten and reverse the place-value shift. |
+| AC9M4N05 | Choose and explain a strategy for unfamiliar multiples of ten beyond ×20 and ÷100. |
 | AC9M4N06 | Choose between strategies for all operations. Year 3 additive revision is not a Year 4 strategy lesson. |
 | AC9M4N07 | Estimate a purchase and check an amount paid or change received against a rounded total. |
 | AC9M4N09 | Write a branching addition or multiplication rule and explain the resulting pattern. |
@@ -133,7 +133,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA02 | Distinguish personal opinions and feelings from neutral factual reporting. | Playable practice linked | Text Trails |
 | AC9E4LA03 | Identify how texts across subjects use characteristic stages and language to achieve their aims. | Playable practice linked | Bunny Post, Story Sleuth |
 | AC9E4LA04 | Trace how time and condition links and related topic words order and connect ideas. | Partial practice linked | Clause Quest |
-| AC9E4LA05 | Identify how headings, menus, links, graphics and layout help readers navigate online. | Game needed | — |
+| AC9E4LA05 | Identify how headings, menus, links, graphics and layout help readers navigate online. | Playable practice linked | Info Quest |
 | AC9E4LA06 | Show how a main clause and one or more dependent clauses express links such as time or cause using conjunctions. | Playable practice linked | Clause Quest, Sentence Workshop |
 | AC9E4LA07 | Compare quoting a speaker’s exact words with reporting their meaning. | Game needed | — |
 | AC9E4LA08 | Explore how adverb groups and prepositional phrases add details such as when, where or how. | Playable practice linked | Sentence Workshop |
@@ -164,6 +164,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | --- | --- |
 | AC9E4LA03 | Identify the stages and language of complete texts in several subjects, not only the two missing sections of a brief. |
 | AC9E4LA04 | Trace conditional links and networks of related words through a paragraph, beyond ordering events in time. |
+| AC9E4LA05 | Compare unfamiliar sites and explain how changing the layout, headlines, menus or graphics affects readability. |
 | AC9E4LA08 | Distinguish adverb groups from prepositional phrases and explain how each adds circumstances. |
 | AC9E4LA10 | Compare how placement and framing direct attention in a moving scene as well as a still picture. |
 | AC9E4LA11 | Gather words from varied reading and use them in new contexts rather than only selecting a synonym and opposite. |

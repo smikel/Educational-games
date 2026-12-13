@@ -99,3 +99,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Spelling Studio: locate a missing grapheme chunk and independently build another word that uses the pattern. Written context and explicit examples support the task without claiming to assess oral or independent extended writing.
 - Integrated verification: 133 Node tests plus Solid Lab, Spelling Studio and Skills by Year in Chromium.
 - The game practice map now has 101 playable concepts, 19 partial, 41 gaps and 35 adult-led. Inventories remain synchronized and show excluded subskills. Next: place value and navigating or checking information. No physical learner test.
+
+## Syllabus coverage pass: place value and information sources
+
+- Place Value Lab: make and rename numbers, move digits by place, compare decimal or signed values, and reason about estimation at the appropriate year. Map and Fraction routes retain relevant practice.
+- Info Quest: browse fictional print and web guides freely, locate a detail, then give evidence for how it was found or whether it is current. Games have no external lookup, timed score or claim to assess open-web research.
+- Integrated verification: 144 Node tests and both games plus Skills by Year in Chromium.
+- The game practice map now has 111 playable, 17 partial, 33 gaps and 35 adult-led. Full official inventories and targeted residuals remain visible. No physical learner test.

@@ -51,4 +51,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Independently audit all 197 national description codes and 62 distinct NSW outcomes for the two subjects. Generated year and stage files separate curriculum scope from games, identify specific untested subskills, and preserve links to full official content.
 - [x] Area Lab: square tiles, area and perimeter; cubic volume remains separate. Text Trails: paired evidence and comparisons in short texts.
 - [x] Solid Lab: shape features, block construction, nets and cross-sections, plus clearly labelled NSW cubic-volume practice. Spelling Studio: repair a word and apply a year-specific pattern to a second example.
-- [~] Work on place value and navigating/checking information in texts. Human-led requirements remain visible and are not claimed as covered.
+- [x] Place Value Lab and Info Quest add digit/decimal practice and finding/evaluating information.
+- [~] Address angles through hands-on turn, measurement and reasoning mechanics; and explore rhythm, wordplay and authorial style in original short texts. Human-led requirements remain visible and are not claimed as covered.

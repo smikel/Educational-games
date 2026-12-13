@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 16 | 1 | 6 | 1 |
-| English | 11 | 2 | 3 | 8 |
+| Maths | 17 | 1 | 5 | 1 |
+| English | 12 | 2 | 2 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -16,7 +16,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
-| Number | Ordering decimals past hundredths | AC9M5N01 | [ ] Game needed | — | Place measurements above one on a line and zoom in to compare thousandths. |
+| Number | Ordering decimals past hundredths | AC9M5N01 | [x] Game ready | Place Value Lab | Build and regroup thousandths, order mixed decimal lengths and place flags on number lines below and above one. |
 | Number | Factors, multiples and divisibility | AC9M5N02 | [x] Game ready | Berry Baskets | Test short sides, save every factor pair and see which sizes divide a harvest exactly. |
 | Number | Comparing related fractions | AC9M5N03 | [x] Game ready | Fraction Trail | Compare two equal trails by renaming their fractions with a common denominator. |
 | Number | Percentages, decimals and fractions | AC9M5N04 | [x] Game ready | Fraction Trail | Hop to part of 100% and match both the fraction and the decimal. |
@@ -62,7 +62,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Clues to a text’s time and place | AC9E5LY01, EN3-RECOM-01 | [x] Game ready | Text Trails | Use travel, local conditions and technology in paired fictional messages to explain a clue to time or place. |
 | Literacy | Clarify and justify an opinion | AC9E5LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s idea, ask a question and give a reason for your own view. |
 | Literacy | How a text achieves its purpose | AC9E5LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post | Cut a stray sentence and match a new ending to its effect in an adventure, explanation or appeal. |
-| Literacy | Skim, scan and confirm | AC9E5LY04, EN3-RECOM-01 | [ ] Game needed | — | Pick a heading quickly, scan for a detail and check it against a second part of the page. |
+| Literacy | Skim, scan and confirm | AC9E5LY04, EN3-RECOM-01 | [x] Game ready | Info Quest | Skim headings, scan a plan for one entry and check an update before keeping or revising the detail. |
 | Literacy | Weighing reports and claims | AC9E5LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Compare observations, test a claim and point to evidence that limits or supports it. |
 | Literacy | Drafting and publishing for an audience | AC9E5LY06, EN3-CWT-01 | [~] Practise together | — | Plan a story, article or argument. Add a meaningful image, revise links and punctuation, then share with a reader. |
 | Literacy | Presenting a developed idea | AC9E5LY07, EN3-OLC-01 | [~] Practise together | — | Use a diagram to teach a topic. Ask someone to explain it back and adjust timing or vocabulary. |
@@ -80,7 +80,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
-| AC9M5N01 | Compare, order and plot decimals beyond hundredths, including values above one. | Game needed | — |
+| AC9M5N01 | Compare, order and plot decimals beyond hundredths, including values above one. | Playable practice linked | Place Value Lab |
 | AC9M5N02 | Factor whole numbers and test multiples and divisibility. | Playable practice linked | Berry Baskets |
 | AC9M5N03 | Use factors to order related fractions and mixed numbers on a line. | Playable practice linked | Fraction Trail |
 | AC9M5N04 | Compare percentages against a 100% whole and equate them to fractions and decimals. | Playable practice linked | Fraction Trail |
@@ -109,7 +109,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
-| AC9M5N01 | Plot and order decimals beyond hundredths on both sides of one. |
+| AC9M5N01 | Choose a scale and label a blank number line for decimals of different precision. |
 | AC9M5N03 | Order a set of mixed fractions using related denominators and justify placements on one line. |
 | AC9M5N06 | Estimate and verify larger products, including multiplication by one digit, beyond the split-array example. |
 | AC9M5N07 | Choose between a whole, decimal and fraction result based on what a leftover means. |
@@ -144,7 +144,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LY01 | Describe how a text reflects the place and period of its creation. | Playable practice linked | Text Trails |
 | AC9E5LY02 | Paraphrase and ask questions to check meaning; relate ideas to experience and justify a view. | Practise together | — |
 | AC9E5LY03 | Explain how features of stories, informative texts and arguments serve their aims. | Playable practice linked | Bunny Post |
-| AC9E5LY04 | Read with a goal, skimming, scanning and checking that information makes sense. | Game needed | — |
+| AC9E5LY04 | Read with a goal, skimming, scanning and checking that information makes sense. | Playable practice linked | Info Quest |
 | AC9E5LY05 | Visualise, predict, connect, summarise, monitor and question to interpret and evaluate explicit and implied ideas. | Playable practice linked | Story Sleuth |
 | AC9E5LY06 | Plan, compose, revise and publish imaginative, factual and persuasive writing and mixed media. Use apt structure, visuals, links, expanded noun groups, technical words and dialogue punctuation. | Practise together | — |
 | AC9E5LY07 | Prepare, rehearse and deliver developed, sequenced talks and mixed-media presentations using complex sentences, technical language, vocal control and digital visuals. | Practise together | — |
@@ -163,6 +163,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LE04 | Compare how sound and figurative imagery work in stories, songs and verse. Explain the distinct effect of each. |
 | AC9E5LY01 | Describe time and place in your own words using evidence from a real source. A clue in a fictional note does not establish historical fact. |
 | AC9E5LY02 | Paraphrase another speaker, ask for clarification and connect a personal experience to a reasoned view. |
+| AC9E5LY04 | Read a longer text for a purpose you choose. Explain how you noticed and repaired a misunderstanding without supplied choices. |
 | AC9E5LY05 | Choose and monitor strategies for a longer text. Revise a prediction, summarise and explain what changed the interpretation. |
 | AC9E5LY06 | Write and publish across the three purposes with visuals, connective choices, expanded noun groups, technical terms and punctuated dialogue where appropriate. |
 | AC9E5LY07 | Rehearse a sequenced spoken and digital presentation. Check elaboration, precision of terms, complex sentences, voice and timing. |
