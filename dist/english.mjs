@@ -1,7 +1,9 @@
 import * as year3 from './english-year3.mjs';
+import * as year4 from './english-year4.mjs';
+export { mountClause } from './english-clause.mjs';
 
 // Future years can register independent material without changing the Year 3 pool.
-const books = { 3: year3 };
+const books = { 3: year3, 4: year4 };
 const pick = (rows, rng) => rows[Math.floor(rng() * rows.length)];
 
 function shuffled(rows, rng) {
@@ -42,7 +44,21 @@ function suffixWord(row, rng) {
   };
 }
 
+function wordCheck([text, answer, distractors, hint, explain, base, ending], rng) {
+  return {
+    kind: base ? 'ending' : 'sound', base, ending, text, word: answer,
+    question: base ? 'Which spelling fits the two parts?' : 'Which word fits the meaning?',
+    answer, choices: shuffled([answer, ...distractors], rng), hint, explain
+  };
+}
+
 export function makeWorkshopRound(rng = Math.random, book = year3) {
+  if (typeof book === 'number') book = books[book] ?? year3;
+  if (book.words) {
+    const { warmSound, warmEnding, sound, meaning, change, family } = book.words;
+    const plan = [warmSound, warmEnding, ...shuffled([sound, meaning, change, family], rng)];
+    return plan.map((pool, i) => ({ ...wordCheck(pick(pool, rng), rng), practice: i < 2 }));
+  }
   const { prefix, suffix } = book.workshop;
   const warm = [
     prefixWord(pick(prefix.warm, rng), rng),
@@ -56,8 +72,9 @@ export function makeWorkshopRound(rng = Math.random, book = year3) {
 }
 
 export function makeSleuthRound(rng = Math.random, book = year3) {
-  const { warm, feelings, cause, meaning } = book.cases;
-  return [warm, feelings, cause, meaning].flatMap((rows, index) => {
+  if (typeof book === 'number') book = books[book] ?? year3;
+  const pools = book.storyPools ?? ['warm', 'feelings', 'cause', 'meaning'].map(key => book.cases[key]);
+  return pools.flatMap((rows, index) => {
     const [lines, question, answer, alt1, alt2, clue, nudge, explain] = pick(rows, rng);
     const shared = { lines, practice: !index, caseNumber: index + 1, inference: answer };
     return [
@@ -164,9 +181,11 @@ function mount(host, options, route, build) {
     status.append(dots);
     const instructions = el('p', 'english-coach');
     if (q.practice) {
-      if (isPrefix) instructions.textContent = 'A prefix goes first. re- = again, un- = not or undo, pre- = before, mis- = wrongly.';
+      if (q.kind === 'sound') instructions.textContent = 'Homophones sound alike. Read the whole sentence to decide which meaning and spelling you need.';
+      else if (q.kind === 'ending') instructions.textContent = 'Check the join. In happy + ly, y becomes i. In slow + ly, keep the whole base word.';
+      else if (isPrefix) instructions.textContent = 'A prefix goes first. re- = again, un- = not or undo, pre- = before, mis- = wrongly.';
       else if (isWord) instructions.textContent = 'Add -ing at the end. Drop a silent e (dance → dancing). After one short vowel and one final consonant, often double it (rub → rubbing).';
-      else instructions.textContent = isClue ? 'Choose the sentence that helped you work it out.' : 'Read all three lines. Use what you know to work out what the story doesn’t say.';
+      else instructions.textContent = isClue ? 'Choose the sentence that helped you work it out.' : book.storyPools ? 'Read the whole text. Ask what it is trying to tell you. Look past details that describe only one small part.' : 'Read all three lines. Use what you know to work out what the story doesn’t say.';
     }
     const card = el('div', 'english-card');
     const question = el('h3', 'english-question', q.question);
@@ -183,9 +202,12 @@ function mount(host, options, route, build) {
       const [before, after] = q.text.split('___');
       const sentence = el('p', 'english-context');
       sentence.append(before, blank, after);
-      equation.append(el('span', isPrefix ? 'part' : 'base', isPrefix ? '?' : q.base), ' + ',
-        el('span', isPrefix ? 'base' : 'part', isPrefix ? q.base : 'ing'));
-      card.append(sentence, equation);
+      card.append(sentence);
+      if (q.base) {
+        equation.append(el('span', isPrefix ? 'part' : 'base', isPrefix ? '?' : q.base), ' + ',
+          el('span', isPrefix ? 'base' : 'part', isPrefix ? q.base : (q.ending ?? 'ing')));
+        card.append(equation);
+      }
     } else if (isClue) {
       card.append(el('p', 'english-choice-recap', 'You chose: ' + q.inference));
     } else {

@@ -1,6 +1,6 @@
 # Little Thinkers
 
-Nine phone-friendly games. The maths is pitched to early NSW Stage 2 (Year 3); Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
+Eleven phone-friendly games for Years 3 and 4, with Year 3 as the default. Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
 - **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left with one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting.
@@ -11,8 +11,9 @@ Nine phone-friendly games. The maths is pitched to early NSW Stage 2 (Year 3); W
 - **Word Workshop:** choose prefixes and spell words when adding a suffix.
 - **Story Sleuth:** infer an answer and choose the sentence that best supports it.
 - **Word Detective:** a full five-letter word puzzle with six guesses and optional Hard mode.
+- **Years 4 and up:** Treasure Map (grid references, directions and route planning) and Clause Quest (join ideas by time or reason). Year 4 extends Fraction Trail, Clock Quest, Word Workshop and Story Sleuth.
 
-The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They are not a complete Year 3 curriculum.
+The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They practise selected Stage 2 skills, not the whole curriculum.
 
 ## Run locally
 
@@ -26,7 +27,7 @@ Open http://localhost:8000. Browser module imports require HTTP rather than doub
 
 ## Add another age level
 
-The app currently exposes Year 3 only. See [the Years 3–6 plan](ai-agent/YEAR-LEVELS.md) for the progression. Add age-specific number builders and word banks as separate content modules before adding an age picker. Keep difficulty choices short and stay within the same phone-friendly game shell.
+Use the **Play at** selector on the home screen. Your selection stays in this browser. See [the Years 3–6 plan](ai-agent/YEAR-LEVELS.md) for the progression and verification checklist.
 
 Bunny’s expression changes as you play. Correct solutions give a carrot and completed rounds give a star. Perfect independent checks, first-try rounds, a solved word, and a matching round with no misses can unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
 

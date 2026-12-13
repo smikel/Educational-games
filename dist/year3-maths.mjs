@@ -1,3 +1,5 @@
+import {makeFractionRound4, makeClockRound4, makeMapRound, renderFraction4, renderClock4, renderMap4} from './year4-maths.mjs';
+
 // A guided example and five independent challenges. Nothing is saved by this
 // module: the existing shell owns Bunny, completed rounds and wardrobe rewards.
 const pick = (items, rng) => items[Math.floor(rng() * items.length)];
@@ -105,10 +107,10 @@ function optionsGroup(label, entries, formatter, choose) {
 
 // Artwork is repo-native. The drawing deliberately shows equally spaced ticks
 // and the travelled *length* from 0, rather than a set of differently sized objects.
-function trail(d, position, name = '') {
+function trail(d, position, name = '', extent = 1) {
   const scene = element('div', 'y3-trail');
   scene.setAttribute('role', 'img');
-  scene.setAttribute('aria-label', name + 'Trail from 0 to 1 in ' + d +
+  scene.setAttribute('aria-label', name + 'Trail from 0 to ' + extent + ' in ' + d +
     ' equal spaces. Bunny has hopped ' + position + (position === 1 ? ' space.' : ' spaces.'));
   const x = 22 + 276 * position / d;
   const ticks = Array.from({length:d + 1}, (_, i) =>
@@ -120,7 +122,7 @@ function trail(d, position, name = '') {
     <rect x="22" y="55" width="276" height="10" fill="#fffceb"/>
     <rect x="22" y="55" width="${x - 22}" height="10" fill="#47ae97"/>
     <path d="M22 60H298" stroke="#234e42" stroke-width="2"/>${ticks}
-    <g font-size="15" font-weight="800" fill="#163f34" text-anchor="middle"><text x="22" y="83">0</text><text x="298" y="83">1</text></g>
+    <g font-size="15" font-weight="800" fill="#163f34" text-anchor="middle"><text x="22" y="83">0</text>${extent === 2 ? '<text x="160" y="83">1</text>' : ''}<text x="298" y="83">${extent}</text></g>
     <g transform="translate(${x} 0)" stroke="#694739" stroke-width="1.7">
       <path d="M-9 28C-19 12-10 3-5 14L-1 24H2C1 3 14 7 11 18L9 27C20 36 13 47 0 47S-19 37-9 28Z" fill="#fffdf3"/>
       <path d="M-9 17l3 7m13-8-2 7" stroke="#ed9fa3" stroke-width="2.6" stroke-linecap="round"/>
@@ -280,7 +282,7 @@ function clockBoard(q, change) {
 function mountJourney(host, game, generate, draw, options = {}) {
   const {onComplete, onRoundStart, onAttempt, rng = Math.random} = options;
   const root = element('section', 'y3-maths');
-  root.setAttribute('aria-label', game === 'clock' ? 'Clock Quest' : 'Fraction Trail');
+  root.setAttribute('aria-label', game === 'map' ? 'Treasure Map' : game === 'clock' ? 'Clock Quest' : 'Fraction Trail');
   let round, index, firstTry, total;
   function start(focus) {
     round = generate(rng);
@@ -291,7 +293,7 @@ function mountJourney(host, game, generate, draw, options = {}) {
   }
   function finish() {
     const end = element('div', 'prompt-card round-end');
-    const heading = element('h2', '', game === 'clock' ? 'Clock quest complete!' : 'Trail complete!');
+    const heading = element('h2', '', game === 'map' ? 'Treasure found!' : game === 'clock' ? 'Clock quest complete!' : 'Trail complete!');
     heading.tabIndex = -1;
     end.append(heading, element('p', '', 'All ' + total + ' challenges solved! ' + firstTry + ' without hints or retries.'));
     root.replaceChildren(end, button('Play again', () => start(true), 'primary-btn'));
@@ -350,7 +352,7 @@ function mountJourney(host, game, generate, draw, options = {}) {
     const puzzle = draw(q, ready => {
       check.disabled = !ready;
       feedback.textContent = '';
-    });
+    }, {element, button, optionsGroup, trail, clockFace});
     const heading = element('p', 'y3-question', puzzle.prompt);
     heading.setAttribute('role', 'heading');
     heading.setAttribute('aria-level', '2');
@@ -365,8 +367,13 @@ function mountJourney(host, game, generate, draw, options = {}) {
 }
 
 export function mountFractions(host, options) {
+  if (options?.year === 4) return mountJourney(host, 'fractions', makeFractionRound4, renderFraction4, options);
   return mountJourney(host, 'fractions', makeFractionRound, fractionBoard, options);
 }
 export function mountClock(host, options) {
+  if (options?.year === 4) return mountJourney(host, 'clock', makeClockRound4, renderClock4, options);
   return mountJourney(host, 'clock', makeClockRound, clockBoard, options);
+}
+export function mountMap(host, options) {
+  return mountJourney(host, 'map', makeMapRound, renderMap4, options);
 }

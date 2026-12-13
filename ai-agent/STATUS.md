@@ -22,3 +22,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - English agent: added Word Workshop (prefixes and suffix spelling changes) and Story Sleuth (inference and text evidence). See [outcomes, design and test evidence](english-year3.md).
 - Root integration: retained all five earlier games and the existing save keys. Each new game has a perfect-round accessory. The 32 integrated Node tests and mobile-width browser checks passed; no physical phone or child playtest yet.
 - Next: Year 4 first, then Years 5–6. Add curriculum-aligned levels to reusable games and new games for gaps, without changing the Year 3 default. See [delivery checklist and candidate scope](YEAR-LEVELS.md).
+
+
+## Year 4 curriculum expansion
+
+- Added Treasure Map and Clause Quest at Year 4. Fraction Trail, Clock Quest, Word Workshop and Story Sleuth have separate Year 4 progressions; Year 3 question banks are preserved. The new selector defaults to Year 3, remembers a local choice and supports a direct `?year=4` link.
+- See [maths agent evidence](maths-year4.md) and [English agent evidence](english-year4.md). The combined build passed 39 Node tests, nine Year 4 Maths browser rounds and six Year 4 English touch rounds with navigation, retries and reward checks. No physical phone or child playtest yet.
+- Next: Year 5 maths and English from this release, then Year 6, with an additional game and levels in established games where useful. See [Years 3–6 checklist](YEAR-LEVELS.md).

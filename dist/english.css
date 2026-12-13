@@ -47,3 +47,19 @@
   .english-card { padding: .6rem .65rem; }
   .english-builder { font-size: 1.2rem; }
 }
+
+/* Year 4 Clause Quest: two clause cards, then one row of joining words. */
+.clause-tile { --mini-bg: #e5f3e9; --mini-line: #a6cdb5; }
+.buddy[data-outfit=clause] .gear-clause { display: inline; }
+.clause-game { --en-accent:#225841; --en-edge:#a6cdb5; --en-paper:#e5f3e9; }
+.clause-game .clause-build { margin: 0 0 .5rem; min-height: 4rem; color: var(--en-accent); font-weight: 720; }
+.clause-game .clause-build.solved { background: #cff2d5; border-color: #588369; }
+.clause-instruction { font-size: .95rem; color: var(--muted); margin-bottom: .5rem; }
+.clause-pieces { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .42rem; }
+#game .clause-pieces .clause-part { grid-column: 1/-1; }
+#game .clause-pieces .clause-join { background: #fff0bf; border-color: #d4b264; color: #603f08; padding-inline: .1rem; }
+#game .clause-pieces button:disabled { opacity: .62; }
+#game .clause-pieces button[aria-pressed=true] { border-color: #518363; color: #23442f; background: #d5f3de; }
+.clause-game .clause-controls { gap: .4rem; }
+#game .clause-controls button { min-height: 2.85rem; padding-inline: .57rem; }
+#game .clause-game .clause-controls .primary-btn:disabled { opacity: .57; }

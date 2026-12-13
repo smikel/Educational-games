@@ -3,8 +3,9 @@ import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
 import { mountPattern } from './pattern.mjs';
 import { mountColumns } from './columns.mjs';
-import { mountFractions, mountClock } from './year3-maths.mjs';
-import { mountWorkshop, mountSleuth } from './english.mjs';
+import { mountFractions, mountClock, mountMap } from './year3-maths.mjs';
+import { mountWorkshop, mountSleuth, mountClause } from './english.mjs';
+import { availableYears, availableAt, chooseYear, yearStorageKey } from './year-level.mjs';
 import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
 const home = document.getElementById('home');
@@ -13,8 +14,44 @@ const game = document.getElementById('game');
 const gameTitle = document.getElementById('game-title');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth };
-const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth' };
+const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause };
+const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth', map:'Treasure Map', clause:'Clause Quest' };
+const yearSelect = document.getElementById('year-level');
+const yearBadge = document.getElementById('year-badge');
+let savedYear;
+try { savedYear = localStorage.getItem(yearStorageKey); } catch {}
+let year = chooseYear(new URLSearchParams(location.search).get('year'), savedYear);
+for (const item of availableYears) {
+  const option = document.createElement('option');
+  option.value = String(item);
+  option.textContent = 'Year ' + item;
+  yearSelect.append(option);
+}
+function paintYear() {
+  yearSelect.value = String(year);
+  yearBadge.textContent = 'YEAR ' + year;
+  home.querySelectorAll('a[data-year-route]').forEach(link => {
+    link.hidden = !availableAt(link.dataset.yearRoute, year);
+  });
+}
+function setYear() {
+  year = chooseYear(yearSelect.value);
+  try { localStorage.setItem(yearStorageKey, String(year)); } catch {}
+  const url = new URL(location.href);
+  url.searchParams.set('year', String(year));
+  history.replaceState(history.state, '', url);
+  paintYear();
+}
+yearSelect.addEventListener('change', setYear);
+window.addEventListener('popstate', () => {
+  const nextYear = chooseYear(new URLSearchParams(location.search).get('year'), year);
+  if (nextYear === year) return;
+  year = nextYear;
+  paintYear();
+  previousRoute = '';
+  showRoute(false);
+});
+paintYear();
 let unmount = null;
 let previousRoute = '';
 let count = 0;
@@ -99,7 +136,7 @@ function completed(result) {
 }
 function showRoute(moveFocus) {
   let route = location.hash.slice(1);
-  if (!Object.hasOwn(games, route)) route = 'home';
+  if (!Object.hasOwn(games, route) || !availableAt(route, year)) route = 'home';
   if (route === previousRoute) return;
   if (typeof unmount === 'function') unmount();
   unmount = null;
@@ -109,7 +146,7 @@ function showRoute(moveFocus) {
   play.hidden = isHome;
   document.documentElement.dataset.game = route;
   if (!isHome) gameTitle.textContent = titles[route];
-  if (!isHome) unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound });
+  if (!isHome) unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year });
   previousRoute = route;
   showProgress();
   document.title = (isHome ? '' : titles[route] + ' · ') + 'Little Thinkers';

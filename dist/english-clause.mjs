@@ -1,0 +1,218 @@
+// Clause Quest. The order in the data is semantic: [event, reason] or [earlier, later].
+// The puzzle accepts either clause first, including both before/after equivalents.
+export const clauseBank = {
+  why: [
+    ['the game stopped', 'it began to hail'],
+    ['the dog barked', 'a stranger knocked'],
+    ['we turned on the torch', 'the cave was dark'],
+    ['the library closed early', 'the power went out'],
+    ['the picnic moved indoors', 'heavy rain flooded the park'],
+    ['the baker made another loaf', 'the first loaf burnt'],
+    ['the coach shortened training', 'the team was exhausted'],
+    ['the ferry stayed at the wharf', 'the harbour was too rough'],
+    ['the class whispered', 'a baby was sleeping nearby']
+  ],
+  when: [
+    ['we put on our helmets', 'we rode our bikes'],
+    ['the bell rang', 'the students went inside'],
+    ['the tide went out', 'we explored the rock pools'],
+    ['the artist drew a sketch', 'she painted the scene'],
+    ['the coach blew the whistle', 'the race began'],
+    ['the campers pitched the tent', 'they unpacked their bags'],
+    ['the rain stopped', 'a rainbow appeared'],
+    ['the sun set', 'the bats left the cave'],
+    ['we washed the vegetables', 'we chopped them']
+  ]
+};
+
+const joins = ['because', 'before', 'after'];
+const capital = s => s[0].toUpperCase() + s.slice(1);
+function mix(list, rng) {
+  const copy = [...list];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+
+export function makeClauseRound(rng = Math.random, bank = clauseBank) {
+  const [why, when] = [bank.why, bank.when].map(group => mix(group, rng).slice(0, 3));
+  return [why[0], when[0], why[1], when[1], why[2], when[2]].map((pair, index) => {
+    const reason = index % 2 === 0;
+    const [a, b] = pair;
+    return {
+      practice: index < 2, reason, a, b,
+      prompt: reason ? 'Explain why ' + a + '.' : 'First, ' + a + '. Then ' + b + '.',
+      parts: mix(pair, rng), joins: mix(joins, rng),
+      hint: reason ? 'Use “because” just before the reason: ' + b + '.'
+        : 'Use “before” just before the later action, or “after” just before the earlier one.'
+    };
+  });
+}
+
+// Grammatical order and semantic order are separate. The leading dependent
+// clause takes a comma; punctuation and capitalisation are supplied for the learner.
+export function checkClause(q, pieces) {
+  const join = pieces.find(word => q.joins.includes(word));
+  const idx = pieces.indexOf(join);
+  if (pieces.length !== 3 || !pieces.includes(q.a) || !pieces.includes(q.b) || !join || idx === 2) {
+    return { correct: false, advice: 'Put the joining word first or in the middle, not at the end.' };
+  }
+  const dependent = pieces[idx + 1];
+  const sentence = capital(pieces.map((word, i) => idx === 0 && i === 1 ? word + ',' : word).join(' ')) + '.';
+  if (q.reason !== (join === 'because')) return {
+    correct: false, sentence, advice: q.reason ? 'That gives a time. This time, show why it happened.'
+      : 'That gives a reason. Show which event came first instead.'
+  };
+  const correct = dependent === (join === 'after' ? q.a : q.b);
+  if (!correct) return { correct, sentence,
+    advice: q.reason ? 'You swapped the event and its reason. Look again at what caused it.'
+      : 'That sentence reverses the events. Keep the first action first in time.' };
+  return { correct, sentence, advice: q.reason ? '“Because” introduces the reason.'
+    : '“' + capital(q.a) + '” happened first.' };
+}
+
+export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = Math.random, clausePack } = {}) {
+  const doc = host.ownerDocument;
+  function el(tag, cls, label = '') {
+    const node = doc.createElement(tag);
+    node.className = cls;
+    node.textContent = label;
+    return node;
+  }
+  function button(cls, label, click) {
+    const node = el('button', cls, label);
+    node.type = 'button';
+    node.addEventListener('click', click);
+    return node;
+  }
+  const root = el('section', 'english-game clause-game');
+  root.setAttribute('aria-label', 'Clause Quest');
+  let deck, step, firstTry, total;
+  function start() {
+    deck = makeClauseRound(rng, clausePack);
+    step = firstTry = 0;
+    total = deck.filter(q => !q.practice).length;
+    onRoundStart?.();
+    show();
+  }
+  function finish() {
+    const title = el('h2', '', 'Sentences joined!');
+    const card = el('div', 'prompt-card round-end english-end');
+    card.append(title, el('p', '', firstTry + ' of ' + total + ' checks solved without help.'));
+    root.replaceChildren(card, button('primary-btn', 'Play again', start));
+    onComplete?.({ game: 'clause', solved: total, total, firstTry });
+    title.tabIndex = -1;
+    title.focus();
+  }
+
+  function show() {
+    const q = deck[step];
+    const status = el('div', 'play-status', q.practice ? 'Practice · ' + (step + 1) + ' of 2'
+      : 'Check ' + (step - 1) + ' of ' + total);
+    const title = el('h3', 'english-question', q.prompt);
+    const directions = el('p', 'english-coach', q.practice
+      ? q.reason ? 'Join two actions with “because” to give a reason. Try “We ran because it rained.”'
+        : 'Use “before” or “after” to show order. “We ran before it rained” means we ran first.'
+      : q.reason ? 'Show a reason, not just a time.' : 'Show the order, not a reason.');
+    const build = el('p', 'english-card clause-build');
+    build.setAttribute('role', 'status');
+    const feedback = el('p', 'english-feedback');
+    feedback.setAttribute('role', 'status');
+    const tray = el('div', 'clause-pieces');
+    tray.setAttribute('role', 'group');
+    tray.setAttribute('aria-label', 'Tap two actions and one joining word in sentence order');
+    const instruction = el('p', 'clause-instruction', 'Tap the pieces in order. Use one joining word.');
+    const controls = el('div', 'game-actions clause-controls');
+    const current = () => host.contains(root) && deck[step] === q;
+    const pieces = [];
+    let solved = false, supported = false;
+    const undo = button('outline-btn', 'Undo', () => {
+      if (!current() || solved || !pieces.length) return;
+      pieces.pop();
+      refresh();
+    });
+    const clear = button('outline-btn', 'Clear', () => {
+      if (!current() || solved) return;
+      pieces.length = 0;
+      refresh();
+    });
+    const hint = button('outline-btn', 'Hint', () => {
+      if (!current() || solved) return;
+      supported = true;
+      feedback.className = 'english-feedback help';
+      feedback.textContent = q.hint;
+    });
+    const check = button('primary-btn', 'Check', () => {
+      if (!current() || solved || check.disabled) return;
+      const result = checkClause(q, pieces);
+      onAttempt?.(result.correct);
+      if (!result.correct) {
+        supported = true;
+        feedback.className = 'english-feedback help';
+        feedback.textContent = result.advice + ' Undo or clear to try again.';
+        check.disabled = true;
+        undo.focus();
+        return;
+      }
+      solved = true;
+      if (!q.practice && !supported) firstTry++;
+      build.textContent = result.sentence;
+      build.classList.add('solved');
+      feedback.className = 'english-feedback solved';
+      feedback.textContent = result.advice;
+      tray.hidden = instruction.hidden = true;
+      const last = step === deck.length - 1;
+      const next = button('primary-btn', last ? 'Finish' : step === 1 ? 'Start the checks' : 'Next sentence', () => {
+        if (!current() || !solved) return;
+        step++;
+        if (last) finish();
+        else show();
+      });
+      controls.replaceChildren(next);
+      next.focus();
+    });
+    const buttons = [...q.parts, ...q.joins].map(piece => {
+      const join = q.joins.includes(piece);
+      const pick = button(join ? 'clause-join' : 'clause-part', piece, () => {
+        if (!current() || solved || pick.disabled) return;
+        pieces.push(piece);
+        refresh();
+        if (!check.disabled) check.focus({preventScroll:true});
+      });
+      return pick;
+    });
+
+    function refresh() {
+      feedback.textContent = '';
+      build.textContent = pieces.length === 3 ? checkClause(q, pieces).sentence :
+        pieces.length ? capital(pieces.join(' ')) + ' …' : 'Your sentence goes here.';
+      const joined = pieces.some(piece => q.joins.includes(piece));
+      for (const btn of buttons) {
+        const piece = btn.textContent;
+        const used = pieces.includes(piece);
+        btn.disabled = used || (joined ? q.joins.includes(piece) : pieces.length === 1 && !q.joins.includes(piece));
+        btn.setAttribute('aria-pressed', String(used));
+      }
+      if (pieces.length === 1 && !joined) instruction.textContent = 'Now tap a joining word.';
+      else if (pieces.length === 3) instruction.textContent = 'Read your sentence, then check it.';
+      else if (joined) instruction.textContent = 'Choose the next action.';
+      else instruction.textContent = 'Tap the pieces in order. Use one joining word.';
+      undo.disabled = clear.disabled = pieces.length === 0;
+      check.disabled = pieces.length !== 3;
+    }
+    tray.append(...buttons);
+    controls.append(undo, clear, hint, check);
+    root.replaceChildren(status, directions, title, build, instruction, tray, feedback, controls);
+    refresh();
+    if (step > 0) {
+      status.tabIndex = -1;
+      status.focus({preventScroll:true});
+      if (status.getBoundingClientRect().top < 80) status.scrollIntoView({ block:'start' });
+    }
+  }
+  host.replaceChildren(root);
+  start();
+  return () => root.remove();
+}

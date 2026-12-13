@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#fbf8f1">
 <title>Little Thinkers · Maths &amp; spelling games</title>
-<meta name="description" content="Phone-friendly Year 3 maths, spelling and reading games.">
+<meta name="description" content="Phone-friendly Year 3 and Year 4 maths, spelling and reading games.">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
 <div class="shell">
-  <header class="masthead"><a class="brand" href="#home"><img src="./icon.svg" width="33" height="33" alt=""><span>little thinkers</span></a><span class="age-badge">YEAR 3</span></header>
+  <header class="masthead"><a class="brand" href="#home"><img src="./icon.svg" width="33" height="33" alt=""><span>little thinkers</span></a><span class="age-badge" id="year-badge">YEAR 3</span></header>
   <main id="main">
   <section id="home" aria-labelledby="welcome-heading">
     <div class="welcome">
@@ -22,6 +22,7 @@
         <circle cx="94" cy="40" r="3.5" fill="#68469c"/><circle cx="18" cy="59" r="2.5" fill="#68469c"/>
       </svg>
     </div>
+    <div class="year-picker"><label for="year-level">Play at</label><select id="year-level"></select></div>
     <div class="game-menu">
       <a class="game-tile maths-tile" href="#maths">
         <div class="tile-text"><span class="category">MATHS</span><h2>Missing Number</h2><p>Find the missing number using addition and subtraction.</p><span class="tile-button">Play maths</span></div>
@@ -40,12 +41,14 @@
       <div class="fun-grid">
         <a class="mini-game match-tile" href="#fractions"><span class="mini-icon" aria-hidden="true">🐾</span><span><strong>Fraction Trail</strong><small>Hop along a number line and put fractions together.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#clock"><span class="mini-icon" aria-hidden="true">🕒</span><span><strong>Clock Quest</strong><small>Read clock hands and match them to digital time.</small></span></a>
+        <a class="mini-game match-tile" href="#map" data-year-route="map" hidden><span class="mini-icon" aria-hidden="true">🧭</span><span><strong>Treasure Map</strong><small>Follow directions and read a grid to find Bunny’s treasure.</small></span></a>
       </div>
     </section>
     <section class="fun-zone" aria-labelledby="extra-english"><h2 id="extra-english">Explore English</h2>
       <div class="fun-grid">
-        <a class="mini-game pattern-tile-link" href="#workshop"><span class="mini-icon" aria-hidden="true">✏️</span><span><strong>Word Workshop</strong><small>Build words with prefixes and suffixes.</small></span></a>
-        <a class="mini-game match-tile" href="#sleuth"><span class="mini-icon" aria-hidden="true">🔎</span><span><strong>Story Sleuth</strong><small>Solve a story clue, then find the sentence that proves it.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#workshop"><span class="mini-icon" aria-hidden="true">✏️</span><span><strong>Word Workshop</strong><small>Choose word parts and spellings to fit a sentence.</small></span></a>
+        <a class="mini-game match-tile" href="#sleuth"><span class="mini-icon" aria-hidden="true">🔎</span><span><strong>Story Sleuth</strong><small>Read a short text. Find the line that backs your answer.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#clause" data-year-route="clause" hidden><span class="mini-icon" aria-hidden="true">📚</span><span><strong>Clause Quest</strong><small>Tap sentence pieces to show why or when.</small></span></a>
       </div>
     </section>
     <section class="fun-zone" aria-labelledby="fun-heading">
@@ -85,6 +88,8 @@
           <g class="gear gear-clock" stroke="#7c511d" stroke-width="1.4"><circle cx="61" cy="65" r="7.6" fill="#ffda80"/><circle cx="61" cy="65" r="5.4" fill="#fff9e7"/><path d="M61 61.5V65l3 1.4m-4-9v-2h2v2" fill="none" stroke-linecap="round"/></g>
           <g class="gear gear-workshop" transform="translate(67 37) rotate(25)" stroke="#82445d" stroke-width="1.25"><path d="M-2.6 0H2.6v11L0 15l-2.6-4Z" fill="#ffd16d"/><path d="M-2.6 0v-2h5v2m-5 11h5" fill="#f5abe0"/><path d="M0 2v7" fill="none"/></g>
           <g class="gear gear-sleuth" stroke="#5c4639" stroke-width="1.5" stroke-linejoin="round"><path d="M29 34c3-7 12-12 21-11 9 0 14 4 18 9l-36 7Z" fill="#b78b6c"/><path d="M29 35q12-1 23-5 14-5 19 1-16 2-24 7-12 5-18-3Z" fill="#dec1a2"/><path d="m48 24 1 5" fill="none"/></g>
+          <g class="gear gear-map" stroke="#275e64" stroke-width="1.3"><circle cx="66" cy="61" r="7.2" fill="#b7f5df"/><path d="m68 56 1 6-5 3 1-6Z" fill="#548d91"/></g>
+          <g class="gear gear-clause" transform="translate(66 59)" stroke="#614281" stroke-linejoin="round" stroke-width="1.3"><path d="M-7-5q4-2 7 1 4-3 7-1v11Q3 4 0 6q-3-2-7 0Z" fill="#e9dbfa"/><path d="M0-4V6" fill="none"/></g>
           <g class="buddy-sparks" fill="#f8be59"><path d="M12 36q2 5 7 7-5 2-7 7-2-5-7-7 5-2 7-7ZM78 23q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/></g>
         </svg>
         <div class="buddy-copy"><strong>Bunny</strong><span id="buddy-mood">Feels calm</span></div>

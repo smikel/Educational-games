@@ -13,3 +13,12 @@
 Keep early Stage 2 number work as the default. Teach the written method in a short sequence before mixing skills. Good follow-ups, if requested: illustrated equal groups, place value and short one-step word problems. Do not treat all Stage 2 outcomes as entry-level Year 3.
 
 Keep the Column Maths entry order consistent with paper: answer then carry for addition; exchange both top numbers then answer for subtraction. Teach the no-exchange case first.
+
+
+## Current handoff: Years 3–6
+
+- [x] Year 3 maths and English releases verified on GitHub Pages.
+- [x] Year 4 maths and English integrations verified by Node and desktop/touch browser tests. `dot` is the release branch; do not merge into `main`.
+- [ ] Year 5: build content against ACARA v9 and NSW Stage 3; verify tests and `dot` Pages hosting.
+- [ ] Year 6: repeat for Year 6 after Year 5 ships.
+- See [status](STATUS.md) for evidence and [curriculum roadmap](YEAR-LEVELS.md) for progression and definition of done.

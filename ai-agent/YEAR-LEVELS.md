@@ -21,4 +21,8 @@
 
 ## Status
 
-Year 3 Maths and English additions have been integrated and tested: Fraction Trail, Clock Quest, Word Workshop and Story Sleuth. Years 4–6 remain queued; the progression above is a plan, not released content.
+- [x] Year 3: Fraction Trail, Clock Quest, Word Workshop and Story Sleuth shipped, with 32 unit tests and desktop/mobile browser checks.
+- [x] Year 4: Treasure Map and Clause Quest, plus four distinct Year 4 levels and the year selector, integrated and verified locally. 39 unit tests and 15 completed integrated browser rounds.
+- [ ] Year 5: check ACARA v9 Year 5 and NSW Stage 3, add skill games and levels, verify hosted build.
+- [ ] Year 6: do the same against ACARA v9 Year 6 and NSW Stage 3.
+- Physical-phone and learner play testing is still unverified.
