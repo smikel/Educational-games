@@ -181,7 +181,7 @@ export const mathsScopeGaps = {
     ["AC9M3M02", "Use actual labelled instruments, compare containers and explain the readings. This differs from choosing a unit."],
     ["AC9M3M03", "Compare the duration of events across seconds, minutes, hours and days. Reading a clock is a different skill."],
     ["AC9M3M06", "Make equivalent dollar and cent amounts with different coin combinations."],
-    ["AC9M3SP01", "Make solids and explain how a feature fits a purpose, not just name the shape."],
+    ["AC9M3SP01", "Sort a collection of unfamiliar objects by a rule you choose and explain where each belongs."],
     ["AC9M3ST03", "Ask and investigate a real question rather than classifying supplied records."]
   ],
   4: [
@@ -206,7 +206,7 @@ export const mathsScopeGaps = {
     ["AC9M5N10", "Run and revise a branching number algorithm; finding factors alone does not test this."],
     ["AC9M5M02", "Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid."],
     ["AC9M5M04", "Estimate and construct angles as well as reading and naming them."],
-    ["AC9M5SP01", "Actually fold or model a net while predicting which faces meet."],
+    ["AC9M5SP01", "Sketch your own net for a non-cubic prism and check the edge lengths before folding it."],
     ["AC9M5SP02", "Create a coordinate grid and describe movement rather than relying on earlier grid references."],
     ["AC9M5ST01", "Build and validate a spreadsheet from observations. Cleaning preset tickets is partial practice only."]
   ],
@@ -221,7 +221,7 @@ export const mathsScopeGaps = {
     ["AC9M6N09", "Write and justify a model with chosen assumptions instead of selecting among preset offers."],
     ["AC9M6A02", "Reason about an unknown in a bracketed equation with mixed operations."],
     ["AC9M6M02", "Explain in your own words why the rectangle rule works, without a supplied tile diagram."],
-    ["AC9M6SP01", "Compare slices of different solids to the constant cross-section of a right prism."],
+    ["AC9M6SP01", "Predict and sketch parallel sections of a new object without the ready-made slicing tool."],
     ["AC9M6ST02", "Investigate the source, sample and argument of a real media claim with an adult."]
   ]
 };
@@ -242,8 +242,8 @@ export const nswMathsFocusAreas = {
     ["Geometric measure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa620a8f93", "Construct an overhead grid map and classify turns relative to a right angle."],
     ["Two-dimensional spatial structure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fae82874e2", "Compare polygons, slide, turn and reflect shapes, and estimate physical areas before measuring."],
     ["Two-dimensional spatial structure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa880c6188", "Create symmetric designs and split or join shapes, including irregular parts that are not half squares."],
-    ["Three-dimensional spatial structure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa8065c643", "Build prisms, pyramids and cylinders, unfold packages and compare solids using cubic units."],
-    ["Three-dimensional spatial structure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/faa2ba21e4", "Sketch front, side and top views of cube models; compare real container capacities."],
+    ["Three-dimensional spatial structure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa8065c643", "Make cylinder and pyramid models from materials and unfold different real packages into nets."],
+    ["Three-dimensional spatial structure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/faa2ba21e4", "Draw your own top, front and side sketches and measure real container capacities with calibrated marks."],
     ["Non-spatial measure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa1318ad38", "Estimate which objects weigh about 1 kg, then check against a benchmark."],
     ["Non-spatial measure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa6271aa71", "Relate fractional kilograms to grams and read or set a digital clock showing seconds."],
     ["Data A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fae1144fe0", "Design categories, label axes and make dot plots from a chosen question."],
@@ -264,8 +264,8 @@ export const nswMathsFocusAreas = {
     ["Geometric measure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fae314fde1", "Deduce angles at intersections, on a line and around a point, explaining each step."],
     ["Two-dimensional spatial structure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fad7c142c4", "Classify triangles and quadrilaterals, and choose between hectares and km² for large areas."],
     ["Two-dimensional spatial structure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa0dfe5fec", "Rearrange pieces to find triangle and parallelogram areas beyond a rectangular cut-out."],
-    ["Three-dimensional spatial structure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa51e61164", "Connect 2D views to prisms and pyramids and measure irregular solids by water displacement."],
-    ["Three-dimensional spatial structure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa89ed4224", "Construct solids and derive rectangular-prism volume by counting layers in cm³ and m³."],
+    ["Three-dimensional spatial structure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa51e61164", "Sketch a net and new views independently. Measure irregular solids by water displacement."],
+    ["Three-dimensional spatial structure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa89ed4224", "Build skeletal models and independently estimate real volumes in cubic metres before measuring."],
     ["Non-spatial measure A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa7e80b308", "Choose suitable equipment for measuring mass, including when tonnes are appropriate."],
     ["Non-spatial measure B", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/faebab48ca", "Convert kilograms to and from tonnes and round calculated durations to a minute or hour."],
     ["Data A", "https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa934b5e3a", "Collect and tabulate original observations, select both axis scales and construct a timeline."],

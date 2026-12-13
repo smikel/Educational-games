@@ -92,3 +92,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - The game practice map now has 93 playable concepts, 20 partial, 48 gaps and 35 adult-led. The two inventories still list every national description and NSW stage outcome.
 - Integrated verification: 123 Node tests plus Area Lab, Text Trails and Skills by Year in Chromium.
 - Next: solid geometry/volume and a dedicated spelling mini-game. No physical learner test.
+
+## Syllabus coverage pass: solids and spelling patterns
+
+- Solid Lab: build models from cubes, examine 3D properties, test nets and compare slices. The extra NSW cubic-unit practice is kept separate from capacity.
+- Spelling Studio: locate a missing grapheme chunk and independently build another word that uses the pattern. Written context and explicit examples support the task without claiming to assess oral or independent extended writing.
+- Integrated verification: 133 Node tests plus Solid Lab, Spelling Studio and Skills by Year in Chromium.
+- The game practice map now has 101 playable concepts, 19 partial, 41 gaps and 35 adult-led. Inventories remain synchronized and show excluded subskills. Next: place value and navigating or checking information. No physical learner test.

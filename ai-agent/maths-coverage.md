@@ -1,6 +1,6 @@
 # Maths coverage audit · Years 3–6
 
-**13 December 2026 · Area Lab source baseline `e10451f`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
+**13 December 2026 · Solid Lab source baseline `85888c5`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
 
 ## How the audit works
 
@@ -10,10 +10,10 @@
 
 | Year | Ready | Partial | Game needed | Together | Year-specific references |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 3 | 12 | 1 | 8 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
-| 4 | 11 | 4 | 7 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
-| 5 | 15 | 1 | 7 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
-| 6 | 12 | 4 | 7 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
+| 3 | 13 | 1 | 7 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
+| 4 | 12 | 4 | 6 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
+| 5 | 16 | 1 | 6 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
+| 6 | 13 | 4 | 6 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
 
 The Year 5 algorithm code is **AC9M5N10**. The year-specific QCAA sheet prints an extra zero; the [QCAA sequence](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_prep-yr10_as_cd_sequence_aspects.pdf) and [Australian Government Mathematics Hub](https://www.mathematicshub.edu.au/planning-tool/5/number/follow-and-create-algorithms/) agree on N10.
 
@@ -100,10 +100,27 @@ The year-specific ACARA and QCAA links are above. NSW links: [Stage 2 A](https:/
 
 - [x] Staged shell `ac03d11` from `e10451f`, with only the then-unavailable Text Trails import, mount and stylesheet omitted in a separate QA copy. `node --test tests/*.test.mjs`: **118/118**. Five new tests check all 4,096 garden layouts against an independent pair-counting method, multiple solutions per target, holes, turns, exact single-loop completion in either direction, clipped estimates, rotated rectangles and grade-specific activity sets.
 - [x] `python tests/area-lab.mobile.py` with Python Playwright and optional `CHROMIUM` executable path: **16/16 rounds** on the locally served root and dist pages. Two 320×640 touch passes at opposite random boundaries, 390×844 touch with hints and retries, and 1280×900 desktop. Verified 44 px targets, no horizontal overflow, grid labels, both fence directions, rejected shortcuts, undo, recoverable errors, Skills by Year, Tile badge, replay and 24 carrots/four stars after reload in each profile. The system Chromium launcher had no installed binary; the local project test Chromium ran the same script.
-- [ ] Integration owner: regenerate annual and stage docs and verify the combined release. No physical phone or learner trial in this source pass.
+- [x] Area Lab integrated with Text Trails in local wave 5 source `85888c5`.
+
+## Solid Lab · #solid-lab · Years 3–6
+
+Four Space rows now have year-specific practice: **54 playable, 10 partial, 25 gaps and 4 adult investigations** overall in maths. Each round has one guided example followed by five checks. Tap to build or inspect rather than dragging a tiny 3D object. Editing a model, changing the viewing angle and trying a paper fold are exploration, not scored attempts.
+
+- **Year 3 · AC9M3SP01:** stack cubes in layers, compare a flat stage with a tower and choose solids for rolling and stacking based on their surfaces. Count cubes in cm³ by addition, not a formula. Independent sorting with a self-chosen rule remains open.
+- **Year 4 · AC9M4SP01:** combine blocks for steps, a chair and a bench. Check the top and front against the model, including hidden cubes, and choose which solid makes a roof. Other 2D outline constructions and freehand sketching remain separate.
+- **Year 5 · AC9M5SP01:** finish an open cube net, test the actual folds, turn over the cube to inspect the faces and identify opposites. Complete panels for a triangular prism and a square pyramid. This does not verify independent drawing or folding physical packaging.
+- **Year 6 · AC9M6SP01:** compare cuts parallel to the base of square and triangular right prisms, a pyramid and a cylinder. Constant circular sections alone do not make a prism. Separately, use cubes per layer and number of layers to find volume and compare different rectangular prisms of equal volume.
+
+The year-specific links above are for Space. Cubic units come from **NSW**, not an invented national volume code. [Stage 2 A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa8065c643) and [B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/faa2ba21e4) inform models, projections and cm³ counts (parts of MA2-3DS-01/02). [Stage 3 A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa51e61164) and [B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa89ed4224) inform nets, equal layers, cm³ and m³ (parts of MA3-3DS-01/02). A solid occupies space. A container’s capacity, measuring displacement and estimating a real cubic metre still need separate hands-on work.
+
+### Verification and handoff
+
+- [x] `node --test tests/*.test.mjs`: **128/128** on staged shell `8fa96b6` with only the then-unavailable Spelling Studio import, mount and stylesheet omitted in a separate QA copy. The fold solver finds [the 11 cube nets](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/mathematics-curriculum-resources-k-12/thinking-mathematically-resources/mathematics-s2-s3-net-exploration-cube) among all 35 connected six-square shapes. Tests vary rotation, reflection and starting face, check multiple solutions, and compare layers and projections for all 4,096 two-by-three stacks up to three cubes high.
+- [x] `python tests/solid-lab.mobile.py` with Python Playwright and optional `CHROMIUM` path: **16/16 rounds**, 96 screens, on the locally served root and dist entries. Two 320×640 touch profiles at opposite random boundaries, assisted 390×844 touch and 1280×900 desktop. Checked 44 px targets, no horizontal overflow or clipped labels, invalid folds, edits, retries, hints, Skills by Year, Cube charm, and 24 carrots/four stars retained after reload per profile. No physical phone or child trial.
+- [ ] Integration owner: regenerate annual and stage docs and verify the combined release.
 
 ## Priorities after this milestone
 
-1. **Volume is separate from area:** build solids from equal cubes, compare layers, and distinguish cubic units from capacity. Keep water displacement as a separate hands-on check.
-2. **Place value:** group and regroup large numbers, read decimal place values and position integers and decimals on number lines.
-3. **Geometry and rules:** model angle turns and missing angles, fold nets and compose transformations. Do not count earlier-year revision as a new level.
+1. **Place value:** group and regroup large numbers, read decimal place values and position integers and decimals on number lines.
+2. **Geometry and rules:** model angle turns and missing angles, build symmetry and compose transformations. Do not count earlier-year revision as a new level.
+3. **Transfer beyond the screen:** sketch nets and projections, measure container capacities and investigate water displacement with an adult.

@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 15 | 1 | 7 | 1 |
-| English | 10 | 2 | 4 | 8 |
+| Maths | 16 | 1 | 6 | 1 |
+| English | 11 | 2 | 3 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -32,7 +32,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Area and perimeter of regular and irregular shapes | AC9M5M02 | [x] Game ready | Area Lab | Tile a square, trace a notched plot and design a garden to match both area and fence length. |
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
 | Measurement | Measuring angles in degrees | AC9M5M04 | [ ] Game needed | — | Line up a virtual protractor, read the correct scale and construct a target angle. |
-| Space | Nets and solid objects | AC9M5SP01 | [ ] Game needed | — | Predict which faces will meet, then fold a net to test the prediction. |
+| Space | Nets and solid objects | AC9M5SP01 | [x] Game ready | Solid Lab | Place missing faces, fold a cube net, find opposite faces and close prism and pyramid nets. |
 | Space | Locating and moving with coordinates | AC9M5SP02 | [~] Partial | Treasure Map (Year 4 revision) | Year 4 grid squares only. Next: build axes and plot points at intersections. |
 | Space | Slides, flips and turns | AC9M5SP03 | [ ] Game needed | — | Move a motif onto a target and identify which properties stayed the same. |
 | Statistics | Collecting, checking and summarising data | AC9M5ST01 | [x] Game ready | Data Lab, Data Safari | Reject blank or repeated votes, tally values, build a chart and describe its mode and shape. |
@@ -66,7 +66,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Weighing reports and claims | AC9E5LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Compare observations, test a claim and point to evidence that limits or supports it. |
 | Literacy | Drafting and publishing for an audience | AC9E5LY06, EN3-CWT-01 | [~] Practise together | — | Plan a story, article or argument. Add a meaningful image, revise links and punctuation, then share with a reader. |
 | Literacy | Presenting a developed idea | AC9E5LY07, EN3-OLC-01 | [~] Practise together | — | Use a diagram to teach a topic. Ask someone to explain it back and adjust timing or vocabulary. |
-| Literacy | One spelling, different sounds | AC9E5LY08, EN3-SPELL-01 | [ ] Game needed | — | Sort words with a shared letter pattern by pronunciation, then use them in the right sentences. |
+| Literacy | One spelling, different sounds | AC9E5LY08, EN3-SPELL-01 | [x] Game ready | Spelling Studio | Reuse ea, ow or oo in a different word, then match the new vowel sound to a familiar word. |
 | Literacy | Word families and spelling changes | AC9E5LY09, EN3-SPELL-01 | [x] Game ready | Word Workshop | Use a known base and its relatives to choose a new word that fits a sentence. |
 | Literacy | Unusual plurals and word jobs | AC9E5LY10, EN3-SPELL-01 | [x] Game ready | Word Workshop | Build a less common plural or choose the form a noun, adjective or action needs. |
 
@@ -96,7 +96,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5M02 | Find perimeter and area of regular and irregular shapes in metric units. | Playable practice linked | Area Lab |
 | AC9M5M03 | Solve time problems by converting between 12-hour and 24-hour clocks. | Playable practice linked | Clock Quest |
 | AC9M5M04 | Estimate, measure and construct angles with a protractor and classify them. | Game needed | — |
-| AC9M5SP01 | Match nets to solids and reason about how they fold into objects. | Game needed | — |
+| AC9M5SP01 | Match nets to solids and reason about how they fold into objects. | Playable practice linked | Solid Lab |
 | AC9M5SP02 | Construct a coordinate grid and describe routes and positions. | Partial practice linked | Treasure Map (Year 4 revision) |
 | AC9M5SP03 | Slide, reflect and rotate shapes; identify symmetry and what stays unchanged. | Game needed | — |
 | AC9M5ST01 | Collect and validate categories, ratings and counts digitally; report shape and mode. | Playable practice linked | Data Lab, Data Safari |
@@ -117,7 +117,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N10 | Run and revise a branching number algorithm; finding factors alone does not test this. |
 | AC9M5M02 | Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid. |
 | AC9M5M04 | Estimate and construct angles as well as reading and naming them. |
-| AC9M5SP01 | Actually fold or model a net while predicting which faces meet. |
+| AC9M5SP01 | Sketch your own net for a non-cubic prism and check the edge lengths before folding it. |
 | AC9M5SP02 | Create a coordinate grid and describe movement rather than relying on earlier grid references. |
 | AC9M5ST01 | Build and validate a spreadsheet from observations. Cleaning preset tickets is partial practice only. |
 
@@ -148,7 +148,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LY05 | Visualise, predict, connect, summarise, monitor and question to interpret and evaluate explicit and implied ideas. | Playable practice linked | Story Sleuth |
 | AC9E5LY06 | Plan, compose, revise and publish imaginative, factual and persuasive writing and mixed media. Use apt structure, visuals, links, expanded noun groups, technical words and dialogue punctuation. | Practise together | — |
 | AC9E5LY07 | Prepare, rehearse and deliver developed, sequenced talks and mixed-media presentations using complex sentences, technical language, vocal control and digital visuals. | Practise together | — |
-| AC9E5LY08 | Use sounds, word parts and meaning to read and spell similar letter patterns with different pronunciations. | Game needed | — |
+| AC9E5LY08 | Use sounds, word parts and meaning to read and spell similar letter patterns with different pronunciations. | Playable practice linked | Spelling Studio |
 | AC9E5LY09 | Form and spell new words using familiar bases, prefixes, suffixes, origins, patterns and spelling rules. | Playable practice linked | Word Workshop |
 | AC9E5LY10 | Explore unusual plurals and how suffixes change a word’s meaning or grammatical role. | Playable practice linked | Word Workshop |
 
@@ -166,6 +166,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LY05 | Choose and monitor strategies for a longer text. Revise a prediction, summarise and explain what changed the interpretation. |
 | AC9E5LY06 | Write and publish across the three purposes with visuals, connective choices, expanded noun groups, technical terms and punctuated dialogue where appropriate. |
 | AC9E5LY07 | Rehearse a sequenced spoken and digital presentation. Check elaboration, precision of terms, complex sentences, voice and timing. |
+| AC9E5LY08 | Read unfamiliar words with the same letter pattern aloud or in an accessible form. Explain the changed sound and spell each without provided tiles. |
 | AC9E5LY09 | Spell unfamiliar words independently using roots, spelling patterns and affixes, then justify the choice. |
 
 ## Primary sources

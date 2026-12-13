@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 12 | 1 | 8 | 1 |
-| English | 9 | 2 | 8 | 9 |
+| Maths | 13 | 1 | 7 | 1 |
+| English | 10 | 2 | 7 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -31,7 +31,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Read both hands, build a digital time and move a clock to an exact minute. |
 | Measurement | Turns and right angles | AC9M3M05 | [ ] Game needed | — | Turn a path arrow and compare the turn with a square corner. |
 | Measurement | Dollars and cents | AC9M3M06 | [ ] Game needed | — | Make the same Australian price with two different combinations of coins. |
-| Space | Solid shapes and their uses | AC9M3SP01 | [ ] Game needed | — | Sort objects by faces and edges, then choose which could roll or stack. |
+| Space | Solid shapes and their uses | AC9M3SP01 | [x] Game ready | Solid Lab | Build models in layers. Choose a solid for rolling or stacking and explain which feature helps. |
 | Space | Landmarks on simple maps | AC9M3SP02 | [ ] Game needed | — | Place landmarks relative to one another and draw a map of a playground. |
 | Statistics | Collecting and recording counts | AC9M3ST01 | [x] Game ready | Data Lab | Record animal visits and shell counts, including zero, in a tally table. |
 | Statistics | Building and comparing graphs | AC9M3ST02 | [x] Game ready | Data Lab | Turn tallies into two graphs, then compare views to repair a missing count. |
@@ -69,7 +69,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Legible joined handwriting | AC9E3LY08, EN2-HANDW-01 | [~] Practise together | — | Write a sentence on lined paper, then compare the joins and letter heights with a partner. |
 | Literacy | Sounds and syllables in long words | AC9E3LY09, EN2-SPELL-01 | [ ] Game needed | — | Snap syllable tiles into a longer word and check tricky sound groups. |
 | Literacy | Beginnings, endings and base words | AC9E3LY10, EN2-SPELL-01 | [x] Game ready | Word Workshop | Add a prefix to change meaning or decide how to spell a base word with -ing. |
-| Literacy | Less common sound spellings | AC9E3LY11, EN2-SPELL-01 | [ ] Game needed | — | Sort words that share a sound, then rebuild each word with the right letters for that sound. |
+| Literacy | Less common sound spellings | AC9E3LY11, EN2-SPELL-01 | [x] Game ready | Spelling Studio | Mend a missing letter group, then use igh, ph or tch to stamp another word that fits a sentence. |
 | Literacy | Common words that sound alike | AC9E3LY12, EN2-SPELL-01 | [ ] Game needed | — | Fill gaps from context, then cover the examples and spell the missing words. |
 
 ## Australian Curriculum v9: all content descriptions for this year
@@ -98,7 +98,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3M04 | Connect the two clock hands and read analogue and digital times to a minute. | Playable practice linked | Clock Quest |
 | AC9M3M05 | Judge everyday turns against a square corner. | Game needed | — |
 | AC9M3M06 | Exchange dollars and cents and show one amount several ways. | Game needed | — |
-| AC9M3SP01 | Build and sort solid objects; explain how features suit their uses. | Game needed | — |
+| AC9M3SP01 | Build and sort solid objects; explain how features suit their uses. | Playable practice linked | Solid Lab |
 | AC9M3SP02 | Draw and interpret local maps using relative positions and landmarks. | Game needed | — |
 | AC9M3ST01 | Gather categories and counts for a question; organise frequencies in tables or spreadsheets. | Playable practice linked | Data Lab |
 | AC9M3ST02 | Make different graphs of one dataset and explain what they show. | Playable practice linked | Data Lab |
@@ -120,7 +120,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3M02 | Use actual labelled instruments, compare containers and explain the readings. This differs from choosing a unit. |
 | AC9M3M03 | Compare the duration of events across seconds, minutes, hours and days. Reading a clock is a different skill. |
 | AC9M3M06 | Make equivalent dollar and cent amounts with different coin combinations. |
-| AC9M3SP01 | Make solids and explain how a feature fits a purpose, not just name the shape. |
+| AC9M3SP01 | Sort a collection of unfamiliar objects by a rule you choose and explain where each belongs. |
 | AC9M3ST03 | Ask and investigate a real question rather than classifying supplied records. |
 
 ### English
@@ -155,7 +155,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LY08 | Write joined letters clearly with consistent sizing. | Practise together | — |
 | AC9E3LY09 | Blend and separate sounds and syllables to read and write longer words with complex letter patterns fluently. | Game needed | — |
 | AC9E3LY10 | Use bases, prefixes, suffixes and suffix rules to decode and understand new words made of several parts. | Playable practice linked | Word Workshop |
-| AC9E3LY11 | Spell from sound–letter knowledge, including less frequent letter patterns. | Game needed | — |
+| AC9E3LY11 | Spell from sound–letter knowledge, including less frequent letter patterns. | Playable practice linked | Spelling Studio |
 | AC9E3LY12 | Recognise and write common words, distinguishing some that sound alike. | Game needed | — |
 
 #### Skills the current games still do not cover
@@ -172,6 +172,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LY06 | Write, revise and publish each of a story, information piece and argument. Include an image, paragraphing and an independent spelling check. |
 | AC9E3LY07 | Rehearse and present information, an opinion and a story. Ask a listener about the visuals, clear detail, pace, pitch, tone and volume. |
 | AC9E3LY10 | Apply unfamiliar combinations of bases and affixes while reading, then explain the new meaning rather than just choosing an ending. |
+| AC9E3LY11 | Listen for less frequent sound spellings in new words and write without a stamp bank. The game provides written sound clues, not dictation. |
 
 ## Primary sources
 

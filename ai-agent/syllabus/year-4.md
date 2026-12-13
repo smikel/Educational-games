@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 11 | 4 | 7 | 1 |
-| English | 11 | 4 | 4 | 9 |
+| Maths | 12 | 4 | 6 | 1 |
+| English | 12 | 3 | 4 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -31,7 +31,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Perimeter and area | AC9M4M02 | [x] Game ready | Area Lab | Trace a fence and tile inside it. Estimate clipped corners and compare equal areas with different perimeters. |
 | Measurement | Elapsed time and time units | AC9M4M03 | [x] Game ready | Clock Quest | Convert hours and minutes, cross noon and count back to a departure. |
 | Measurement | Comparing and naming turns | AC9M4M04 | [ ] Game needed | — | Rotate a pointer and classify turns from acute angles to full revolutions. |
-| Space | Combining familiar shapes | AC9M4SP01 | [ ] Game needed | — | Build a house outline from simpler pieces, then find a second construction. |
+| Space | Combining familiar shapes | AC9M4SP01 | [x] Game ready | Solid Lab | Combine cubes to model stairs, a chair and a bench. Choose a familiar solid for a roof. |
 | Space | Grid references and routes | AC9M4SP02 | [x] Game ready | Treasure Map | Read a letter and number grid, follow directions and plan around ponds. |
 | Space | Mirror and turn symmetry | AC9M4SP03 | [ ] Game needed | — | Finish a reflection and rotate a tile until its pattern matches again. |
 | Statistics | Picture graphs and column graphs | AC9M4ST01 | [x] Game ready | Data Lab | Tally votes, set a multi-vote key and build picture and scaled column graphs. |
@@ -69,7 +69,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Creating a linked text | AC9E4LY06, EN2-CWT-01, EN2-CWT-02, EN2-CWT-03 | [~] Practise together | — | Draft a story, explanation or opinion piece with a picture. Review links and punctuation with a real reader. |
 | Literacy | Speaking to inform or persuade | AC9E4LY07, EN2-OLC-01 | [~] Practise together | — | Give a short talk with a picture, facts and a view. Ask a listener where to slow down or speak more clearly. |
 | Literacy | Writing joined letters fluently | AC9E4LY08, EN2-HANDW-01 | [~] Practise together | — | Handwrite a short note. Have someone read it back and practise any unclear joins. |
-| Literacy | Longer words and tricky vowels | AC9E4LY09, EN2-SPELL-01 | [~] Partial | Word Workshop | Choose the spelling where a suffix joins a base. Next, split longer words into sounds and syllables. |
+| Literacy | Longer words and tricky vowels | AC9E4LY09, EN2-SPELL-01 | [x] Game ready | Spelling Studio, Word Workshop | Complete a longer word with ai, oa or ee. Stamp another, then split its prefix, suffix or two smaller words. |
 | Literacy | Family spellings and suffix changes | AC9E4LY10, EN2-SPELL-01 | [x] Game ready | Word Workshop | Compare related words, then keep or change letters when adding an ending. |
 | Literacy | Homophones in context | AC9E4LY11, EN2-SPELL-01 | [x] Game ready | Word Workshop | Use the sentence to choose spellings such as their, there and they’re. |
 
@@ -98,7 +98,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4M02 | Estimate and measure boundaries and enclosed areas with standard or informal units. | Playable practice linked | Area Lab |
 | AC9M4M03 | Calculate intervals across am and pm and change time units. | Playable practice linked | Clock Quest |
 | AC9M4M04 | Estimate and name turns from acute to full revolutions relative to right angles. | Game needed | — |
-| AC9M4SP01 | Approximate composite figures and objects with simpler shapes and solids. | Game needed | — |
+| AC9M4SP01 | Approximate composite figures and objects with simpler shapes and solids. | Playable practice linked | Solid Lab |
 | AC9M4SP02 | Create and use grid references, directions and paths. | Playable practice linked | Treasure Map |
 | AC9M4SP03 | Find reflection and rotational symmetry and make symmetric designs. | Game needed | — |
 | AC9M4ST01 | Collect categories and counts digitally; make and read scaled picture and column graphs. | Playable practice linked | Data Lab |
@@ -154,7 +154,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LY06 | Plan through to publication in three purposes and mixed media. Link ideas and visuals; use complex sentences, tense, synonyms, opposites, longer-word spelling and basic punctuation. | Practise together | — |
 | AC9E4LY07 | Develop, rehearse and give a structured report, story, recount or argument. Combine fact and opinion, complex sentences, visuals and control of voice and pace. | Practise together | — |
 | AC9E4LY08 | Form clear joined letters with increasing ease and fluency. | Practise together | — |
-| AC9E4LY09 | Read and write longer words using sounds and word parts, including complex vowel patterns, prefixes and suffixes. | Partial practice linked | Word Workshop |
+| AC9E4LY09 | Read and write longer words using sounds and word parts, including complex vowel patterns, prefixes and suffixes. | Playable practice linked | Spelling Studio, Word Workshop |
 | AC9E4LY10 | Spell complex words using letter patterns, doubling, spelling rules, related words, affixes and word origins. | Playable practice linked | Word Workshop |
 | AC9E4LY11 | Read and write common words, using meaning to choose between homophones. | Playable practice linked | Word Workshop |
 
@@ -173,7 +173,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LY05 | Practise predicting, visualising, summarising, questioning, repairing confusion and evaluating a longer text, not just finding clues. |
 | AC9E4LY06 | Take each of a story, report and argument through to publication. Review the images, links between ideas, tense, word choice and spelling of long words. |
 | AC9E4LY07 | Rehearse a recount or narrative as well as a report or argument. Compare how delivery changes between factual and personal material. |
-| AC9E4LY09 | Blend and segment unfamiliar multisyllabic words with varied vowel sounds and affixes; read and write them, not just select a suffix. |
+| AC9E4LY09 | Practise splitting unfamiliar longer words into spoken syllables and sounds, then spelling them independently. Meaningful parts do not always match syllables. |
 | AC9E4LY10 | Use word origins and related spellings in an independent first draft and proofread it. |
 
 ## Primary sources

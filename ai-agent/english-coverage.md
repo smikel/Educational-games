@@ -4,11 +4,11 @@
 
 | Year and itemised matrix | AC v9 descriptions and achievement standard (QCAA) | Playable | Partial | Gap | Together |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 9 | 2 | 8 | 9 |
-| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 11 | 4 | 4 | 9 |
-| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 10 | 2 | 4 | 8 |
-| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 13 | 2 | 3 | 5 |
-| **Total** | **103** | **43** | **10** | **19** | **31** |
+| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 10 | 2 | 7 | 9 |
+| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 12 | 3 | 4 | 9 |
+| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 11 | 2 | 3 | 8 |
+| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 14 | 2 | 2 | 5 |
+| **Total** | **103** | **47** | **9** | **16** | **31** |
 
 **Interpretation.** Playable means meaningful practice of the named skill at that year, not mastery of every requirement. Partial means a narrower skill; the activity names the limit. Gap means the proposed game is not built. Together gives an off-screen activity for a partner or adult. All playable links use that year's actual material. For example, the Year 5 Clause Quest revision in the Year 6 menu does not count as Year 6 provision. Word Detective remains available without being treated as explicit, year-specific spelling instruction. The existing banks and rationale are in the [Year 3](english-year3.md), [4](english-year4.md), [5](english-year5.md) and [6](english-year6.md) notes.
 
@@ -84,7 +84,22 @@ Year 5 origin checks:
 
 Nine pairs per year, 36 in all. All 72 three-sentence texts are original. They are neither historical evidence nor a substitute for longer texts, speaking, writing or the annual range of literature. See the [national and NSW inventory](../dist/english-curriculum-inventory.mjs) and NESA’s [Stage 2 vocabulary](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-2/fa79b6a626), [Stage 2 comprehension](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-2/fa1a4b4b76), [Stage 3 comprehension](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-3/faf9b789d3) and [Stage 3 literature](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-3/fa1b401200).
 
+## Sixth gap family: Spelling Studio
+
+`#spelling-studio` uses 36 pairs (nine per year). Mend a word in a sentence, then use its spelling pattern to build a different word with stamps. Tap a stamp to lift just that piece, or undo an edit. The first example is coached. Three fresh checks each use a different pattern. A repaired model alone earns nothing; a finished pair earns a carrot. Review both completed sentences on each printed label. Three independent checks earn the Letter pin. Help and corrections still allow a completion star.
+
+| Year | Practice | Additional check |
+| --- | --- | --- |
+| 3 | AC9E3LY11: apply **igh**, **ph** and **tch** to a new word, as in *phone → dolphin*. | The child builds the entire second word. No extra terminology or spoken recording is required. |
+| 4 | AC9E4LY09: keep **ai**, **oa** or **ee** together in a longer word. | Find two meaningful parts, as in *un + paid* or *road + side*. These are not necessarily spoken syllables. |
+| 5 | AC9E5LY08: use **ea**, **ow** or **oo** where the sound changes, as in *beach → breadcrumbs*. | Choose the matching vowel in a familiar anchor word, here *bed*. |
+| 6 | AC9E6LY08: spell complex words with **ch** for /k/, **sc** for /s/ or final **que** for /k/. | Match both spelling and sound, as in *echo → mechanic → chorus*, not *chest* or *kitten*. |
+
+See [NSW Stage 2 spelling](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-2/fa0e9b346f) (EN2-SPELL-01), [Stage 3 spelling](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-3/fa209ca4f5) (EN3-SPELL-01) and the NSW Department of Education instructional sequences for [Stage 2](https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/english/documents/english-s2-spelling-instructional-sequence.pdf) and [Stage 3](https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/english/documents/english-s3-spelling-instructional-sequence.pdf). The examples are a selection, not a prescribed term sequence. Stamps are spelling chunks, not necessarily individual sounds. Written clues support comparison, not a judgement of a child’s pronunciation. No recording, dictation, network service or external checker. For each year, the [remaining scope](../dist/english-curriculum-inventory.mjs) includes reading or spelling independently beyond the game.
+
 ## Verification and next step
+
+- Spelling Studio tests check all 36 pairs against separate keys, all 8,460 possible full stamp arrangements, malformed inputs, edits, coverage and round draws. `python tests/english-spelling-studio.mobile.py` passed at 320 and 390 px through the root HTML, including both home and Skills by Year, wrong repairs and mid-word corrections, hints, keyboard input, label review, 44 px targets, awards and reload.
 
 - Text Trails checks test all 972 evidence/link combinations plus incomplete inputs and bank integrity. `python tests/english-text-trails.mobile.py` passed with the root HTML at 320 and 390 px, including Skills by Year, home, re-pinning both sources, hints, retries, keyboard choice, clue review, 44 px minimum targets, awards and saved progress.
 - `node --test tests/*.test.mjs` passed in the combined working copy. The English tests check the 103 IDs, allowed links and all answer combinations for 45 visual briefs and 36 editorial briefs, including both reader orders.
@@ -92,4 +107,4 @@ Nine pairs per year, 36 in all. All 72 three-sentence texts are original. They a
 - The Sentence Workshop tests exercise all 39 briefs and check agreement, tense, joining, dual qualifiers and relative-clause position. `python tests/english-sentences.mobile.py` passed through the root menu and Skill Map in 320 and 390 px touch Chromium, with undo, correction, keyboard, comparison, saved rewards and reload.
 - `python tests/english-post.mobile.py` passed in touch Chromium at 320 and 390 px via the root home menu and Skills by Year. Tests include audience swaps, cutting lines, original/edit comparisons, corrections, postbag copies, saved rewards, hints, keyboard reselection and 44 px minimum controls.
 - `python tests/english-studio.mobile.py` passed in touch Chromium at 320 and 390 px through the root HTML, Skill Map and home menu. It exercises all four levels, corrections, hints, undo, both lenses, result galleries, reward persistence and 44 px minimum controls. Use Python Playwright and Chromium; set `CHROMIUM_PATH` when needed.
-- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: explicit word-reading and spelling patterns, including less common sound–letter correspondences. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.
+- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: finding and checking information in print and digital texts (AC9E3LA05, AC9E4LA05, AC9E5LY04 and AC9E6LY04). Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.

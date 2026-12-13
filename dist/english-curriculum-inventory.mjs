@@ -159,7 +159,8 @@ export const englishScopeGaps = {
     ['AC9E3LY05', 'Move from written clues to listening and viewing. Separate stated from implied meaning, then judge how well the text works.'],
     ['AC9E3LY06', 'Write, revise and publish each of a story, information piece and argument. Include an image, paragraphing and an independent spelling check.'],
     ['AC9E3LY07', 'Rehearse and present information, an opinion and a story. Ask a listener about the visuals, clear detail, pace, pitch, tone and volume.'],
-    ['AC9E3LY10', 'Apply unfamiliar combinations of bases and affixes while reading, then explain the new meaning rather than just choosing an ending.']
+    ['AC9E3LY10', 'Apply unfamiliar combinations of bases and affixes while reading, then explain the new meaning rather than just choosing an ending.'],
+    ['AC9E3LY11', 'Listen for less frequent sound spellings in new words and write without a stamp bank. The game provides written sound clues, not dictation.']
   ],
   4: [
     ['AC9E4LA03', 'Identify the stages and language of complete texts in several subjects, not only the two missing sections of a brief.'],
@@ -173,7 +174,7 @@ export const englishScopeGaps = {
     ['AC9E4LY05', 'Practise predicting, visualising, summarising, questioning, repairing confusion and evaluating a longer text, not just finding clues.'],
     ['AC9E4LY06', 'Take each of a story, report and argument through to publication. Review the images, links between ideas, tense, word choice and spelling of long words.'],
     ['AC9E4LY07', 'Rehearse a recount or narrative as well as a report or argument. Compare how delivery changes between factual and personal material.'],
-    ['AC9E4LY09', 'Blend and segment unfamiliar multisyllabic words with varied vowel sounds and affixes; read and write them, not just select a suffix.'],
+    ['AC9E4LY09', 'Practise splitting unfamiliar longer words into spoken syllables and sounds, then spelling them independently. Meaningful parts do not always match syllables.'],
     ['AC9E4LY10', 'Use word origins and related spellings in an independent first draft and proofread it.']
   ],
   5: [
@@ -187,6 +188,7 @@ export const englishScopeGaps = {
     ['AC9E5LY05', 'Choose and monitor strategies for a longer text. Revise a prediction, summarise and explain what changed the interpretation.'],
     ['AC9E5LY06', 'Write and publish across the three purposes with visuals, connective choices, expanded noun groups, technical terms and punctuated dialogue where appropriate.'],
     ['AC9E5LY07', 'Rehearse a sequenced spoken and digital presentation. Check elaboration, precision of terms, complex sentences, voice and timing.'],
+    ['AC9E5LY08', 'Read unfamiliar words with the same letter pattern aloud or in an accessible form. Explain the changed sound and spell each without provided tiles.'],
     ['AC9E5LY09', 'Spell unfamiliar words independently using roots, spelling patterns and affixes, then justify the choice.']
   ],
   6: [
@@ -200,6 +202,7 @@ export const englishScopeGaps = {
     ['AC9E6LY05', 'Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision.'],
     ['AC9E6LY06', 'Plan, draft, edit and publish original written and mixed-media work for each purpose. Check paragraph links, syntax, tense, imagery, visuals, punctuation and spelling.'],
     ['AC9E6LY07', 'Develop a theme in a rehearsed spoken and mixed-media presentation using arguments, precise language and controlled delivery.'],
+    ['AC9E6LY08', 'Read and independently spell more complex words beyond the three practised patterns. Selecting tiles does not establish fluent decoding.'],
     ['AC9E6LY09', 'Produce unfamiliar technical spellings from Greek and Latin roots and defend the spelling choice without supplied options.']
   ]
 };

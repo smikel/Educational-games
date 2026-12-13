@@ -1,0 +1,50 @@
+.spelling-studio-game {
+  --en-accent:#644280; --en-edge:#bd9ace; --en-paper:#f4eafa;
+  --ss-ink:#442a5b; --ss-orange:#f7ca76; --ss-peach:#fff5db;
+}
+.spelling-studio-game .english-question { margin:.55rem 0; font-size:1.2rem; }
+.spelling-studio-game .english-coach { padding:.48rem .6rem; border-radius:.6rem; background:var(--en-paper); }
+.spelling-studio-game .ss-context { background:white; border:1px solid #d9c8dd; padding:.58rem .7rem; border-radius:.72rem; margin:0; font-weight:630; font-size:1.09rem; }
+.ss-cue { color:var(--ss-ink); margin:.55rem 0; font-weight:680; }
+.ss-model,.ss-ticket,.ss-bed { border:1px solid #d3a460; border-radius:.78rem; padding:.62rem; margin:.58rem 0; background:var(--ss-peach); color:#55361d; }
+.ss-model { text-align:center; font-size:2rem; font-weight:790; line-height:1.15; }
+.ss-missing { display:inline-block; border:2px dashed #95602a; width:2.1em; border-radius:.36rem; margin-inline:.07em; background:#fff; color:#805329; }
+.ss-rule { padding:.47rem .65rem; background:#e4f3e9; color:#26583c; border:1px solid #96bea4; border-radius:.66rem; margin:.4rem 0; }
+.ss-ink { font-weight:800; }
+.ss-ink mark { background:var(--ss-orange); color:#4a2f16; border-radius:.12em; }
+.ss-options,.ss-tray,.ss-bed { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.44rem; }
+.ss-bed { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); margin-bottom:.25rem; padding:.47rem; gap:.32rem; }
+.ss-proof { margin:.16rem 0 .48rem; text-align:center; font-weight:720; color:#74480e; }
+.ss-tip { color:#525b4f; font-size:.94rem; margin:.58rem 0 .28rem; }
+.ss-options { margin:.55rem 0 .75rem; }
+.spelling-studio-game[data-phase=compare] .ss-options { grid-template-columns:1fr; }
+#game .spelling-studio-game button { min-height:46px; min-width:44px; padding:.44rem .54rem; line-height:1.25; }
+#game .spelling-studio-game :is(.ss-pick,.ss-stamp) { font-size:1.14rem; border:1px solid #b691c9; border-bottom-width:3px; color:var(--ss-ink); background:var(--en-paper); }
+#game .spelling-studio-game .ss-slot { color:#50320a; border:1px solid #b97a30; background:#ffda91; padding-inline:.12rem; font-size:clamp(.96rem,4.5vw,1.15rem); }
+#game .spelling-studio-game .ss-slot:disabled { border:1.5px dashed #b5905f; background:#fffdf6; color:#805426; }
+#game .spelling-studio-game .ss-slot.ss-next { box-shadow:inset 0 0 0 2px #905127; border-color:#905127; border-style:solid; }
+#game .spelling-studio-game .ss-slot.ss-lift { outline:3px solid #b3421d; background:#ffe2d8; }
+#game .spelling-studio-game .ss-stamp:disabled { color:#716578; background:#f4f1f3; border-color:#d5c7da; border-bottom-width:1px; }
+#game .spelling-studio-game .ss-pick:disabled { color:#795211; text-decoration:line-through; background:#fff0ca; border-color:#dcba7c; }
+#game .spelling-studio-game .game-actions button:disabled { opacity:.55; }
+.ss-ticket { display:flex; flex-wrap:wrap; align-items:center; gap:.23rem .53rem; justify-content:center; font-size:clamp(1.08rem,4.7vw,1.3rem); }
+.ss-arrow { color:#7d5416; font-weight:780; }
+.ss-finished { margin-bottom:.72rem; }
+.ss-finished .english-question { color:var(--en-accent); }
+.ss-roll { display:grid; gap:.4rem; margin-block:.66rem; }
+#game .spelling-studio-game .ss-label { padding:.28rem; border-color:#caa775; background:#fff5db; border-style:dashed; }
+#game .spelling-studio-game .ss-label[aria-pressed=true] { box-shadow:inset 0 0 0 2px var(--en-accent); border:1px solid var(--en-accent); background:var(--en-paper); }
+.ss-roll .ss-ticket { margin:0; background:transparent; border:0; padding:.14rem; }
+.ss-notes p { margin:.32rem 0; }
+.spelling-studio-game .english-feedback { scroll-margin-top:5rem; }
+.spelling-studio-game .english-end p { margin-bottom:.22rem; }
+@media (max-width:22rem) {
+  #game .spelling-studio-game button { padding-inline:.32rem; }
+  #game .spelling-studio-game .ss-slot { padding-inline:.09rem; }
+  #game .spelling-studio-game .ss-stamp { font-size:1.04rem; }
+  .ss-bed { gap:.25rem; padding:.35rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .ss-finished .ss-ticket { animation:ss-print .23s ease-out; }
+  @keyframes ss-print { from { opacity:.32; transform:translateY(-.38rem) rotate(-2deg); } }
+}

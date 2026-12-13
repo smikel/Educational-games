@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 12 | 4 | 7 | 1 |
-| English | 13 | 2 | 3 | 5 |
+| Maths | 13 | 4 | 6 | 1 |
+| English | 14 | 2 | 2 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -32,7 +32,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Rectangle area and missing sides | AC9M6M02 | [x] Game ready | Area Lab | Build the area rule from rows, find a missing side, cost turf and subtract a shed from a yard. |
 | Measurement | Interpreting timetables | AC9M6M03 | [x] Game ready | Clock Quest | Plan a transfer, compare journey times and find every trip that meets two limits. |
 | Measurement | Missing angles | AC9M6M04 | [ ] Game needed | — | Use a straight line, a full turn or opposite angles to recover a hidden angle. |
-| Space | Cross-sections of prisms | AC9M6SP01 | [ ] Game needed | — | Slice a virtual solid at different heights and compare the parallel sections. |
+| Space | Cross-sections of prisms | AC9M6SP01 | [x] Game ready | Solid Lab | Compare parallel cuts through two right prisms, a pyramid and a cylinder. Explain which cuts change. |
 | Space | Coordinates in four quadrants | AC9M6SP02 | [x] Game ready | Treasure Map | Plot signed points, describe a move and reverse a route over the axes. |
 | Space | Tiling with transformations | AC9M6SP03 | [ ] Game needed | — | Combine slides, flips and turns to cover a board without overlaps or gaps. |
 | Statistics | Comparing distributions | AC9M6ST01 | [x] Game ready | Data Lab, Data Safari (Year 5 revision) | Compare ratings, score distributions and measured jumps by mode, spread and frequency. |
@@ -66,7 +66,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Comparing sources and perspectives | AC9E6LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth, Text Trails | Test two viewpoints by selecting evidence from both texts and choosing the link the clues support. |
 | Literacy | Editing and publishing a complete text | AC9E6LY06, EN3-CWT-01 | [~] Partial | Comma Press, Paragraph Patch | Revise punctuation and cohesion in supplied text. Independent planning, drafting and reader feedback still need practice. |
 | Literacy | Presenting a clear case | AC9E6LY07, EN3-OLC-01 | [~] Practise together | — | Plan a short presentation with a supporting visual. Rehearse, take questions and adapt it for a second audience. |
-| Literacy | Uncommon sound and letter patterns | AC9E6LY08, EN3-SPELL-01 | [ ] Game needed | — | Untangle a difficult word into sounds, then rebuild it with the less familiar spelling for each sound. |
+| Literacy | Uncommon sound and letter patterns | AC9E6LY08, EN3-SPELL-01 | [x] Game ready | Spelling Studio | Stamp complex words with ch, sc or final que. Find another word where the letters make the same sound. |
 | Literacy | Greek and Latin roots in specialist words | AC9E6LY09, EN3-SPELL-01 | [x] Game ready | Word Workshop | Use familiar roots and endings to distinguish technical terms and near-miss spellings. |
 
 ## Australian Curriculum v9: all content descriptions for this year
@@ -95,7 +95,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6M02 | Derive the rectangle area rule and use it in real situations. | Playable practice linked | Area Lab |
 | AC9M6M03 | Plan from timetables and itineraries and calculate elapsed times. | Playable practice linked | Clock Quest |
 | AC9M6M04 | Explain missing angles on lines, around a point and at intersections. | Game needed | — |
-| AC9M6SP01 | Compare parallel slices through solids and relate them to right prisms. | Game needed | — |
+| AC9M6SP01 | Compare parallel slices through solids and relate them to right prisms. | Playable practice linked | Solid Lab |
 | AC9M6SP02 | Plot and move points in all four quadrants; describe coordinate changes. | Playable practice linked | Treasure Map |
 | AC9M6SP03 | Combine transformations to make tessellations and other patterns. | Game needed | — |
 | AC9M6ST01 | Compare categories, ratings, counts and measurements by mode, range and distribution shape. | Playable practice linked | Data Lab, Data Safari (Year 5 revision) |
@@ -118,7 +118,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6N09 | Write and justify a model with chosen assumptions instead of selecting among preset offers. |
 | AC9M6A02 | Reason about an unknown in a bracketed equation with mixed operations. |
 | AC9M6M02 | Explain in your own words why the rectangle rule works, without a supplied tile diagram. |
-| AC9M6SP01 | Compare slices of different solids to the constant cross-section of a right prism. |
+| AC9M6SP01 | Predict and sketch parallel sections of a new object without the ready-made slicing tool. |
 | AC9M6ST02 | Investigate the source, sample and argument of a real media claim with an adult. |
 
 ### English
@@ -148,7 +148,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LY05 | Visualise, predict, connect, summarise, monitor and question to understand stated and implied meaning and compare multiple sources. | Playable practice linked | Story Sleuth, Text Trails |
 | AC9E6LY06 | Plan, compose, edit and publish stories, information and arguments in writing and mixed media. Combine paragraphs, varied complex sentences, expanded verb groups, tense, vivid subject words, spelling, punctuation and visuals. | Partial practice linked | Comma Press, Paragraph Patch |
 | AC9E6LY07 | Prepare, rehearse and present a developed theme through evidence, detail and argument, using precise subject terms, controlled delivery and digital or visual supports. | Practise together | — |
-| AC9E6LY08 | Use common and unusual letter–sound correspondences to read and write increasingly complex words. | Game needed | — |
+| AC9E6LY08 | Use common and unusual letter–sound correspondences to read and write increasingly complex words. | Playable practice linked | Spelling Studio |
 | AC9E6LY09 | Spell new and technical words from familiar words, origins, Greek and Latin roots, bases, affixes, letter patterns and spelling rules. | Playable practice linked | Word Workshop |
 
 #### Skills the current games still do not cover
@@ -165,6 +165,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LY05 | Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision. |
 | AC9E6LY06 | Plan, draft, edit and publish original written and mixed-media work for each purpose. Check paragraph links, syntax, tense, imagery, visuals, punctuation and spelling. |
 | AC9E6LY07 | Develop a theme in a rehearsed spoken and mixed-media presentation using arguments, precise language and controlled delivery. |
+| AC9E6LY08 | Read and independently spell more complex words beyond the three practised patterns. Selecting tiles does not establish fluent decoding. |
 | AC9E6LY09 | Produce unfamiliar technical spellings from Greek and Latin roots and defend the spelling choice without supplied options. |
 
 ## Primary sources

@@ -1,0 +1,31 @@
+/* Large buttons below every diagram. No dragging, tiny face hits or reliance on colour. */
+.sl-board{background:#ebf3f8;border-color:#afc7d4;font-variant-numeric:tabular-nums}
+.sl-caption,.sl-status{font-weight:720;text-align:center;line-height:1.3;color:#274945}
+.sl-status{font-size:.93rem;margin:.38rem 0 0}
+.sl-view{display:grid;place-items:center;height:9rem;max-width:22rem;margin:.3rem auto;background:#fffef5;border:1px solid #c3d5cf;border-radius:.7rem;overflow:hidden}
+.sl-view svg{display:block;width:100%;height:100%;max-height:8.7rem}
+.sl-board .sl-icon,.sl-board .sl-icon svg{display:block;margin:auto;max-width:100%;height:3.65rem}
+.sl-board .sl-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.42rem;text-align:center;margin:.32rem auto}
+.sl-board .sl-pair .sl-view{height:7.55rem;margin:.07rem auto 0}
+.sl-board .sl-pair .sl-view svg{max-height:7.35rem}
+#game .y3-maths .sl-board .y3-row{gap:.33rem;margin-top:.28rem}
+#game .y3-maths .sl-board .y3-row button{font-size:1rem;min-height:44px;min-width:44px;line-height:1.15;padding:.3rem .07rem}
+#game .y3-maths .sl-board .sl-stepper button{font-size:1.35rem}
+.sl-board .sl-stepper strong{text-align:center;min-width:7rem}
+#game .sl-board .sl-wide{display:grid;grid-template-columns:minmax(0,1fr)}
+.sl-board .sl-stack strong{width:3.2rem;font-size:.9rem}
+.sl-board .sl-net{display:grid;grid-template-columns:repeat(4,minmax(44px,1fr));max-width:12rem;margin:.35rem auto}
+#game .sl-board .sl-net button,.sl-net span{display:grid;place-items:center;width:100%;min-height:44px;min-width:44px;aspect-ratio:1;border:1px solid #507472;font-size:1.18rem;color:#173e34;font-weight:800;border-radius:0;background:#bee2d2;padding:0}
+#game .sl-board .sl-net button{background:#fffcef;border:1px dashed #789397}
+#game .sl-board .sl-net button[aria-pressed=true]{background:#ffda8c;color:#53300d;box-shadow:inset 0 0 0 2px #83561f;border:1px solid #83561f}
+#game .sl-board .sl-net button:focus-visible{outline-offset:-4px}
+.sl-board .sl-net~.sl-view{height:6rem}
+.sl-board .sl-net~.sl-view svg{max-height:5.8rem}
+#game .sl-board button:active:not(:disabled){transform:none;scale:none}
+@media(max-width:360px){
+ #game .y3-maths .sl-board .y3-row button{font-size:.92rem}
+ .sl-board .sl-pair .sl-view{height:6.6rem}
+ .sl-board .sl-pair .sl-view svg{max-height:6.3rem}
+ .sl-board .sl-icon,.sl-board .sl-icon svg{height:3.2rem}
+ .sl-board .sl-status{font-size:.86rem}
+}
