@@ -1,0 +1,22 @@
+/* Chance is encoded by equal sectors and different shapes, never by colour alone. */
+.chance-board{background:#edf5e5}
+.chance-wheel{position:relative;aspect-ratio:1;width:8.4rem;margin:auto;border:2px solid #315543;border-radius:50%;box-shadow:0 3px #bdd3ae}
+.chance-wheel.chance-edit{width:13.3rem}
+.chance-wheel .chance-slice,#game .chance-wheel button.chance-slice{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);font:700 1.35rem/1.1 system-ui,sans-serif;color:#253b35}
+#game .chance-wheel button.chance-slice{padding:0;width:44px;height:44px;background:transparent;border:1px dashed #6b846f;border-radius:50%;font-size:1.55rem}
+.chance-pointer{position:absolute;left:50%;top:50%;width:0;height:0}
+.chance-pointer:before{content:'';position:absolute;left:-.4rem;top:-.4rem;width:.8rem;height:.8rem;border:2px solid #fff8d1;border-radius:50%;background:#294a41;box-sizing:border-box}
+.chance-spun:after{content:'';position:absolute;left:-.35rem;top:-1.82rem;border-bottom:1.6rem solid #294a41;border-left:.35rem solid transparent;border-right:.35rem solid transparent}
+@media(prefers-reduced-motion:no-preference){.chance-pointer{transition:transform .52s ease-out}}
+#game .chance-board button:active:not(:disabled){scale:none;box-shadow:inset 0 0 0 2px #437862}
+.chance-reading,.chance-log{font-weight:730;text-align:center;color:#214e40;line-height:1.32;margin-top:.5rem;font-variant-numeric:tabular-nums}
+.chance-log:empty{margin-top:0}
+.chance-log span{display:block;border-radius:.4rem;margin-top:.25rem;background:#fffdf4;padding:.3rem .14rem;letter-spacing:.005em}
+.chance-order .chance-reading{margin:0;flex:3 1 0}
+.chance-bag{margin:.7rem auto .3rem;display:flex;gap:.32rem;justify-content:center;align-items:center;background:#f8dda1;border:2px solid #b79859;max-width:15rem;border-radius:.4rem .4rem 2rem 2rem;padding:.68rem .4rem}
+.chance-bag span{display:grid;place-items:center;width:2.55rem;height:2.55rem;border:1px solid #79552e;border-radius:50%;background:#fff9df;font-size:1.5rem}
+.chance-bag .chance-pulled{transform:translateY(-1.18rem);background:#d9cbff;border:2px solid #714894}
+.chance-board .chance-two,.chance-board .chance-count{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.chance-board .chance-count{grid-template-columns:repeat(4,minmax(0,1fr))}
+#game .y3-maths .chance-board .y3-row button{min-width:44px;min-height:44px;line-height:1.23;font-size:1rem}
+@media(max-width:360px){#game .y3-maths .chance-board .y3-row button{font-size:.94rem}}

@@ -44,3 +44,12 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - The four year levels coexist and remember the player’s setting. For a game with no new level, the latest appropriate earlier practice is labelled. Bunny’s Garden and full Word Detective are available across Years 3–6. No prior scores or wardrobe items were reset.
 - Combined verification: 55 Node checks, nine Year 6 maths mobile/desktop rounds, eight Year 6 English touch rounds, plus earlier-year browser regressions and Garden checks. No physical phone or learner assessment. Released from `dot` root. The public index, year selector, Maths, Comma Press and Paragraph Patch Year 6 modules matched the tested build byte-for-byte.
 - No Year 7 was requested. Next useful evidence is a child trying representative games on the target phone, not adding more levels blindly.
+
+
+## Syllabus coverage pass: first release
+
+- New game families: Chance Lab (all four year levels, visible repeated trials and predictions) and Picture Studio (all four visual-language levels). They complement rather than replace Column Maths, earlier games and Bunny rewards.
+- [Year-by-year Markdown index](syllabus/README.md) and the in-app **Skills by Year** show the same map. Scope: 196 Maths and English concept rows spanning Years 3–6; exact-level tested practice for 47, partial coverage for 27, 87 game gaps, and 35 marked for adult-led practice. This is not a claim of full syllabus coverage or attained mastery.
+- See [Maths audit](maths-coverage.md) and [English audit](english-coverage.md) for the official evidence and deliberate gaps. The generated Markdown is checked against the live catalogue data.
+- Combined checks cover exact-year entry, both subject filters, all eight new tier flows, correction/retry, accessible controls, persisted rewards and existing games. No physical learner test.
+- Next: hands-on arrays/sharing in Maths and purpose/audience/text structure in English; update only specific standards each shippable round actually covers.

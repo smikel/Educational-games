@@ -3,6 +3,12 @@ import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
 import { mountPattern } from './pattern.mjs';
 import { mountColumns } from './columns.mjs';
+import { mountChance } from './chance.mjs';
+import { mountStudio } from './english-studio.mjs';
+import { gameTitles as titles } from './game-titles.mjs';
+import { mountSkills } from './skills-map.mjs';
+import { mathsCoverage } from './maths-coverage.mjs';
+import { englishCoverage } from './english-coverage.mjs';
 import { mountFractions, mountClock, mountMap, mountSafari, mountMarket } from './year3-maths.mjs';
 import { mountWorkshop, mountSleuth, mountClause, mountStitch, mountPress } from './english.mjs';
 import { availableYears, availableAt, gameYear, chooseYear, yearStorageKey } from './year-level.mjs';
@@ -16,8 +22,7 @@ const gameTitle = document.getElementById('game-title');
 const levelNote = document.getElementById('game-level-note');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, garden: mountGarden };
-const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth', map:'Treasure Map', clause:'Clause Quest', safari:'Data Safari', stitch:'Paragraph Patch', market:'Garden Market', press:'Comma Press', garden:'Bunny’s Garden' };
+const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, chance: mountChance, studio: mountStudio, garden: mountGarden, skills: mountSkills };
 const yearSelect = document.getElementById('year-level');
 const yearBadge = document.getElementById('year-badge');
 let savedYear;
@@ -179,6 +184,7 @@ function showRoute(moveFocus) {
   home.hidden = !isHome;
   if (isHome) paintGardenHome();
   play.hidden = isHome;
+  buddy.hidden = route === 'skills';
   document.documentElement.dataset.game = route;
   const lessonYear = gameYear(route, year);
   levelNote.hidden = isHome || lessonYear === year;
@@ -190,6 +196,10 @@ function showRoute(moveFocus) {
     paintBunny();
     buddyPrize.hidden = true;
     unmount = mountGarden(game, { gardenTotals: gardenTotals(), gardenHidden, onGardenChange: saveGarden });
+  } else if (route === 'skills') {
+    buddyPrize.hidden = true;
+    closet.hidden = true;
+    unmount = mountSkills(game, {year, catalogue:{Maths:mathsCoverage,English:englishCoverage},gameTitles:titles,gameYear});
   } else if (!isHome) {
     lastPlayed = route;
     unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year: lessonYear });

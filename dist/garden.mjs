@@ -14,7 +14,7 @@ export function readGardenGames(raw, routes) {
   try {
     const value = typeof raw === 'string' ? JSON.parse(raw) : raw;
     return Array.isArray(value) ? [...new Set(routes.filter(route =>
-      route !== 'garden' && value.includes(route)))] : [];
+      route !== 'garden' && route !== 'skills' && value.includes(route)))] : [];
   } catch { return []; }
 }
 
@@ -33,7 +33,7 @@ export function readGarden(raw) {
   } catch { return []; }
 }
 export function surpriseRoute(routes, last, random = Math.random) {
-  const eligible = routes.filter(r => r !== 'garden');
+  const eligible = routes.filter(r => r !== 'garden' && r !== 'skills');
   const alternatives = eligible.filter(r => r !== last);
   const choices = alternatives.length ? alternatives : eligible;
   return choices[Math.floor(random() * choices.length)] ?? choices[0] ?? null;

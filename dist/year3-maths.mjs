@@ -282,13 +282,14 @@ function clockBoard(q, change) {
 }
 
 const journeyNames = {
+  chance:['Chance Lab','Experiment complete!'],
   fractions:['Fraction Trail','Trail complete!'],
   clock:['Clock Quest','Clock quest complete!'],
   map:['Treasure Map','Treasure found!'],
   safari:['Data Safari','Survey complete!'],
   market:['Garden Market','Market orders filled!']
 };
-function mountJourney(host, game, generate, draw, options = {}) {
+export function mountJourney(host, game, generate, draw, options = {}) {
   const {onComplete, onRoundStart, onAttempt, rng = Math.random} = options;
   const root = element('section', 'y3-maths');
   root.setAttribute('aria-label', journeyNames[game][0]);

@@ -26,6 +26,7 @@
     <div class="year-picker"><label for="year-level">Play at</label><select id="year-level"></select></div>
     <div class="quick-pick" aria-label="More ways to play">
       <a href="#garden"><span aria-hidden="true">🌷</span> Bunny’s Garden</a>
+      <a href="#skills"><span aria-hidden="true">☷</span> Skills by Year</a>
       <button type="button" id="surprise-game"><span aria-hidden="true">✦</span> Surprise me</button>
       <small id="garden-home-status"></small>
     </div>
@@ -50,6 +51,7 @@
         <a class="mini-game match-tile" href="#map" data-year-route="map" hidden><span class="mini-icon" aria-hidden="true">🧭</span><span><strong>Treasure Map</strong><small>Follow directions and read a grid to find Bunny’s treasure.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#safari" data-year-route="safari" hidden><span class="mini-icon" aria-hidden="true">🔭</span><span><strong>Data Safari</strong><small>Read wildlife charts and spot changes in the sightings.</small></span></a>
         <a class="mini-game match-tile" href="#market" data-year-route="market" hidden><span class="mini-icon" aria-hidden="true">🧺</span><span><strong>Garden Market</strong><small>Fill a basket, compare discounts and stay within budget.</small></span></a>
+        <a class="mini-game match-tile" href="#chance"><span class="mini-icon" aria-hidden="true">🎲</span><span><strong>Chance Lab</strong><small>Spin, draw and test your predictions about chance.</small></span></a>
       </div>
     </section>
     <section class="fun-zone" aria-labelledby="extra-english"><h2 id="extra-english">Explore English</h2>
@@ -59,6 +61,7 @@
         <a class="mini-game pattern-tile-link" href="#clause" data-year-route="clause" hidden><span class="mini-icon" aria-hidden="true">📚</span><span><strong>Clause Quest</strong><small>Build sentences to show time, reasons or surprises.</small></span></a>
         <a class="mini-game match-tile" href="#stitch" data-year-route="stitch" hidden><span class="mini-icon" aria-hidden="true">🧵</span><span><strong>Paragraph Patch</strong><small>Tap sentences into order using clues at the start of each one.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#press" data-year-route="press" hidden><span class="mini-icon" aria-hidden="true">📰</span><span><strong>Comma Press</strong><small>Fix the commas and print Bunny’s newspaper.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#studio"><span class="mini-icon" aria-hidden="true">🖼️</span><span><strong>Picture Studio</strong><small>Find clues, frame a scene or build a picture story.</small></span></a>
       </div>
     </section>
     <section class="fun-zone" aria-labelledby="fun-heading">
@@ -104,6 +107,8 @@
           <g class="gear gear-stitch" transform="translate(67 59)" stroke="#913a67" stroke-width="1.4" stroke-linejoin="round"><path d="M0 7  -6-.5C-9-6-2-9 0-4c2-5 9-2 6 3.5Z" fill="#eeaac7"/><path d="M-4-3 3 3m0-5-5 6" stroke-dasharray="1.5 1.4" fill="none"/></g>
           <g class="gear gear-market" transform="translate(63 62)" stroke="#76532e" stroke-width="1.5"><path d="M-6-1q1-10 6-10T6-1" fill="none"/><path d="m-9-2 18 0-2 10h-14Z" fill="#d8a66f"/><path d="M-5 2h10m-9 3h8" fill="none"/><path d="m1-4 4-5 2 4" stroke="#567345" fill="#b1d68c"/></g>
           <g class="gear gear-press" transform="translate(67 56) rotate(12)" stroke="#614c7d" stroke-width="1.4" stroke-linejoin="round"><rect x="-6" y="-7" width="12" height="14" rx="2.5" fill="#f5e2a8"/><path d="M-3-3h6m-6 3h6m-6 3h4" fill="none"/></g>
+          <g class="gear gear-chance" transform="translate(68 36)" fill="#a5da9f" stroke="#4d875d" stroke-width="1.2"><path d="M0 2c-9 4-9-7-3-5-1-7 10-8 9 0 7-2 6 9 0 7-1 6-10 7-6-2Z"/><path d="M0 8c1-4 3-6 4-9" fill="none"/></g>
+          <g class="gear gear-studio" transform="translate(67 61)" fill="#eab6d5" stroke="#784b71" stroke-width="1.4"><path d="M-8-4h4l2-3h5l2 3h3v11h-16Z"/><circle cx="0" cy="1" r="3" fill="#f9e8ae"/></g>
           <g class="buddy-sparks" fill="#f8be59"><path d="M12 36q2 5 7 7-5 2-7 7-2-5-7-7 5-2 7-7ZM78 23q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/></g>
         </svg>
         <div class="buddy-copy"><strong>Bunny</strong><span id="buddy-mood">Feels calm</span></div>

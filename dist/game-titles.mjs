@@ -1,0 +1,9 @@
+export const gameTitles = Object.freeze({
+  maths:'Missing Number', spelling:'Word Detective', match:'Maths Match',
+  pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail',
+  clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth',
+  map:'Treasure Map', clause:'Clause Quest', safari:'Data Safari',
+  stitch:'Paragraph Patch', market:'Garden Market', press:'Comma Press',
+  chance:'Chance Lab', studio:'Picture Studio',
+  garden:'Bunny’s Garden', skills:'Skills by Year'
+});
