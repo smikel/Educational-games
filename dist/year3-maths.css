@@ -180,3 +180,37 @@
  .eb-scale{grid-template-columns:1fr 1.2rem 1fr}
  .eb-sign{font-size:1.12rem}
 }
+
+/* Year 6 Fraction Trail. The whole stays fixed for every trail and cup. */
+.fl-board{color:#204a3d;background:#e6f2e1;font-variant-numeric:tabular-nums}
+.fl-label,.fl-story{font-weight:680;line-height:1.28;font-size:.99rem}
+.fl-story{padding:.45rem .55rem;background:#fffae6;border-radius:.6rem}
+.fl-label{margin:.45rem 0 .2rem}
+.fl-scene{scroll-margin-top:5rem;max-width:25rem;margin:.4rem auto;background:#fffef8;border:1px solid #a4bc95;border-radius:.56rem}
+.fl-scene svg{display:block;width:100%}
+.fl-slots,.fl-pad{display:grid;gap:.29rem}
+.fl-instruction{display:flex;align-items:center;justify-content:space-between;gap:.36rem;margin:.32rem 0}
+.fl-instruction .fl-label{margin:0}
+.fl-line{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fl-recipe{margin-top:.45rem}
+.fl-pad[hidden]{display:none}
+.fl-pad{grid-template-columns:repeat(var(--keys),1fr)}
+#game .y3-maths .fl-board button{min-height:44px;min-width:44px;font-size:1rem;padding:.28rem .14rem;line-height:1.18;touch-action:manipulation}
+#game .y3-maths .fl-board button:active:not(:disabled),#game .y3-maths .fl-board+.y3-row button:active:not(:disabled){scale:none}
+#game .y3-maths .fl-instruction button{padding:.16rem .54rem;background:#edf4f1;color:#1d4d3c;font-size:.95rem}
+#game .y3-maths .fl-slots button{display:grid;align-items:center;gap:.22rem;font-weight:700;border:1px solid #90b59b}
+#game .y3-maths .fl-slots button[aria-pressed=true]{background:#ffeaad;color:#423216;border:2px solid #966622}
+#game .y3-maths .fl-slots button:disabled{opacity:1}
+#game .y3-maths .fl-line button{border-top:4px solid #9c3b32}
+#game .y3-maths .fl-line button:nth-child(2){border-top-color:#315e9c}
+#game .y3-maths .fl-line button:nth-child(3){border-top-color:#236448}
+#game .y3-maths .fl-recipe button{grid-template-columns:5.45rem minmax(0,1fr) 3.5rem;text-align:center;padding:.17rem .3rem}
+.fl-strip{display:flex;gap:1px;padding:1px;background:#65988a;overflow:hidden;border-radius:.17rem}
+.fl-strip i{flex:1;height:1.25rem;background:#fffef9}
+.fl-strip i.fl-filled{background:#265e4e}
+#game .y3-maths .fl-pad button{font-size:1.12rem}
+@media(max-width:360px){
+ html[data-game=fractions] #game .y3-maths .y3-row button:active:not(:disabled){scale:none}
+ .fl-label,.fl-story,#game .y3-maths .fl-board .y3-row button,#game .y3-maths .fl-slots button{font-size:.91rem}
+ #game .y3-maths .fl-recipe button{grid-template-columns:4.72rem minmax(0,1fr) 2.95rem}
+}

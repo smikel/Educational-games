@@ -7,7 +7,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 21 | 2 | 0 | 1 |
+| Maths | 23 | 0 | 0 | 1 |
 | English | 16 | 2 | 0 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
@@ -18,9 +18,9 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Number | Integers on lines and grids | AC9M6N01 | [x] Game ready | Place Value Lab, Treasure Map | Place a debt and a change in temperature on signed lines. Use Treasure Map for signed coordinate pairs. |
 | Number | Prime, composite and square numbers | AC9M6N02 | [x] Game ready | Berry Baskets | Test factor pairs, build the largest square and classify primes, composites, squares and one. |
-| Number | Ordering and justifying fractions | AC9M6N03 | [~] Partial | Fraction Trail (Year 5 revision) | Year 5 pairs only. Next: order several fractions on one line and justify the order. |
+| Number | Ordering and justifying fractions | AC9M6N03 | [x] Game ready | Fraction Trail | Place three fractions on one number line. Explain the order or a shared tick by counting equal jumps. |
 | Number | Adding and subtracting decimals | AC9M6N04 | [x] Game ready | Plan Lab, Garden Market | Slide decimal points into line, estimate, and find sums or differences of measurements to thousandths. |
-| Number | Solving fraction problems by equivalence | AC9M6N05 | [~] Partial | Fraction Trail (Year 5 revision) | Year 5 trail jumps only. Next: choose a denominator to solve a multi-step recipe. |
+| Number | Solving fraction problems by equivalence | AC9M6N05 | [x] Game ready | Fraction Trail | Choose equal cup parts, rename each fraction and combine or subtract amounts in a recipe. |
 | Number | Scaling decimals by multiples of ten | AC9M6N06 | [x] Game ready | Place Value Lab | Round to estimate, double or halve, then shift digits to solve ×20, ÷20 and ×100 with decimals. |
 | Number | Fractions and percentages of quantities | AC9M6N07 | [x] Game ready | Garden Market | Find a quarter or percentage discount and pay the remaining price. |
 | Number | Estimating discounts | AC9M6N08 | [x] Game ready | Garden Market | Round a price first, then estimate the amount payable after the discount. |
@@ -81,9 +81,9 @@ Each official content-description code appears once per subject. Descriptions ar
 | --- | --- | --- | --- |
 | AC9M6N01 | Use signed numbers in contexts including finance, on lines and on coordinate grids. | Playable practice linked | Place Value Lab, Treasure Map |
 | AC9M6N02 | Use properties of primes, composites and squares to simplify calculations and solve problems. | Playable practice linked | Berry Baskets |
-| AC9M6N03 | Order equivalent fractions, including halves, thirds and quarters, together on a line and justify. | Partial practice linked | Fraction Trail (Year 5 revision) |
+| AC9M6N03 | Use equivalent forms to order halves, thirds and quarters on one number line and justify the order. | Playable practice linked | Fraction Trail |
 | AC9M6N04 | Add and subtract decimals by place value; check by rounding and estimation. | Playable practice linked | Plan Lab, Garden Market |
-| AC9M6N05 | Use equivalence to solve fraction sums and differences. | Partial practice linked | Fraction Trail (Year 5 revision) |
+| AC9M6N05 | Use equivalence to solve fraction sums and differences. | Playable practice linked | Fraction Trail |
 | AC9M6N06 | Scale decimals mentally by multiples of powers of ten; estimate to verify. | Playable practice linked | Place Value Lab |
 | AC9M6N07 | Find fractional, decimal and percentage shares of amounts, including discounts. | Playable practice linked | Garden Market |
 | AC9M6N08 | Estimate with rational numbers and percentages, including money. | Playable practice linked | Garden Market |
@@ -110,8 +110,9 @@ Each official content-description code appears once per subject. Descriptions ar
 | --- | --- |
 | AC9M6N01 | Choose where to put zero and label an unmarked line for a set of signed balances. |
 | AC9M6N02 | Use a number property to shorten a calculation, beyond identifying primes and squares. |
-| AC9M6N03 | Place several equivalent fractions together and justify their order. |
+| AC9M6N03 | Choose a scale, draw your own line and justify the order in your own words without comparison prompts. |
 | AC9M6N04 | Select a suitable rounding place independently and explain the effect of precision on a measured result. |
+| AC9M6N05 | Choose a common denominator without supplied options. Try a recipe with a total greater than one cup. |
 | AC9M6N06 | Generalise to other multiples, such as ×300 and ÷40, and justify a useful rounding choice. |
 | AC9M6N07 | Find decimal and fractional shares beyond the discount setting. |
 | AC9M6N08 | Estimate rational and percentage amounts in varied contexts. A rounded sale-price task is only one example. |

@@ -1,3 +1,4 @@
+import {makeFractionRound6,renderFraction6} from './fraction-line.mjs';
 import {makeDurationRound, renderDuration} from './clock-duration.mjs';
 import {makeMarketRound, makeClockRound6, makeMapRound6, renderMarket6, renderClock6, renderMap6} from './year6-maths.mjs';
 import {makeFractionRound5, makeClockRound5, makeSafariRound, renderFraction5, renderClock5, renderSafari5} from './year5-maths.mjs';
@@ -389,6 +390,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
 }
 
 export function mountFractions(host, options) {
+  if (options?.year === 6) return mountJourney(host, 'fractions', makeFractionRound6, renderFraction6, options);
   if (options?.year === 5) return mountJourney(host, 'fractions', makeFractionRound5, renderFraction5, options);
   if (options?.year === 4) return mountJourney(host, 'fractions', makeFractionRound4, renderFraction4, options);
   return mountJourney(host, 'fractions', makeFractionRound, fractionBoard, options);

@@ -90,7 +90,7 @@ export const mathsCurriculum = {
   6: [
     ["AC9M6N01", "Use signed numbers in contexts including finance, on lines and on coordinate grids."],
     ["AC9M6N02", "Use properties of primes, composites and squares to simplify calculations and solve problems."],
-    ["AC9M6N03", "Order equivalent fractions, including halves, thirds and quarters, together on a line and justify."],
+    ["AC9M6N03", "Use equivalent forms to order halves, thirds and quarters on one number line and justify the order."],
     ["AC9M6N04", "Add and subtract decimals by place value; check by rounding and estimation."],
     ["AC9M6N05", "Use equivalence to solve fraction sums and differences."],
     ["AC9M6N06", "Scale decimals mentally by multiples of powers of ten; estimate to verify."],
@@ -216,8 +216,9 @@ export const mathsScopeGaps = {
   6: [
     ["AC9M6N01", "Choose where to put zero and label an unmarked line for a set of signed balances."],
     ["AC9M6N02", "Use a number property to shorten a calculation, beyond identifying primes and squares."],
-    ["AC9M6N03", "Place several equivalent fractions together and justify their order."],
+    ["AC9M6N03", "Choose a scale, draw your own line and justify the order in your own words without comparison prompts."],
     ["AC9M6N04", "Select a suitable rounding place independently and explain the effect of precision on a measured result."],
+    ["AC9M6N05", "Choose a common denominator without supplied options. Try a recipe with a total greater than one cup."],
     ["AC9M6N06", "Generalise to other multiples, such as ×300 and ÷40, and justify a useful rounding choice."],
     ["AC9M6N07", "Find decimal and fractional shares beyond the discount setting."],
     ["AC9M6N08", "Estimate rational and percentage amounts in varied contexts. A rounded sale-price task is only one example."],

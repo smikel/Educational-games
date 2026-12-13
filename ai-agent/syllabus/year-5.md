@@ -46,7 +46,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Language | How roles change the way we speak | AC9E5LA01, EN3-OLC-01 | [~] Practise together | — | Ask a friend, a coach and a group for the same favour. Compare the greetings and explanations. |
-| Language | Supporting a claim fairly | AC9E5LA02, EN3-RECOM-01 | [~] Partial | Story Sleuth | Check claims against two reports. Next, build your own case using another view and a reliable source. |
+| Language | Supporting a claim fairly | AC9E5LA02, EN3-RECOM-01 | [~] Partial | Text Trails, Story Sleuth | In Text Trails, choose Build a case. Keep a concern fair and justify a reply with fictional records. Then check a real source. |
 | Language | Stages of different kinds of texts | AC9E5LA03, EN3-RECOM-01 | [~] Partial | Bunny Post | Choose Map a whole text. Link two phases in a stage and explain a chart with the wording. Next: compare a spoken version. |
 | Language | Sentence openings that guide readers | AC9E5LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Rebuild a paragraph so each opening points back to a detail you already know. |
 | Language | Which idea leads a complex sentence? | AC9E5LA05, EN3-CWT-01 | [x] Game ready | Clause Quest, Sentence Workshop | Give a friend the action or the time, reason or condition first. Compare how the lead changes the focus. |
@@ -129,7 +129,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
 | AC9E5LA01 | Explain how the social setting influences language and how language signals roles and relationships. | Practise together | — |
-| AC9E5LA02 | Support claims by weighing competing views and consulting authoritative sources. | Partial practice linked | Story Sleuth |
+| AC9E5LA02 | Support claims by weighing competing views and consulting authoritative sources. | Partial practice linked | Text Trails, Story Sleuth |
 | AC9E5LA03 | Describe how purpose shapes language, stages and smaller phases of spoken, written and mixed-media texts. | Partial practice linked | Bunny Post |
 | AC9E5LA04 | Use sentence and paragraph openings to foreground key information and guide the reader. | Playable practice linked | Paragraph Patch |
 | AC9E5LA05 | Explore how main and dependent clauses work together in complex sentences for deliberate effects. | Playable practice linked | Clause Quest, Sentence Workshop |
@@ -157,7 +157,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
-| AC9E5LA02 | Develop a supported position that responds to a competing view and explains why a source is trustworthy. |
+| AC9E5LA02 | Compare real sources and verify who produced them. Build your own response to a competing view, explaining why the evidence supports your claim. |
 | AC9E5LA03 | Listen to a real talk and compare its stages, phases and language with a written text and illustrated page. Discuss the effects in your own words. |
 | AC9E5LA07 | Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels. |
 | AC9E5LA09 | Compare different placements of prepositional phrases and edit a full draft for clarity. Include varied examples of joint and separate possession. |

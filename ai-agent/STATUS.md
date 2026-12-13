@@ -152,3 +152,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Clause Quest adds Year 4 Paragraph trails: trace recurring words, follow time and conditions, then select an ending that makes the paragraph cohere. The original clause mode remains available.
 - Combined checks: 218 Node tests, balance at two phone widths and desktop, both Clause Quest paths and the Skills by Year map at 320px and 390px. No physical learner test.
 - The map now has 154 playable concepts, 7 partial, 0 game gaps and 35 adult-led. Next: Year 6 fraction ordering and operations, and Year 5 claim evaluation.
+
+## Syllabus coverage pass: Year 6 fractions and Year 5 evidence
+
+- Fraction Trail adds Year 6 comparison and placement on a shared number line, plus adding and subtracting fractions by renaming equivalent parts. Years 3–5 remain available.
+- Text Trails adds Year 5 Build a case: restate a concern fairly, match evidence and a reason, and revise a reply. Practice uses fictional evidence; independent research and judgement using real sources remain partial.
+- The map now has 156 playable concepts, five partial English rows, no game gaps and 35 adult-led activities. Maths has 89 playable rows and four adult-led investigations. This does not assess every subskill or certify mastery.
+- Next: improve Year 6 extended writing practice and gather physical phone playtest feedback when available.

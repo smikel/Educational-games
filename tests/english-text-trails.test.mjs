@@ -102,14 +102,14 @@ test('The bank is not mutated by a previous playthrough',()=>{
 });
 
 test('Fictional historical accounts are partial practice; no spoken delivery or writing credits',()=>{
-  const links = {3:['LA02'],4:['LA02','LY01'],5:['LY01'],6:['LE02','LY01','LY05']};
+  const links = {3:['LA02'],4:['LA02','LY01'],5:['LA02','LY01'],6:['LE02','LY01','LY05']};
   for (const year of years) {
     assert.equal(gameYear('text-trails',year),year);
     const rows=englishCoverage[year].filter(row=>row.games.includes('text-trails'));
     assert.deepEqual(rows.map(r=>r.evidence[0]),links[year].map(suffix=>'AC9E'+year+suffix));
     for (const row of rows) {
       const id=row.evidence[0];
-      const partial=id==='AC9E4LY01'||id==='AC9E6LY01';
+      const partial=id==='AC9E4LY01'||id==='AC9E5LA02'||id==='AC9E6LY01';
       assert.equal(row.status,partial?'partial':'playable');
       if (id.endsWith('LY01')) assert.ok(englishScopeGaps[year].some(([code])=>code===id));
     }

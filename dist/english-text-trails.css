@@ -49,3 +49,26 @@
   .tt-conclusion { animation:trail-finish .24s ease-out; }
   @keyframes trail-finish { from { opacity:.3; transform:translateY(.32rem); } }
 }
+
+/* A Year 5 case stays in the same route, using the shared map and review. */
+.case-modes,.case-progress,.case-choices { display:grid; gap:.32rem; }
+.case-modes { grid-template-columns:repeat(2,minmax(0,1fr)); margin-block:.45rem; }
+.case-progress { grid-template-columns:repeat(3,minmax(0,1fr)); margin:.48rem 0; scroll-margin-top:5rem; }
+#game .text-trails-game .case-tab { color:var(--en-accent); padding-inline:.15rem; border-color:var(--en-edge); font-size:.95rem; }
+#game .text-trails-game .case-tab[aria-pressed=true] { opacity:1; background:var(--en-accent); color:white; border-color:var(--en-accent); }
+#game .text-trails-game .case-option { display:block; text-align:left; font-weight:530; color:#233c45; border-color:#abc1c8; }
+#game .text-trails-game .case-option strong { display:block; color:#26547a; }
+#game .text-trails-game .case-option[aria-pressed=true] { color:#193555; background:#e5f1fe; border-color:#26547a; box-shadow:inset .22rem 0 #26547a; }
+.case-label { color:#60551c; margin:.33rem 0; font-size:.89rem; font-weight:750; }
+.case-quote { padding:.6rem .7rem; border-radius:.8rem .8rem .8rem .12rem; background:#ffeabe; color:#684307; margin:.45rem 0; }
+.case-work h4 { margin:.54rem 0 .32rem; color:var(--en-accent); font-size:1rem; }
+.case-question { margin:.4rem 0; color:#203035; font-weight:670; }
+.case-letter { background:#fffdf7; padding:.55rem .65rem; border-radius:.25rem .8rem; border:1px solid #d8c496; border-left:.3rem solid #d8c496; }
+.case-letter h4 { margin:0; color:var(--en-accent); }
+.case-draft .case-letter h4 { display:none; }
+.case-draft .case-letter p:first-of-type { margin-top:0; }
+.case-letter p { margin:.25rem 0 0; }
+.case-record { color:#254d75; }
+.case-basis { color:#374957; font-size:.95rem; }
+.case-response { border-top:1px dashed #d8c496; padding-top:.36rem; font-weight:680; color:var(--en-accent); }
+.case-summary { margin:.5rem 0; color:var(--en-accent); font-weight:650; }

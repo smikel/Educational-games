@@ -188,7 +188,7 @@ export const englishScopeGaps = {
     ['AC9E4LY10', 'Use word origins and related spellings in an independent first draft and proofread it.']
   ],
   5: [
-    ['AC9E5LA02', 'Develop a supported position that responds to a competing view and explains why a source is trustworthy.'],
+    ['AC9E5LA02', 'Compare real sources and verify who produced them. Build your own response to a competing view, explaining why the evidence supports your claim.'],
     ['AC9E5LA03', 'Listen to a real talk and compare its stages, phases and language with a written text and illustrated page. Discuss the effects in your own words.'],
     ['AC9E5LA07', 'Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels.'],
     ['AC9E5LA09', 'Compare different placements of prepositional phrases and edit a full draft for clarity. Include varied examples of joint and separate possession.'],

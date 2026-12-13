@@ -15,7 +15,7 @@ test('Year 3 stays the default, and a valid shared link overrides local preferen
 test('routes appear at their first year and never fall back silently to younger defaults', () => {
   for (const [route,first,latest] of [
     ['map',4,6], ['clause',4,5], ['safari',5,5], ['stitch',5,6], ['market',6,6], ['press',6,6],
-    ['clock',3,6], ['fractions',3,5], ['workshop',3,6], ['sleuth',3,6], ['spelling',3,6],
+    ['clock',3,6], ['fractions',3,6], ['workshop',3,6], ['sleuth',3,6], ['spelling',3,6],
     ['garden',3,6], ['maths',3,4], ['match',3,3]
   ]) {
     for (const year of availableYears) assert.equal(availableAt(route,year),year>=first,route+' '+year);
