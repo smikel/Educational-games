@@ -1,0 +1,23 @@
+/* Scaled diagrams never need a precision tap; all actions are real buttons. */
+.al-board{background:#ebf4ef;border-color:#b3cdbc;font-variant-numeric:tabular-nums}
+.al-board>*+*,.al-tool>.al-group+.al-group{margin-top:.46rem}
+.al-view{background:#fffef5;border-radius:.75rem;border:1px solid #c3d7c8;max-width:24rem;margin-inline:auto}
+.al-view svg{display:block;width:100%;height:12rem;font-weight:780}
+.al-view.al-half svg{height:8.4rem}
+.al-view.al-protractor svg{height:auto}
+.al-board .al-label,.al-board .al-note,.al-board .al-status{font-size:.98rem;line-height:1.26;color:#2d4f44;font-weight:720}
+.al-board .al-note{border-radius:.55rem;padding:.44rem;background:#fff4d3;color:#504119}
+.al-board .al-status{text-align:center}
+#game .y3-maths .al-board .y3-row{margin-top:.36rem;gap:.32rem}
+#game .y3-maths .al-board button{min-height:44px;min-width:44px;font-size:1rem;line-height:1.15;padding:.26rem .15rem}
+#game .y3-maths .al-board button:active:not(:disabled){scale:none}
+.al-board .al-three,.al-board .al-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.al-keys{display:grid;grid-template-columns:repeat(5,minmax(44px,1fr));gap:.28rem;max-width:24rem;margin-inline:auto}
+.al-desk{display:flex;align-items:center;gap:.5rem;max-width:24rem;margin-inline:auto}
+.al-answer{flex:1;font-size:1.18rem;font-weight:780;background:#fff5ca;color:#664202;border:1px dashed #aa7d39;border-radius:.5rem;padding:.42rem;text-align:center}
+#game .y3-maths .al-desk button{padding-inline:.9rem}
+@media(max-width:360px){
+ .al-view:not(.al-protractor):not(.al-half) svg{height:10.5rem}
+ #game .y3-maths .al-board .al-three button,#game .y3-maths .al-board .al-rules button{font-size:.9rem}
+ .al-board .al-label,.al-board .al-status,.al-board .al-note{font-size:.94rem}
+}

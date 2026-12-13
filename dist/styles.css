@@ -16,6 +16,8 @@
 @import './english-spelling-studio.css';
 @import './place-lab.css';
 @import './english-info-quest.css';
+@import './angle-lab.css';
+@import './english-story-sounds.css';
 :root{font:100%/1.5 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:#17352c;background:#fbf8f1;--ink:#17352c;--strong:#194934;--paper:#fffcf5;--green:#c9efd8;--purple:#eadcf9;--purple-strong:#55347c;--line:#c6cfb9;--muted:#4f6359}
 *{box-sizing:border-box}body{margin:0}a{color:inherit}[hidden]{display:none!important}button,input,a{font:inherit}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #6a37a4;outline-offset:3px}
 .shell{max-width:46rem;min-height:100vh;margin:auto;padding:0 clamp(1rem,4vw,2rem);display:flex;flex-direction:column}
@@ -100,4 +102,4 @@
 
 .buddy[data-outfit=chance] .gear-chance,.buddy[data-outfit=studio] .gear-studio{display:inline}
 
-.buddy[data-outfit=berries] .gear-berries,.buddy[data-outfit=post] .gear-post,.buddy[data-outfit=measures] .gear-measures,.buddy[data-outfit=sentences] .gear-sentences,.buddy[data-outfit=data-lab] .gear-data-lab,.buddy[data-outfit=word-garden] .gear-word-garden,.buddy[data-outfit=area-lab] .gear-area-lab,.buddy[data-outfit=text-trails] .gear-text-trails,.buddy[data-outfit=solid-lab] .gear-solid-lab,.buddy[data-outfit=spelling-studio] .gear-spelling-studio,.buddy[data-outfit=place-lab] .gear-place-lab,.buddy[data-outfit=info-quest] .gear-info-quest{display:inline}
+.buddy[data-outfit=berries] .gear-berries,.buddy[data-outfit=post] .gear-post,.buddy[data-outfit=measures] .gear-measures,.buddy[data-outfit=sentences] .gear-sentences,.buddy[data-outfit=data-lab] .gear-data-lab,.buddy[data-outfit=word-garden] .gear-word-garden,.buddy[data-outfit=area-lab] .gear-area-lab,.buddy[data-outfit=text-trails] .gear-text-trails,.buddy[data-outfit=solid-lab] .gear-solid-lab,.buddy[data-outfit=spelling-studio] .gear-spelling-studio,.buddy[data-outfit=place-lab] .gear-place-lab,.buddy[data-outfit=info-quest] .gear-info-quest,.buddy[data-outfit=angle-lab] .gear-angle-lab,.buddy[data-outfit=story-sounds] .gear-story-sounds{display:inline}

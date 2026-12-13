@@ -1,6 +1,6 @@
 # Maths coverage audit · Years 3–6
 
-**13 December 2026 · Place Value Lab source baseline `c93e088`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
+**13 December 2026 · Angle Lab source baseline `0d2034e`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
 
 ## How the audit works
 
@@ -10,10 +10,10 @@
 
 | Year | Ready | Partial | Game needed | Together | Year-specific references |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 3 | 14 | 1 | 6 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
-| 4 | 14 | 3 | 5 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
-| 5 | 17 | 1 | 5 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
-| 6 | 15 | 3 | 5 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
+| 3 | 15 | 1 | 5 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
+| 4 | 15 | 3 | 4 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
+| 5 | 18 | 1 | 4 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
+| 6 | 16 | 3 | 4 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
 
 The Year 5 algorithm code is **AC9M5N10**. The year-specific QCAA sheet prints an extra zero; the [QCAA sequence](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_prep-yr10_as_cd_sequence_aspects.pdf) and [Australian Government Mathematics Hub](https://www.mathematicshub.edu.au/planning-tool/5/number/follow-and-create-algorithms/) agree on N10.
 
@@ -121,7 +121,7 @@ The year-specific links above are for Space. Cubic units come from **NSW**, not 
 
 ## Place Value Lab · #place-lab · Years 3–6
 
-**60 playable, 8 partial, 21 gaps and 4 adult investigations** across 93 maths rows. Four missing and two partial concepts gained practice. Each round has a worked example and five independent checks. The player moves digits, trades a bundle for ten smaller ones, orders cards or flags a number line. Changing a card or undoing a trial move does not itself count as an attempt. Column Maths remains the separate written method.
+Four missing and two partial concepts gained practice. Each round has a worked example and five independent checks. The player moves digits, trades a bundle for ten smaller ones, orders cards or flags a number line. Changing a card or undoing a trial move does not itself count as an attempt. Column Maths remains the separate written method.
 
 - **Year 3 · AC9M3N01:** read a number name and build a five-digit numeral, including zero placeholders. Rename a four-digit amount in hundreds. Plot and order values beyond 10 000, then build a value from out-of-order expanded terms. The [Mathematics Hub Year 3 guide](https://www.mathematicshub.edu.au/planning-tool/3/number/number-sequence/) connects number names and alternative bundles. Writing names independently remains open.
 - **Year 4 · AC9M4N01, AC9M4N05:** read hundredths from a square, exchange one tenth, and order decimal cards. Use doubling and a place shift to pack 20 trays, then divide by 100 by reversing two shifts. Fraction Trail retains its equivalent fraction/decimal practice. The game does not test choosing a strategy for arbitrary multiples.
@@ -134,10 +134,27 @@ See ACARA and QCAA links in the year table. NSW Stage 2 [place value A](https://
 
 - [x] `node --test tests/*.test.mjs`: **139/139** on isolated staged shell `155b47a`, omitting only the then-unavailable Info Quest import, mount and stylesheet. Six new checks cover formatting, all 10,000 four-place count combinations, 110,000 four- and five-slot rack states, shift invariants and boundaries, rounded estimates, number lines, and exact coverage links. `tests/check-maths-sources.py` matched all 94 AC descriptions by code, 43 NSW stage outcomes and 40 focus parts.
 - [x] `python tests/place-lab.mobile.py` with Python Playwright and optional `CHROMIUM` path: **16/16 rounds**, 96 screens on locally served root and dist entries. Tested both random boundaries at 320×640 touch, assisted play at 390×844 touch, and 1280×900 desktop. Checked 44 px controls, no horizontal overflow or clipped button labels, correcting one wrong digit without clearing the others, reversible trades and shifts, ordering and undo, hints and retries, Digit badge, and 24 carrots/four stars retained after reload per profile. No physical phone or learner trial.
+- [x] Integrated with Info Quest at local wave 7 source `440c95c`.
+
+## Angle Lab · #angle-lab · Years 3–6
+
+**64 playable, 8 partial, 17 gaps and 4 adult investigations** across 93 maths rows. The four angle rows now link to separate levels. One worked example and five checks use Bunny’s existing reward rules. Every movement has a button; no dragging a small ray, reading a timer or losing a carrot for exploring.
+
+- [**Year 3 · AC9M3M05**](https://www.mathematicshub.edu.au/planning-tool/3/measurement/measures-of-turn-angles/): open a door or gate to match a target and compare its swing with a square corner. Turn a spinner by one, two or three quarters. Children do not need degree notation.
+- [**Year 4 · AC9M4M04**](https://www.mathematicshub.edu.au/planning-tool/4/measurement/measures-of-turn-angles/): rotate the diagram and change the arm lengths without changing the turn. Estimate how many complete right angles fit. Every round includes acute, right, obtuse, straight, reflex and full-turn examples.
+- [**Year 5 · AC9M5M04**](https://www.mathematicshub.edu.au/planning-tool/5/measurement/angles-and-parallel-lines/): estimate before revealing a semicircular protractor. Start from zero on the correct inner or outer row, decide between the two readings and classify the angle. Construct angles from both ends in 10° moves.
+- [**Year 6 · AC9M6M04**](https://www.mathematicshub.edu.au/planning-tool/6/measurement/angles-and-parallel-lines/): choose the rule justified by the given angles and enter the missing measure. The preview shows the proposed sector. Adjacent angles at an intersection use a different rule from vertically opposite pairs. Other rounds ask about three angles on a line and three or four angles around a point.
+
+See the year table for the ACARA and QCAA descriptions. NSW [Stage 2 geometric measure A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fae78c0853) and [B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa620a8f93) inform MA2-GM-03. [Stage 3 A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa35c41b81) and [B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fae314fde1) inform MA3-GM-03. Not tested here: finding angles in a room, choosing and physically aligning a protractor on a sloping arm, constructing arbitrary angles on paper or independently explaining a multi-step proof.
+
+### Verification and handoff
+
+- [x] `node --test tests/*.test.mjs`: **150/150** on an isolated copy of staged shell `cb953ee`, omitting only the then-unavailable Story Sounds import, mount and stylesheet. Tests cover 1–360° in both directions at six starting orientations, two-arc full circles, inner and outer readings from 0–180°, quarter turns, opposite and neighbouring angles at crossings, and 252 generated rounds per year. A signed-zero difference on horizontal axes was normalised in the geometry code. The offline source checker still matched 94 AC codes, 43 NSW stage outcomes and 40 focus parts.
+- [x] `python tests/angle-lab.mobile.py` with Python Playwright and optional `CHROMIUM` path: **16/16 rounds**, 96 screens on locally served root and dist entries. Tested both random boundaries at 320×640 touch, assisted 390×844 touch and 1280×900 desktop. Checked 44 px controls, SVG label bounds, no sideways overflow, edit and correction paths, Skills by Year, Angle badge and 24 carrots/four stars retained after reload per profile. The protractor mounts only after an estimate. SVG labels use [text content](https://playwright.dev/python/docs/api/class-locator#locator-all-text-contents) instead of the HTML-only inner text API. No physical phone or learner trial.
 - [ ] Integration owner: regenerate annual and stage docs and verify the combined release.
 
 ## Priorities after this milestone
 
-1. **Angles:** compare with square corners, classify turns, make and measure angles, then deduce missing angles at a point or intersection.
-2. **Modelling:** choose an operation for a quantity or price, estimate to check it, and explain the result in context.
-3. **Transfer beyond the screen:** sketch nets and projections, measure container capacities and investigate water displacement with an adult.
+1. **Modelling and estimation:** choose an operation for a quantity or price, check a plausible range, then interpret the result in context.
+2. **Algorithms:** construct decision steps, test edge cases and explain why a rule works on new inputs.
+3. **Spatial features:** make a landmark map, compose reflections, slides and turns and build repeating tilings.

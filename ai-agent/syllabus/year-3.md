@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 14 | 1 | 6 | 1 |
-| English | 11 | 2 | 6 | 9 |
+| Maths | 15 | 1 | 5 | 1 |
+| English | 12 | 2 | 5 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -29,7 +29,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Choosing and reading metric units | AC9M3M01, AC9M3M02 | [x] Game ready | Measure Lab | Choose a tool, estimate length and read or set labelled rulers, scales and jugs. |
 | Measurement | Seconds, minutes, hours and days | AC9M3M03 | [ ] Game needed | — | Build a timeline and match everyday activities to sensible durations. |
 | Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Read both hands, build a digital time and move a clock to an exact minute. |
-| Measurement | Turns and right angles | AC9M3M05 | [ ] Game needed | — | Turn a path arrow and compare the turn with a square corner. |
+| Measurement | Turns and right angles | AC9M3M05 | [x] Game ready | Angle Lab | Open a gate or door and compare it with a square corner. Turn a spinner by one, two and three quarters. |
 | Measurement | Dollars and cents | AC9M3M06 | [ ] Game needed | — | Make the same Australian price with two different combinations of coins. |
 | Space | Solid shapes and their uses | AC9M3SP01 | [x] Game ready | Solid Lab | Build models in layers. Choose a solid for rolling or stacking and explain which feature helps. |
 | Space | Landmarks on simple maps | AC9M3SP02 | [ ] Game needed | — | Place landmarks relative to one another and draw a map of a playground. |
@@ -57,7 +57,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Stories from different communities | AC9E3LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian author alongside another Australian or world author. Compare where the characters live and what happens. |
 | Literature | A character and me | AC9E3LE02, EN2-UARL-01 | [~] Practise together | — | Tell someone about a time you felt like a character. Explain which part you liked. |
 | Literature | Characters, setting and mood | AC9E3LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer a character’s feelings from story clues. Next, compare two illustrations of the same place. |
-| Literature | Rhythm and sound words | AC9E3LE04, EN2-UARL-01 | [ ] Game needed | — | Tap out a pattern and place sound words to make a scene feel fast or quiet. |
+| Literature | Rhythm and sound words | AC9E3LE04, EN2-UARL-01 | [x] Game ready | Story Sounds | Choose a sound word and tap a four-beat pattern. Match the pauses to their effect on a tiny poem. |
 | Literature | Invent and edit a new story | AC9E3LE05, EN2-CWT-01 | [~] Practise together | — | Move a favourite story to a new setting, write a different ending and read it to a partner. |
 | Literacy | One message for different readers | AC9E3LY01, EN2-RECOM-01 | [x] Game ready | Bunny Post | Address paired notes with one purpose to different readers using the details each needs. |
 | Literacy | Sharing ideas in a discussion | AC9E3LY02, EN2-OLC-01 | [~] Practise together | — | Take turns planning a picnic. Add a detail to someone else’s idea before offering your own. |
@@ -96,7 +96,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3M02 | Read labelled tools to measure and compare length, mass and capacity. | Playable practice linked | Measure Lab |
 | AC9M3M03 | Estimate and compare durations by relating days, hours, minutes and seconds. | Game needed | — |
 | AC9M3M04 | Connect the two clock hands and read analogue and digital times to a minute. | Playable practice linked | Clock Quest |
-| AC9M3M05 | Judge everyday turns against a square corner. | Game needed | — |
+| AC9M3M05 | Judge everyday turns against a square corner. | Playable practice linked | Angle Lab |
 | AC9M3M06 | Exchange dollars and cents and show one amount several ways. | Game needed | — |
 | AC9M3SP01 | Build and sort solid objects; explain how features suit their uses. | Playable practice linked | Solid Lab |
 | AC9M3SP02 | Draw and interpret local maps using relative positions and landmarks. | Game needed | — |
@@ -143,7 +143,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LE01 | Discuss people, events and places in works by First Nations Australian, other Australian and international writers and illustrators. | Practise together | — |
 | AC9E3LE02 | Connect a character’s experience with your own and share reading preferences. | Practise together | — |
 | AC9E3LE03 | Explore how words and pictures portray people and places, and how setting and events shape mood. | Partial practice linked | Story Sleuth |
-| AC9E3LE04 | Discuss the impact of literary techniques such as rhythm and sound imitation in poems and prose. | Game needed | — |
+| AC9E3LE04 | Discuss the impact of literary techniques such as rhythm and sound imitation in poems and prose. | Playable practice linked | Story Sounds |
 | AC9E3LE05 | Draft and revise imaginative writing by adapting ideas, language, characters, settings and plots from reading. | Practise together | — |
 | AC9E3LY01 | Compare texts written for different readers but with a similar aim. | Playable practice linked | Bunny Post |
 | AC9E3LY02 | Exchange information and build on ideas in conversations and group discussions. | Practise together | — |
@@ -168,6 +168,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA10 | Transfer a technical word to an original spoken or written example after matching its meaning in context. |
 | AC9E3LE01 | Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators. |
 | AC9E3LE03 | Compare the words and artwork used to set a mood, not just clues about a character’s feelings. |
+| AC9E3LE04 | Discuss rhythm and sound words in whole poems and prose. Compare how changing the pattern changes a reader’s response. |
 | AC9E3LY04 | Read connected passages aloud or in an accessible mode. Notice an error, reread and explain how sound, grammar or meaning helped. |
 | AC9E3LY05 | Move from written clues to listening and viewing. Separate stated from implied meaning, then judge how well the text works. |
 | AC9E3LY06 | Write, revise and publish each of a story, information piece and argument. Include an image, paragraphing and an independent spelling check. |

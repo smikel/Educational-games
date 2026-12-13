@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 14 | 3 | 5 | 1 |
-| English | 13 | 3 | 3 | 9 |
+| Maths | 15 | 3 | 4 | 1 |
+| English | 14 | 3 | 2 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -30,7 +30,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Reading partly marked scales | AC9M4M01 | [x] Game ready | Measure Lab | Read ruler ticks, pour to a mark and compare masses, temperatures and times. |
 | Measurement | Perimeter and area | AC9M4M02 | [x] Game ready | Area Lab | Trace a fence and tile inside it. Estimate clipped corners and compare equal areas with different perimeters. |
 | Measurement | Elapsed time and time units | AC9M4M03 | [x] Game ready | Clock Quest | Convert hours and minutes, cross noon and count back to a departure. |
-| Measurement | Comparing and naming turns | AC9M4M04 | [ ] Game needed | — | Rotate a pointer and classify turns from acute angles to full revolutions. |
+| Measurement | Comparing and naming turns | AC9M4M04 | [x] Game ready | Angle Lab | Change arm lengths and orientation, name six kinds of turn and estimate how many whole right angles fit. |
 | Space | Combining familiar shapes | AC9M4SP01 | [x] Game ready | Solid Lab | Combine cubes to model stairs, a chair and a bench. Choose a familiar solid for a roof. |
 | Space | Grid references and routes | AC9M4SP02 | [x] Game ready | Treasure Map | Read a letter and number grid, follow directions and plan around ponds. |
 | Space | Mirror and turn symmetry | AC9M4SP03 | [ ] Game needed | — | Finish a reflection and rotate a tile until its pattern matches again. |
@@ -59,7 +59,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Similar plots in different settings | AC9E4LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian story and another Australian or world story. Compare how relationships shape similar events. |
 | Literature | Explaining a response to a story | AC9E4LE02, EN2-UARL-01 | [~] Practise together | — | Tell a partner how an opening or repeated phrase affected you and support your view with a passage. |
 | Literature | What makes a story gripping? | AC9E4LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer what a character means. Next, compare how illustrations and plot details build tension. |
-| Literature | Wordplay and literary effects | AC9E4LE04, EN2-UARL-01 | [ ] Game needed | — | Match two meanings to a pun, then test how changing one word alters a poem. |
+| Literature | Wordplay and literary effects | AC9E4LE04, EN2-UARL-01 | [x] Game ready | Story Sounds | Give two lines one shared word. Replace it and find which line loses its meaning and why the joke changes. |
 | Literature | Developing a character and plot | AC9E4LE05, EN2-CWT-01 | [~] Practise together | — | Write a scene where a character has a problem. Ask a reader what motivated the character and revise. |
 | Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [~] Partial | Text Trails | Compare a detail that changes or stays the same in imagined reports from two periods. Next: compare actual reports from different times. |
 | Literacy | Listen, follow and build on a point | AC9E4LY02, EN2-OLC-01 | [~] Practise together | — | Follow a partner’s instructions, repeat the key idea, then add a related suggestion. |
@@ -97,7 +97,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4M01 | Read incomplete scales and digital tools for length, mass, capacity, temperature and duration. | Playable practice linked | Measure Lab |
 | AC9M4M02 | Estimate and measure boundaries and enclosed areas with standard or informal units. | Playable practice linked | Area Lab |
 | AC9M4M03 | Calculate intervals across am and pm and change time units. | Playable practice linked | Clock Quest |
-| AC9M4M04 | Estimate and name turns from acute to full revolutions relative to right angles. | Game needed | — |
+| AC9M4M04 | Estimate and name turns from acute to full revolutions relative to right angles. | Playable practice linked | Angle Lab |
 | AC9M4SP01 | Approximate composite figures and objects with simpler shapes and solids. | Playable practice linked | Solid Lab |
 | AC9M4SP02 | Create and use grid references, directions and paths. | Playable practice linked | Treasure Map |
 | AC9M4SP03 | Find reflection and rotational symmetry and make symmetric designs. | Game needed | — |
@@ -118,7 +118,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4N09 | Write a branching addition or multiplication rule and explain the resulting pattern. |
 | AC9M4A01 | Use addition and subtraction properties to locate unknown terms on either side of an equation. |
 | AC9M4M02 | Choose your own benchmark to estimate a real enclosed space in metres and square metres, then check it. |
-| AC9M4M04 | Include reflex angles and complete turns when comparing with right angles. |
+| AC9M4M04 | Find reflex angles inside unfamiliar shapes and compare them with a folded paper corner. |
 | AC9M4SP02 | Construct a reference grid, not only navigate one already supplied. |
 | AC9M4SP03 | Make, rather than just identify, both mirror and rotational symmetry. |
 | AC9M4ST03 | Run an original survey, choose how to record it and communicate the findings. |
@@ -144,7 +144,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LE01 | Trace shared plots, ideas and relationships across settings in First Nations Australian, other Australian and world literature. | Practise together | — |
 | AC9E4LE02 | Explain how structure and language affect your response when sharing a view of a literary work. | Practise together | — |
 | AC9E4LE03 | Discuss how writers and illustrators build interest through characters, settings and dramatic tension. | Partial practice linked | Story Sleuth |
-| AC9E4LE04 | Examine how authors and poets use wordplay and literary techniques to shape meaning. | Game needed | — |
+| AC9E4LE04 | Examine how authors and poets use wordplay and literary techniques to shape meaning. | Playable practice linked | Story Sounds |
 | AC9E4LE05 | Develop plot, characters and setting when writing and revising literature. | Practise together | — |
 | AC9E4LY01 | Compare accounts from different periods written for similar readers and purposes; notice how events are portrayed. | Partial practice linked | Text Trails |
 | AC9E4LY02 | Listen for key details to complete tasks, acknowledge others and extend relevant ideas in discussion. | Practise together | — |
@@ -169,6 +169,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA10 | Compare how placement and framing direct attention in a moving scene as well as a still picture. |
 | AC9E4LA11 | Gather words from varied reading and use them in new contexts rather than only selecting a synonym and opposite. |
 | AC9E4LE03 | Discuss how an illustrator’s choices, character development and plot build tension together. |
+| AC9E4LE04 | Find deliberate wordplay beyond double meanings. Explain its effect in varied poems and longer literary texts. |
 | AC9E4LY01 | Compare real accounts intended for similar audiences, including a source from a different period. Fictional school reports only model the comparison. |
 | AC9E4LY02 | Follow spoken instructions, acknowledge a contrasting view and extend it on topic. A partner should check the exchange. |
 | AC9E4LY05 | Practise predicting, visualising, summarising, questioning, repairing confusion and evaluating a longer text, not just finding clues. |

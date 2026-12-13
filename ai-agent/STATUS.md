@@ -106,3 +106,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Info Quest: browse fictional print and web guides freely, locate a detail, then give evidence for how it was found or whether it is current. Games have no external lookup, timed score or claim to assess open-web research.
 - Integrated verification: 144 Node tests and both games plus Skills by Year in Chromium.
 - The game practice map now has 111 playable, 17 partial, 33 gaps and 35 adult-led. Full official inventories and targeted residuals remain visible. No physical learner test.
+
+## Syllabus coverage pass: angles and literary effects
+
+- Angle Lab: compare turns, classify angles, estimate and construct with a virtual protractor, and reason about a missing sector. Four more measurement concepts have playable practice. Physical protractor alignment and free-form proof remain separate.
+- Story Sounds: mark a rhythm, change a line of wordplay, add an image or a sound effect in original writing, and support a choice of writer with a style clue. Four more English concepts have year-specific games; no oral performance or speed requirement.
+- Integrated verification: 156 Node tests, both new games and Skills by Year in Chromium.
+- The practice map has 119 playable concepts, 17 partial, 25 gaps and 35 adult-led. The complete official inventories remain linked. Next: practical modelling and dialogue/punctuation. No physical learner test.

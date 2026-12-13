@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 17 | 1 | 5 | 1 |
-| English | 12 | 2 | 2 | 8 |
+| Maths | 18 | 1 | 4 | 1 |
+| English | 13 | 2 | 1 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -31,7 +31,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Precision and mixed metric units | AC9M5M01 | [x] Game ready | Measure Lab | Choose finer units on zoomed scales and combine big and small units to match a measurement. |
 | Measurement | Area and perimeter of regular and irregular shapes | AC9M5M02 | [x] Game ready | Area Lab | Tile a square, trace a notched plot and design a garden to match both area and fence length. |
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
-| Measurement | Measuring angles in degrees | AC9M5M04 | [ ] Game needed | — | Line up a virtual protractor, read the correct scale and construct a target angle. |
+| Measurement | Measuring angles in degrees | AC9M5M04 | [x] Game ready | Angle Lab | Estimate, choose a protractor scale, read from both ends, construct angles in 10° steps and name them. |
 | Space | Nets and solid objects | AC9M5SP01 | [x] Game ready | Solid Lab | Place missing faces, fold a cube net, find opposite faces and close prism and pyramid nets. |
 | Space | Locating and moving with coordinates | AC9M5SP02 | [~] Partial | Treasure Map (Year 4 revision) | Year 4 grid squares only. Next: build axes and plot points at intersections. |
 | Space | Slides, flips and turns | AC9M5SP03 | [ ] Game needed | — | Move a motif onto a target and identify which properties stayed the same. |
@@ -57,7 +57,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Time, place and community in stories | AC9E5LE01, EN3-UARL-02 | [~] Practise together | — | Read First Nations Australian and other Australian or world authors. Compare what the settings reveal about everyday life. |
 | Literature | Literary opinions with evidence | AC9E5LE02, EN3-UARL-02 | [~] Practise together | — | Explain how a writer’s technique affected you. Ask a partner for a different reading and compare evidence. |
 | Literature | Narrator and point of view | AC9E5LE03, EN3-UARL-01 | [~] Practise together | — | Retell a scene through another character’s eyes. Discuss which facts or feelings changed. |
-| Literature | Figurative language and sound | AC9E5LE04, EN3-UARL-01 | [ ] Game needed | — | Pair a line with a vivid image, then swap in a simile, metaphor or personification to change its effect. |
+| Literature | Figurative language and sound | AC9E5LE04, EN3-UARL-01 | [x] Game ready | Story Sounds | Rewrite an image with a simile, metaphor or personification. Add an alliterative line for a chosen effect. |
 | Literature | Experimenting with a familiar story | AC9E5LE05, EN3-UARL-01 | [~] Practise together | — | Rewrite a scene with a new character and an original comparison. Ask a reader which image stayed with them. |
 | Literacy | Clues to a text’s time and place | AC9E5LY01, EN3-RECOM-01 | [x] Game ready | Text Trails | Use travel, local conditions and technology in paired fictional messages to explain a clue to time or place. |
 | Literacy | Clarify and justify an opinion | AC9E5LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s idea, ask a question and give a reason for your own view. |
@@ -95,7 +95,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5M01 | Select finer or mixed metric units for precise length, mass and capacity. | Playable practice linked | Measure Lab |
 | AC9M5M02 | Find perimeter and area of regular and irregular shapes in metric units. | Playable practice linked | Area Lab |
 | AC9M5M03 | Solve time problems by converting between 12-hour and 24-hour clocks. | Playable practice linked | Clock Quest |
-| AC9M5M04 | Estimate, measure and construct angles with a protractor and classify them. | Game needed | — |
+| AC9M5M04 | Estimate, measure and construct angles with a protractor and classify them. | Playable practice linked | Angle Lab |
 | AC9M5SP01 | Match nets to solids and reason about how they fold into objects. | Playable practice linked | Solid Lab |
 | AC9M5SP02 | Construct a coordinate grid and describe routes and positions. | Partial practice linked | Treasure Map (Year 4 revision) |
 | AC9M5SP03 | Slide, reflect and rotate shapes; identify symmetry and what stays unchanged. | Game needed | — |
@@ -116,7 +116,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N08 | Choose and defend a suitable estimate for a receipt, change or project cost. |
 | AC9M5N10 | Run and revise a branching number algorithm; finding factors alone does not test this. |
 | AC9M5M02 | Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid. |
-| AC9M5M04 | Estimate and construct angles as well as reading and naming them. |
+| AC9M5M04 | Align a real protractor independently on sloping arms and construct angles between ten-degree marks. |
 | AC9M5SP01 | Sketch your own net for a non-cubic prism and check the edge lengths before folding it. |
 | AC9M5SP02 | Create a coordinate grid and describe movement rather than relying on earlier grid references. |
 | AC9M5ST01 | Build and validate a spreadsheet from observations. Cleaning preset tickets is partial practice only. |
@@ -139,7 +139,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LE01 | Find clues to history, society and culture in First Nations Australian, other Australian and international literature. | Practise together | — |
 | AC9E5LE02 | Share an opinion using terms for literary techniques, structure and language, then consider other interpretations. | Practise together | — |
 | AC9E5LE03 | Explain how viewpoint influences readers’ reactions to events and characters. | Practise together | — |
-| AC9E5LE04 | Examine how similes, metaphors, personification and sound shape stories, poems and songs. | Game needed | — |
+| AC9E5LE04 | Examine how similes, metaphors, personification and sound shape stories, poems and songs. | Playable practice linked | Story Sounds |
 | AC9E5LE05 | Write and revise literature by experimenting with figurative language, plots, characters and settings from reading. | Practise together | — |
 | AC9E5LY01 | Describe how a text reflects the place and period of its creation. | Playable practice linked | Text Trails |
 | AC9E5LY02 | Paraphrase and ask questions to check meaning; relate ideas to experience and justify a view. | Practise together | — |
@@ -160,7 +160,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E5LA03 | Compare the stages, smaller phases and language of a speech, written explanation and mixed-media version. |
 | AC9E5LA07 | Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels. |
 | AC9E5LE01 | Discuss the historical, social and cultural clues in complete works by First Nations Australian, other Australian and world authors. |
-| AC9E5LE04 | Compare how sound and figurative imagery work in stories, songs and verse. Explain the distinct effect of each. |
+| AC9E5LE04 | Explain how imagery and sound interact across full stories, songs and poems. Compare techniques beyond initial sound repetition. |
 | AC9E5LY01 | Describe time and place in your own words using evidence from a real source. A clue in a fictional note does not establish historical fact. |
 | AC9E5LY02 | Paraphrase another speaker, ask for clarification and connect a personal experience to a reasoned view. |
 | AC9E5LY04 | Read a longer text for a purpose you choose. Explain how you noticed and repaired a misunderstanding without supplied choices. |

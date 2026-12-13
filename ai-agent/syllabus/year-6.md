@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 15 | 3 | 5 | 1 |
-| English | 15 | 2 | 1 | 5 |
+| Maths | 16 | 3 | 4 | 1 |
+| English | 16 | 2 | 0 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -31,7 +31,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Metric conversions with decimals | AC9M6M01 | [x] Game ready | Measure Lab | Move the decimal point to convert lengths, masses and capacities, then solve a parcel, trail or juice problem. |
 | Measurement | Rectangle area and missing sides | AC9M6M02 | [x] Game ready | Area Lab | Build the area rule from rows, find a missing side, cost turf and subtract a shed from a yard. |
 | Measurement | Interpreting timetables | AC9M6M03 | [x] Game ready | Clock Quest | Plan a transfer, compare journey times and find every trip that meets two limits. |
-| Measurement | Missing angles | AC9M6M04 | [ ] Game needed | — | Use a straight line, a full turn or opposite angles to recover a hidden angle. |
+| Measurement | Missing angles | AC9M6M04 | [x] Game ready | Angle Lab | Pick a reason and build the missing angle on a line, around a point or where two lines cross. |
 | Space | Cross-sections of prisms | AC9M6SP01 | [x] Game ready | Solid Lab | Compare parallel cuts through two right prisms, a pyramid and a cylinder. Explain which cuts change. |
 | Space | Coordinates in four quadrants | AC9M6SP02 | [x] Game ready | Treasure Map | Plot signed points, describe a move and reverse a route over the axes. |
 | Space | Tiling with transformations | AC9M6SP03 | [ ] Game needed | — | Combine slides, flips and turns to cover a board without overlaps or gaps. |
@@ -56,7 +56,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Editing commas | AC9E6LA09, EN3-CWT-01 | [x] Game ready | Comma Press | Fix lists, opening clauses and dialogue, then see the four corrected stories in Bunny’s paper. |
 | Literature | How context shapes a reader’s response | AC9E6LE01, EN3-UARL-02 | [~] Practise together | — | Read First Nations Australian and other Australian or world authors. Discuss responses to characters with the setting in mind. |
 | Literature | Comparing themes and plots | AC9E6LE02, EN3-UARL-02 | [x] Game ready | Text Trails | Pin what two characters do. Compare how two short stories develop a similar theme or solve a shared problem. |
-| Literature | An author’s distinctive style | AC9E6LE03, EN3-UARL-01 | [ ] Game needed | — | Group short passages by rhythm, word choice or narrative voice and highlight the clues. |
+| Literature | An author’s distinctive style | AC9E6LE03, EN3-UARL-01 | [x] Game ready | Story Sounds | Match a mystery passage to an invented writer, then support the match with a clue about rhythm, voice or imagery. |
 | Literature | How poetry sounds and feels | AC9E6LE04, EN3-UARL-01 | [x] Game ready | Word Garden | Pair a word picture with its meaning and a repeated or imitated sound with its effect in a short poem. |
 | Literature | Reworking a literary text | AC9E6LE05, EN3-UARL-01 | [~] Practise together | — | Adapt the plot of a familiar tale and experiment with imagery. Ask a reader how the new version feels. |
 | Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth, Text Trails | Compare invented media accounts of one event from different places and periods. Next: check real reporting against its context. |
@@ -94,7 +94,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6M01 | Choose decimal measurements and convert metric lengths, masses and capacities. | Playable practice linked | Measure Lab |
 | AC9M6M02 | Derive the rectangle area rule and use it in real situations. | Playable practice linked | Area Lab |
 | AC9M6M03 | Plan from timetables and itineraries and calculate elapsed times. | Playable practice linked | Clock Quest |
-| AC9M6M04 | Explain missing angles on lines, around a point and at intersections. | Game needed | — |
+| AC9M6M04 | Explain missing angles on lines, around a point and at intersections. | Playable practice linked | Angle Lab |
 | AC9M6SP01 | Compare parallel slices through solids and relate them to right prisms. | Playable practice linked | Solid Lab |
 | AC9M6SP02 | Plot and move points in all four quadrants; describe coordinate changes. | Playable practice linked | Treasure Map |
 | AC9M6SP03 | Combine transformations to make tessellations and other patterns. | Game needed | — |
@@ -138,7 +138,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LA09 | Place commas in lists, between dependent and main clauses where needed, and in dialogue. | Playable practice linked | Comma Press |
 | AC9E6LE01 | Identify responses to characters and events in historical, social or cultural settings across First Nations Australian, other Australian and world literature. | Practise together | — |
 | AC9E6LE02 | Compare literature with related subjects, themes or storylines. | Playable practice linked | Text Trails |
-| AC9E6LE03 | Recognise and explain the hallmarks of an individual author’s style. | Game needed | — |
+| AC9E6LE03 | Recognise and explain the hallmarks of an individual author’s style. | Playable practice linked | Story Sounds |
 | AC9E6LE04 | Explain how poets combine sound and imagery to shape meaning and effect. | Playable practice linked | Word Garden |
 | AC9E6LE05 | Create and revise literature by adapting plots, characters, settings or ideas and trying literary techniques. | Practise together | — |
 | AC9E6LY01 | Examine how texts, including media accounts, reflect their circumstances when representing events or ideas. | Partial practice linked | Story Sleuth, Text Trails |
@@ -159,6 +159,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LA05 | Compare different kinds of embedded clause and their effect, beyond attaching a relative clause to its noun. |
 | AC9E6LA07 | Compare a table, picture and graph with the surrounding text. Explain what each contributes rather than just locating a detail. |
 | AC9E6LE01 | Compare readers’ responses to characters and events across historical, social and cultural contexts, including First Nations Australian writing. |
+| AC9E6LE03 | Compare several complete works by an actual author. Quote evidence for recurring style and explain how it varies across texts. |
 | AC9E6LE04 | Explain how sound and imagery interact across a whole poem rather than only matching effects in a pair of lines. |
 | AC9E6LY01 | Compare authentic archived and current reports. Check the circumstances of publication and separate evidence from assumptions about each community. |
 | AC9E6LY02 | Respond in a live discussion, adjusting formality while probing claims, developing counterarguments and evaluating experiences and evidence. |
