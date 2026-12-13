@@ -15,3 +15,10 @@ Rebalanced the four maths games. Missing Number uses single-operation prompts; M
 ## Column Maths paper-order update
 
 The bottom answer comes before the carry. Easier subtraction now comes before borrowing, with one highlighted box at a time and hints based on the current digits. The bottom answer waits until both exchange notes have been written.
+
+## Year 3 curriculum expansion
+
+- Maths agent: added Fraction Trail and Clock Quest with a demonstration and five independent checks per round. See [outcomes, design and test evidence](maths-year3.md).
+- English agent: added Word Workshop (prefixes and suffix spelling changes) and Story Sleuth (inference and text evidence). See [outcomes, design and test evidence](english-year3.md).
+- Root integration: retained all five earlier games and the existing save keys. Each new game has a perfect-round accessory. The 32 integrated Node tests and mobile-width browser checks passed; no physical phone or child playtest yet.
+- Next: Year 4 first, then Years 5–6. Add curriculum-aligned levels to reusable games and new games for gaps, without changing the Year 3 default. See [delivery checklist and candidate scope](YEAR-LEVELS.md).

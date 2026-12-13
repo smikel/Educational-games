@@ -1,0 +1,49 @@
+/* Year 3 English games. Scoped so the original games retain their controls. */
+.workshop-tile { --mini-bg: #f7e5ef; --mini-line: #dcb5c8; }
+.sleuth-tile { --mini-bg: #e2ecfc; --mini-line: #aec5e0; }
+.buddy[data-outfit=workshop] .gear-workshop,
+.buddy[data-outfit=sleuth] .gear-sleuth { display: inline; }
+.workshop-game { --en-accent: #753656; --en-edge: #dcb5c8; --en-paper: #faeaf3; }
+.sleuth-game { --en-accent: #224f6d; --en-edge: #abc7da; --en-paper: #ebf4fe; }
+.english-game { overflow-wrap: anywhere; }
+.english-game .play-status,
+.english-game .english-end,
+.english-game button { scroll-margin-block-start: 5rem; }
+.english-game .play-status { margin-block: .35rem .55rem; color: var(--en-accent); }
+.english-game .math-progress i.active { background: var(--en-accent); outline: 2px solid var(--en-edge); }
+.english-game .english-coach { color: var(--en-accent); margin: 0 0 .6rem; font-size: .98rem; }
+.english-card { padding: .78rem .9rem; background: var(--en-paper); border: 1px solid var(--en-edge); border-radius: 1rem; }
+.english-card p { margin: 0; }
+.english-card .english-line + .english-line { margin-top: .48rem; }
+.english-choice-recap { color: var(--en-accent); font-weight: 720; }
+.english-context { font-size: 1.12rem; text-align: center; }
+.english-gap { color: var(--en-accent); }
+.english-gap.solved { color: #22573e; background: #d2f3d8; }
+.english-builder { display: flex; gap: .55rem; flex-wrap: wrap; justify-content: center; align-items: center; margin-top: .72rem; color: var(--en-accent); font-size: 1.3rem; font-weight: 800; }
+.english-builder span { background: #fffcf6; border: 1px solid var(--en-edge); border-radius: .6rem; padding: .18rem .65rem; min-width: 3.5rem; text-align: center; }
+.english-builder .part { background: #ffe6a2; color: #68440b; border-color: #cfa45a; }
+.english-question { font-size: 1.12rem; line-height: 1.25; margin: .85rem 0 .6rem; letter-spacing: -.015em; }
+.english-choices { display: grid; gap: .48rem; grid-template-columns: minmax(0, 1fr); }
+.english-choices.prefix { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+#game .english-game .english-option { min-height: 3rem; border-color: var(--en-edge); color: var(--en-accent); font-size: 1.11rem; line-height: 1.3; }
+#game .english-game .evidence .english-option,
+#game .english-game .infer .english-option { text-align: left; font-size: 1rem; }
+#game .english-game .evidence .english-option { font-weight: 600; }
+#game .english-game .english-option.missed { background: #fff1cf; color: #7a4b05; border-color: #d2a54d; text-decoration: line-through; }
+#game .english-game .english-option.right { background: #cff2d5; border-color: #588369; color: #1a5533; }
+#game .english-game .english-option.right::after { content: ' ✓'; font-weight: 900; }
+.english-feedback { margin: 0; }
+.english-feedback:not(:empty) { margin: .6rem 0; font-weight: 650; }
+.english-feedback.help { color: #795211; }
+.english-feedback.solved { color: #235d3e; }
+.english-game .game-actions { margin-top: .65rem; align-items: center; }
+.english-game .english-reminder { flex: 1; color: var(--muted); line-height: 1.3; }
+#game .english-game button.primary-btn { flex: 1; background: var(--en-accent); border-color: var(--en-accent); }
+@media (min-width: 32rem) {
+  .english-choices.prefix { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .english-choices.suffix { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 22rem) {
+  .english-card { padding: .6rem .65rem; }
+  .english-builder { font-size: 1.2rem; }
+}

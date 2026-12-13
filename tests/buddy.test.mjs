@@ -33,3 +33,17 @@ test('restores only valid local totals and outfits; mood starts fresh', () => {
   assert.deepEqual(loadBuddy({mood:99,carrots:8,stars:-2,closet:['maths','undocumented','maths'],outfit:'undocumented'}),
     {mood:0,carrots:8,stars:0,closet:['maths'],outfit:''});
 });
+
+test('new Year 3 games preserve old outfits and unlock only with a perfect check', () => {
+  let b = loadBuddy({ closet:['maths'], outfit:'maths' });
+  for (const route of ['fractions','clock','workshop','sleuth']) {
+    b = finishBuddy(b, route, { firstTry: 2, total: 3 }).state;
+    assert.ok(!b.closet.includes(route));
+    const reward = finishBuddy(b, route, { firstTry: 3, total: 3 });
+    assert.equal(reward.unlocked, route);
+    b = reward.state;
+  }
+  const restored = loadBuddy(JSON.stringify(b));
+  assert.deepEqual(restored.closet, ['maths','fractions','clock','workshop','sleuth']);
+  assert.equal(restored.outfit, 'sleuth');
+});

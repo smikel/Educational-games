@@ -1,11 +1,16 @@
 # Little Thinkers
 
-Five phone-friendly games. The maths is pitched to early NSW Stage 2 (Year 3); Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
+Nine phone-friendly games. The maths is pitched to early NSW Stage 2 (Year 3); Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
 - **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left with one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting.
 - **Maths Match:** addition and subtraction first; mix in simple times tables after a round.
 - **Pattern Pop:** count up or back with a constant jump of 2, 5 or 10.
+- **Fraction Trail:** find, compare and combine parts of a whole on number lines.
+- **Clock Quest:** read and set analogue clocks to match digital times.
+- **Word Workshop:** choose prefixes and spell words when adding a suffix.
+- **Story Sleuth:** infer an answer and choose the sentence that best supports it.
+- **Word Detective:** a full five-letter word puzzle with six guesses and optional Hard mode.
 
 The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They are not a complete Year 3 curriculum.
 
@@ -21,9 +26,9 @@ Open http://localhost:8000. Browser module imports require HTTP rather than doub
 
 ## Add another age level
 
-The first release deliberately exposes only age eight. Add age-specific number builders and word banks as separate content modules before adding an age picker. Keep difficulty choices short and stay within the same phone-friendly game shell.
+The app currently exposes Year 3 only. See [the Years 3–6 plan](ai-agent/YEAR-LEVELS.md) for the progression. Add age-specific number builders and word banks as separate content modules before adding an age picker. Keep difficulty choices short and stay within the same phone-friendly game shell.
 
-Bunny’s expression changes as you play. Correct solutions give a carrot and completed rounds give a star. First-try maths, columns and pattern rounds, a solved word, and a matching round with no misses unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
+Bunny’s expression changes as you play. Correct solutions give a carrot and completed rounds give a star. Perfect independent checks, first-try rounds, a solved word, and a matching round with no misses can unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
 
 Run engine tests with `node --test tests/*.test.mjs`.
 
