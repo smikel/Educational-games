@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8f1">
+<title>Little Thinkers · Maths &amp; spelling games</title>
+<meta name="description" content="Two quick, friendly maths and spelling games for age eight.">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="masthead"><a class="brand" href="#home"><img src="./icon.svg" width="33" height="33" alt=""><span>little thinkers</span></a><span class="age-badge">AGE 8</span></header>
+  <main id="main">
+  <section id="home" aria-labelledby="welcome-heading">
+    <div class="welcome">
+      <div class="welcome-text"><p class="eyebrow">THE PUZZLE CLUB</p><h1 id="welcome-heading">Ready to <em>play?</em></h1><p class="subtitle">Pick a game. Take your time.</p></div>
+      <svg class="spark" viewBox="0 0 105 98" aria-hidden="true">
+        <path fill="#f7be52" stroke="#18382e" stroke-width="2.6" stroke-linejoin="round" d="M51 11c3 19 8 26 28 32-19 6-25 13-28 32-5-20-11-26-30-32 19-6 25-13 30-32Z"/>
+        <path fill="none" stroke="#184936" stroke-width="2.4" stroke-linecap="round" d="M45 44h.1m11 0h.1m-12 6q6 7 13 0M21 22l-6-5m69 8 7-5M83 69l5 7M22 71l-7 5"/>
+        <circle cx="94" cy="40" r="3.5" fill="#68469c"/><circle cx="18" cy="59" r="2.5" fill="#68469c"/>
+      </svg>
+    </div>
+    <div class="game-menu">
+      <a class="game-tile maths-tile" href="#maths">
+        <div class="tile-text"><span class="category">MATHS</span><h2>Missing Number</h2><p>Find the number that makes the equation work.</p><span class="tile-button">Play maths</span></div>
+        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#274b37" stroke-width="2.5"><rect x="10" y="27" width="59" height="73" rx="13" fill="#fff7d7" transform="rotate(-13 39 63)"/><rect x="81" y="34" width="61" height="75" rx="13" fill="#84d4aa" transform="rotate(13 110 70)"/><path stroke-linecap="round" d="M36 51v24m-12-12h24M70 17l6-8m6 14 8-3M57 111l3 9m9-13 7 5"/></g><text x="108" y="86" text-anchor="middle" font-size="51" font-family="system-ui,sans-serif" font-weight="800" fill="#164531" transform="rotate(13 110 70)">?</text></svg>
+      </a>
+      <a class="game-tile spelling-tile" href="#spelling">
+        <div class="tile-text"><span class="category">SPELLING</span><h2>Word Detective</h2><p>Six guesses to crack a five-letter word.</p><span class="tile-button">Play spelling</span></div>
+        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#533870" stroke-width="2.5"><rect x="13" y="44" width="53" height="52" rx="10" fill="#fff7d7" transform="rotate(-14 39 70)"/><rect x="59" y="25" width="53" height="52" rx="10" fill="#f9c569" transform="rotate(11 85 51)"/><circle cx="104" cy="76" r="23" fill="#dfd0fc"/><path d="m121 92 18 18" stroke-width="9" stroke-linecap="round"/></g><text x="39" y="81" text-anchor="middle" font-size="31" font-family="system-ui,sans-serif" font-weight="800" fill="#533870">A</text><text x="85" y="61" text-anchor="middle" font-size="30" font-family="system-ui,sans-serif" font-weight="800" fill="#533870">B</text><path d="M105 67a9 9 0 0 1 9 9" fill="none" stroke="#7851a7" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+    </div>
+    <section class="fun-zone" aria-labelledby="fun-heading">
+      <h2 id="fun-heading">Just for fun</h2>
+      <div class="fun-grid">
+        <a class="mini-game match-tile" href="#match"><span class="mini-icon" aria-hidden="true">🦊</span><span><strong>Maths Match</strong><small>Flip cards to find each equation’s answer.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#pattern"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Pattern Pop</strong><small>Spot the rule. Find the next number.</small></span></a>
+      </div>
+    </section>
+    <p class="rounds" id="rounds" hidden></p>
+  </section>
+  <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">All games</a><div class="game-shell"><h1 id="game-title"></h1><div id="game"></div></div></section>
+  </main>
+  <footer>Little puzzles. Big ideas.</footer>
+</div>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

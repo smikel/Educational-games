@@ -1,0 +1,21 @@
+# Little Thinkers
+
+Four gentle, phone-friendly games for age eight. **Missing Number** asks children to make an equation true, with multi-step challenges and a gentler warm-up. **Word Detective** uses letter feedback and optional clues to solve a short secret word. **Maths Match** pairs equations with their answers, and **Pattern Pop** asks players to spot the rule in a number sequence. Use the in-game touch controls or a keyboard. Word Detective offers the standard five-letter, six-guess format. There is no timer, player account, third-party tracker, or server-side player record.
+
+## Run locally
+
+Serve the static `dist/` directory over HTTP, for example:
+
+```sh
+python3 -m http.server 8000 --directory dist
+```
+
+Open http://localhost:8000. Browser module imports require HTTP rather than double-clicking the HTML file.
+
+## Add another age level
+
+The first release deliberately exposes only age eight. Add age-specific number builders and word banks as separate content modules before adding an age picker. Keep difficulty choices short and stay within the same phone-friendly game shell.
+
+The browser stores only the total count of completed rounds locally. It does not save names, guesses, or answers.
+
+Run engine tests with `node --test tests/*.test.mjs`.
