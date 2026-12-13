@@ -150,7 +150,7 @@ export const nswEnglishOutcomes = {
 // Examples of combined or under-represented skills, not a second set of codes.
 export const englishScopeGaps = {
   3: [
-    ['AC9E3LA03', 'Go beyond the purpose of short notes: describe how a science explanation, story and request organise their sections differently.'],
+    ['AC9E3LA03', 'Explain in your own words how a longer text from a new subject uses sections and language. Compare it with a different type of text.'],
     ['AC9E3LA04', 'Plan and draft paragraphs across the stages of a longer text. Choose the topic sentences and check the order of supporting details.'],
     ['AC9E3LA05', 'Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader.'],
     ['AC9E3LA07', 'Discuss how a verb’s meaning depends on context. Include describing and identifying with forms of be, beyond having something.'],
@@ -189,7 +189,7 @@ export const englishScopeGaps = {
   ],
   5: [
     ['AC9E5LA02', 'Develop a supported position that responds to a competing view and explains why a source is trustworthy.'],
-    ['AC9E5LA03', 'Compare the stages, smaller phases and language of a speech, written explanation and mixed-media version.'],
+    ['AC9E5LA03', 'Listen to a real talk and compare its stages, phases and language with a written text and illustrated page. Discuss the effects in your own words.'],
     ['AC9E5LA07', 'Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels.'],
     ['AC9E5LA09', 'Compare different placements of prepositional phrases and edit a full draft for clarity. Include varied examples of joint and separate possession.'],
     ['AC9E5LE01', 'Discuss the historical, social and cultural clues in complete works by First Nations Australian, other Australian and world authors.'],

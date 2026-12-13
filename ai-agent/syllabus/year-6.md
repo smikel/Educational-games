@@ -7,7 +7,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 20 | 2 | 1 | 1 |
+| Maths | 21 | 2 | 0 | 1 |
 | English | 16 | 2 | 0 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
@@ -34,7 +34,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Missing angles | AC9M6M04 | [x] Game ready | Angle Lab | Pick a reason and build the missing angle on a line, around a point or where two lines cross. |
 | Space | Cross-sections of prisms | AC9M6SP01 | [x] Game ready | Solid Lab | Compare parallel cuts through two right prisms, a pyramid and a cylinder. Explain which cuts change. |
 | Space | Coordinates in four quadrants | AC9M6SP02 | [x] Game ready | Treasure Map | Plot signed points, describe a move and reverse a route over the axes. |
-| Space | Tiling with transformations | AC9M6SP03 | [ ] Game needed | — | Combine slides, flips and turns to cover a board without overlaps or gaps. |
+| Space | Tiling with transformations | AC9M6SP03 | [x] Game ready | Map Maker | Slide, turn and flip tiles to cover a rectangle, including designs that need a reflected copy. |
 | Statistics | Comparing distributions | AC9M6ST01 | [x] Game ready | Data Lab, Data Safari (Year 5 revision) | Compare ratings, score distributions and measured jumps by mode, spread and frequency. |
 | Statistics | Checking statistical claims | AC9M6ST02 | [x] Game ready | Data Lab | Reset a cropped graph, check a headline and decide who a club poll represents. |
 | Statistics | Investigating and reporting results | AC9M6ST03 | [~] Practise together | — | Refine a question, compare two samples and explain the limits of a conclusion together. |
@@ -97,7 +97,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6M04 | Explain missing angles on lines, around a point and at intersections. | Playable practice linked | Angle Lab |
 | AC9M6SP01 | Compare parallel slices through solids and relate them to right prisms. | Playable practice linked | Solid Lab |
 | AC9M6SP02 | Plot and move points in all four quadrants; describe coordinate changes. | Playable practice linked | Treasure Map |
-| AC9M6SP03 | Combine transformations to make tessellations and other patterns. | Game needed | — |
+| AC9M6SP03 | Combine transformations to make tessellations and other patterns. | Playable practice linked | Map Maker |
 | AC9M6ST01 | Compare categories, ratings, counts and measurements by mode, range and distribution shape. | Playable practice linked | Data Lab, Data Safari (Year 5 revision) |
 | AC9M6ST02 | Critique statistical media claims, including collection, display and conclusions. | Playable practice linked | Data Lab |
 | AC9M6ST03 | Refine a question, gather and analyse data, then report findings in context. | Practise together | — |
@@ -121,6 +121,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6A03 | Design a fresh algorithm without supplied blocks, test new input ranges and justify the resulting pattern independently. |
 | AC9M6M02 | Explain in your own words why the rectangle rule works, without a supplied tile diagram. |
 | AC9M6SP01 | Predict and sketch parallel sections of a new object without the ready-made slicing tool. |
+| AC9M6SP03 | Develop a new tile and justify an infinite repeat beyond fitting copies in one supplied rectangle. |
 | AC9M6ST02 | Investigate the source, sample and argument of a real media claim with an adult. |
 
 ### English

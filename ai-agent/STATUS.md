@@ -129,3 +129,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Integrated verification: 184 Node tests and combined touch checks for all three routes and Skills by Year.
 - The practice map now has 142 playable concepts, 14 partial, 5 game gaps and 35 adult-led. All five wholly unserved game rows are in Maths; English still has partial and adult-led work and is not fully covered.
 - Next: map and transformation skills, plus whole-text structure within Bunny Post. No physical learner test.
+
+## Syllabus coverage pass: maps, transformations and whole texts
+
+- Map Maker: map a playground from landmarks, test symmetry, label coordinates and tile a surface. Treasure Map remains available. Programme feedback checks geometry, not merely the act of pressing a button.
+- Bunny Post now has “Map a whole text” in Years 3 and 5. It teaches sections, shape and purpose, including charts and labels. Year 5 text structure remains partial without spoken comparison.
+- Integrated verification: 198 Node tests; combined Chromium checks cover Map Maker, original Bunny Post, the new text maps and Skills by Year.
+- The map has 148 playable concepts, 12 partial, 1 game gap and 35 adult-led. The only wholly unserved game row is Year 3 duration.
+- Next: add duration and illustrated literature practice; do not claim oral, extended, or human-led work has been assessed. No physical learner test.

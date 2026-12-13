@@ -55,4 +55,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Angle Lab and Story Sounds add angle measurement and reasoning, rhythm and literary effects.
 - [x] Plan Lab adds guided modelling and estimation; Dialogue Studio adds Year 3–5 speech and punctuation with labelled earlier-year revision in Year 6.
 - [x] Number Machines trials and predicts two-step maths rules; Paragraph Garden and Word Builders address the final four previously unserved Year 3 English rows.
-- [~] Finish remaining map/transformations and improve partial whole-text practice. Keep human-led performance and any broader scope gaps explicit.
+- [x] Map Maker adds maps, coordinates and transformations. Bunny Post adds whole-text structure in Years 3 and 5; authentic spoken comparison remains partial.
+- [~] Add untimed Year 3 duration practice to Clock Quest, the last wholly unserved game row; build visual storytelling practice in Picture Studio. Keep human-led performance and any broader scope gaps explicit.

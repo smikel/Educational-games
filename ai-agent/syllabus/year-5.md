@@ -7,7 +7,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 21 | 1 | 1 | 1 |
+| Maths | 23 | 0 | 0 | 1 |
 | English | 14 | 2 | 0 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
@@ -33,8 +33,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
 | Measurement | Measuring angles in degrees | AC9M5M04 | [x] Game ready | Angle Lab | Estimate, choose a protractor scale, read from both ends, construct angles in 10° steps and name them. |
 | Space | Nets and solid objects | AC9M5SP01 | [x] Game ready | Solid Lab | Place missing faces, fold a cube net, find opposite faces and close prism and pyramid nets. |
-| Space | Locating and moving with coordinates | AC9M5SP02 | [~] Partial | Treasure Map (Year 4 revision) | Year 4 grid squares only. Next: build axes and plot points at intersections. |
-| Space | Slides, flips and turns | AC9M5SP03 | [ ] Game needed | — | Move a motif onto a target and identify which properties stayed the same. |
+| Space | Locating and moving with coordinates | AC9M5SP02 | [x] Game ready | Map Maker, Treasure Map (Year 4 revision) | Label axes from zero, plot crossings and describe movement with ordered pairs. Treasure Map revises grid squares. |
+| Space | Slides, flips and turns | AC9M5SP03 | [x] Game ready | Map Maker | Slide, reflect and rotate an L shape. Identify mirror symmetry and what changed or stayed fixed. |
 | Statistics | Collecting, checking and summarising data | AC9M5ST01 | [x] Game ready | Data Lab, Data Safari | Reject blank or repeated votes, tally values, build a chart and describe its mode and shape. |
 | Statistics | Line graphs and change over time | AC9M5ST02 | [x] Game ready | Data Safari | Read scaled lines, identify the biggest rise and compare two sets of sightings. |
 | Statistics | Planning an investigation | AC9M5ST03 | [~] Practise together | — | Choose a question, collect anonymous observations and defend a graph choice together. |
@@ -47,7 +47,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Language | How roles change the way we speak | AC9E5LA01, EN3-OLC-01 | [~] Practise together | — | Ask a friend, a coach and a group for the same favour. Compare the greetings and explanations. |
 | Language | Supporting a claim fairly | AC9E5LA02, EN3-RECOM-01 | [~] Partial | Story Sleuth | Check claims against two reports. Next, build your own case using another view and a reliable source. |
-| Language | Stages of different kinds of texts | AC9E5LA03, EN3-RECOM-01 | [~] Partial | Bunny Post | Trim an off-purpose line and complete a written text. Next: compare spoken and multimodal versions. |
+| Language | Stages of different kinds of texts | AC9E5LA03, EN3-RECOM-01 | [~] Partial | Bunny Post | Choose Map a whole text. Link two phases in a stage and explain a chart with the wording. Next: compare a spoken version. |
 | Language | Sentence openings that guide readers | AC9E5LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Rebuild a paragraph so each opening points back to a detail you already know. |
 | Language | Which idea leads a complex sentence? | AC9E5LA05, EN3-CWT-01 | [x] Game ready | Clause Quest, Sentence Workshop | Give a friend the action or the time, reason or condition first. Compare how the lead changes the focus. |
 | Language | Expanding noun groups | AC9E5LA06, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Add a describing word and a phrase around a noun until a friend can identify one item on the shelf. |
@@ -97,8 +97,8 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5M03 | Solve time problems by converting between 12-hour and 24-hour clocks. | Playable practice linked | Clock Quest |
 | AC9M5M04 | Estimate, measure and construct angles with a protractor and classify them. | Playable practice linked | Angle Lab |
 | AC9M5SP01 | Match nets to solids and reason about how they fold into objects. | Playable practice linked | Solid Lab |
-| AC9M5SP02 | Construct a coordinate grid and describe routes and positions. | Partial practice linked | Treasure Map (Year 4 revision) |
-| AC9M5SP03 | Slide, reflect and rotate shapes; identify symmetry and what stays unchanged. | Game needed | — |
+| AC9M5SP02 | Construct a coordinate grid and describe routes and positions. | Playable practice linked | Map Maker, Treasure Map (Year 4 revision) |
+| AC9M5SP03 | Slide, reflect and rotate shapes; identify symmetry and what stays unchanged. | Playable practice linked | Map Maker |
 | AC9M5ST01 | Collect and validate categories, ratings and counts digitally; report shape and mode. | Playable practice linked | Data Lab, Data Safari |
 | AC9M5ST02 | Use time-series line graphs to describe relationships and justify conclusions. | Playable practice linked | Data Safari |
 | AC9M5ST03 | Plan a question, collect relevant data, select displays and communicate findings. | Practise together | — |
@@ -118,7 +118,8 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5M02 | Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid. |
 | AC9M5M04 | Align a real protractor independently on sloping arms and construct angles between ten-degree marks. |
 | AC9M5SP01 | Sketch your own net for a non-cubic prism and check the edge lengths before folding it. |
-| AC9M5SP02 | Create a coordinate grid and describe movement rather than relying on earlier grid references. |
+| AC9M5SP02 | Choose your own axis scale and give independent instructions for multiple points on a new grid. |
+| AC9M5SP03 | Describe different sequences of transformations taking the same original shape to one final position. |
 | AC9M5ST01 | Build and validate a spreadsheet from observations. Cleaning preset tickets is partial practice only. |
 
 ### English
@@ -157,7 +158,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | Not yet evidenced in a game |
 | --- | --- |
 | AC9E5LA02 | Develop a supported position that responds to a competing view and explains why a source is trustworthy. |
-| AC9E5LA03 | Compare the stages, smaller phases and language of a speech, written explanation and mixed-media version. |
+| AC9E5LA03 | Listen to a real talk and compare its stages, phases and language with a written text and illustrated page. Discuss the effects in your own words. |
 | AC9E5LA07 | Compare sequencing in print, digital and film texts. Explain a cut or transition rather than just ordering still panels. |
 | AC9E5LA09 | Compare different placements of prepositional phrases and edit a full draft for clarity. Include varied examples of joint and separate possession. |
 | AC9E5LE01 | Discuss the historical, social and cultural clues in complete works by First Nations Australian, other Australian and world authors. |

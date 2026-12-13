@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 19 | 0 | 2 | 1 |
-| English | 17 | 2 | 0 | 9 |
+| Maths | 20 | 0 | 1 | 1 |
+| English | 18 | 1 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -32,7 +32,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Turns and right angles | AC9M3M05 | [x] Game ready | Angle Lab | Open a gate or door and compare it with a square corner. Turn a spinner by one, two and three quarters. |
 | Measurement | Dollars and cents | AC9M3M06 | [x] Game ready | Plan Lab | Make one fee with two different Australian coin mixes and count change from a dollar. |
 | Space | Solid shapes and their uses | AC9M3SP01 | [x] Game ready | Solid Lab | Build models in layers. Choose a solid for rolling or stacking and explain which feature helps. |
-| Space | Landmarks on simple maps | AC9M3SP02 | [ ] Game needed | — | Place landmarks relative to one another and draw a map of a playground. |
+| Space | Landmarks on simple maps | AC9M3SP02 | [x] Game ready | Map Maker | Place playground landmarks from relative clues, then describe the route back. |
 | Statistics | Collecting and recording counts | AC9M3ST01 | [x] Game ready | Data Lab | Record animal visits and shell counts, including zero, in a tally table. |
 | Statistics | Building and comparing graphs | AC9M3ST02 | [x] Game ready | Data Lab | Turn tallies into two graphs, then compare views to repair a missing count. |
 | Statistics | A guided investigation | AC9M3ST03 | [~] Practise together | — | With an adult, count birds by type, make a chart and explain one finding. |
@@ -45,7 +45,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Language | Taking turns in different settings | AC9E3LA01, EN2-OLC-01 | [~] Practise together | — | Practise joining a game, then asking a teacher a question. Swap roles and wait for a reply. |
 | Language | Strong and gentle opinions | AC9E3LA02, EN2-VOCAB-01 | [x] Game ready | Text Trails | Pin a line in each note and compare the strength of a request, prediction or feeling. |
-| Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [~] Partial | Bunny Post | Compare clues that tell you why two short notes were written. Next: explain how whole sections fit the purpose. |
+| Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [x] Game ready | Bunny Post | Choose Map a whole text. Stamp each section’s job, then explain how words help a story, explanation or appeal. |
 | Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [x] Game ready | Paragraph Garden | Plant four details under two topic sentences. Read the grouped ideas as two short paragraphs. |
 | Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [x] Game ready | Info Quest | Follow contents, an A to Z index or home links to bookmark a fact. Explain what the navigation words do. |
 | Language | Subjects and matching verbs | AC9E3LA06, EN2-CWT-02 | [x] Game ready | Sentence Workshop | Switch between a singular and a plural subject. Repair the matching verb, including in a second joined clause. |
@@ -99,7 +99,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3M05 | Judge everyday turns against a square corner. | Playable practice linked | Angle Lab |
 | AC9M3M06 | Exchange dollars and cents and show one amount several ways. | Playable practice linked | Plan Lab |
 | AC9M3SP01 | Build and sort solid objects; explain how features suit their uses. | Playable practice linked | Solid Lab |
-| AC9M3SP02 | Draw and interpret local maps using relative positions and landmarks. | Game needed | — |
+| AC9M3SP02 | Draw and interpret local maps using relative positions and landmarks. | Playable practice linked | Map Maker |
 | AC9M3ST01 | Gather categories and counts for a question; organise frequencies in tables or spreadsheets. | Playable practice linked | Data Lab |
 | AC9M3ST02 | Make different graphs of one dataset and explain what they show. | Playable practice linked | Data Lab |
 | AC9M3ST03 | Investigate a guided question with categories or counts from collection to interpretation. | Practise together | — |
@@ -121,6 +121,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3M03 | Compare the duration of events across seconds, minutes, hours and days. Reading a clock is a different skill. |
 | AC9M3M06 | Make and check change with unfamiliar amounts and physical coins, without a displayed list of denominations. |
 | AC9M3SP01 | Sort a collection of unfamiliar objects by a rule you choose and explain where each belongs. |
+| AC9M3SP02 | Sketch your own familiar space from above and swap the plan with a partner without supplied clues. |
 | AC9M3ST03 | Ask and investigate a real question rather than classifying supplied records. |
 
 ### English
@@ -131,7 +132,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | --- | --- | --- | --- |
 | AC9E3LA01 | Take turns and cooperate using language suited to a casual or formal situation. | Practise together | — |
 | AC9E3LA02 | Make feelings or judgements sound stronger or gentler, including with modal verbs. | Playable practice linked | Text Trails |
-| AC9E3LA03 | Explain how purpose shapes structure and language across school subjects. | Partial practice linked | Bunny Post |
+| AC9E3LA03 | Explain how purpose shapes structure and language across school subjects. | Playable practice linked | Bunny Post |
 | AC9E3LA04 | Group related ideas in paragraphs within each part of a text. | Playable practice linked | Paragraph Garden |
 | AC9E3LA05 | Explain how layout and navigation labels guide readers on paper and screens. | Playable practice linked | Info Quest |
 | AC9E3LA06 | Find the usual subject and verb in a clause and check that they agree. | Playable practice linked | Sentence Workshop |
@@ -162,7 +163,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
-| AC9E3LA03 | Go beyond the purpose of short notes: describe how a science explanation, story and request organise their sections differently. |
+| AC9E3LA03 | Explain in your own words how a longer text from a new subject uses sections and language. Compare it with a different type of text. |
 | AC9E3LA04 | Plan and draft paragraphs across the stages of a longer text. Choose the topic sentences and check the order of supporting details. |
 | AC9E3LA05 | Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader. |
 | AC9E3LA07 | Discuss how a verb’s meaning depends on context. Include describing and identifying with forms of be, beyond having something. |

@@ -1,6 +1,7 @@
 @import './english-word-builders.css';
 @import './english-paragraph-garden.css';
 @import './number-machines.css';
+@import './map-maker.css';
 @import './year3-maths.css';
 @import './english.css';
 @import './garden.css';
@@ -114,3 +115,5 @@
 .buddy[data-outfit=paragraph-garden] .gear-paragraph-garden{display:inline}
 
 .buddy[data-outfit=word-builders] .gear-word-builders{display:inline}
+
+.buddy[data-outfit=map-maker] .gear-map-maker{display:inline}

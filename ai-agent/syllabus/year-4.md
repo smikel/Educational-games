@@ -7,7 +7,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 19 | 2 | 1 | 1 |
+| Maths | 20 | 2 | 0 | 1 |
 | English | 16 | 3 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
@@ -33,7 +33,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Comparing and naming turns | AC9M4M04 | [x] Game ready | Angle Lab | Change arm lengths and orientation, name six kinds of turn and estimate how many whole right angles fit. |
 | Space | Combining familiar shapes | AC9M4SP01 | [x] Game ready | Solid Lab | Combine cubes to model stairs, a chair and a bench. Choose a familiar solid for a roof. |
 | Space | Grid references and routes | AC9M4SP02 | [x] Game ready | Treasure Map | Read a letter and number grid, follow directions and plan around ponds. |
-| Space | Mirror and turn symmetry | AC9M4SP03 | [ ] Game needed | — | Finish a reflection and rotate a tile until its pattern matches again. |
+| Space | Mirror and turn symmetry | AC9M4SP03 | [x] Game ready | Map Maker | Make mirror, quarter-turn and half-turn designs. Test which fold or smallest turn fits. |
 | Statistics | Picture graphs and column graphs | AC9M4ST01 | [x] Game ready | Data Lab | Tally votes, set a multi-vote key and build picture and scaled column graphs. |
 | Statistics | Choosing a useful display | AC9M4ST02 | [x] Game ready | Data Lab | Choose an exact display for odd totals, then compare a middle peak with even counts. |
 | Statistics | A survey and its findings | AC9M4ST03 | [~] Practise together | — | Survey a small group, chart anonymous totals and explain a pattern together. |
@@ -100,7 +100,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4M04 | Estimate and name turns from acute to full revolutions relative to right angles. | Playable practice linked | Angle Lab |
 | AC9M4SP01 | Approximate composite figures and objects with simpler shapes and solids. | Playable practice linked | Solid Lab |
 | AC9M4SP02 | Create and use grid references, directions and paths. | Playable practice linked | Treasure Map |
-| AC9M4SP03 | Find reflection and rotational symmetry and make symmetric designs. | Game needed | — |
+| AC9M4SP03 | Find reflection and rotational symmetry and make symmetric designs. | Playable practice linked | Map Maker |
 | AC9M4ST01 | Collect categories and counts digitally; make and read scaled picture and column graphs. | Playable practice linked | Data Lab |
 | AC9M4ST02 | Judge display choices and describe distribution shape and variation. | Playable practice linked | Data Lab |
 | AC9M4ST03 | Run a survey or other investigation; display and communicate the findings. | Practise together | — |
@@ -121,7 +121,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4M02 | Choose your own benchmark to estimate a real enclosed space in metres and square metres, then check it. |
 | AC9M4M04 | Find reflex angles inside unfamiliar shapes and compare them with a folded paper corner. |
 | AC9M4SP02 | Construct a reference grid, not only navigate one already supplied. |
-| AC9M4SP03 | Make, rather than just identify, both mirror and rotational symmetry. |
+| AC9M4SP03 | Create an original symmetrical design without given tiles, including a diagonal line of symmetry. |
 | AC9M4ST03 | Run an original survey, choose how to record it and communicate the findings. |
 
 ### English

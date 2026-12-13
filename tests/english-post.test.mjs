@@ -107,7 +107,8 @@ test('Bunny Post records exact year links and keeps incomplete modes and open co
     const linked = rows.filter(r=>r.games.includes('post'));
     assert.deepEqual(linked.map(r=>r.evidence[0]), (year===3 ? ['LA03','LY01','LY03'] : ['LA03','LY03']).map(id=>'AC9E'+year+id));
     for (const row of linked) {
-      const subset = row.evidence[0].endsWith('LA03') && [3,5].includes(year);
+      const subset = row.evidence[0]==='AC9E5LA03';
+      if (['AC9E3LA03','AC9E5LA03'].includes(row.evidence[0])) assert.match(row.practice,/Map a whole text/);
       assert.equal(row.status, subset ? 'partial' : 'playable');
       if (subset) assert.match(row.practice,/Next:/);
     }

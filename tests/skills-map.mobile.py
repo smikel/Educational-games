@@ -2,9 +2,16 @@
 from pathlib import Path
 from urllib.parse import urlparse
 from playwright.sync_api import sync_playwright
+import json
 import os
+import subprocess
 
 ROOT = Path(__file__).resolve().parents[1]
+CATALOGUE = json.loads(subprocess.check_output([
+    'node', '--input-type=module', '-e',
+    "import {mathsCoverage} from './dist/maths-coverage.mjs';"
+    "console.log(JSON.stringify(mathsCoverage));"
+], cwd=ROOT))
 MIME = {'.html':'text/html','.mjs':'application/javascript','.css':'text/css','.svg':'image/svg+xml'}
 
 def serve(route):
@@ -27,7 +34,14 @@ def run(browser,width):
         summary.wait_for()
         assert f'Maths · Year {year}' in summary.inner_text()
         assert page.evaluate('document.documentElement.scrollWidth') == width
-        assert page.locator('.skill-card[data-status=gap]').count() > 0
+        rows = CATALOGUE[str(year)]
+        assert page.locator('.skill-card').count() == len(rows)
+        for status in ['playable', 'partial', 'gap', 'together']:
+            expected = sum(row['status'] == status for row in rows)
+            assert page.locator(f'.skill-card[data-status={status}]').count() == expected
+        page.get_by_role('button',name='Still to cover').tap()
+        assert page.locator('.skill-card').count() == sum(row['status'] != 'playable' for row in rows)
+        assert page.locator('.skill-card[data-status=gap]').count() == sum(row['status'] == 'gap' for row in rows)
         page.get_by_role('button',name='Play now').tap()
         assert page.locator('.skill-card[data-status=gap]').count() == 0
         chance=page.get_by_role('link',name='Chance Lab',exact=True).first

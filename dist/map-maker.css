@@ -1,0 +1,58 @@
+/* Map Maker: square moves by tap or keyboard, not pixel-perfect dragging. */
+.mm-board{font-variant-numeric:tabular-nums}
+.mm-info,.mm-label,.mm-guide,.mm-clues,.mm-words{font-size:.97rem;line-height:1.25;color:#20473f;font-weight:670}
+.mm-info,.mm-guide{padding:.4rem .5rem;border-radius:.52rem}
+.mm-info{color:#fffef8;background:#23554e}
+.mm-guide{background:#fff2cf;color:#624a1c;margin-top:.3rem}
+.mm-clues{margin:.4rem 0 0;padding-left:1.45rem}
+.mm-current{font-weight:800;background:#fff1b5}
+.mm-label{margin:.38rem 0 .2rem}
+.mm-status{color:#264755;min-height:1.3em}
+.mm-words{margin-top:.22rem}
+.mm-words summary{cursor:pointer;padding:.65rem .15rem;min-height:44px}
+.mm-text{font-weight:560;white-space:pre-line;padding:.35rem .4rem;background:#fffef6;border-radius:.35rem}
+#game .y3-maths .mm-board button{font-size:1rem;min-width:44px;min-height:44px;padding:.3rem .15rem;line-height:1.12;touch-action:manipulation}
+#game .y3-maths .mm-board button:active:not(:disabled){scale:none}
+#game .y3-maths .mm-board .y3-row{gap:.3rem}
+#game .y3-maths .mm-board .mm-edit{margin-top:.38rem}
+.mm-grid{position:relative;display:grid;gap:.23rem;grid-template-columns:repeat(var(--mm-cols),minmax(44px,1fr));margin:auto;max-width:calc(var(--mm-cols)*3.55rem)}
+.mm-grid .mm-cell,.mm-grid .mm-axis{display:grid;place-items:center;align-content:center;aspect-ratio:1;width:100%;font-size:1rem;font-weight:800;border:1px solid #9bb8b6;border-radius:.48rem;background:#fffef8;color:#143f3b}
+#game .y3-maths .mm-grid button{padding:0;border-radius:.48rem;border-color:#80a59e}
+#game .y3-maths .mm-board .mm-grid button:disabled{opacity:1}
+#game .y3-maths .mm-landmarks .mm-place{font-size:.82rem;background:#fff4d2;color:#623e19}
+#game .y3-maths .mm-landmarks .mm-Tree{background:#d3ecd0;color:#234633}
+#game .y3-maths .mm-landmarks .mm-Pond{background:#dbf2ff;color:#1f4d73}
+.mm-place svg{width:1.28rem;height:1.28rem}
+#game .y3-maths .mm-grid .mm-painted,.mm-stamp .mm-painted{background:#276658;color:#fffdf4;border-color:#175348}
+#game .y3-maths .mm-grid .mm-outline{outline:2px dashed #ac560b;outline-offset:-3px}
+#game .y3-maths .mm-grid .mm-painted.mm-outline{outline-color:#ffe486}
+.mm-symmetry::after{position:absolute;pointer-events:none;content:''}
+.mm-vertical::after{left:50%;transform:translateX(-50%);border-left:3px dashed #a84924;top:0;bottom:0}
+.mm-horizontal::after{top:50%;transform:translateY(-50%);border-top:3px dashed #a84924;left:0;right:0}
+.mm-centre::after{top:50%;left:50%;transform:translate(-50%,-50%);background:#a84924;width:.7rem;height:.7rem;border-radius:50%;box-shadow:0 0 0 2px white}
+.mm-plane{grid-template-columns:repeat(5,minmax(44px,1fr));gap:0;max-width:16rem}
+#game .y3-maths .mm-board .mm-axis{background:#ffebae;border:1px solid #a88036}
+#game .y3-maths .mm-board .mm-axis:disabled{background:#f5faf4;color:#214b40;border-color:transparent}
+#game .y3-maths .mm-board .mm-crossing{position:relative;border:0;border-radius:0;background:linear-gradient(#abc3bf,#abc3bf) center/100% 2px no-repeat,linear-gradient(#abc3bf,#abc3bf) center/2px 100% no-repeat,#fffefb}
+#game .y3-maths .mm-board .mm-crossing:focus-visible{z-index:1}
+.mm-dot{display:grid;place-items:center;width:.55rem;height:.55rem;background:#214b40;color:#fff;border-radius:50%}
+.mm-pin,.mm-start{width:1.72rem;height:1.72rem;line-height:1.1}
+.mm-pin{background:#9f491b;font-size:1.25rem}
+#game .y3-maths .mm-actions{display:grid;grid-template-columns:1fr 1fr;margin-top:.35rem}
+.mm-controls{display:flex;align-items:center;gap:.45rem;margin:.42rem 0}
+.mm-turns{flex:1;display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:.24rem}
+.mm-stamp{display:grid;grid-template-columns:repeat(var(--mm-wide),1.2rem);gap:.08rem;justify-content:center;align-content:center;border:1px solid #93b2ab;border-radius:.5rem;background:#fffef5;width:4.4rem;min-height:4.4rem}
+.mm-stamp span{display:grid;place-items:center;font-size:.9rem;line-height:1;aspect-ratio:1;border-radius:.15rem}
+#game .y3-maths .mm-grid .mm-tone0{background:#23584d;color:white}
+#game .y3-maths .mm-grid .mm-tone1{background:#bce1ee;color:#23425a}
+#game .y3-maths .mm-grid .mm-tone2{background:#ffda90;color:#513804}
+#game .y3-maths .mm-grid .mm-tone3{background:#cbbdea;color:#422c54}
+@media(max-width:360px){
+  .mm-info,.mm-label,.mm-guide,.mm-clues,.mm-words,#game .y3-maths .mm-board button{font-size:.92rem}
+}
+@media print {
+  .mm-board{break-inside:avoid;print-color-adjust:exact}
+  .mm-words:not([open])>.mm-text{display:block}
+  .mm-words::details-content{content-visibility:visible}
+  .mm-board .mm-edit{display:none}
+}
