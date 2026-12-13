@@ -77,3 +77,10 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Current practice map: 86 playable concepts, 19 partial, 56 gaps and 35 adult-led. These are game concepts, not the number of official curriculum codes.
 - Integrated verification: 100 Node tests and both new games plus Skills by Year in Chromium. No physical learner test.
 - Next: independently inventory the full national Maths and English description codes, and separately the NSW Stage 2/3 outcome codes. Flag every official code absent from the practice map.
+
+## Full-code curriculum audit
+
+- Checked all 197 Australian Curriculum v9 Maths and English descriptions for Years 3–6 against the official workbook. The former game rows did cite all those codes, but cited codes did not make all component skills visible.
+- [Year and NSW stage checklists](syllabus/README.md) now show every national code separately, 62 distinct NSW outcomes, and specific skills missing or incompletely represented by the games. Three NSW English outcomes not represented in prior Markdown are now explicit: digital creation in Stage 2 and handwriting and digital creation in Stage 3.
+- Tables distinguish game practice from the curriculum. NSW stage focus areas and material residuals are listed and linked; every individual NSW content point, national elaboration and achievement standard is not transcribed. No mastery claims.
+- No gameplay or saved rewards changed in this audit.

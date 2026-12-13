@@ -48,4 +48,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [ ] Recheck remaining playable/partial/gap statuses after each family and regenerate the year checklists.
 - [ ] Keep adult-led performance, conversation and longer writing visibly separate from game coverage. Make substantial milestones available at the established GitHub Pages site, with evidence and outstanding gaps recorded.
 
-- [~] Audit every ACARA v9 Maths and English content-description code for Years 3–6 and every NSW Stage 2/3 outcome. Clearly show unmapped codes and keep mandatory game work separate from adult-led practice.
+- [x] Independently audit all 197 national description codes and 62 distinct NSW outcomes for the two subjects. Generated year and stage files separate curriculum scope from games, identify specific untested subskills, and preserve links to full official content.
+- [ ] Prioritise a next playable family using the audit: area/perimeter and volume in Maths; evidence-based comparisons across complete short texts in English. Human-led requirements remain visible and are not claimed as covered.
