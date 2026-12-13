@@ -11,7 +11,7 @@ const game = document.getElementById('game');
 const gameTitle = document.getElementById('game-title');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: (host, options) => mountMatch(host, { ...options, mode: 'mixed' }), pattern: mountPattern, columns: mountColumns };
+const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns };
 const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths' };
 let unmount = null;
 let previousRoute = '';

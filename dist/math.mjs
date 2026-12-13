@@ -41,8 +41,25 @@ function puzzle(left, op, right, missing, rng, outer = null) {
   return { left, op, right, outer, total, missing, answer, choices: shuffle([answer, ...others], rng) };
 }
 
-export function makeRound(mode = 'challenge', rng = Math.random) {
+export function makeRound(mode = 'year3', rng = Math.random) {
   const n = (lo, hi) => pick(rng, lo, hi);
+  if (mode === 'year3') {
+    // Build the round from making tens to a single regroup, with no brackets.
+    const teen = n(11, 19);
+    const target = 10 * n(3, 6);
+    const noCarryLeft = 10 * n(2, 4) + n(2, 4);
+    const noCarryRight = 10 * n(1, 2) + n(2, 5);
+    const difference = 10 * n(1, 2) + n(1, 3);
+    const gap = n(5, 9);
+    const take = 10 * n(1, 3) + n(1, 4);
+    return [
+      puzzle(teen, '+', 20 - teen, 'right', rng),
+      puzzle(noCarryLeft, '+', noCarryRight, 'right', rng),
+      puzzle(difference + take, '−', take, 'left', rng),
+      puzzle(target - gap, '+', gap, 'right', rng),
+      puzzle(10 * n(5, 8) + n(1, 4), '−', 10 * n(1, 2) + n(5, 8), 'right', rng)
+    ];
+  }
   if (mode === 'challenge') {
     // Carry in the first sum; borrow in the second. Practice both inverse operations.
     const place = () => n(0, 1) ? 'left' : 'right';
@@ -61,7 +78,7 @@ export function makeRound(mode = 'challenge', rng = Math.random) {
   if (mode === 'times') {
     // Spread the answers across five different factors, even for a fixed seed.
     const factors = shuffle([2, 3, 4, 5, 6, 7, 8, 9, 10], rng);
-    return [2, 5, 10, 3, 4].map((table, i) => i % 2
+    return [2, 5, 10, 2, 4].map((table, i) => i % 2
       ? puzzle(factors[i], '×', table, 'left', rng)
       : puzzle(table, '×', factors[i], 'right', rng));
   }
@@ -120,7 +137,7 @@ export function equationGroups(q) {
     : [[...inner, '=', q.total]];
 }
 
-export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'challenge', rng = Math.random} = {}) {
+export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'year3', rng = Math.random} = {}) {
   const doc = host.ownerDocument;
   const make = (tag, cls, text) => {
     const el = doc.createElement(tag);
@@ -163,11 +180,10 @@ export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'ch
     title.tabIndex = -1;
     end.append(title, make('p', '', `${fact}. You found every missing number!`));
     const actions = make('div', 'game-actions');
-    const mix = mode === 'challenge';
     actions.append(
       button('primary-btn', 'Play again', () => start(mode, true)),
-      button('outline-btn', mix ? 'Try times tables' : 'Try a challenge',
-        () => start(mix ? 'times' : 'challenge', true))
+      button('outline-btn', mode === 'times' ? 'Back to Year 3 maths' : 'Try times tables',
+        () => start(mode === 'times' ? 'year3' : 'times', true))
     );
     root.replaceChildren(progress(round.length), end, actions);
     title.focus();
@@ -253,9 +269,11 @@ export function mountMath(host, {onComplete, onAttempt, onRoundStart, mode = 'ch
       feedback.textContent = hintFor(q);
     }));
     if (index === 0) {
-      const mix = mode === 'challenge';
-      actions.append(button('outline-btn math-mode', mix ? 'Warm up' : 'Challenge',
-        () => start(mix ? 'basic' : 'challenge', true)));
+      if (mode !== 'times') actions.append(button('outline-btn math-mode',
+        mode === 'basic' ? 'Year 3' : 'Warm up',
+        () => start(mode === 'basic' ? 'year3' : 'basic', true)));
+      actions.append(button('outline-btn math-mode', mode === 'times' ? 'Year 3' : 'Times tables',
+        () => start(mode === 'times' ? 'year3' : 'times', true)));
     }
     root.replaceChildren(status, prompt, card, choices, feedback, actions);
     if (focus) equation.focus();

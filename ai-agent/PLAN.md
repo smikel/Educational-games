@@ -7,3 +7,7 @@
 5. Keep visual rewards on the page during play. Reward correct answers, completion and a perfect round separately.
 6. Teach column addition and subtraction with explicit place-value notes and a tap keypad.
 7. Future versions: add age-band content modules and then an age picker. Consider more puzzle types only once the first five are easy to use.
+
+## Maths progression
+
+Keep early Stage 2 number work as the default. Teach the written method in a short sequence before mixing skills. Good follow-ups, if requested: illustrated equal groups, place value and short one-step word problems. Do not treat all Stage 2 outcomes as entry-level Year 3.

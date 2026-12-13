@@ -8,11 +8,17 @@ function mixed(items, rng) {
 }
 
 // Five terms show four jumps, so even the alternating rule repeats twice.
-export function makePatternRound(rng = Math.random) {
+export function makePatternRound(rng = Math.random, mode = 'year3') {
   const pick = (min, max) => min + Math.floor(rng() * (max - min + 1));
   const pair = mixed(rng() < 0.5 ? [2, 4] : [3, 5], rng);
   const difference = pick(2, 3);
-  const rules = [
+  const rules = mode === 'year3' ? [
+    {kind: 'up', start: 2 * pick(1, 5), jumps: [2]},
+    {kind: 'up', start: 5 * pick(1, 5), jumps: [5]},
+    {kind: 'up', start: 10 * pick(1, 5), jumps: [10]},
+    {kind: 'down', start: 5 * pick(8, 13), jumps: [-5]},
+    {kind: 'down', start: 10 * pick(8, 12), jumps: [-10]}
+  ] : [
     {kind: 'up', start: pick(2, 12), jumps: [pick(2, 3)]},
     {kind: 'down', start: pick(35, 58), jumps: [rng() < 0.5 ? -2 : -5]},
     {kind: 'growing', start: pick(3, 15), jumps: [1, 2, 3, 4, 5].map(i => i * difference)},

@@ -1,6 +1,13 @@
 # Little Thinkers
 
-Five gentle, phone-friendly games for age eight. **Missing Number** asks children to make an equation true, with multi-step challenges and a gentler warm-up. **Word Detective** uses letter feedback and optional clues to solve a short secret word. **Maths Match** pairs equations with their answers, and **Pattern Pop** asks players to spot the rule in a number sequence. **Column Maths** teaches right-to-left carrying and borrowing with working boxes and a number pad, including subtraction through zero. Use the in-game touch controls or a keyboard. Word Detective offers the standard five-letter, six-guess format. There is no timer, player account, third-party tracker, or server-side player record.
+Five phone-friendly games. The maths is pitched to early NSW Stage 2 (Year 3); Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
+
+- **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
+- **Column Maths:** start with two-digit addition without regrouping, then do one carry and one borrow. Finish with three-digit addition without regrouping. Work right to left using the carry/borrow boxes only when needed.
+- **Maths Match:** addition and subtraction first; mix in simple times tables after a round.
+- **Pattern Pop:** count up or back with a constant jump of 2, 5 or 10.
+
+The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They are not a complete Year 3 curriculum.
 
 ## Run locally
 

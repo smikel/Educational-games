@@ -8,7 +8,7 @@ function field(slot, index, value, prompt) {
   return {slot, index, value, prompt, size: String(value).length};
 }
 
-export function buildColumnProblem(top, operator, bottom) {
+export function buildColumnProblem(top, operator, bottom, {blankWhenNoCarry = false} = {}) {
   const op = operator === '-' ? '−' : operator;
   const adding = op === '+';
   const result = adding ? top + bottom : top - bottom;
@@ -33,14 +33,17 @@ export function buildColumnProblem(top, operator, bottom) {
       const sum = upper[index] + lower[index] + carryIn;
       const work = upper[index] + ' + ' + lower[index] + (carryIn ? ' + 1 carried' : '');
       answer = sum % 10;
-      if (index > first) {
+      if (index > first && (!blankWhenNoCarry || sum >= 10)) {
         note(index - 1, Math.floor(sum / 10),
-          work + '. If you reach 10, carry 1 to the ' + places[index - 1] + '. Otherwise write 0.');
+          work + '. ' + (blankWhenNoCarry ? 'Make a new ten: put 1 in the carry box.' :
+            'If you reach 10, carry 1 to the ' + places[index - 1] + '. Otherwise write 0.'));
         instruction = work + '. Write just the last digit in the ' + place + ' answer box.';
       } else {
         instruction = work + '. Write the ' + place + ' digit below.';
       }
-      example = 'Example: 8 + 6 = 14. Write 4 below and carry 1 to the next column. Add that 1 there.';
+      example = blankWhenNoCarry && sum < 10
+        ? 'Example: 4 + 3 = 7. Write 7 below. The carry box stays blank.'
+        : 'Example: 8 + 6 = 14. Write 4 below and carry 1 to the next column. Add that 1 there.';
     } else {
       const current = notes[index] ?? upper[index];
       if (current < lower[index]) {
@@ -74,8 +77,17 @@ export function buildColumnProblem(top, operator, bottom) {
   return {top, op, bottom, upper, lower, first, result, steps};
 }
 
-export function makeColumnRound(rng = Math.random) {
+export function makeColumnRound(rng = Math.random, mode = 'year3') {
   const n = (a, b) => a + Math.floor(rng() * (b - a + 1));
+  if (mode === 'year3') {
+    const add = (a, b) => buildColumnProblem(a, '+', b, {blankWhenNoCarry: true});
+    return [
+      add(10 * n(2, 4) + n(2, 4), 10 * n(1, 3) + n(2, 5)),
+      add(10 * n(2, 4) + n(5, 8), 10 * n(1, 3) + n(5, 8)),
+      buildColumnProblem(10 * n(4, 7) + n(2, 4), '−', 10 * n(1, 2) + n(5, 8)),
+      add(100 * n(1, 4) + 10 * n(1, 4) + n(1, 4), 100 * n(1, 3) + 10 * n(1, 4) + n(1, 5))
+    ];
+  }
   const hundreds = n(4, 9);
   const ones = n(1, 6);
   return [

@@ -7,7 +7,7 @@ test('the six numbers follow one taught rule, with one matching choice', () => {
   const rng = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2 ** 32);
   const slots = new Set();
   for (let r = 0; r < 1002; r++) {
-    const round = makePatternRound(r === 0 ? () => 0 : r === 1 ? () => 0.9999999 : rng);
+    const round = makePatternRound(r === 0 ? () => 0 : r === 1 ? () => 0.9999999 : rng, 'extension');
     assert.deepEqual(round.map(q => q.kind), ['up', 'down', 'growing', 'double', 'alternate']);
     for (const q of round) {
       const {sequence, choices, answer} = q;

@@ -57,12 +57,12 @@ test('hints teach the inverse operation or counting strategy', () => {
   assert.throws(() => evaluate(1, '?', 2), RangeError);
 });
 
-test('default challenge uses carrying, borrowing, exact division and two inverse steps', () => {
+test('extension generator uses carrying, borrowing, exact division and two inverse steps', () => {
   const rng = seeded(2026);
   const formats = new Set();
   const calculate = (a, op, b) => ({'+': a+b, '−': a-b, '×': a*b, '÷': a/b})[op];
   for (let r = 0; r < 1002; r++) {
-    const round = makeRound(undefined, r === 0 ? () => 0 : r === 1 ? () => .999999 : rng);
+    const round = makeRound('challenge', r === 0 ? () => 0 : r === 1 ? () => .999999 : rng);
     assert.deepEqual(round.map(q => q.op).slice(0, 4), ['+', '−', '÷', '×']);
     assert.ok(round[0].left % 10 + round[0].right % 10 >= 10);
     assert.ok(round[1].left % 10 < round[1].right % 10);

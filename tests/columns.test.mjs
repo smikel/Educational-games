@@ -19,7 +19,7 @@ test('every column conserves place value and incomplete entries are never marked
   let seed = 853;
   const rng = () => ((seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 2 ** 32);
   for (let i = 0; i < 1002; i++) {
-    const round = makeColumnRound(i === 0 ? () => 0 : i === 1 ? () => 0.999999 : rng);
+    const round = makeColumnRound(i === 0 ? () => 0 : i === 1 ? () => 0.999999 : rng, 'extension');
     assert.deepEqual(round.map(q => q.steps.length), [2,2,3,3]);
     assert.deepEqual(round.map(q => q.op), ['+', '−', '+', '−']);
     assert.equal(round[3].upper[1], 0);
@@ -113,7 +113,7 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
           tap('Check');
           assert.equal(attempts.at(-1), false);
           assert.equal(btn('Check').disabled, true);
-          assert.equal(host.find(el => el.className.split(' ').includes('crossed')).length, 3);
+          assert.equal(host.find(el => el.className.split(' ').includes('crossed')).length, 0);
           type(step.answer);
           before++;
         }
@@ -125,10 +125,10 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
       if (p < round.length - 1) tap('Next sum');
     }
     assert.equal(completions.length, r + 1);
-    assert.deepEqual(completions[r], {game:'columns', total:10, firstTry:r === 0 ? 9 : 10});
+    assert.deepEqual(completions[r], {game:'columns', total:9, firstTry:r === 0 ? 8 : 9});
     if (!r) tap('Play again');
   }
-  assert.equal(attempts.length, 21);
+  assert.equal(attempts.length, 19);
   cleanup();
   assert.equal(host.children.length, 0);
 });

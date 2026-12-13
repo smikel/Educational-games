@@ -15,7 +15,7 @@ export function makeMatch(mode = 'basic', rng = Math.random) {
   const add = (a, op, b, answer) => pairs.push({ a, op, b, answer });
   if (mode === 'mixed') {
     // Pick three different products, even with constant random input.
-    const facts = [[2, 7], [3, 4], [4, 4], [5, 3], [3, 6], [4, 5], [3, 7], [4, 6], [5, 5], [5, 6], [4, 8], [5, 8]];
+    const facts = [[2, 4], [2, 6], [2, 7], [4, 4], [4, 5], [4, 6], [5, 5], [5, 6], [4, 8], [5, 7], [5, 8], [10, 5]];
     for (const [a, b] of shuffle(facts, rng).slice(0, 3)) add(a, '×', b, a * b);
   }
   const pool = shuffle(Array.from({length: 17}, (_, i) => i + 7), rng)
