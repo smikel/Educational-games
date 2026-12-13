@@ -1,0 +1,28 @@
+/* Keep data controls large enough to edit with a thumb, even on a small phone. */
+.dl-board{font-variant-numeric:tabular-nums;background:#eef7ff;border-color:#aac7c3}
+.dl-chart{max-width:24rem;margin:.36rem auto 0;background:#fffcf3;border:1px solid #b7c9ba;border-radius:.65rem}
+.dl-chart svg{display:block;width:100%;font-size:16px;font-weight:720;fill:#183f3b}
+.dl-cards,.dl-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem}
+.dl-totals{margin:.3rem auto;text-align:center;font-size:.98rem}
+.dl-totals strong{display:block;background:#1f554a;color:#fff9e0;border-radius:.35rem;padding:.15rem}
+.dl-status,.dl-story{text-align:center;line-height:1.32;font-weight:720;padding:.28rem 0}
+#game .y3-maths .dl-board button{font-size:1rem;min-width:44px;min-height:46px;line-height:1.16;touch-action:manipulation;padding:.32rem .1rem}
+#game .dl-board button:active:not(:disabled){scale:none;box-shadow:inset 0 0 0 2px #467a74}
+#game .dl-board .dl-cards button[aria-pressed=true]{background:#ffedb6;color:#422612;border:3px solid #884c16}
+#game .dl-board .dl-cards button{font-size:.96rem}
+#game .dl-board .dl-tickets{grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .dl-board .dl-tickets button[aria-pressed=true] span{text-decoration:line-through 2px}
+#game .dl-board .dl-tickets small{margin-right:.45rem;font-size:.8rem;color:#535448}
+.dl-recorded{display:block;color:#42564e;font-size:.76rem;font-weight:550}
+.dl-key{display:flex;gap:1.2rem;justify-content:center;color:#226757;font-weight:700;margin-top:.28rem}
+.dl-key span:before{content:"";display:inline-block;width:.7rem;height:.7rem;background:currentColor;margin-right:.32rem}
+.dl-key span+span{color:#984781}
+.dl-board .dl-wide{display:grid;grid-template-columns:minmax(0,1fr);gap:.3rem}
+.dl-board .dl-five{position:relative;margin-right:.22rem}
+.dl-board .dl-five:after{content:"";position:absolute;left:-.1rem;right:-.05rem;top:50%;border-top:2px solid;transform:rotate(-25deg)}
+.dl-board .dl-tally{display:block;letter-spacing:.04rem;line-height:1.18;font-size:.86rem;color:#2c5744;margin:.13rem auto 0}
+@media(max-width:365px){
+ #game .y3-maths .dl-board button{font-size:.93rem}
+ #game .dl-board .dl-cards button{font-size:.91rem}
+ .dl-board .dl-tally{font-size:.75rem}
+}

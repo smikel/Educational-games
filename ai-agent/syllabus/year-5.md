@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 13 | 2 | 8 | 1 |
-| English | 8 | 2 | 6 | 8 |
+| Maths | 14 | 1 | 8 | 1 |
+| English | 9 | 2 | 5 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -33,7 +33,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Space | Nets and solid objects | AC9M5SP01 | [ ] Game needed | — | Predict which faces will meet, then fold a net to test the prediction. |
 | Space | Locating and moving with coordinates | AC9M5SP02 | [~] Partial | Treasure Map (Year 4 revision) | Year 4 grid squares only. Next: build axes and plot points at intersections. |
 | Space | Slides, flips and turns | AC9M5SP03 | [ ] Game needed | — | Move a motif onto a target and identify which properties stayed the same. |
-| Statistics | Collecting, checking and summarising data | AC9M5ST01 | [~] Partial | Data Safari | Find a mode in supplied counts. Next: check raw entries and build a display. |
+| Statistics | Collecting, checking and summarising data | AC9M5ST01 | [x] Game ready | Data Lab, Data Safari | Reject blank or repeated votes, tally values, build a chart and describe its mode and shape. |
 | Statistics | Line graphs and change over time | AC9M5ST02 | [x] Game ready | Data Safari | Read scaled lines, identify the biggest rise and compare two sets of sightings. |
 | Statistics | Planning an investigation | AC9M5ST03 | [~] Practise together | — | Choose a question, collect anonymous observations and defend a graph choice together. |
 | Probability | Equal and unequal chances | AC9M5P01 | [x] Game ready | Chance Lab | List the possible symbols and balance a spinner so each has the same chance. |
@@ -50,7 +50,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Which idea leads a complex sentence? | AC9E5LA05, EN3-CWT-01 | [x] Game ready | Clause Quest, Sentence Workshop | Give a friend the action or the time, reason or condition first. Compare how the lead changes the focus. |
 | Language | Expanding noun groups | AC9E5LA06, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Add a describing word and a phrase around a noun until a friend can identify one item on the shelf. |
 | Language | How picture order changes a story | AC9E5LA07, EN3-RECOM-01 | [x] Game ready | Picture Studio | Put three pictures in order to show a change. Try the reverse order to change the ending. |
-| Language | Precise vocabulary and word history | AC9E5LA08, EN3-VOCAB-01 | [ ] Game needed | — | Replace vague words with specialist terms, then match a term to clues about its origin. |
+| Language | Precise vocabulary and word history | AC9E5LA08, EN3-VOCAB-01 | [x] Game ready | Word Garden | Choose the precise term for an example, then trace a different word to a blend, a borrowed term or a name. |
 | Language | Opening phrases and shared ownership | AC9E5LA09, EN3-CWT-01 | [ ] Game needed | — | Punctuate an opening phrase, then place apostrophes to show whether people share an item or own separate ones. |
 | Literature | Time, place and community in stories | AC9E5LE01, EN3-UARL-02 | [~] Practise together | — | Read First Nations Australian and other Australian or world authors. Compare what the settings reveal about everyday life. |
 | Literature | Literary opinions with evidence | AC9E5LE02, EN3-UARL-02 | [~] Practise together | — | Explain how a writer’s technique affected you. Ask a partner for a different reading and compare evidence. |

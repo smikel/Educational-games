@@ -69,3 +69,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - The [curriculum checklists](syllabus/README.md) now distinguish 74 playable concepts, 23 partial, 64 gaps and 35 adult-led. No physical learner test has been performed.
 - Integrated check: 89 Node tests and Chromium runs for both new games, Skills by Year, Berry Baskets and Bunny Post.
 - Next: collecting and presenting data, and choosing words in context.
+
+## Syllabus coverage pass: data displays and vocabulary
+
+- Data Lab adds tallying, charts, survey cleaning and evidence for headlines by year. Data Safari remains available and independent investigations still require a person. [Maths coverage evidence](maths-coverage.md).
+- Word Garden uses two contextual clues to practise word meanings, synonyms and opposites, precise terminology and the effects of verse. [English coverage evidence](english-coverage.md).
+- Current practice map: 86 playable concepts, 19 partial, 56 gaps and 35 adult-led. These are game concepts, not the number of official curriculum codes.
+- Integrated verification: 100 Node tests and both new games plus Skills by Year in Chromium. No physical learner test.
+- Next: independently inventory the full national Maths and English description codes, and separately the NSW Stage 2/3 outcome codes. Flag every official code absent from the practice map.

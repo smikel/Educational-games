@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 8 | 4 | 10 | 1 |
-| English | 9 | 3 | 7 | 9 |
+| Maths | 10 | 4 | 8 | 1 |
+| English | 10 | 3 | 6 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -32,8 +32,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Space | Combining familiar shapes | AC9M4SP01 | [ ] Game needed | — | Build a house outline from simpler pieces, then find a second construction. |
 | Space | Grid references and routes | AC9M4SP02 | [x] Game ready | Treasure Map | Read a letter and number grid, follow directions and plan around ponds. |
 | Space | Mirror and turn symmetry | AC9M4SP03 | [ ] Game needed | — | Finish a reflection and rotate a tile until its pattern matches again. |
-| Statistics | Picture graphs and column graphs | AC9M4ST01 | [ ] Game needed | — | Set a key worth several votes and draw the correct symbols and columns. |
-| Statistics | Choosing a useful display | AC9M4ST02 | [ ] Game needed | — | Compare a table and two graphs for the same votes and spot spread or clusters. |
+| Statistics | Picture graphs and column graphs | AC9M4ST01 | [x] Game ready | Data Lab | Tally votes, set a multi-vote key and build picture and scaled column graphs. |
+| Statistics | Choosing a useful display | AC9M4ST02 | [x] Game ready | Data Lab | Choose an exact display for odd totals, then compare a middle peak with even counts. |
 | Statistics | A survey and its findings | AC9M4ST03 | [~] Practise together | — | Survey a small group, chart anonymous totals and explain a pattern together. |
 | Probability | Ordering chances and linked events | AC9M4P01 | [x] Game ready | Chance Lab | Rank spinner outcomes and work out whether keeping or returning a token changes the next draw. |
 | Probability | Variation between experiments | AC9M4P02 | [x] Game ready | Chance Lab | Repeat the same spin experiment and compare the recorded counts. |
@@ -52,7 +52,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Details of how, when and where | AC9E4LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Change the final detail to show how, when or where the event happened. |
 | Language | Keeping time consistent | AC9E4LA09, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Revise the action for a finished event, a regular routine or a future plan. |
 | Language | Framing and visual focus | AC9E4LA10, EN2-RECOM-01 | [x] Game ready | Picture Studio | Move the frame and change the zoom to emphasise a subject or show its surroundings. |
-| Language | Synonyms and opposites | AC9E4LA11, EN2-VOCAB-01 | [ ] Game needed | — | Build a ladder from a mild word to a strong one, then match each to an opposite. |
+| Language | Synonyms and opposites | AC9E4LA11, EN2-VOCAB-01 | [x] Game ready | Word Garden | Read a word in context and plant a near synonym and an opposite for that particular sense. |
 | Language | Punctuating dialogue | AC9E4LA12, EN2-CWT-01 | [ ] Game needed | — | Put speech marks around the spoken words. Repair the capital, comma and ending mark. |
 | Literature | Similar plots in different settings | AC9E4LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian story and another Australian or world story. Compare how relationships shape similar events. |
 | Literature | Explaining a response to a story | AC9E4LE02, EN2-UARL-01 | [~] Practise together | — | Tell a partner how an opening or repeated phrase affected you and support your view with a passage. |

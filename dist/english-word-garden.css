@@ -1,0 +1,36 @@
+.word-garden-game { --en-accent:#21624a; --en-edge:#84b399; --en-paper:#e5f4dd; }
+.word-garden-game .english-question { margin:.55rem 0 .26rem; text-transform:none; }
+.wg-text:not(:empty),.wg-notes { background:#fff9e6; border:1px solid #dbbf82; border-radius:.75rem; margin-bottom:.5rem; padding:.5rem .65rem; }
+.wg-line { margin:0; font:1.1rem/1.35 Georgia,serif; }
+.wg-line + .wg-line { margin-top:.15rem; }
+.wg-pots,.wg-seeds,.wg-collection { display:grid; gap:.45rem; grid-template-columns:repeat(2,minmax(0,1fr)); }
+.wg-pots { grid-template-columns:1fr; scroll-margin-top:5rem; }
+#game .word-garden-game button { min-height:46px; min-width:44px; padding:.43rem .54rem; line-height:1.23; }
+#game .word-garden-game .wg-pot { display:grid; grid-template-columns:3.1rem minmax(0,1fr); gap:.2rem .6rem; align-items:center; text-align:left; font-weight:500; border-color:var(--en-edge); background:#fffefa; }
+#game .word-garden-game .wg-pot[aria-pressed=true] { background:var(--en-paper); outline:2px solid #38795a; outline-offset:-2px; }
+#game .word-garden-game .wg-pot[aria-pressed=true]:focus-visible { outline:3px solid #6a37a4; outline-offset:2px; }
+#game .word-garden-game .wg-pot:disabled { background:#eff8dd; }
+.wg-art { width:100%; grid-row:1/3; }
+.wg-art svg,.wg-pair svg { display:block; width:100%; aspect-ratio:1; }
+.wg-pair { display:flex; justify-content:center; }
+.wg-pair svg { width:44%; max-width:3.4rem; }
+.wg-planted { color:var(--en-accent); }
+.wg-tip { margin:.48rem 0 .35rem; font-size:.97rem; font-weight:700; color:var(--en-accent); }
+#game .word-garden-game .wg-seed { background:#fff3cc; border-color:#d4b165; color:#5d4412; font-weight:680; position:relative; font-size:.99rem; }
+#game .word-garden-game .wg-seed[aria-pressed=true] { color:#174833; background:#d9f1e1; border-color:#68a289; }
+#game .word-garden-game .wg-seed:disabled:not([aria-pressed=true]) { background:#f4efe3; color:#655e51; border-color:#c6bcaa; }
+.wg-badge:not(:empty) { position:absolute; top:-.3rem; right:-.16rem; width:1.17rem; line-height:1.17rem; color:white; font-size:.8rem; background:#21624a; border-radius:50%; }
+#game .word-garden-game .game-actions button:disabled { opacity:.58; }
+.word-garden-game .english-end { margin-bottom:.65rem; padding:.6rem; }
+.word-garden-game .english-end p { margin-bottom:.58rem; }
+.wg-review { margin:.32rem 0; }
+.wg-review strong { color:#1b593a; }
+.wg-summary { margin:.3rem 0 0; padding-top:.44rem; border-top:1px dashed #b69c60; }
+@media(max-width:22rem) {
+  #game .word-garden-game .wg-pot { grid-template-columns:2.8rem minmax(0,1fr); gap:.18rem .4rem; }
+  #game .word-garden-game .wg-seed { padding-inline:.34rem; font-size:.93rem; }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .wg-art.grown svg { animation:wg-bloom .3s ease-out; transform-origin:50% 90%; }
+  @keyframes wg-bloom { from { transform:scale(.76); } 70% { transform:scale(1.12); } }
+}

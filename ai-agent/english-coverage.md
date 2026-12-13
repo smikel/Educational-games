@@ -4,11 +4,11 @@
 
 | Year and itemised matrix | AC v9 descriptions and achievement standard (QCAA) | Playable | Partial | Gap | Together |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 7 | 3 | 9 | 9 |
-| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 9 | 3 | 7 | 9 |
-| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 8 | 2 | 6 | 8 |
-| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 10 | 3 | 5 | 5 |
-| **Total** | **103** | **34** | **11** | **27** | **31** |
+| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 8 | 2 | 9 | 9 |
+| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 10 | 3 | 6 | 9 |
+| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 9 | 2 | 5 | 8 |
+| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 12 | 2 | 4 | 5 |
+| **Total** | **103** | **39** | **9** | **24** | **31** |
 
 **Interpretation.** Playable means meaningful practice of the named skill at that year, not mastery of every requirement. Partial means a narrower skill; the activity names the limit. Gap means the proposed game is not built. Together gives an off-screen activity for a partner or adult. All playable links use that year's actual material. For example, the Year 5 Clause Quest revision in the Year 6 menu does not count as Year 6 provision. Word Detective remains available without being treated as explicit, year-specific spelling instruction. The existing banks and rationale are in the [Year 3](english-year3.md), [4](english-year4.md), [5](english-year5.md) and [6](english-year6.md) notes.
 
@@ -53,10 +53,29 @@ The same national sources above apply. NSW connections: [Stage 2 audience and pu
 
 AC9E4LA06 and AC9E5LA05 already had Clause Quest; these receive another practice route, not another coverage count. No new claim for original writing, whole-text cohesion, verb-process classification or independent punctuation. NSW references: [sentence overview](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-01-overview.pdf), [simple](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-02-simple-sentences.pdf), [compound](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-03-compound-sentences.pdf) and [complex sentences](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-04-complex-sentences.pdf). These are sentence-level activities linked to EN2-CWT-01/02 or EN3-CWT-01, not a replacement for extended composing.
 
+## Fourth gap family: Word Garden
+
+`#word-garden` is about meaning, not spelling. A learner plants two cards from a set of four, moves or swaps seeds and can undo before checking. One coached pair and three new pairs make eight flowers. Each flower bed reopens its clues and explanation. The existing Bunny callbacks award carrots, a completion star and the Sprout clip for three unassisted checks.
+
+| Year | Practice | Limits |
+| --- | --- | --- |
+| 3 | AC9E3LA10: tell two senses apart for each of nine words, including map scale, musical pitch, electric current and data tables. | Short paired contexts, not an assessment of a whole topic. |
+| 4 | AC9E4LA11: find a near synonym and an opposite that fit each of nine sentences. Foils can suit another sense. | Similar words are not interchangeable in all contexts. |
+| 5 | AC9E5LA08: pair a precise word for a situation with the origin of another word. Ten terms yield 24 possible ordered pairings. | A sample of blends, borrowings and names, not a full account of word history. |
+| 6 | AC9E6LA08 and AC9E6LE04: identify an image and its effect, then connect an imitated or repeated sound with its effect in nine original couplets. | Focused choices with evidence in the lines. A learner’s own poem or interpretation still needs a reader. |
+
+NSW connections: [Stage 2 vocabulary in context](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-2/reading/stage-2-vocabulary), [Stage 3 vocabulary in context](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-vocabulary) and [literary devices](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-literary-devices). Word Garden supplements Story Sleuth where it already practised part of an outcome; no duplicate credit for spelling or inference.
+
+Year 5 origin checks:
+- Blends: Oxford Learner’s Dictionaries entries for [smog](https://www.oxfordlearnersdictionaries.com/definition/english/smog), [brunch](https://www.oxfordlearnersdictionaries.com/us/definition/english/brunch), [motel](https://www.oxfordlearnersdictionaries.com/definition/english/motel) and [infotainment](https://www.oxfordlearnersdictionaries.com/definition/english/infotainment).
+- Japanese borrowings: NOAA on [tsunami](https://www.noaa.gov/jetstream/tsunamis), Smithsonian Learning Lab on [origami](https://learninglab.si.edu/collections/ky8FkTbDT9EpUP1i) and Oxford on [emoji](https://www.oxfordlearnersdictionaries.com/definition/english/emoji).
+- Names: NIST on [Celsius](https://www.nist.gov/si-redefinition/kelvin/kelvin-history), Australian Braille Authority on [braille](https://brailleaustralia.org/about-braille/international-honour/) and The Met on [Sax](https://www.metmuseum.org/exhibitions/listings/2014/celebrating-sax).
+
 ## Verification and next step
 
 - `node --test tests/*.test.mjs` passed in the combined working copy. The English tests check the 103 IDs, allowed links and all answer combinations for 45 visual briefs and 36 editorial briefs, including both reader orders.
+- Word Garden tests check all 51 topic/term-pair cases, including every seed assignment and incomplete or duplicate inputs. `python tests/english-word-garden.mobile.py` passed via the home and Skills by Year routes in 320 and 390 px touch Chromium, including seed movements, correction, undo, flower review, rewards and reload.
 - The Sentence Workshop tests exercise all 39 briefs and check agreement, tense, joining, dual qualifiers and relative-clause position. `python tests/english-sentences.mobile.py` passed through the root menu and Skill Map in 320 and 390 px touch Chromium, with undo, correction, keyboard, comparison, saved rewards and reload.
 - `python tests/english-post.mobile.py` passed in touch Chromium at 320 and 390 px via the root home menu and Skills by Year. Tests include audience swaps, cutting lines, original/edit comparisons, corrections, postbag copies, saved rewards, hints, keyboard reselection and 44 px minimum controls.
 - `python tests/english-studio.mobile.py` passed in touch Chromium at 320 and 390 px through the root HTML, Skill Map and home menu. It exercises all four levels, corrections, hints, undo, both lenses, result galleries, reward persistence and 44 px minimum controls. Use Python Playwright and Chromium; set `CHROMIUM_PATH` when needed.
-- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: vocabulary in context, then revisit partial skills. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.
+- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: explicit word-reading and spelling patterns, including less common sound–letter correspondences. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.

@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 9 | 5 | 9 | 1 |
-| English | 10 | 3 | 5 | 5 |
+| Maths | 11 | 4 | 8 | 1 |
+| English | 12 | 2 | 4 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -33,8 +33,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Space | Cross-sections of prisms | AC9M6SP01 | [ ] Game needed | — | Slice a virtual solid at different heights and compare the parallel sections. |
 | Space | Coordinates in four quadrants | AC9M6SP02 | [x] Game ready | Treasure Map | Plot signed points, describe a move and reverse a route over the axes. |
 | Space | Tiling with transformations | AC9M6SP03 | [ ] Game needed | — | Combine slides, flips and turns to cover a board without overlaps or gaps. |
-| Statistics | Comparing distributions | AC9M6ST01 | [~] Partial | Data Safari (Year 5 revision) | Year 5 line comparisons only. Next: compare groups by spread, shape and typical values. |
-| Statistics | Checking statistical claims | AC9M6ST02 | [ ] Game needed | — | Inspect a headline, a graph scale and a sample before deciding what the data support. |
+| Statistics | Comparing distributions | AC9M6ST01 | [x] Game ready | Data Lab, Data Safari (Year 5 revision) | Compare ratings, score distributions and measured jumps by mode, spread and frequency. |
+| Statistics | Checking statistical claims | AC9M6ST02 | [x] Game ready | Data Lab | Reset a cropped graph, check a headline and decide who a club poll represents. |
 | Statistics | Investigating and reporting results | AC9M6ST03 | [~] Practise together | — | Refine a question, compare two samples and explain the limits of a conclusion together. |
 | Probability | Probability on numerical scales | AC9M6P01 | [x] Game ready | Chance Lab | Match a spinner chance to a fraction, decimal and percentage. |
 | Probability | Observed and expected frequencies | AC9M6P02 | [x] Game ready | Chance Lab | Grow a simulation from a small to a large run and compare observations with expectations. |
@@ -50,12 +50,12 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Embedding extra information | AC9E6LA05, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Place a who or which clause beside the intended person or object so the detail belongs to the right noun. |
 | Language | Precise verbs, timing and detail | AC9E6LA06, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Match a reporter’s notes by revising the verb, its timing and the phrase describing the action. |
 | Language | Connecting a visual to a claim | AC9E6LA07, EN3-RECOM-01 | [x] Game ready | Picture Studio | Match a report to its map or diagram, then pinpoint the visual evidence for the claim. |
-| Language | Emotive words and vivid comparisons | AC9E6LA08, EN3-VOCAB-01 | [~] Partial | Story Sleuth | Identify exaggeration and charged language. Next, contrast idioms, similes and personification. |
+| Language | Emotive words and vivid comparisons | AC9E6LA08, EN3-VOCAB-01 | [x] Game ready | Word Garden, Story Sleuth | Match comparisons, personification, idioms and exaggeration to their effects in two-line poems. |
 | Language | Editing commas | AC9E6LA09, EN3-CWT-01 | [x] Game ready | Comma Press | Fix lists, opening clauses and dialogue, then see the four corrected stories in Bunny’s paper. |
 | Literature | How context shapes a reader’s response | AC9E6LE01, EN3-UARL-02 | [~] Practise together | — | Read First Nations Australian and other Australian or world authors. Discuss responses to characters with the setting in mind. |
 | Literature | Comparing themes and plots | AC9E6LE02, EN3-UARL-02 | [ ] Game needed | — | Pair scenes from two short stories and mark where they handle a shared theme differently. |
 | Literature | An author’s distinctive style | AC9E6LE03, EN3-UARL-01 | [ ] Game needed | — | Group short passages by rhythm, word choice or narrative voice and highlight the clues. |
-| Literature | How poetry sounds and feels | AC9E6LE04, EN3-UARL-01 | [ ] Game needed | — | Rebuild a stanza with a sound pattern and match an image to the mood it creates. |
+| Literature | How poetry sounds and feels | AC9E6LE04, EN3-UARL-01 | [x] Game ready | Word Garden | Pair a word picture with its meaning and a repeated or imitated sound with its effect in a short poem. |
 | Literature | Reworking a literary text | AC9E6LE05, EN3-UARL-01 | [~] Practise together | — | Adapt the plot of a familiar tale and experiment with imagery. Ask a reader how the new version feels. |
 | Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth | Notice whose interests an advert serves. Next, compare how place and time shape media accounts. |
 | Literacy | Testing arguments respectfully | AC9E6LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s argument, challenge one reason with a question and check you understood the reply. |

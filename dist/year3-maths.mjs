@@ -282,6 +282,7 @@ function clockBoard(q, change) {
 }
 
 const journeyNames = {
+  'data-lab':['Data Lab','Report complete!'],
   measures:['Measure Lab','Lab complete!'],
   berries:['Berry Baskets','Harvest complete!'],
   chance:['Chance Lab','Experiment complete!'],

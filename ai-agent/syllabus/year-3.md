@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 10 | 1 | 10 | 1 |
-| English | 7 | 3 | 9 | 9 |
+| Maths | 12 | 1 | 8 | 1 |
+| English | 8 | 2 | 9 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -31,8 +31,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Measurement | Dollars and cents | AC9M3M06 | [ ] Game needed | — | Make the same Australian price with two different combinations of coins. |
 | Space | Solid shapes and their uses | AC9M3SP01 | [ ] Game needed | — | Sort objects by faces and edges, then choose which could roll or stack. |
 | Space | Landmarks on simple maps | AC9M3SP02 | [ ] Game needed | — | Place landmarks relative to one another and draw a map of a playground. |
-| Statistics | Collecting and recording counts | AC9M3ST01 | [ ] Game needed | — | Sort a trail of animals into a tally table and check each count. |
-| Statistics | Building and comparing graphs | AC9M3ST02 | [ ] Game needed | — | Turn the same tally into two displays and find which best answers a question. |
+| Statistics | Collecting and recording counts | AC9M3ST01 | [x] Game ready | Data Lab | Record animal visits and shell counts, including zero, in a tally table. |
+| Statistics | Building and comparing graphs | AC9M3ST02 | [x] Game ready | Data Lab | Turn tallies into two graphs, then compare views to repair a missing count. |
 | Statistics | A guided investigation | AC9M3ST03 | [~] Practise together | — | With an adult, count birds by type, make a chart and explain one finding. |
 | Probability | Certain, likely, unlikely or impossible | AC9M3P01 | [x] Game ready | Chance Lab | Compare symbols on equal spinner slices and give a reason for a prediction. |
 | Probability | Counting repeated trials | AC9M3P02 | [x] Game ready | Chance Lab | Spin, count symbols in the record and compare two batches of results. |
@@ -50,7 +50,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Verbs for actions, thoughts and feelings | AC9E3LA07, EN2-CWT-01 | [ ] Game needed | — | Sort verbs by what they express, then swap a thinking verb for a speaking verb. |
 | Language | Past, present and future | AC9E3LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Move a sentence along a timeline and choose the action word that matches the new day. |
 | Language | Clues only the picture gives | AC9E3LA09, EN2-RECOM-01 | [x] Game ready | Picture Studio | Read the caption, then tap the pictured detail that tells you more than the words. |
-| Language | What a word means here | AC9E3LA10, EN2-VOCAB-01 | [~] Partial | Story Sleuth | Use a story clue to work out a meaning. Specialist words and two meanings of one word still need practice. |
+| Language | What a word means here | AC9E3LA10, EN2-VOCAB-01 | [x] Game ready | Word Garden, Story Sleuth | Match a word to different meanings in two settings, including music, mapping, science or maths. |
 | Language | Apostrophes for shortcuts and owners | AC9E3LA11, EN2-CWT-02 | [ ] Game needed | — | Join two words or show who owns an item. Move the mark for one owner or many. |
 | Literature | Stories from different communities | AC9E3LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian author alongside another Australian or world author. Compare where the characters live and what happens. |
 | Literature | A character and me | AC9E3LE02, EN2-UARL-01 | [~] Practise together | — | Tell someone about a time you felt like a character. Explain which part you liked. |

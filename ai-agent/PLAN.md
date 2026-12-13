@@ -41,9 +41,11 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] First release: add Chance Lab and Picture Studio at Years 3–6. Run full unit and touch tests; keep the existing apps, progress, Bunny and counters intact.
 - [x] Berry Baskets: equal groups, arrays, multiplication, sharing/remainders and factor reasoning at the appropriate year.
 - [x] Measure Lab: metric instruments, scale reading, units and conversions by year.
-- [~] Data literacy across all four years; prioritise choosing, building and interpreting a display.
+- [x] Data Lab: collect, tally, build and interpret displays and check claims. Keep independent investigations as adult-led.
 - [x] Bunny Post: match purpose and audience to text structure, select and order material, and revise it for the reader.
 - [x] Sentence Workshop: edit intact sentences for tense, structure, specificity and clarity.
-- [~] Vocabulary in context and meaningful word choices.
+- [x] Word Garden: meaning in context, vocabulary choice and effects in verse.
 - [ ] Recheck remaining playable/partial/gap statuses after each family and regenerate the year checklists.
 - [ ] Keep adult-led performance, conversation and longer writing visibly separate from game coverage. Make substantial milestones available at the established GitHub Pages site, with evidence and outstanding gaps recorded.
+
+- [~] Audit every ACARA v9 Maths and English content-description code for Years 3–6 and every NSW Stage 2/3 outcome. Clearly show unmapped codes and keep mandatory game work separate from adult-led practice.
