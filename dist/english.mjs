@@ -1,11 +1,13 @@
 import * as year3 from './english-year3.mjs';
 import * as year4 from './english-year4.mjs';
 import * as year5 from './english-year5.mjs';
+import * as year6 from './english-year6.mjs';
+export { mountPress } from './english-press.mjs';
 export { mountStitch } from './english-stitch.mjs';
 export { mountClause } from './english-clause.mjs';
 
 // Future years can register independent material without changing the Year 3 pool.
-const books = { 3: year3, 4: year4, 5: year5 };
+const books = { 3: year3, 4: year4, 5: year5, 6: year6 };
 const pick = (rows, rng) => rows[Math.floor(rng() * rows.length)];
 
 function shuffled(rows, rng) {
@@ -56,6 +58,14 @@ function wordCheck([text, answer, distractors, hint, explain, base, ending], rng
 
 export function makeWorkshopRound(rng = Math.random, book = year3) {
   if (typeof book === 'number') book = books[book] ?? year3;
+  if (book.roots) {
+    const [greek, latin, ...checks] = book.roots;
+    return [greek, latin, ...shuffled(checks, rng)].map((group, i) => {
+      const [text, answer, wrong, hint, explain] = pick(group, rng);
+      return { text, answer, choices: shuffled([answer, ...wrong], rng), hint, explain,
+        practice: i < 2, word: answer, kind: 'root', question: 'Which word fits and is spelt correctly?' };
+    });
+  }
   if (book.wordPools) {
     const [family, plural, ...checks] = book.wordPools;
     return [family, plural, ...shuffled(checks, rng)].map((group, i) => {
@@ -92,7 +102,7 @@ export function makeSleuthRound(rng = Math.random, book = year3) {
     return [
       { ...shared, kind: 'infer', question, answer, choices: shuffled([answer, alt1, alt2], rng),
         hint: nudge, explain: 'Now find the line that best supports your answer.' },
-      { ...shared, kind: 'evidence', question: 'Tap the strongest clue in the story.',
+      { ...shared, kind: 'evidence', question: book.roots ? 'Tap the line that best supports your reading.' : 'Tap the strongest clue in the story.',
         answer: lines[clue], choices: lines, hint: nudge, explain }
     ];
   });
@@ -193,7 +203,13 @@ function mount(host, options, route, build) {
     status.append(dots);
     const instructions = el('p', 'english-coach');
     if (q.practice) {
-      if (q.kind === 'family') instructions.textContent = 'A word can change jobs. For example, decide is an action, but a decision names the result.';
+      if (q.kind === 'root') instructions.textContent = step === 0
+        ? 'A root carries meaning. Greek phon means sound in telephone. Keep familiar letters when you spell a new word.'
+        : 'Try a Latin root. A spectator watches, so spect means look. Which word part matches what is happening?';
+      else if (book.roots) instructions.textContent = isClue
+        ? 'Find the writer’s own words that show that point of view.'
+        : 'Two people can see the same event differently. Compare the words they use, not just the facts.';
+      else if (q.kind === 'family') instructions.textContent = 'A word can change jobs. For example, decide is an action, but a decision names the result.';
       else if (q.kind === 'plural') instructions.textContent = 'Not every plural just adds s. A tooth becomes teeth, but one sheep and two sheep look the same.';
       else if (q.kind === 'sound') instructions.textContent = 'Homophones sound alike. Read the whole sentence to decide which meaning and spelling you need.';
       else if (q.kind === 'ending') instructions.textContent = 'Check the join. In happy + ly, y becomes i. In slow + ly, keep the whole base word.';

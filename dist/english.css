@@ -92,3 +92,30 @@
   .stitch-quilt.finished, .stitch-game .stitch-line:last-of-type { animation: stitch-land .2s ease-out; }
   @keyframes stitch-land { from { opacity:.5; translate:0 -.3rem; } to { opacity:1; translate:0 0; } }
 }
+
+/* Year 6: make every editable word a proper touch/key target. */
+.press-game { --en-accent:#2a456b; --en-edge:#97acc5; --en-paper:#edf4fe; }
+.press-game .press-guide { margin:.7rem 0 .5rem; color:var(--muted); }
+.press-proof .english-question { margin:0 0 .25rem; color:var(--en-accent); }
+.press-proof.approved { background:#dcf3e5; border-color:#7bb592; }
+.press-copy,.press-page { font-family:Georgia, serif; font-size:1.18rem; line-height:1.35; }
+.press-editor { display:flex; flex-wrap:wrap; gap:.3rem; align-items:center; }
+#game .press-editor .press-word, .press-stop { min-width:2.8rem; min-height:2.8rem; font-size:1.06rem; padding:.5rem .54rem; border-color:var(--en-edge); font-weight:660; line-height:1.35; color:var(--en-accent); }
+#game .press-editor .press-word[aria-pressed=false]::after { content:','; visibility:hidden; }
+#game .press-editor .press-word[aria-pressed=true] { background:#ffedba; border-color:#ae7626; color:#654009; box-shadow:inset 0 -3px 0 #efbf62; }
+.press-stop { display:grid; align-items:center; font-weight:480; }
+#game .press-game .game-actions button:disabled { opacity:.58; }
+.press-game .english-end h2 { margin:.35rem 0; }
+.press-game .english-end > p { margin:.45rem 0; }
+.press-page { margin:1rem auto; color:#173451; background:#fffefa; border:1px solid #b8c6cf; padding:.8rem .9rem; box-shadow:3px 4px 0 #dfe5e9; }
+.press-page h3 { font-size:1.53rem; letter-spacing:-.04em; text-align:center; margin:0 0 .42rem; border-block:3px double currentColor; }
+.press-seal { display:block; width:max-content; margin:.45rem auto; padding:.14rem .45rem; border:2px solid; color:#245d47; background:#d7f6e1; font:700 .92rem/1.35 system-ui,sans-serif; border-radius:.5rem; transform:rotate(-3deg); }
+.press-page h4 { margin:.55rem 0 .1rem; font-size:1.07rem; }
+.press-page p { margin:0; font-size:1.05rem; }
+.press-page p + h4 { border-top:1px dotted var(--en-edge); padding-top:.47rem; }
+@media (prefers-reduced-motion:no-preference) {
+  .press-page, .press-proof.approved { animation:press-print .25s ease-out; }
+  @keyframes press-print { from { opacity:.6; translate:0 -.4rem; } }
+}
+.stitch-unused { color:var(--muted); font-weight:700; }
+#game .stitch-strips .stitch-option:disabled { background:#eeeae2; color:#575b57; border-color:#c9c7c0; border-style:dashed; }

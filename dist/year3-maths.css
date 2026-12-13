@@ -88,3 +88,35 @@
   .y5-safari .y5-days,.y5-tags{gap:.22rem}
   #game .y3-maths .y5-days button{font-size:.89rem}
 }
+
+/* Year 6: use the till, compare services and plot on the signed axes. */
+.y6-market{background:#fff1cd;border-color:#d3b074}
+.y6-tag{display:flex;gap:.5rem;justify-content:center;align-items:center;flex-wrap:wrap;padding:.22rem;background:#fffaf0;border-radius:.5rem;font-weight:700;color:#574425}
+.y6-tag b{color:#fff;background:#954428;padding:.2rem .45rem;border-radius:.35rem}
+.y6-readout,.y6-axes{font-weight:760;font-variant-numeric:tabular-nums;text-align:center;color:#214d3e}
+.y6-readout{margin-top:.44rem;font-size:1.06rem}
+.y3-row>.y6-readout{margin-top:0}
+#game .y3-maths .y6-cash button{background:#c8ead9;border:2px double #509673;color:#163927}
+#game .y3-maths .y6-cash button:nth-child(n+3){border-radius:1.8rem;background:#ffdf81;border-color:#be8a2e;color:#503520}
+.y6-market .y6-offers{display:grid;grid-template-columns:1fr 1fr;gap:.36rem}
+#game .y3-maths .y6-offers button{white-space:pre-line;line-height:1.4;border:1px dashed #947844;min-height:4rem;font-size:1rem;padding:.42rem}
+.y6-clock{background:#e0f4f4}
+.y6-schedule{display:grid;gap:.28rem;max-width:26rem;margin:auto;font-variant-numeric:tabular-nums}
+#game .y3-maths .y6-service{display:grid;grid-template-columns:1fr 1.2fr 1.2fr;text-align:center;align-items:center;padding:.1rem 0;font-size:1rem}
+#game .y3-maths button.y6-service{min-height:44px}
+#game .y3-maths button.y6-service[aria-pressed=true]{background:var(--frog);color:white;box-shadow:inset 0 0 0 2px #c8ebcd}
+#game .y3-maths .y6-chosen{background:#fff6bd;border:1px solid #987432;border-radius:.36rem}
+.y6-map{background:#fff3d9;border-color:#d0ae75}
+.y6-axes{font-size:.94rem;margin-bottom:.16rem;white-space:pre}
+.y6-plane{display:grid;grid-template-columns:1.36rem repeat(5,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr)) 1.36rem;aspect-ratio:1;max-width:18rem;margin:auto;--faint:#c6b794;--axis:#38644c}
+.y6-plane.y6-static{max-width:12rem}
+.y6-axis{display:grid;place-items:center;font-weight:760;color:#315443}
+#game .y3-maths .y6-plane .y6-node{position:relative;display:grid;place-items:center;min-height:0;padding:0;border:0;border-radius:0;background:linear-gradient(var(--vertical,var(--faint)),var(--vertical,var(--faint))) center/var(--v,1px) 100% no-repeat,linear-gradient(var(--across,var(--faint)),var(--across,var(--faint))) center/100% var(--h,1px) no-repeat}
+#game .y3-maths .y6-plane button.y6-node{min-height:44px;min-width:44px}
+.y6-v{--vertical:var(--axis);--v:2px}
+.y6-h{--across:var(--axis);--h:2px}
+.y6-node>span{display:grid;place-items:center;width:.55rem;height:.55rem;background:#63533b;border-radius:50%}
+.y6-node .y6-pin{width:1.55rem;height:1.55rem;background:#743756;color:white;font-weight:780}
+#game .y3-maths .y6-node[aria-pressed=true]>span{width:1.5rem;height:1.5rem;background:#187258;box-shadow:0 0 0 3px white,0 0 0 5px #187258}
+#game .y3-maths .y6-node:disabled{opacity:1}
+#game .y3-maths .y6-map .y3-row button{font-size:.97rem}

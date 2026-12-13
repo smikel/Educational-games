@@ -24,6 +24,7 @@
 - [x] Year 3: Fraction Trail, Clock Quest, Word Workshop and Story Sleuth shipped, with 32 unit tests and desktop/mobile browser checks.
 - [x] Year 4: Treasure Map and Clause Quest, plus four distinct Year 4 levels and the year selector, integrated and verified locally. 39 unit tests and 15 completed integrated browser rounds.
 - [x] Year 5: add Data Safari and Paragraph Patch and five new levels mapped to ACARA v9 and NSW Stage 3. Add Bunny’s Garden and a surprise game picker at all supported levels.
-- [ ] Verify the public Year 5 hosting output.
-- [ ] Year 6: do the same against ACARA v9 Year 6 and NSW Stage 3.
+- [x] Verified the public Year 5 entry and new modules.
+- [x] Year 6: Garden Market, Comma Press, and five progression levels built against selected ACARA v9 Year 6 and NSW Stage 3 outcomes. Earlier practice is labelled, not silently re-levelled.
+- [ ] Verify the public Year 6 hosting output.
 - Physical-phone and learner play testing is still unverified.

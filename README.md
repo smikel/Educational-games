@@ -1,6 +1,6 @@
 # Little Thinkers
 
-Thirteen phone-friendly games for Years 3–5, with Year 3 as the default. Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
+Fifteen phone-friendly games for Years 3–6, with Year 3 as the default. Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
 - **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left with one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting.
@@ -12,7 +12,8 @@ Thirteen phone-friendly games for Years 3–5, with Year 3 as the default. Word 
 - **Story Sleuth:** infer an answer and choose the sentence that best supports it.
 - **Word Detective:** a full five-letter word puzzle with six guesses and optional Hard mode.
 - **Year 4 and up:** Treasure Map (grid references, directions and route planning) and Clause Quest (join ideas by time or reason). Year 4 extends Fraction Trail, Clock Quest, Word Workshop and Story Sleuth.
-- **Year 5:** Data Safari (tap graph points and sort wildlife sightings) and Paragraph Patch (organise sentences into a paragraph). Year 5 adds new levels to Fraction Trail, Clock Quest, Word Workshop, Story Sleuth and Clause Quest.
+- **Year 5 and up:** Data Safari (tap graph points and sort wildlife sightings) and Paragraph Patch (organise sentences into a paragraph). Year 5 adds new levels to Fraction Trail, Clock Quest, Word Workshop, Story Sleuth and Clause Quest.
+- **Year 6:** Garden Market (test discounts, compare offers and build a basket) and Comma Press (edit Bunny’s newspaper). Clock Quest, Treasure Map, Word Workshop, Story Sleuth and Paragraph Patch gain Year 6 levels. Where a game has no new level, the play screen labels the earlier practice level.
 
 The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They practise selected Stage 2 skills, not the whole curriculum.
 

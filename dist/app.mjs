@@ -3,9 +3,9 @@ import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
 import { mountPattern } from './pattern.mjs';
 import { mountColumns } from './columns.mjs';
-import { mountFractions, mountClock, mountMap, mountSafari } from './year3-maths.mjs';
-import { mountWorkshop, mountSleuth, mountClause, mountStitch } from './english.mjs';
-import { availableYears, availableAt, chooseYear, yearStorageKey } from './year-level.mjs';
+import { mountFractions, mountClock, mountMap, mountSafari, mountMarket } from './year3-maths.mjs';
+import { mountWorkshop, mountSleuth, mountClause, mountStitch, mountPress } from './english.mjs';
+import { availableYears, availableAt, gameYear, chooseYear, yearStorageKey } from './year-level.mjs';
 import { mountGarden, readGarden, readGardenGames, earnedGarden, newGarden, gardenRewards, gardenKey, gardenGamesKey, surpriseRoute } from './garden.mjs';
 import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
@@ -13,10 +13,11 @@ const home = document.getElementById('home');
 const play = document.getElementById('play');
 const game = document.getElementById('game');
 const gameTitle = document.getElementById('game-title');
+const levelNote = document.getElementById('game-level-note');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, garden: mountGarden };
-const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth', map:'Treasure Map', clause:'Clause Quest', safari:'Data Safari', stitch:'Paragraph Patch', garden:'Bunny’s Garden' };
+const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, garden: mountGarden };
+const titles = { maths:'Missing Number', spelling:'Word Detective', match:'Maths Match', pattern:'Pattern Pop', columns:'Column Maths', fractions:'Fraction Trail', clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth', map:'Treasure Map', clause:'Clause Quest', safari:'Data Safari', stitch:'Paragraph Patch', market:'Garden Market', press:'Comma Press', garden:'Bunny’s Garden' };
 const yearSelect = document.getElementById('year-level');
 const yearBadge = document.getElementById('year-badge');
 let savedYear;
@@ -179,14 +180,19 @@ function showRoute(moveFocus) {
   if (isHome) paintGardenHome();
   play.hidden = isHome;
   document.documentElement.dataset.game = route;
-  if (!isHome) gameTitle.textContent = titles[route];
+  const lessonYear = gameYear(route, year);
+  levelNote.hidden = isHome || lessonYear === year;
+  if (!isHome) {
+    gameTitle.textContent = titles[route];
+    levelNote.textContent = 'Year ' + lessonYear + ' practice';
+  }
   if (route === 'garden') {
     paintBunny();
     buddyPrize.hidden = true;
     unmount = mountGarden(game, { gardenTotals: gardenTotals(), gardenHidden, onGardenChange: saveGarden });
   } else if (!isHome) {
     lastPlayed = route;
-    unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year });
+    unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year: lessonYear });
   }
   previousRoute = route;
   showProgress();

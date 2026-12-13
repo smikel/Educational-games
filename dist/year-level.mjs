@@ -1,13 +1,27 @@
-// Only levels with shippable games belong here.
-export const availableYears = Object.freeze([3, 4, 5]);
-export const minimumYear = Object.freeze({ map: 4, clause: 4, safari: 5, stitch: 5 });
+export const availableYears = Object.freeze([3,4,5,6]);
 export const yearStorageKey = 'little-thinkers-year-v1';
+
+// Select the newest real level up to the catalogue year. Never silently fall
+// back to a younger default just because a given game has no new level.
+const levels = Object.freeze({
+  maths:[3], match:[3], pattern:[3], columns:[3],
+  fractions:[3,4,5], clock:[3,4,5,6], map:[4,6], market:[6], safari:[5],
+  workshop:[3,4,5,6], sleuth:[3,4,5,6], clause:[4,5], stitch:[5,6], press:[6],
+});
+const allYears = new Set(['spelling','garden']);
 
 export function chooseYear(linkedYear, savedYear) {
   const value = linkedYear ?? savedYear;
   return availableYears.find(year => String(year) === String(value)) ?? availableYears[0];
 }
 
+export function gameYear(route, year) {
+  if (!availableYears.includes(year)) return null;
+  if (allYears.has(route)) return year;
+  if (!Object.hasOwn(levels, route)) return null;
+  return levels[route].filter(level => level <= year).at(-1) ?? null;
+}
+
 export function availableAt(route, year) {
-  return availableYears.includes(year) && year >= (minimumYear[route] ?? availableYears[0]);
+  return gameYear(route,year) !== null;
 }

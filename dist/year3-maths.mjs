@@ -1,3 +1,4 @@
+import {makeMarketRound, makeClockRound6, makeMapRound6, renderMarket6, renderClock6, renderMap6} from './year6-maths.mjs';
 import {makeFractionRound5, makeClockRound5, makeSafariRound, renderFraction5, renderClock5, renderSafari5} from './year5-maths.mjs';
 import {makeFractionRound4, makeClockRound4, makeMapRound, renderFraction4, renderClock4, renderMap4} from './year4-maths.mjs';
 
@@ -280,10 +281,17 @@ function clockBoard(q, change) {
   return {board, prompt, tip:q.kind === 'set-clock' ? 'Count the big steps to your target first. Each +5 moves one big step. Then use +1 for extra ticks.' : tip, why, check};
 }
 
+const journeyNames = {
+  fractions:['Fraction Trail','Trail complete!'],
+  clock:['Clock Quest','Clock quest complete!'],
+  map:['Treasure Map','Treasure found!'],
+  safari:['Data Safari','Survey complete!'],
+  market:['Garden Market','Market orders filled!']
+};
 function mountJourney(host, game, generate, draw, options = {}) {
   const {onComplete, onRoundStart, onAttempt, rng = Math.random} = options;
   const root = element('section', 'y3-maths');
-  root.setAttribute('aria-label', game === 'safari' ? 'Data Safari' : game === 'map' ? 'Treasure Map' : game === 'clock' ? 'Clock Quest' : 'Fraction Trail');
+  root.setAttribute('aria-label', journeyNames[game][0]);
   let round, index, firstTry, total;
   function start(focus) {
     round = generate(rng);
@@ -294,7 +302,7 @@ function mountJourney(host, game, generate, draw, options = {}) {
   }
   function finish() {
     const end = element('div', 'prompt-card round-end');
-    const heading = element('h2', '', game === 'safari' ? 'Survey complete!' : game === 'map' ? 'Treasure found!' : game === 'clock' ? 'Clock quest complete!' : 'Trail complete!');
+    const heading = element('h2', '', journeyNames[game][1]);
     heading.tabIndex = -1;
     end.append(heading, element('p', '', 'All ' + total + ' challenges solved! ' + firstTry + ' without hints or retries.'));
     root.replaceChildren(end, button('Play again', () => start(true), 'primary-btn'));
@@ -373,13 +381,18 @@ export function mountFractions(host, options) {
   return mountJourney(host, 'fractions', makeFractionRound, fractionBoard, options);
 }
 export function mountClock(host, options) {
+  if (options?.year === 6) return mountJourney(host, 'clock', makeClockRound6, renderClock6, options);
   if (options?.year === 5) return mountJourney(host, 'clock', makeClockRound5, renderClock5, options);
   if (options?.year === 4) return mountJourney(host, 'clock', makeClockRound4, renderClock4, options);
   return mountJourney(host, 'clock', makeClockRound, clockBoard, options);
 }
 export function mountMap(host, options) {
+  if (options?.year === 6) return mountJourney(host, 'map', makeMapRound6, renderMap6, options);
   return mountJourney(host, 'map', makeMapRound, renderMap4, options);
 }
 export function mountSafari(host, options) {
   return mountJourney(host, 'safari', makeSafariRound, renderSafari5, options);
+}
+export function mountMarket(host, options) {
+  return mountJourney(host, 'market', makeMarketRound, renderMarket6, options);
 }

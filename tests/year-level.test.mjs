@@ -1,34 +1,27 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { availableYears, chooseYear, availableAt } from '../dist/year-level.mjs';
+import { availableYears, chooseYear, availableAt, gameYear } from '../dist/year-level.mjs';
 
-test('Year 3 remains the default; a valid shared link overrides a saved preference', () => {
-  assert.deepEqual(availableYears, [3, 4, 5]);
-  assert.equal(chooseYear(null, null), 3);
-  assert.equal(chooseYear(null, '4'), 4);
-  assert.equal(chooseYear('3', '4'), 3);
-  assert.equal(chooseYear('4', '3'), 4);
-  assert.equal(chooseYear('5', '3'), 5);
-  assert.equal(chooseYear(null, '5'), 5);
-  for (const invalid of ['6', '', '04', 'garbage', '3.0']) {
-    assert.equal(chooseYear(invalid, '4'), 3);
+test('Year 3 stays the default, and a valid shared link overrides local preference', () => {
+  assert.deepEqual(availableYears, [3,4,5,6]);
+  assert.equal(chooseYear(null,null),3);
+  for (const year of availableYears) {
+    assert.equal(chooseYear(null,String(year)),year);
+    assert.equal(chooseYear(String(year),'3'),year);
   }
+  for (const invalid of ['7','','04','bad','3.0']) assert.equal(chooseYear(invalid,'4'),3);
 });
 
-test('Year 4 game routes cannot accidentally mount in the Year 3 catalogue', () => {
-  for (const route of ['map', 'clause']) {
-    assert.equal(availableAt(route, 3), false);
-    assert.equal(availableAt(route, 4), true);
-    assert.equal(availableAt(route, 5), true);
+test('routes appear at their first year and never fall back silently to younger defaults', () => {
+  for (const [route,first,latest] of [
+    ['map',4,6], ['clause',4,5], ['safari',5,5], ['stitch',5,6], ['market',6,6], ['press',6,6],
+    ['clock',3,6], ['fractions',3,5], ['workshop',3,6], ['sleuth',3,6], ['spelling',3,6],
+    ['garden',3,6], ['maths',3,3], ['match',3,3]
+  ]) {
+    for (const year of availableYears) assert.equal(availableAt(route,year),year>=first,route+' '+year);
+    assert.equal(gameYear(route,6),latest,route);
+    assert.equal(gameYear(route,7),null);
   }
-  for (const route of ['safari','stitch']) {
-    assert.equal(availableAt(route, 3), false);
-    assert.equal(availableAt(route, 4), false);
-    assert.equal(availableAt(route, 5), true);
-  }
-  for (const route of ['fractions', 'clock', 'columns', 'workshop', 'sleuth', 'spelling']) {
-    assert.equal(availableAt(route, 3), true);
-    assert.equal(availableAt(route, 4), true);
-    assert.equal(availableAt(route, 6), false);
-  }
+  assert.equal(gameYear('map',5),4);
+  assert.equal(gameYear('garbage',6),null);
 });

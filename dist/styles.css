@@ -49,3 +49,6 @@
 .buddy[data-outfit=map] .gear-map,.buddy[data-outfit=clause] .gear-clause{display:inline}
 
 .buddy[data-outfit=safari] .gear-safari,.buddy[data-outfit=stitch] .gear-stitch{display:inline}
+
+.game-level-note{margin:-.4rem 0 .65rem;color:var(--muted);font-size:.88rem;font-weight:700}
+.buddy[data-outfit=market] .gear-market,.buddy[data-outfit=press] .gear-press{display:inline}

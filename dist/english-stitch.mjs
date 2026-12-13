@@ -1,3 +1,5 @@
+import { patches6 } from './english-stitch-year6.mjs';
+
 // Each sentence deliberately depends on its immediate predecessor. The first
 // sentence names a new topic, not a fact the reader must already know.
 export const patches = [
@@ -65,8 +67,10 @@ function shuffled(lines, rng) {
 
 export function makeStitchRound(rng = Math.random, pools = patches) {
   return pools.map((group, i) => {
-    const [topic, lines, clues, explanation] = group[Math.floor(rng() * group.length)];
-    return { topic, lines, clues, explanation, practice: i === 0, choices: shuffled(lines, rng) };
+    const [topic, lines, clues, explanation, spare] = group[Math.floor(rng() * group.length)];
+    const choices = shuffled(spare ? [...lines, spare] : lines, rng);
+    if (spare && lines.every((line, i) => line === choices[i])) choices.push(choices.shift());
+    return { topic, lines, clues, explanation, practice: i === 0, choices, spare };
   });
 }
 
@@ -76,7 +80,7 @@ export function checkStitch(q, attempt) {
   return { correct: fixed === q.lines.length && attempt.length === fixed, fixed, clue: q.clues[fixed] };
 }
 
-export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = Math.random, stitchPack } = {}) {
+export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = Math.random, year = 5, stitchPack } = {}) {
   const doc = host.ownerDocument;
   function el(tag, cls, label = '') {
     const node = doc.createElement(tag);
@@ -108,7 +112,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
   }
   let round, index, firstTry;
   function start() {
-    round = makeStitchRound(rng, stitchPack);
+    round = makeStitchRound(rng, stitchPack ?? (year === 6 ? patches6 : patches));
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -130,7 +134,9 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
     const active = () => host.contains(root) && round[index] === q;
     const status = el('div', 'play-status', q.practice ? 'Practice' : 'Check ' + index + ' of ' + (round.length - 1));
     status.append(blanket(index));
-    const coach = el('p', 'english-coach', 'Sew a patch for Bunny’s blanket. Start with the topic. A phrase like “that bag” points back to a bag you have read about.');
+    const coach = el('p', 'english-coach', q.spare
+      ? 'Link ideas to sew Bunny’s blanket. A repeated word can be a clue or a trick. Leave out the sentence that changes the subject.'
+      : 'Sew a patch for Bunny’s blanket. Start with the topic. A phrase like “that bag” points back to a bag you have read about.');
     const title = el('h3', 'english-question', q.topic);
     const prompt = el('p', 'stitch-instruction');
     prompt.setAttribute('role', 'status');
@@ -190,7 +196,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
     function refresh() {
       feedback.textContent = '';
       const full = arranged.length === q.lines.length;
-      prompt.textContent = solved ? 'Patch ' + (index + 1) + ' sewn!' : full ? 'Read your paragraph, then tap Check.'
+      prompt.textContent = solved ? 'Patch ' + (index + 1) + ' sewn!' : full ? (q.spare ? 'One left out. Undo to edit, or tap Check.' : 'Read your paragraph, then tap Check.')
         : 'Tap sentence ' + (arranged.length + 1) + ' of ' + q.lines.length + '.';
       const placed = arranged.map((line, position) => {
         const row = el('p', 'stitch-line' + (position < fixed ? ' confirmed' : ''));
@@ -199,21 +205,26 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
       });
       const available = q.choices.filter(line => !arranged.includes(line)).map(line => {
         const item = button('stitch-option', line, () => {
-          if (!active() || solved || !strips.contains(item)) return;
+          if (!active() || solved || full || !strips.contains(item)) return;
           arranged.push(line);
           refresh();
         });
+        if (full) item.disabled = true;
         return item;
       });
-      strips.replaceChildren(...placed, ...available);
+      strips.replaceChildren(...placed);
+      if (full && q.spare) strips.append(el('small', 'stitch-unused', 'Left out'));
+      strips.append(...available);
       undo.disabled = reset.disabled = arranged.length <= fixed;
       check.disabled = !full;
-      if (arranged.length && !solved) (available[0] || check).focus({preventScroll:true});
+      if (arranged.length && !solved) (full ? check : available[0]).focus({preventScroll:true});
     }
     controls.append(undo, reset, hint, check);
     root.replaceChildren(status);
     if (q.practice) root.append(coach);
-    root.append(title, prompt, strips, feedback, controls);
+    root.append(title);
+    if (q.spare && !q.practice) root.append(el('p', 'english-coach', 'Leave out one sentence that breaks the chain of ideas.'));
+    root.append(prompt, strips, feedback, controls);
     refresh();
     if (index) {
       status.tabIndex = -1;

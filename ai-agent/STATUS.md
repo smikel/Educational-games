@@ -36,3 +36,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Each game still gives its normal carrots, stars and outfits. At any year level, those rewards now unlock six garden decorations that can be shown or shelved; three different finished game routes unlock the butterflies. Existing carrots, stars and outfits carry across without assuming which games were finished before the change. No accounts, timers, spending, streaks or data transmission. The optional Surprise me button avoids immediately repeating the last game.
 - Integrated verification: 49 Node tests, nine complete Maths mobile/desktop rounds, eight English touch rounds, and two Garden journeys with a real finished round, legacy rewards, reload and direct decoration controls. No physical phone or classroom test.
 - Next: Year 6 against ACARA v9 Year 6 and NSW Stage 3; retain prior years, use a distinct mechanic and add deeper levels where appropriate. Keep plan and evidence current on `dot`.
+
+## Year 6: completes the requested year bands
+
+- Garden Market teaches buying within a budget and reasoning about discounts. Clock Quest adds timetable and transfer constraints; Treasure Map adds axes, negative coordinates and four quadrants. [Maths curriculum and evidence](maths-year6.md).
+- Comma Press lets learners edit punctuation and print Bunny’s newspaper. Word Workshop works with roots and technical words, Story Sleuth compares viewpoints and evidence, and Paragraph Patch adds off-topic sentences. [English curriculum and evidence](english-year6.md).
+- The four year levels coexist and remember the player’s setting. For a game with no new level, the latest appropriate earlier practice is labelled. Bunny’s Garden and full Word Detective are available across Years 3–6. No prior scores or wardrobe items were reset.
+- Combined verification: 55 Node checks, nine Year 6 maths mobile/desktop rounds, eight Year 6 English touch rounds, plus earlier-year browser regressions and Garden checks. No physical phone or learner assessment. Publish from `dot` root and verify the live assets.
+- No Year 7 was requested. Next useful evidence is a child trying representative games on the target phone, not adding more levels blindly.

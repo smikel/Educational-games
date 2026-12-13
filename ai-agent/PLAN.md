@@ -20,6 +20,8 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Year 3 maths and English releases verified on GitHub Pages.
 - [x] Year 4 maths and English integrations verified by Node and desktop/touch browser tests. `dot` is the release branch; do not merge into `main`.
 - [x] Year 5: build against ACARA v9 and NSW Stage 3 and run combined phone-width and desktop checks. Add variety via Data Safari, Paragraph Patch and a surprise picker; add tangible long-term rewards in Bunny’s Garden.
-- [ ] Verify the public Year 5 Pages deployment before claiming the hosted release.
-- [ ] Year 6: repeat for Year 6 after Year 5 ships.
+- [x] Year 5 Pages entry and new modules matched the published build byte-for-byte.
+- [x] Year 6: combine Garden Market, Comma Press and five Year 6 progressions along with earlier-level revision labels; cover ACARA v9 and NSW Stage 3 outcomes.
+- [ ] Verify public Year 6 Pages output.
+- [ ] Optional learner playtest on a physical phone; use feedback to identify genuinely useful adjustments, no further year bands requested.
 - See [status](STATUS.md) for evidence and [curriculum roadmap](YEAR-LEVELS.md) for progression and definition of done.
