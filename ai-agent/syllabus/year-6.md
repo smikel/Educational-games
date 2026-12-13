@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 8 | 5 | 10 | 1 |
-| English | 8 | 3 | 7 | 5 |
+| Maths | 9 | 5 | 9 | 1 |
+| English | 10 | 3 | 5 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -26,7 +26,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Algebra | Growing patterns with fractions and decimals | AC9M6A01 | [ ] Game needed | — | Build a growing mosaic and describe its rule using a fractional or decimal step. |
 | Algebra | Unknowns with brackets and operations | AC9M6A02 | [ ] Game needed | — | Undo a chain of operations, then put the answer back into the original expression. |
 | Algebra | Algorithms and their output | AC9M6A03 | [ ] Game needed | — | Arrange decision blocks, test boundary cases and explain the sequence they produce. |
-| Measurement | Metric conversions with decimals | AC9M6M01 | [ ] Game needed | — | Convert a recipe or parcel label between large and small metric units. |
+| Measurement | Metric conversions with decimals | AC9M6M01 | [x] Game ready | Measure Lab | Move the decimal point to convert lengths, masses and capacities, then solve a parcel, trail or juice problem. |
 | Measurement | Rectangle area and missing sides | AC9M6M02 | [ ] Game needed | — | Cover a rectangle in rows, build its area rule and recover a missing side. |
 | Measurement | Interpreting timetables | AC9M6M03 | [x] Game ready | Clock Quest | Plan a transfer, compare journey times and find every trip that meets two limits. |
 | Measurement | Missing angles | AC9M6M04 | [ ] Game needed | — | Use a straight line, a full turn or opposite angles to recover a hidden angle. |
@@ -47,8 +47,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Spotting bias in different voices | AC9E6LA02, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Compare reports of one event and highlight wording or missing information that reveals a slant. |
 | Language | How writers adapt a familiar form | AC9E6LA03, EN3-RECOM-01 | [x] Game ready | Bunny Post | Rework a short source for new readers, retaining its central fact while changing how it starts and finishes. |
 | Language | Repetition that holds ideas together | AC9E6LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Trace linked words to rebuild a paragraph. Reject one sentence that echoes a word but breaks the idea. |
-| Language | Embedding extra information | AC9E6LA05, EN3-CWT-01 | [ ] Game needed | — | Insert a who, which or that clause beside the noun it explains without breaking the main sentence. |
-| Language | Precise verbs, timing and detail | AC9E6LA06, EN3-CWT-01 | [ ] Game needed | — | Sharpen a vague action and shift its tense and adverb phrase until it matches a timeline. |
+| Language | Embedding extra information | AC9E6LA05, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Place a who or which clause beside the intended person or object so the detail belongs to the right noun. |
+| Language | Precise verbs, timing and detail | AC9E6LA06, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Match a reporter’s notes by revising the verb, its timing and the phrase describing the action. |
 | Language | Connecting a visual to a claim | AC9E6LA07, EN3-RECOM-01 | [x] Game ready | Picture Studio | Match a report to its map or diagram, then pinpoint the visual evidence for the claim. |
 | Language | Emotive words and vivid comparisons | AC9E6LA08, EN3-VOCAB-01 | [~] Partial | Story Sleuth | Identify exaggeration and charged language. Next, contrast idioms, similes and personification. |
 | Language | Editing commas | AC9E6LA09, EN3-CWT-01 | [x] Game ready | Comma Press | Fix lists, opening clauses and dialogue, then see the four corrected stories in Bunny’s paper. |

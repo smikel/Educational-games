@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 9 | 1 | 11 | 1 |
-| English | 5 | 3 | 11 | 9 |
+| Maths | 10 | 1 | 10 | 1 |
+| English | 7 | 3 | 9 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -24,7 +24,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Algebra | Missing values in addition and subtraction | AC9M3A01 | [x] Game ready | Missing Number | Find a missing part or starting number, then check by reversing the operation. |
 | Algebra | Mental addition and subtraction facts | AC9M3A02 | [x] Game ready | Missing Number, Maths Match | Make ten or twenty, find complements and pair short sums with answers. |
 | Algebra | Times tables and related division facts | AC9M3A03 | [x] Game ready | Berry Baskets, Missing Number, Maths Match | Build threes, fours, fives and tens and connect them to matching division facts. |
-| Measurement | Choosing and reading metric units | AC9M3M01, AC9M3M02 | [ ] Game needed | — | Choose a ruler, jug or scales, estimate the reading and measure to a mark. |
+| Measurement | Choosing and reading metric units | AC9M3M01, AC9M3M02 | [x] Game ready | Measure Lab | Choose a tool, estimate length and read or set labelled rulers, scales and jugs. |
 | Measurement | Seconds, minutes, hours and days | AC9M3M03 | [ ] Game needed | — | Build a timeline and match everyday activities to sensible durations. |
 | Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Read both hands, build a digital time and move a clock to an exact minute. |
 | Measurement | Turns and right angles | AC9M3M05 | [ ] Game needed | — | Turn a path arrow and compare the turn with a square corner. |
@@ -46,9 +46,9 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [~] Partial | Bunny Post | Compare clues that tell you why two short notes were written. Next: explain how whole sections fit the purpose. |
 | Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [ ] Game needed | — | Move sentence strips into topic baskets, then give each paragraph a heading. |
 | Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [ ] Game needed | — | Follow a heading, a link or a back button to find a hidden fact on a mock page. |
-| Language | Subjects and matching verbs | AC9E3LA06, EN2-CWT-02 | [ ] Game needed | — | Change the subject from one animal to a group, then repair the verb. |
+| Language | Subjects and matching verbs | AC9E3LA06, EN2-CWT-02 | [x] Game ready | Sentence Workshop | Switch between a singular and a plural subject. Repair the matching verb, including in a second joined clause. |
 | Language | Verbs for actions, thoughts and feelings | AC9E3LA07, EN2-CWT-01 | [ ] Game needed | — | Sort verbs by what they express, then swap a thinking verb for a speaking verb. |
-| Language | Past, present and future | AC9E3LA08, EN2-CWT-01 | [ ] Game needed | — | Move a sentence along a timeline and change the verb to match. |
+| Language | Past, present and future | AC9E3LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Move a sentence along a timeline and choose the action word that matches the new day. |
 | Language | Clues only the picture gives | AC9E3LA09, EN2-RECOM-01 | [x] Game ready | Picture Studio | Read the caption, then tap the pictured detail that tells you more than the words. |
 | Language | What a word means here | AC9E3LA10, EN2-VOCAB-01 | [~] Partial | Story Sleuth | Use a story clue to work out a meaning. Specialist words and two meanings of one word still need practice. |
 | Language | Apostrophes for shortcuts and owners | AC9E3LA11, EN2-CWT-02 | [ ] Game needed | — | Join two words or show who owns an item. Move the mark for one owner or many. |

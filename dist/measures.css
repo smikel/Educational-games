@@ -1,0 +1,16 @@
+/* One graduation is drawn to scale. A finger never has to hit a tiny tick. */
+.measure-board{font-variant-numeric:tabular-nums;background:#eef5ff;border-color:#98beba}
+.measure-frame{margin:auto;max-width:23rem;background:#fffdf6;border:1px solid #b7cabe;border-radius:.75rem;padding:.2rem}
+.measure-frame svg{display:block;width:100%;font-size:17px;font-weight:760;fill:#1a4544}
+.measure-live,.measure-count,.measure-digital{font-weight:760;text-align:center}
+.measure-digital,.measure-point{padding:.45rem;color:#fff7d2;background:#174a47;border-radius:.65rem;line-height:1.22}
+.measure-digital{font-size:1.04rem;margin-top:.55rem}
+.measure-digital:first-child{margin-top:0}
+.measure-point{font-size:clamp(1.22rem,5.65vw,1.9rem)}
+#game .y3-maths .measure-board .y3-row button{font-size:1rem;min-width:44px;min-height:46px}
+#game .y3-maths .measure-board button:active:not(:disabled){scale:none;box-shadow:inset 0 0 0 2px #396a61}
+.measure-count{min-width:4.9rem;color:#214942}
+@media(max-width:365px){
+ #game .y3-maths .measure-board .y3-row button{font-size:.95rem}
+ .measure-count{min-width:4.1rem}
+}

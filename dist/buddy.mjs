@@ -1,4 +1,4 @@
-const accessories = Object.freeze({ maths:'Coral scarf', spelling:'Golden crown', match:'Mint bow', pattern:'Star glasses', columns:'Flower clip', fractions:'Trail badge', clock:'Pocket watch', workshop:'Pencil pin', sleuth:'Detective cap', map:'Compass pin', clause:'Book badge', safari:'Binoculars', stitch:'Patchwork heart', market:'Market basket', press:'Press badge', chance:'Lucky clover', studio:'Camera pin', berries:'Strawberry pin', post:'Envelope charm' });
+const accessories = Object.freeze({ maths:'Coral scarf', spelling:'Golden crown', match:'Mint bow', pattern:'Star glasses', columns:'Flower clip', fractions:'Trail badge', clock:'Pocket watch', workshop:'Pencil pin', sleuth:'Detective cap', map:'Compass pin', clause:'Book badge', safari:'Binoculars', stitch:'Patchwork heart', market:'Market basket', press:'Press badge', chance:'Lucky clover', studio:'Camera pin', berries:'Strawberry pin', measures:'Ruler pin', post:'Envelope charm', sentences:'Quill charm' });
 const idList = Object.keys(accessories);
 const saturate = (n, max = 999999) => Number.isSafeInteger(n) ? Math.max(0, Math.min(n, max)) : 0;
 export const outfitNames = accessories;

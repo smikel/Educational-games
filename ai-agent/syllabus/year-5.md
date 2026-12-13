@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 12 | 2 | 9 | 1 |
-| English | 7 | 2 | 7 | 8 |
+| Maths | 13 | 2 | 8 | 1 |
+| English | 8 | 2 | 6 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -26,7 +26,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Testing divisibility rules | AC9M5N10 | [ ] Game needed | — | Build a number filter, run it on several inputs and explain what passes. |
 | Algebra | Multiplication and division families | AC9M5A01 | [x] Game ready | Berry Baskets | Turn an array and connect its multiplication to division using the same three numbers. |
 | Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
-| Measurement | Precision and mixed metric units | AC9M5M01 | [ ] Game needed | — | Choose a tool, then combine large and small units to measure a parcel. |
+| Measurement | Precision and mixed metric units | AC9M5M01 | [x] Game ready | Measure Lab | Choose finer units on zoomed scales and combine big and small units to match a measurement. |
 | Measurement | Area and perimeter of irregular shapes | AC9M5M02 | [ ] Game needed | — | Split a garden into rectangles, tile it and count only exposed edges. |
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
 | Measurement | Measuring angles in degrees | AC9M5M04 | [ ] Game needed | — | Line up a virtual protractor, read the correct scale and construct a target angle. |
@@ -47,8 +47,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Supporting a claim fairly | AC9E5LA02, EN3-RECOM-01 | [~] Partial | Story Sleuth | Check claims against two reports. Next, build your own case using another view and a reliable source. |
 | Language | Stages of different kinds of texts | AC9E5LA03, EN3-RECOM-01 | [~] Partial | Bunny Post | Trim an off-purpose line and complete a written text. Next: compare spoken and multimodal versions. |
 | Language | Sentence openings that guide readers | AC9E5LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Rebuild a paragraph so each opening points back to a detail you already know. |
-| Language | Which idea leads a complex sentence? | AC9E5LA05, EN3-CWT-01 | [x] Game ready | Clause Quest | Keep one idea as the main clause and add a condition or a contrast in either order. |
-| Language | Expanding noun groups | AC9E5LA06, EN3-CWT-01 | [ ] Game needed | — | Build a precise description around a noun until only one pictured object can match it. |
+| Language | Which idea leads a complex sentence? | AC9E5LA05, EN3-CWT-01 | [x] Game ready | Clause Quest, Sentence Workshop | Give a friend the action or the time, reason or condition first. Compare how the lead changes the focus. |
+| Language | Expanding noun groups | AC9E5LA06, EN3-CWT-01 | [x] Game ready | Sentence Workshop | Add a describing word and a phrase around a noun until a friend can identify one item on the shelf. |
 | Language | How picture order changes a story | AC9E5LA07, EN3-RECOM-01 | [x] Game ready | Picture Studio | Put three pictures in order to show a change. Try the reverse order to change the ending. |
 | Language | Precise vocabulary and word history | AC9E5LA08, EN3-VOCAB-01 | [ ] Game needed | — | Replace vague words with specialist terms, then match a term to clues about its origin. |
 | Language | Opening phrases and shared ownership | AC9E5LA09, EN3-CWT-01 | [ ] Game needed | — | Punctuate an opening phrase, then place apostrophes to show whether people share an item or own separate ones. |

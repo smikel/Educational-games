@@ -1,14 +1,14 @@
-# English coverage, Picture Studio and Bunny Post · Years 3–6
+# English coverage and new game families · Years 3–6
 
 **Reviewed 13 December 2026.** The [English data](../dist/english-coverage.mjs) drive the Skill Map and the English sections of the four year files below. Each national English content description has one stable ID, its strand, a short skill label, a related NSW outcome, a status and a concrete activity. The activities and questions are original, not quotations or an official assessment.
 
 | Year and itemised matrix | AC v9 descriptions and achievement standard (QCAA) | Playable | Partial | Gap | Together |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 5 | 3 | 11 | 9 |
-| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 7 | 3 | 9 | 9 |
-| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 7 | 2 | 7 | 8 |
-| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 8 | 3 | 7 | 5 |
-| **Total** | **103** | **27** | **11** | **34** | **31** |
+| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 7 | 3 | 9 | 9 |
+| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 9 | 3 | 7 | 9 |
+| [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 8 | 2 | 6 | 8 |
+| [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 10 | 3 | 5 | 5 |
+| **Total** | **103** | **34** | **11** | **27** | **31** |
 
 **Interpretation.** Playable means meaningful practice of the named skill at that year, not mastery of every requirement. Partial means a narrower skill; the activity names the limit. Gap means the proposed game is not built. Together gives an off-screen activity for a partner or adult. All playable links use that year's actual material. For example, the Year 5 Clause Quest revision in the Year 6 menu does not count as Year 6 provision. Word Detective remains available without being treated as explicit, year-specific spelling instruction. The existing banks and rationale are in the [Year 3](english-year3.md), [4](english-year4.md), [5](english-year5.md) and [6](english-year6.md) notes.
 
@@ -40,9 +40,23 @@ One local `#post` route, four distinct editing jobs and 36 original fictional br
 
 The same national sources above apply. NSW connections: [Stage 2 audience and purpose](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-2/reading/stage-2-audience-and-purpose) and [text structure](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-2/reading/stage-2-text-structure-and-features) (EN2-RECOM-01); [Stage 3 audience and purpose](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-audience-and-purpose) and [text structure](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-types-of-text-structure-and-features) (EN3-RECOM-01).
 
+## Third gap family: Sentence Workshop
+
+`#sentences` edits a live draft instead of sequencing loose clauses or inserting punctuation. A learner can try a revision, undo it, compare all four final lines to the originals and see what changes. Each round includes one example and three independent edits. The draft may contain mistakes. The question sets a particular meaning or audience priority; a different answer is not necessarily ungrammatical. A perfect set of checks earns the Quill charm.
+
+| Year | New practice | What the switches change |
+| --- | --- | --- |
+| 3 | AC9E3LA06, AC9E3LA08 | Match a verb to one or several actors. Shift the date and tense. Apply agreement again while combining two complete ideas with a result, addition or contrast (12 briefs). |
+| 4 | AC9E4LA08, AC9E4LA09 | Make the main action a past event, a routine or a plan. Set a time, reason or condition and add a phrase for how, where or when (9 briefs). |
+| 5 | AC9E5LA06 | Build a noun group that identifies exactly one of three items. Both qualifiers matter. Put the action or background first to suit a listener (9 briefs). |
+| 6 | AC9E6LA05, AC9E6LA06 | Put a relative clause beside the right noun. Match a reporter’s notes with a precise verb, timing and adverbial detail (9 briefs). |
+
+AC9E4LA06 and AC9E5LA05 already had Clause Quest; these receive another practice route, not another coverage count. No new claim for original writing, whole-text cohesion, verb-process classification or independent punctuation. NSW references: [sentence overview](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-01-overview.pdf), [simple](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-02-simple-sentences.pdf), [compound](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-03-compound-sentences.pdf) and [complex sentences](https://education.nsw.gov.au/content/dam/main-education/documents/teaching-and-learning/curriculum/english/english-3-6-sentence-forms-a3-posters-04-complex-sentences.pdf). These are sentence-level activities linked to EN2-CWT-01/02 or EN3-CWT-01, not a replacement for extended composing.
+
 ## Verification and next step
 
 - `node --test tests/*.test.mjs` passed in the combined working copy. The English tests check the 103 IDs, allowed links and all answer combinations for 45 visual briefs and 36 editorial briefs, including both reader orders.
+- The Sentence Workshop tests exercise all 39 briefs and check agreement, tense, joining, dual qualifiers and relative-clause position. `python tests/english-sentences.mobile.py` passed through the root menu and Skill Map in 320 and 390 px touch Chromium, with undo, correction, keyboard, comparison, saved rewards and reload.
 - `python tests/english-post.mobile.py` passed in touch Chromium at 320 and 390 px via the root home menu and Skills by Year. Tests include audience swaps, cutting lines, original/edit comparisons, corrections, postbag copies, saved rewards, hints, keyboard reselection and 44 px minimum controls.
 - `python tests/english-studio.mobile.py` passed in touch Chromium at 320 and 390 px through the root HTML, Skill Map and home menu. It exercises all four levels, corrections, hints, undo, both lenses, result galleries, reward persistence and 44 px minimum controls. Use Python Playwright and Chromium; set `CHROMIUM_PATH` when needed.
-- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: sentence choices and vocabulary, then revisit partial skills. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.
+- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: vocabulary in context, then revisit partial skills. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.

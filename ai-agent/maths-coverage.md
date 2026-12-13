@@ -1,6 +1,6 @@
-# Maths coverage audit · Chance Lab and Berry Baskets
+# Maths coverage audit · Years 3–6
 
-**13 December 2026 · Berry Baskets source baseline `482428e`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
+**13 December 2026 · Measure Lab source baseline `918d680`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
 
 ## How the audit works
 
@@ -10,10 +10,10 @@
 
 | Year | Ready | Partial | Game needed | Together | Year-specific references |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 3 | 9 | 1 | 11 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
-| 4 | 7 | 4 | 11 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
-| 5 | 12 | 2 | 9 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
-| 6 | 8 | 5 | 10 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
+| 3 | 10 | 1 | 10 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
+| 4 | 8 | 4 | 10 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
+| 5 | 13 | 2 | 8 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
+| 6 | 9 | 5 | 9 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
 
 The Year 5 algorithm code is **AC9M5N10**. The year-specific QCAA sheet prints an extra zero; the [QCAA sequence](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_prep-yr10_as_cd_sequence_aspects.pdf) and [Australian Government Mathematics Hub](https://www.mathematicshub.edu.au/planning-tool/5/number/follow-and-create-algorithms/) agree on N10.
 
@@ -47,10 +47,29 @@ One guided example and five independent challenges per year. Whole rows, baskets
 
 - [x] `node --test tests/*.test.mjs`: **75/75** in the isolated source checkout. The six Berry Baskets tests cover 1,002 rounds per year, both RNG boundaries, answer choices, all positive divisors through ten, factor pairs and labels for 1 to 100, inventory and undo, simplified juice fractions, and the scope of the ten updated coverage rows.
 - [x] `python tests/berries.mobile.py` using Python Playwright with optional `CHROMIUM` executable path, locally served root and dist entries. **16 rounds** on a copy of integration shell `9aa5d18` with only the then-unavailable English Post import, mount and stylesheet omitted. Tested 320×640 touch at both RNG boundaries, 390×844 touch with retries and hints, and 1280×900 desktop. Checked 44px targets, stable controls as arrays grow, no horizontal overflow, correct and incorrect arrangements, undo, retained answers, Skills by Year links, earned outfit, and 24 carrots/four stars after reload in each profile.
-- [ ] Integration owner: combine both subjects, regenerate the yearly checklists, run combined suites and verify served assets. No physical phone or learner playtest in this source pass.
+- [x] Combined Berry Baskets and Bunny Post source at `d1e9111`; remote dot milestone `faf9362`.
+
+## Measure Lab · #measures · Years 3–6
+
+The four metric rows now have same-year practice, one worked example and five independent challenges. These are **simulated instruments**: a centimetre on screen is not a physical centimetre. The existing Journey shell handles feedback, retries, hints and Bunny rewards. No timer runs, including during the timer-reading challenge.
+
+The national alignment sheets linked above set the year expectations. Cross-check [NESA outcomes](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) and [NSW classroom examples, page 11](https://health-promotion.nnswlhd.health.nsw.gov.au/wp-content/uploads/2025/07/Vegetable-Gardening-in-the-Classroom.pdf#page=11): MA2/MA3-GM-02 (length), MA2/MA3-3DS-02 (capacity component), MA2/MA3-NSM-01 (mass). Real-world measurement and physical instrument handling still need a learner activity.
+
+- **Year 3 · AC9M3M01–02:** choose a tool and unit, estimate by comparing a ribbon with a known strip, set a length and pour to a mark. Use fully labelled scales to read and compare lengths and masses.
+- **Year 4 · AC9M4M01:** work out the value of an unlabelled interval, mark a target capacity and compare a mass, temperature and duration against digital readouts. The thermometer starts above zero.
+- **Year 5 · AC9M5M01:** choose a unit that preserves a precise whole-number reading on a zoomed scale, then combine units such as kilograms and grams to match a target. The smaller row cannot reach a full larger unit.
+- **Year 6 · AC9M6M01:** move the decimal point in either direction. Convert lengths, masses and capacities before solving bottle, trail and parcel problems. Conversion and the follow-up answer must both be right. String-based point movement preserves zeros such as 1005 g → 1.005 kg.
+
+No new area, duration, decimal-arithmetic or number-line outcomes are counted from this practice.
+
+### Verification and handoff
+
+- [x] `node --test tests/*.test.mjs`: **81/81** in the isolated source checkout, including six new tests. Checked 1,002 generated rounds per year, unique estimates, instrument starts and steps, both conversion directions, mixed-unit limits, and 22,500 reversible place shifts.
+- [x] `python tests/measures.mobile.py` with Python Playwright and optional `CHROMIUM` path. **16/16 rounds** via locally served root and dist entries on a copy of shell `a85b62e`, omitting only the then-unavailable Sentence Workshop import, registration and stylesheet. Checked 320×640 touch at both RNG extremes, 390×844 touch with errors and hints, and 1280×900 desktop. Verified 44px targets, overflow, labelled graphics, reversal, partial answers, decimal displays, Skills links, ruler pin and 24 carrots/four stars after reload per profile.
+- [ ] Integration owner: regenerate the four year checklists, run combined tests and verify served assets. No physical learner or device trial in this source pass.
 
 ## Priorities after this milestone
 
-1. **Measurement:** read marked and unmarked instruments, choose units and convert metric quantities. Then fence and tile gardens, progressing from grid counting to irregular shapes and rectangle formulae.
+1. **Area and perimeter:** fence and tile gardens, progressing from grid counting to irregular shapes and rectangle formulae.
 2. **Statistics:** extend Data Safari beyond supplied Year 5 graphs. Build tallies and displays, set scales, compare distributions and challenge misleading graphs. Keep authentic data collection as a companion activity.
 3. **Place value, geometry and rules:** raise precision to thousandths, align decimal calculations, model angle turns and missing angles, fold nets and compose transformations. Do not count earlier-year revision as a new level.

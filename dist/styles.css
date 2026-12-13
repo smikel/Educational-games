@@ -6,6 +6,8 @@
 @import './skills-map.css';
 @import './berries.css';
 @import './english-post.css';
+@import './measures.css';
+@import './english-sentences.css';
 :root{font:100%/1.5 ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;color:#17352c;background:#fbf8f1;--ink:#17352c;--strong:#194934;--paper:#fffcf5;--green:#c9efd8;--purple:#eadcf9;--purple-strong:#55347c;--line:#c6cfb9;--muted:#4f6359}
 *{box-sizing:border-box}body{margin:0}a{color:inherit}[hidden]{display:none!important}button,input,a{font:inherit}button,a{-webkit-tap-highlight-color:transparent;touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:default}button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:3px solid #6a37a4;outline-offset:3px}
 .shell{max-width:46rem;min-height:100vh;margin:auto;padding:0 clamp(1rem,4vw,2rem);display:flex;flex-direction:column}
@@ -90,4 +92,4 @@
 
 .buddy[data-outfit=chance] .gear-chance,.buddy[data-outfit=studio] .gear-studio{display:inline}
 
-.buddy[data-outfit=berries] .gear-berries,.buddy[data-outfit=post] .gear-post{display:inline}
+.buddy[data-outfit=berries] .gear-berries,.buddy[data-outfit=post] .gear-post,.buddy[data-outfit=measures] .gear-measures,.buddy[data-outfit=sentences] .gear-sentences{display:inline}

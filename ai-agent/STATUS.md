@@ -61,3 +61,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - The combined catalogue now records 63 playable, 23 partial, 75 gap and 35 adult-led concepts. [Checklists by year](syllabus/README.md) remain generated from the same two catalogues as the live Skills list.
 - Integrated verification: 78 Node tests and combined Chromium suites for both new games, Skills by Year, Chance Lab and Picture Studio.
 - Next: metric tools and units plus sentence editing. A physical phone or learner playtest has not been done.
+
+## Syllabus coverage pass: measurement and editing sentences
+
+- Measure Lab: choose and read an instrument, compare graduated scales, combine metric units, or convert and compare decimal measurements according to the year level. [Maths alignment and limits](maths-coverage.md).
+- Sentence Workshop: change an intact sentence then read it against a brief, from subject agreement and time to specificity, embedded clauses and precise actions. [English alignment and limits](english-coverage.md).
+- The [curriculum checklists](syllabus/README.md) now distinguish 74 playable concepts, 23 partial, 64 gaps and 35 adult-led. No physical learner test has been performed.
+- Integrated check: 89 Node tests and Chromium runs for both new games, Skills by Year, Berry Baskets and Bunny Post.
+- Next: collecting and presenting data, and choosing words in context.

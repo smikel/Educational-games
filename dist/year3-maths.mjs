@@ -282,6 +282,7 @@ function clockBoard(q, change) {
 }
 
 const journeyNames = {
+  measures:['Measure Lab','Lab complete!'],
   berries:['Berry Baskets','Harvest complete!'],
   chance:['Chance Lab','Experiment complete!'],
   fractions:['Fraction Trail','Trail complete!'],

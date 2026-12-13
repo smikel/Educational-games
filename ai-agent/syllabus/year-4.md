@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 7 | 4 | 11 | 1 |
-| English | 7 | 3 | 9 | 9 |
+| Maths | 8 | 4 | 10 | 1 |
+| English | 9 | 3 | 7 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -25,7 +25,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Building rules with decisions | AC9M4N09 | [~] Partial | Pattern Pop (Year 3 revision) | Year 3 skip patterns only. Next: build a rule that branches before adding or multiplying. |
 | Algebra | Unknowns and equal expressions | AC9M4A01 | [~] Partial | Missing Number (Year 3 revision) | Year 3 missing parts only. Next: balance two expressions with an unknown. |
 | Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) | Build products up to 10 × 10, split rows at five and work out missing factors and divisors. |
-| Measurement | Reading partly marked scales | AC9M4M01 | [ ] Game needed | — | Work out the missing tick size on rulers, jugs, scales and thermometers. |
+| Measurement | Reading partly marked scales | AC9M4M01 | [x] Game ready | Measure Lab | Read ruler ticks, pour to a mark and compare masses, temperatures and times. |
 | Measurement | Perimeter and area | AC9M4M02 | [ ] Game needed | — | Fence the outside of a garden, then cover the inside with equal tiles. |
 | Measurement | Elapsed time and time units | AC9M4M03 | [x] Game ready | Clock Quest | Convert hours and minutes, cross noon and count back to a departure. |
 | Measurement | Comparing and naming turns | AC9M4M04 | [ ] Game needed | — | Rotate a pointer and classify turns from acute angles to full revolutions. |
@@ -47,10 +47,10 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Different jobs for different texts | AC9E4LA03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Fit a headline and final detail, a problem and solution, or a claim and request around a middle section. |
 | Language | Connecting and ordering ideas | AC9E4LA04, EN2-RECOM-01 | [~] Partial | Clause Quest | Use before and after to link events. A paragraph with conditions and related words is the next step. |
 | Language | Finding information online | AC9E4LA05, EN2-RECOM-01 | [ ] Game needed | — | Use menus, headlines, pictures and links on a pretend site to trace a short information hunt. |
-| Language | Joining ideas with time or reason | AC9E4LA06, EN2-CWT-02 | [x] Game ready | Clause Quest | Build a complex sentence with before, after or because. Try both clause orders. |
+| Language | Joining ideas with time or reason | AC9E4LA06, EN2-CWT-02 | [x] Game ready | Clause Quest, Sentence Workshop | Use a time, reason or condition to frame a main event. Compare how the opening changes the meaning. |
 | Language | Direct and reported speech | AC9E4LA07, EN2-CWT-01 | [ ] Game needed | — | Turn a speech bubble into a report by changing the pronouns and time words. |
-| Language | Details of how, when and where | AC9E4LA08, EN2-CWT-01 | [ ] Game needed | — | Move a descriptive phrase beside an action to show when, where or how it happened. |
-| Language | Keeping time consistent | AC9E4LA09, EN2-CWT-01 | [ ] Game needed | — | Shift a short scene to tomorrow and fix verbs that still describe yesterday. |
+| Language | Details of how, when and where | AC9E4LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Change the final detail to show how, when or where the event happened. |
+| Language | Keeping time consistent | AC9E4LA09, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Revise the action for a finished event, a regular routine or a future plan. |
 | Language | Framing and visual focus | AC9E4LA10, EN2-RECOM-01 | [x] Game ready | Picture Studio | Move the frame and change the zoom to emphasise a subject or show its surroundings. |
 | Language | Synonyms and opposites | AC9E4LA11, EN2-VOCAB-01 | [ ] Game needed | — | Build a ladder from a mild word to a strong one, then match each to an opposite. |
 | Language | Punctuating dialogue | AC9E4LA12, EN2-CWT-01 | [ ] Game needed | — | Put speech marks around the spoken words. Repair the capital, comma and ending mark. |
