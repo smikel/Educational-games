@@ -1,3 +1,5 @@
+import { counterStart, counterActions, moveCounters, placeValues, describeBox } from './column-counters.mjs';
+
 // Index order matches the paper: hundreds, tens, ones.
 const places = ['hundreds', 'tens', 'ones'];
 const unit = ['hundred', 'ten', 'one'];
@@ -103,10 +105,10 @@ export function makeColumnRound(rng = Math.random, mode = 'year3') {
   const hundreds = n(4, 9);
   const ones = n(1, 6);
   return [
-    buildColumnProblem(10 * n(2, 5) + n(5, 9), '+', 10 * n(1, 3) + n(5, 9)),
+    buildColumnProblem(10 * n(2, 5) + n(5, 9), '+', 10 * n(1, 3) + n(5, 9), {blankWhenNoCarry: true}),
     buildColumnProblem(10 * n(5, 8) + n(1, 4), '−', 10 * n(1, 3) + n(5, 9)),
     buildColumnProblem(100 * n(2, 5) + 10 * n(5, 9) + n(2, 9),
-      '+', 100 * n(1, 3) + 10 * n(5, 9) + n(4, 9)),
+      '+', 100 * n(1, 3) + 10 * n(5, 9) + n(4, 9), {blankWhenNoCarry: true}),
     buildColumnProblem(100 * hundreds + ones, '−', 100 * n(1, hundreds - 2) + 10 * n(2, 9) + n(ones + 1, 9))
   ];
 }
@@ -121,7 +123,8 @@ export function checkColumn(step, values) {
   return {complete, correct: complete && wrong.length === 0, wrong};
 }
 
-// A whole column is one attempt, no matter how many working boxes it needs.
+// Each checked box has a single clear place on the paper; a column still earns one carrot.
+const counterModeKey = 'little-thinkers-column-counters-v1';
 export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = Math.random} = {}) {
   const make = (tag, cls, label) => {
     const el = host.ownerDocument.createElement(tag);
@@ -138,57 +141,82 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   const root = make('section', 'math-game columns-game');
   root.setAttribute('aria-label', 'Column Maths');
   const status = make('div', 'play-status');
+  const lesson = make('div', 'column-lesson');
+  const task = make('strong', 'column-task');
   const guide = make('p', 'column-guide');
   guide.setAttribute('aria-live', 'polite');
+  lesson.append(task, guide);
   const board = make('div', 'column-board');
   board.setAttribute('role', 'group');
   const feedback = make('p', 'column-feedback');
   feedback.setAttribute('role', 'status');
+  const counterPane = make('section', 'column-counters');
+  counterPane.setAttribute('aria-label', 'Place value counters');
+  const helpLine = make('div', 'column-help-line');
+  const toggle = button('outline-btn column-toggle', 'Show counters', () => {
+    counterMode = !counterMode;
+    try { localStorage.setItem(counterModeKey, counterMode ? 'yes' : 'no'); } catch {}
+    paintCounters();
+  });
+  toggle.setAttribute('aria-controls','column-counter-panel');
+  counterPane.id = 'column-counter-panel';
+  helpLine.append(toggle);
   const pad = make('div', 'column-pad');
   pad.setAttribute('role', 'group');
   pad.setAttribute('aria-label', 'Number pad');
   const actions = make('div', 'game-actions');
   const hint = button('outline-btn', 'Hint', () => { feedback.textContent = step.entries[selected].hint || step.example; });
   const clear = button('outline-btn', 'Erase', erase);
-  const check = button('primary-btn', 'Check', submit);
+  const check = button('primary-btn', 'Check box', submit);
+  let mode = 'year3', counterMode = false;
+  try { counterMode = localStorage.getItem(counterModeKey) === 'yes'; } catch {}
   let round, problem, step, problemIndex, stepIndex, total, firstTry;
-  let inputs, values, selected, tried, finished, firstSubtraction;
+  let activeBox, values, selected, tried, finished, validNotes;
+  let counts, taken, counterAction, counterText;
+  const resetCounters = () => {
+    counts = counterStart(problem,step);
+    taken = false;
+    counterAction = null;
+    counterText = '';
+  };
 
-  function begin() {
-    round = makeColumnRound(rng);
+  function begin(nextMode = mode) {
+    mode = nextMode;
+    round = makeColumnRound(rng, mode);
     total = round.reduce((sum, q) => sum + q.steps.length, 0);
     firstTry = problemIndex = stepIndex = 0;
-    firstSubtraction = round.findIndex(q => q.op === '−');
     onRoundStart?.();
     newStep();
   }
+
   function drawBoard() {
     board.replaceChildren();
     board.setAttribute('aria-label', problem.top + (problem.op === '+' ? ' plus ' : ' minus ') + problem.bottom);
     const active = finished ? -1 : step.index;
-    const notes = finished ? step.after : step.before;
+    const notes = finished ? step.after : validNotes;
     const answers = empty();
     problem.steps.slice(0, stepIndex + (finished ? 1 : 0)).forEach(s => { answers[s.index] = s.answer; });
-    inputs = [];
+    step.entries.slice(0,selected).filter(f => f.slot === 'answer').forEach(f => { answers[f.index] = f.value; });
+    activeBox = null;
     const blank = () => make('span', 'column-empty', '');
     function box(slot, index, stored) {
       const cls = 'column-box column-' + slot;
-      const tag = places[index] + ' ' + slot;
-      const pos = finished ? -1 : step.entries.findIndex(f => f.slot === slot && f.index === index);
-      if (pos >= 0) {
-        const el = button(cls, '', () => { selected = pos; feedback.textContent = ''; refresh(); });
-        inputs[pos] = el;
+      const name = places[index] + ' ' + (slot === 'note' ? (problem.op === '+' ? 'carry' : 'working') : 'answer');
+      const current = !finished && step.entries[selected];
+      if (current && current.slot === slot && current.index === index) {
+        const el = button(cls + ' selected', '', () => { pad.children[0]?.focus?.({preventScroll:true}); });
+        activeBox = el;
         return el;
       }
-      if (stored === null) {
-        if (slot === 'note') return blank();
-        const future = make('span', cls + ' waiting', '');
-        future.setAttribute('aria-label', tag + ' later');
-        return future;
+      if (stored !== null) {
+        const past = make('span', cls + ' done', stored);
+        past.setAttribute('aria-label', name + ' ' + stored);
+        return past;
       }
-      const past = make('span', cls + ' done', stored);
-      past.setAttribute('aria-label', tag + ' ' + stored);
-      return past;
+      if (slot === 'note') return blank();
+      const future = make('span', cls + ' waiting', '');
+      future.setAttribute('aria-label', name + ' later');
+      return future;
     }
     function row(cls, sign, cell) {
       const line = make('div', 'column-row ' + cls);
@@ -196,11 +224,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       for (let i = 0; i < 3; i++) line.append(i < problem.first ? blank() : cell(i));
       board.append(line);
     }
-    row('column-head', '', i => {
-      const label = make('span', i === active ? 'current' : '', 'HTO'[i]);
-      label.setAttribute('aria-label', places[i]);
-      return label;
-    });
+    row('column-head', '', i => make('span', i === active ? 'current' : '', places[i]));
     row('column-notes', '', i => box('note', i, notes[i]));
     row('column-top', '', i => {
       const el = make('span', 'column-digit' + (i === active ? ' current' : ''), problem.upper[i]);
@@ -211,48 +235,74 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     row('column-answers', '', i => box('answer', i, answers[i]));
   }
 
-  function full(i) { return values[i].length === step.entries[i].size; }
-  function refresh() {
-    inputs.forEach((el, i) => {
-      const f = step.entries[i];
-      el.classList.toggle('selected', i === selected);
-      el.classList.toggle('filled', full(i));
-      const waiting = values.slice(0, i).some((_, earlier) => !full(earlier));
-      el.disabled = waiting;
-      el.classList.toggle('waiting', waiting);
-      el.setAttribute('aria-pressed', String(i === selected));
-      el.textContent = values[i] || (f.size === 2 ? '··' : '·');
-      const title = f.slot === 'answer' ? 'answer' : (problem.op === '+' ? 'carry' : 'working');
-      el.setAttribute('aria-label', places[f.index] + ' ' + title + ': ' + (values[i] || 'blank'));
-      if (problem.op === '−' && f.slot === 'note') {
-        const digit = board.children[2].children[f.index + 1];
-        digit.classList.toggle('crossed', full(i) || step.before[f.index] !== null);
-      }
+  function paintCounters(focusAction = false) {
+    toggle.textContent = counterMode ? 'Hide counters' : 'Show counters';
+    toggle.setAttribute('aria-expanded', String(counterMode));
+    counterPane.hidden = !counterMode || finished;
+    if (counterPane.hidden) return;
+    const bins = make('div','counter-bins');
+    for (let i = 0; i < 3; i++) {
+      const bin = make('div','counter-bin');
+      bin.setAttribute('data-place',places[i]);
+      bin.setAttribute('data-count',String(counts[i]));
+      if (i === step.index) bin.classList.add('counter-active');
+      if (counterAction?.from === i) bin.classList.add('counter-from');
+      if (counterAction?.to === i) bin.classList.add('counter-to');
+      const tally = make('p','counter-tally',counts[i] + ' ' + places[i]);
+      const balls = make('div','counter-balls');
+      balls.setAttribute('aria-hidden','true');
+      for (let j = 0; j < counts[i]; j++) balls.append(make('span','counter-ball',placeValues[i]));
+      if (counts[i] === 0) balls.append(make('span','counter-zero','—'));
+      bin.append(tally, balls);
+      bins.append(bin);
+    }
+    const explain = make('p','counter-message',counterText || (problem.op === '+'
+      ? 'These are the counters for this addition. Group ten when you can.'
+      : 'Start with the top number. Split a group if there aren’t enough to take away.'));
+    explain.setAttribute('role','status');
+    const controls = make('div','counter-controls');
+    const allowed = counterActions(problem,step,counts,taken);
+    let nextControl;
+    allowed.forEach(action => {
+      nextControl = button('outline-btn', action.label, () => {
+        const moved = moveCounters(problem,step,counts,taken,action.id);
+        if (!moved) return;
+        counts = moved.counts;
+        taken = moved.taken;
+        counterAction = moved;
+        counterText = moved.message;
+        paintCounters(true);
+      });
+      controls.append(nextControl);
     });
-    const complete = step.entries.every((_, i) => full(i));
-    const startsSubtraction = problemIndex === firstSubtraction && stepIndex === 0 && !values[0];
-    const start = startsSubtraction ? 'Start with the ones, on the right. ' : '';
-    guide.textContent = complete ? 'Tap Check to finish the ' + step.place + ' column.' : start + step.entries[selected].prompt;
-    clear.disabled = values.every(value => !value);
-    check.disabled = !complete;
+    if (counterAction) {
+      controls.append(button('counter-reset','Reset counters', () => { resetCounters(); paintCounters(true); }));
+    }
+    counterPane.replaceChildren(bins,explain,controls);
+    if (focusAction) (nextControl ?? controls.children[0])?.focus?.({preventScroll:true});
+  }
+  function refresh() {
+    const f = step.entries[selected];
+    const value = values[selected];
+    activeBox.textContent = value || (f.size === 2 ? '··' : '?');
+    const title = f.slot === 'answer' ? 'answer' : (problem.op === '+' ? 'carry' : 'working');
+    activeBox.setAttribute('aria-label', places[f.index] + ' ' + title + ': ' + (value || 'blank'));
+    task.textContent = step.place[0].toUpperCase() + step.place.slice(1) + ' · ' +
+      (f.slot === 'answer' ? 'Answer below the line' : (problem.op === '+' ? 'Carry above the line' : 'Exchange and update the top'));
+    guide.textContent = describeBox(problem, step, f);
+    clear.disabled = !value;
+    check.disabled = value.length !== f.size;
   }
   function enter(digit) {
     if (finished) return;
+    const f = step.entries[selected];
     feedback.textContent = '';
-    if (full(selected)) values[selected] = '';
+    if (values[selected].length >= f.size) values[selected] = '';
     values[selected] += digit;
-    if (full(selected)) {
-      const next = step.entries.findIndex((_, i) => !full(i));
-      if (next >= 0) selected = next;
-    }
     refresh();
   }
   function erase() {
     if (finished) return;
-    if (!values[selected]) {
-      const prior = values.slice(0, selected).lastIndexOf('') === -1 && selected > 0 ? selected - 1 : values.findIndex(Boolean);
-      selected = Math.max(0, prior);
-    }
     values[selected] = values[selected].slice(0, -1);
     feedback.textContent = '';
     refresh();
@@ -262,27 +312,38 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     step = problem.steps[stepIndex];
     selected = 0;
     finished = tried = false;
+    validNotes = step.before.slice();
     values = step.entries.map(() => '');
     status.replaceChildren(make('span', '', 'Sum ' + (problemIndex + 1) + ' of ' + round.length),
-      make('span', '', step.place[0].toUpperCase() + step.place.slice(1)));
+      make('span', '', problem.op === '+' ? 'Add' : 'Subtract'));
+    resetCounters();
     drawBoard();
     actions.replaceChildren(hint, clear, check);
-    root.replaceChildren(status, guide, board, pad, actions, feedback);
+    root.replaceChildren(status, board, lesson, helpLine, counterPane, pad, actions, feedback);
     feedback.textContent = '';
     refresh();
+    paintCounters();
   }
   function submit() {
     if (finished) return;
-    const result = checkColumn(step, values);
-    if (!result.complete) return;
-    if (!result.correct) {
+    const f = step.entries[selected];
+    if (values[selected].length !== f.size) return;
+    if (String(f.value) !== values[selected]) {
       tried = true;
-      result.wrong.forEach(i => { values[i] = ''; });
-      selected = result.wrong[0];
+      values[selected] = '';
       refresh();
-      feedback.textContent = 'Try the empty boxes again. Your correct work is still there.';
-      inputs[selected].focus({preventScroll: true});
+      feedback.textContent = 'Try this box again. The boxes you already checked stay put.';
       onAttempt?.(false);
+      activeBox.focus({preventScroll: true});
+      return;
+    }
+    if (f.slot === 'note') validNotes[f.index] = f.value;
+    if (selected + 1 < step.entries.length) {
+      selected++;
+      drawBoard();
+      refresh();
+      feedback.textContent = 'Right. Go to the highlighted box.';
+      activeBox.focus({preventScroll: true});
       return;
     }
     if (!tried) firstTry++;
@@ -292,21 +353,24 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       stepIndex++;
       newStep();
       feedback.textContent = 'Correct! Move one column left.';
-      inputs[selected].focus({preventScroll: true});
+      activeBox.focus({preventScroll: true});
       return;
     }
     drawBoard();
     const last = problemIndex + 1 === round.length;
-    status.replaceChildren(make('span', '', last ? 'All five solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
+    status.replaceChildren(make('span', '', last ? 'Round solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
+    task.textContent = last ? 'Nice work!' : 'That sum is finished';
     guide.textContent = problem.top + ' ' + problem.op + ' ' + problem.bottom + ' = ' + problem.result;
     feedback.textContent = last ? 'You worked through all ' + total + ' columns!' : 'You checked every column.';
     const next = button('primary-btn', last ? 'Play again' : 'Next sum', () => {
       if (last) begin();
       else { problemIndex++; stepIndex = 0; newStep(); }
-      inputs[selected].focus({preventScroll: true});
+      activeBox.focus({preventScroll: true});
     });
     actions.replaceChildren(next);
-    root.replaceChildren(status, guide, board, actions, feedback);
+    if (last) actions.append(button('outline-btn', mode === 'year3' ? 'Try 3-digit exchanges' : 'Back to easier sums',
+      () => begin(mode === 'year3' ? 'extension' : 'year3')));
+    root.replaceChildren(status, board, lesson, actions, feedback);
     next.focus({preventScroll: true});
     if (last) onComplete?.({game: 'columns', total, firstTry});
   }

@@ -39,7 +39,7 @@ test('every column conserves place value and incomplete entries are never marked
         } else {
           const sum = q.upper[step.index] + q.lower[step.index] + (step.before[step.index] ?? 0);
           assert.equal(step.answer, sum % 10);
-          if (step.index > q.first) assert.equal(previous[step.index - 1], Math.floor(sum / 10));
+          if (step.index > q.first) assert.equal(previous[step.index - 1] ?? 0, Math.floor(sum / 10));
         }
         const good = step.entries.map(f => String(f.value));
         assert.ok(checkColumn(step, good).correct);
@@ -100,26 +100,29 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
       for (const [s, step] of q.steps.entries()) {
         let before = attempts.length;
         tap('Hint');
-        assert.equal(btn('Check').disabled, true);
-        tap('Check');
+        assert.equal(btn('Check box').disabled, true);
+        tap('Check box');
         type('8');
         tap('Erase');
-        assert.equal(btn('Check').disabled, true);
+        assert.equal(btn('Check box').disabled, true);
         assert.equal(attempts.length, before);
-        const retry = !r && p === 3 && !s;
-        for (const f of step.entries) type(retry && f.slot === 'answer' ? 0 : f.value);
-        assert.equal(attempts.length, before);
-        if (retry) {
-          tap('Check');
-          assert.equal(attempts.at(-1), false);
-          assert.equal(btn('Check').disabled, true);
-          assert.equal(host.find(el => el.className.split(' ').includes('crossed')).length, 2);
-          type(step.answer);
-          before++;
+        for (const [j, f] of step.entries.entries()) {
+          const current = host.find(el => el.tag === 'button' && el.className.split(' ').includes('selected'));
+          assert.equal(current.length,1);
+          const retry = !r && p === 3 && !s && f.slot === 'answer';
+          if (retry) {
+            type(0);
+            tap('Check box');
+            assert.equal(attempts.at(-1), false);
+            assert.equal(btn('Check box').disabled, true);
+            assert.equal(host.find(el => el.className.split(' ').includes('crossed')).length, 2);
+            before++;
+          }
+          type(f.value);
+          assert.equal(btn('Check box').disabled, false);
+          tap('Check box');
+          assert.equal(attempts.length, before + Number(j + 1 === step.entries.length));
         }
-        assert.equal(btn('Check').disabled, false);
-        tap('Check');
-        assert.equal(attempts.length, before + 1);
         assert.equal(attempts.at(-1), true);
       }
       if (p < round.length - 1) tap('Next sum');
@@ -146,4 +149,22 @@ test('paper order: write the answer before carrying; finish the exchange before 
   assert.match(subtraction.steps[0].entries[1].prompt,/Above the 2, write 2 \+ 10/);
   assert.match(subtraction.steps[0].entries[2].prompt,/12 − 7/);
   assert.match(subtraction.steps[1].entries[0].prompt,/4 − 1/);
+});
+
+
+test('counters can be toggled without losing a half-entered box', () => {
+  const host = new FakeElement('host');
+  const cleanup = mountColumns(host, {rng: () => 0});
+  const btn = text => host.find(el => el.tag === 'button' && el.textContent === text)[0];
+  const panel = () => host.find(el => el.className === 'column-counters')[0];
+  btn('Show counters').click();
+  assert.equal(panel().hidden,false);
+  btn('4').click();
+  assert.equal(btn('Check box').disabled,false);
+  btn('Hide counters').click();
+  assert.equal(panel().hidden,true);
+  assert.equal(btn('Check box').disabled,false);
+  btn('Check box').click();
+  assert.ok(host.find(el => el.attrs['aria-label'] === 'ones answer 4').length);
+  cleanup();
 });

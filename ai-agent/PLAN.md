@@ -25,3 +25,11 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Year 6 Pages index, selector and Year 6 game modules matched the tested source byte-for-byte.
 - [ ] Optional learner playtest on a physical phone; use feedback to identify genuinely useful adjustments, no further year bands requested.
 - See [status](STATUS.md) for evidence and [curriculum roadmap](YEAR-LEVELS.md) for progression and definition of done.
+
+
+## Column Maths follow-up
+
+- [x] Follow paper order with one checked box at a time. Checked work stays in place after a mistake. Remove required zero carries in the harder round.
+- [x] Add optional counters for hundreds, tens and ones. Group ten to move left, split to move right, or take counters away. Switching view does not reset the current problem, and it remembers the choice on this device.
+- [x] Add optional three-digit practice including exchanging through zero without making the default round harder.
+- [ ] Confirm the launch and interactive counters on GitHub Pages after publication. Physical learner test remains optional.

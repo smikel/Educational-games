@@ -52,3 +52,33 @@
 
 .game-level-note{margin:-.4rem 0 .65rem;color:var(--muted);font-size:.88rem;font-weight:700}
 .buddy[data-outfit=market] .gear-market,.buddy[data-outfit=press] .gear-press{display:inline}
+
+.column-board{max-width:23rem;margin:.3rem auto .55rem}
+.column-head{font-size:.7rem;letter-spacing:0;text-transform:capitalize}
+.column-top,.column-bottom{min-height:2rem;font-size:1.35rem}
+.column-notes{min-height:1.2rem}
+.column-board .column-answers .column-box{min-height:2.75rem}
+.column-board .column-box.waiting{border-style:solid;background:#faf9f2}
+.column-lesson{padding:.48rem .65rem;background:#f8efd6;border:1px solid #dacc9d;border-radius:.65rem;color:#4e411e}
+.column-task{display:block;font-size:.95rem}
+.column-lesson .column-guide{background:none;border:0;padding:0;margin:.16rem 0 0;font-size:.88rem;line-height:1.35}
+.column-help-line{display:flex;justify-content:flex-start;margin:.38rem auto .3rem;max-width:24rem}
+.column-toggle{min-height:44px}
+.column-counters{background:#fffffa;border:1px solid #82aa8a;border-radius:.75rem;padding:.43rem}
+.counter-bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.26rem}
+.counter-bin{min-width:0;min-height:3.9rem;border-radius:.44rem;padding:.2rem .22rem .3rem;background:#eef3ef;border:1px solid transparent}
+.counter-bin.counter-active{border-color:#699778;background:#e2f2e3}
+.counter-tally{margin:0 0 .2rem;font-size:.73rem;line-height:1.2;font-weight:750;text-transform:capitalize}
+.counter-balls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}
+.counter-ball{width:100%;max-width:1.42rem;aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:#f5d478;color:#53390b;font-size:clamp(.53rem,1.8vw,.66rem);font-weight:850}
+.counter-bin[data-place="tens"] .counter-ball{background:#a9d9ca;color:#164738}
+.counter-bin[data-place="hundreds"] .counter-ball{background:#d8c2ef;color:#50366a}
+.counter-zero{line-height:1;color:#698072;padding-left:.2rem}
+.counter-message{font-size:.83rem;margin:.4rem .12rem .28rem;color:#2b5243}
+.counter-controls{display:flex;flex-wrap:wrap;gap:.28rem}
+.counter-controls button{min-height:44px;font-size:.8rem;padding:.28rem .45rem;}
+.counter-reset{border:1px solid #b7c6b2;border-radius:.5rem;background:#faf9f0;color:#325345}
+.counter-to{outline:2px solid #528d67;outline-offset:-1px;animation:counter-in .27s ease-out}
+.counter-from{box-shadow:inset 0 0 0 1px #9c8c56}
+@keyframes counter-in{from{transform:translateY(3px)}to{transform:translateY(0)}}
+@media (prefers-reduced-motion:reduce){.counter-to{animation:none}}
