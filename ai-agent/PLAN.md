@@ -32,4 +32,4 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Follow paper order with one checked box at a time. Checked work stays in place after a mistake. Remove required zero carries in the harder round.
 - [x] Add optional counters for hundreds, tens and ones. Group ten to move left, split to move right, or take counters away. Switching view does not reset the current problem, and it remembers the choice on this device.
 - [x] Add optional three-digit practice including exchanging through zero without making the default round harder.
-- [ ] Confirm the launch and interactive counters on GitHub Pages after publication. Physical learner test remains optional.
+- [x] Verified the hosted Column Maths script, counters module and CSS matched the tested build. Physical learner test remains optional.

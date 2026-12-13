@@ -9,3 +9,5 @@ The optional **Show counters** toggle uses a separate model of labelled 100, 10 
 - Exact worked examples for combining tens and for 407 − 168: 4 hundreds / 0 tens / 7 ones → 3 / 10 / 7 → 3 / 9 / 17.
 - DOM tests check one active box, correction, scoring, replay and toggle persistence without erasing working.
 - See `tests/columns-counters.mobile.py` for the browser test; device and learner testing not performed.
+
+Released on GitHub Pages. 59 Node tests passed. Completed five default and four extension sums at 320 and 390 CSS pixels, including the toggle, carry, two-hop split, retry, replay and reward checks. Hosted game script, counters module and stylesheet matched the tested bytes.
