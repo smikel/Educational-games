@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 20 | 0 | 1 | 1 |
-| English | 18 | 1 | 0 | 9 |
+| Maths | 21 | 0 | 0 | 1 |
+| English | 19 | 0 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -27,8 +27,8 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Algebra | Mental addition and subtraction facts | AC9M3A02 | [x] Game ready | Missing Number, Maths Match | Make ten or twenty, find complements and pair short sums with answers. |
 | Algebra | Times tables and related division facts | AC9M3A03 | [x] Game ready | Berry Baskets, Missing Number, Maths Match | Build threes, fours, fives and tens and connect them to matching division facts. |
 | Measurement | Choosing and reading metric units | AC9M3M01, AC9M3M02 | [x] Game ready | Measure Lab | Choose a tool, estimate length and read or set labelled rulers, scales and jugs. |
-| Measurement | Seconds, minutes, hours and days | AC9M3M03 | [ ] Game needed | — | Build a timeline and match everyday activities to sensible durations. |
-| Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Read both hands, build a digital time and move a clock to an exact minute. |
+| Measurement | Seconds, minutes, hours and days | AC9M3M03 | [x] Game ready | Clock Quest | Choose How long? Estimate and compare two events, set an elapsed timer and plan a break. |
+| Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Choose Clock hands. Read a clock, build a digital time and set an exact minute. |
 | Measurement | Turns and right angles | AC9M3M05 | [x] Game ready | Angle Lab | Open a gate or door and compare it with a square corner. Turn a spinner by one, two and three quarters. |
 | Measurement | Dollars and cents | AC9M3M06 | [x] Game ready | Plan Lab | Make one fee with two different Australian coin mixes and count change from a dollar. |
 | Space | Solid shapes and their uses | AC9M3SP01 | [x] Game ready | Solid Lab | Build models in layers. Choose a solid for rolling or stacking and explain which feature helps. |
@@ -56,7 +56,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Apostrophes for shortcuts and owners | AC9E3LA11, EN2-CWT-02 | [x] Game ready | Dialogue Studio | Replace a missing letter with an apostrophe, then move the mark when one owner becomes two or two become one. |
 | Literature | Stories from different communities | AC9E3LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian author alongside another Australian or world author. Compare where the characters live and what happens. |
 | Literature | A character and me | AC9E3LE02, EN2-UARL-01 | [~] Practise together | — | Tell someone about a time you felt like a character. Explain which part you liked. |
-| Literature | Characters, setting and mood | AC9E3LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer a character’s feelings from story clues. Next, compare two illustrations of the same place. |
+| Literature | Characters, setting and mood | AC9E3LE03, EN2-UARL-01 | [x] Game ready | Picture Studio, Story Sleuth | In Picture Studio choose Picture stories. Change the place and Pip’s pose, then match clues in the words and picture to the mood. |
 | Literature | Rhythm and sound words | AC9E3LE04, EN2-UARL-01 | [x] Game ready | Story Sounds | Choose a sound word and tap a four-beat pattern. Match the pauses to their effect on a tiny poem. |
 | Literature | Invent and edit a new story | AC9E3LE05, EN2-CWT-01 | [~] Practise together | — | Move a favourite story to a new setting, write a different ending and read it to a partner. |
 | Literacy | One message for different readers | AC9E3LY01, EN2-RECOM-01 | [x] Game ready | Bunny Post | Address paired notes with one purpose to different readers using the details each needs. |
@@ -94,7 +94,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3A03 | Recall the 3, 4, 5 and 10 tables and matching divisions. | Playable practice linked | Berry Baskets, Missing Number, Maths Match |
 | AC9M3M01 | Choose metric units and use familiar benchmarks to estimate. | Playable practice linked | Measure Lab |
 | AC9M3M02 | Read labelled tools to measure and compare length, mass and capacity. | Playable practice linked | Measure Lab |
-| AC9M3M03 | Estimate and compare durations by relating days, hours, minutes and seconds. | Game needed | — |
+| AC9M3M03 | Estimate and compare durations by relating days, hours, minutes and seconds. | Playable practice linked | Clock Quest |
 | AC9M3M04 | Connect the two clock hands and read analogue and digital times to a minute. | Playable practice linked | Clock Quest |
 | AC9M3M05 | Judge everyday turns against a square corner. | Playable practice linked | Angle Lab |
 | AC9M3M06 | Exchange dollars and cents and show one amount several ways. | Playable practice linked | Plan Lab |
@@ -118,7 +118,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3N07 | Write a new decision rule in your own words and debug a partner’s instructions without supplied blocks. |
 | AC9M3M01 | Choose a familiar benchmark and estimate an everyday mass or capacity, not only length. |
 | AC9M3M02 | Use actual labelled instruments, compare containers and explain the readings. This differs from choosing a unit. |
-| AC9M3M03 | Compare the duration of events across seconds, minutes, hours and days. Reading a clock is a different skill. |
+| AC9M3M03 | Estimate an unfamiliar activity without supplied parts or choices. Time it with a real device and compare with your estimate. |
 | AC9M3M06 | Make and check change with unfamiliar amounts and physical coins, without a displayed list of denominations. |
 | AC9M3SP01 | Sort a collection of unfamiliar objects by a rule you choose and explain where each belongs. |
 | AC9M3SP02 | Sketch your own familiar space from above and swap the plan with a partner without supplied clues. |
@@ -143,7 +143,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA11 | Mark omitted letters in contractions and ownership by one or several people or things. | Playable practice linked | Dialogue Studio |
 | AC9E3LE01 | Discuss people, events and places in works by First Nations Australian, other Australian and international writers and illustrators. | Practise together | — |
 | AC9E3LE02 | Connect a character’s experience with your own and share reading preferences. | Practise together | — |
-| AC9E3LE03 | Explore how words and pictures portray people and places, and how setting and events shape mood. | Partial practice linked | Story Sleuth |
+| AC9E3LE03 | Explore how words and pictures portray people and places, and how setting and events shape mood. | Playable practice linked | Picture Studio, Story Sleuth |
 | AC9E3LE04 | Discuss the impact of literary techniques such as rhythm and sound imitation in poems and prose. | Playable practice linked | Story Sounds |
 | AC9E3LE05 | Draft and revise imaginative writing by adapting ideas, language, characters, settings and plots from reading. | Practise together | — |
 | AC9E3LY01 | Compare texts written for different readers but with a similar aim. | Playable practice linked | Bunny Post |
@@ -170,7 +170,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA10 | Transfer a technical word to an original spoken or written example after matching its meaning in context. |
 | AC9E3LA11 | Check contractions and possession independently in a draft. Include irregular plurals such as children and less common contractions. |
 | AC9E3LE01 | Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators. |
-| AC9E3LE03 | Compare the words and artwork used to set a mood, not just clues about a character’s feelings. |
+| AC9E3LE03 | Discuss a whole illustrated story. Explain how the setting and events change the mood across several pages, using your own evidence. |
 | AC9E3LE04 | Discuss rhythm and sound words in whole poems and prose. Compare how changing the pattern changes a reader’s response. |
 | AC9E3LY04 | Read connected passages aloud or in an accessible mode. Notice an error, reread and explain how sound, grammar or meaning helped. |
 | AC9E3LY05 | Move from written clues to listening and viewing. Separate stated from implied meaning, then judge how well the text works. |

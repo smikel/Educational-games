@@ -1,3 +1,4 @@
+import {makeDurationRound, renderDuration} from './clock-duration.mjs';
 import {makeMarketRound, makeClockRound6, makeMapRound6, renderMarket6, renderClock6, renderMap6} from './year6-maths.mjs';
 import {makeFractionRound5, makeClockRound5, makeSafariRound, renderFraction5, renderClock5, renderSafari5} from './year5-maths.mjs';
 import {makeFractionRound4, makeClockRound4, makeMapRound, renderFraction4, renderClock4, renderMap4} from './year4-maths.mjs';
@@ -395,7 +396,36 @@ export function mountClock(host, options) {
   if (options?.year === 6) return mountJourney(host, 'clock', makeClockRound6, renderClock6, options);
   if (options?.year === 5) return mountJourney(host, 'clock', makeClockRound5, renderClock5, options);
   if (options?.year === 4) return mountJourney(host, 'clock', makeClockRound4, renderClock4, options);
-  return mountJourney(host, 'clock', makeClockRound, clockBoard, options);
+
+  // Create the second activity only when selected. Switching back restores the
+  // current board without replaying a solved step or changing its first-try flag.
+  const choices = [['Clock hands',makeClockRound,clockBoard],['How long?',makeDurationRound,renderDuration]];
+  const bar = element('div','cd-modes');
+  bar.setAttribute('role','group');
+  bar.setAttribute('aria-label','Choose a Clock Quest activity');
+  const panes = [];
+  let active;
+  const tabs = choices.map(([name],i)=>button(name,()=>select(i)));
+  bar.append(...tabs);
+  const stage=element('div','cd-stage');
+  host.replaceChildren(bar,stage);
+  function select(i) {
+    if (active===i) return;
+    active=i;
+    tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
+    if (!panes[i]) {
+      const pane=element('div','cd-activity');
+      const dispose=mountJourney(pane,'clock',choices[i][1],choices[i][2],options);
+      panes[i]={pane,dispose};
+    } else options?.onRoundStart?.();
+    stage.replaceChildren(panes[i].pane);
+  }
+  select(0);
+  return ()=>{
+    for (const {pane,dispose} of panes) {dispose(); pane.remove();}
+    bar.remove();
+    stage.remove();
+  };
 }
 export function mountMap(host, options) {
   if (options?.year === 6) return mountJourney(host, 'map', makeMapRound6, renderMap6, options);

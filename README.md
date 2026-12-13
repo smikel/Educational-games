@@ -7,7 +7,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 - **Maths Match:** addition and subtraction first; mix in simple times tables after a round.
 - **Pattern Pop:** count up or back with a constant jump of 2, 5 or 10.
 - **Fraction Trail:** find, compare and combine parts of a whole on number lines.
-- **Clock Quest:** read and set analogue clocks to match digital times.
+- **Clock Quest:** read and set analogue clocks, or estimate and compare durations in the Year 3 How long? mode.
 - **Word Workshop:** choose prefixes and spell words when adding a suffix.
 - **Story Sleuth:** infer an answer and choose the sentence that best supports it.
 - **Word Detective:** a full five-letter word puzzle with six guesses and optional Hard mode.

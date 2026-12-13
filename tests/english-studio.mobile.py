@@ -48,7 +48,10 @@ def run(browser, width):
             page.get_by_role('link',name='Skills by Year',exact=True).tap()
             tap('English')
             tap('Play now')
-            page.get_by_role('link',name='Picture Studio',exact=True).tap()
+            # The second activity links to the same game. Open the original visual row specifically.
+            code = 'AC9E'+str(y)+'LA'+{3:'09',4:'10',5:'07',6:'07'}[y]
+            card = page.locator('.skill-card').filter(has_text=code)
+            card.get_by_role('link',name='Picture Studio',exact=True).tap()
         else:
             page.locator('#home a[href="#studio"]').first.tap()
         page.wait_for_selector('.studio-game')

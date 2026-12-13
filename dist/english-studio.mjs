@@ -1,5 +1,7 @@
 import { labels, studioArt } from './english-studio-art.mjs';
 import { makeStudioRound, checkStudio } from './english-studio-rounds.mjs';
+import { makePictureStories } from './english-studio-story-rounds.mjs';
+import { showStory, storyAlbum } from './english-studio-story.mjs';
 
 const lesson = {
   3: 'Words can leave clues out. Use the picture to discover what the sentence does not tell us.',
@@ -19,7 +21,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
   const button = (cls, text, action) => {
     const node = el('button', cls, text);
     node.type = 'button';
-    node.addEventListener('click', action);
+    node.addEventListener('click',()=>{ if (host.contains(root) && root.contains(node) && !node.disabled) action(); });
     return node;
   };
   const art = id => {
@@ -29,9 +31,26 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
   };
   const root = el('section', 'english-game studio-game');
   root.setAttribute('aria-label', 'Picture Studio');
-  let round, index, firstTry;
+  const hasStories = year===3 || year===4;
+  let round, index, firstTry, stories=false;
+
+  function paths() {
+    const box=el('div','story-paths');
+    box.setAttribute('role','group');
+    box.setAttribute('aria-label','Picture Studio activities');
+    [year===3?'Picture clues':'Camera shots','Picture stories'].forEach((name,i)=>{
+      const tab=button('story-path',name,()=>{
+        stories=Boolean(i);
+        start();
+      });
+      tab.disabled=stories===Boolean(i);
+      tab.setAttribute('aria-pressed',String(tab.disabled));
+      box.append(tab);
+    });
+    return box;
+  }
   function start() {
-    round = makeStudioRound(year, rng);
+    round = stories ? makePictureStories(year,rng) : makeStudioRound(year, rng);
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -41,8 +60,8 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
     const total = round.length - 1;
     const title = el('h2', '', 'Bunny’s gallery');
     const end = el('div', 'english-end prompt-card');
-    const gallery = el('div', 'studio-gallery');
-    round.forEach(q => {
+    const gallery = stories ? storyAlbum(round,el,button) : el('div', 'studio-gallery');
+    if (!stories) round.forEach(q => {
       const tile = el('div', 'studio-print' + (year === 5 ? ' studio-strip-print' : ''));
       if (year === 6) tile.append(el('b', '', q.target), el('span','',q.answer));
       else if (year === 5) for (const id of q.target) tile.append(art(id));
@@ -51,6 +70,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
     });
     end.append(title, el('p', '', firstTry + ' of ' + total + ' checks solved without help.'), gallery);
     root.replaceChildren(end, button('primary-btn','Play again',start));
+    if (hasStories) root.append(paths());
     onComplete?.({ game:'studio', total, solved:total, firstTry });
     title.tabIndex = -1;
     title.focus();
@@ -66,6 +86,28 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
     dots.setAttribute('aria-hidden','true');
     round.forEach((_,i) => dots.append(el('i',i < index ? 'done' : i === index ? 'active' : '')));
     status.append(dots);
+    const modes=q.practice && hasStories ? paths() : null;
+    function advance(actions) {
+      dots.children[index].className='done';
+      const last=index===round.length-1;
+      const next=button('primary-btn',last?'Open gallery':q.practice?'Start the checks':'Next picture',()=>{
+        if (!active() || !solved) return;
+        if (++index === round.length) finish();
+        else show();
+      });
+      actions.replaceChildren(next);
+      next.focus();
+    }
+    if (stories) {
+      showStory(q,{root,status,modes,el,button,active,onAttempt,finishPage:(helped,actions)=>{
+        if (!active() || solved) return;
+        solved=true;
+        if (!helped && !q.practice) firstTry++;
+        onAttempt?.(true);
+        advance(actions);
+      }});
+      return;
+    }
     const title = el('h3','english-question', q.text);
     const prompt = el('p','studio-prompt',q.question);
     const board = el('div','studio-board studio-' + q.type);
@@ -86,6 +128,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
     q.options.forEach((id, i) => {
       const pick = button('studio-pick', '', () => {
         if (!active() || solved) return;
+        modes?.remove();
         if (strip) {
           if (chosen.includes(id)) chosen = chosen.slice(0, chosen.indexOf(id));
           else chosen.push(id);
@@ -124,6 +167,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
       for (const value of captions) {
         const option = button('studio-answer', frame ? (value === 'close' ? 'Close-up' : 'Wide shot') : value, () => {
           if (!active() || solved) return;
+          modes?.remove();
           caption = value;
           paint();
         });
@@ -189,16 +233,8 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
       }
       solved = true;
       if (!assisted && !q.practice) firstTry++;
-      dots.children[index].className = 'done';
       for (const item of [...controls, ...responses]) item.disabled = true;
-      const last = index === round.length - 1;
-      const next = button('primary-btn', last ? 'Open gallery' : q.practice ? 'Start the checks' : 'Next picture', () => {
-        if (!active() || !solved) return;
-        if (++index === round.length) finish();
-        else show();
-      });
-      actions.replaceChildren(next);
-      next.focus();
+      advance(actions);
     });
     function paint() {
       controls.forEach((node,i) => {
@@ -222,6 +258,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
       q.type === 'flow' ? 'Process · follow the arrows' : 'Counts · each bar starts at zero'));
     work.append(board,extra);
     root.replaceChildren(status);
+    if (modes) root.append(modes);
     if (q.practice) root.append(el('p','english-coach', lesson[year]));
     root.append(title,prompt,work,feedback,actions);
     paint();

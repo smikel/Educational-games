@@ -56,4 +56,5 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Plan Lab adds guided modelling and estimation; Dialogue Studio adds Year 3–5 speech and punctuation with labelled earlier-year revision in Year 6.
 - [x] Number Machines trials and predicts two-step maths rules; Paragraph Garden and Word Builders address the final four previously unserved Year 3 English rows.
 - [x] Map Maker adds maps, coordinates and transformations. Bunny Post adds whole-text structure in Years 3 and 5; authentic spoken comparison remains partial.
-- [~] Add untimed Year 3 duration practice to Clock Quest, the last wholly unserved game row; build visual storytelling practice in Picture Studio. Keep human-led performance and any broader scope gaps explicit.
+- [x] Clock Quest now offers untimed Year 3 duration practice; Picture Studio adds illustrated storytelling for Years 3–4. All national concept rows now have at least playable, partial or person-led practice.
+- [~] Deepen remaining partial skills: Year 4 balance/strategy and paragraph cohesion. Keep human-led performance and broader scope gaps explicit.

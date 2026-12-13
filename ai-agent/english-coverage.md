@@ -4,11 +4,11 @@
 
 | Year and itemised matrix | AC v9 descriptions and achievement standard (QCAA) | Playable | Partial | Gap | Together |
 | --- | --- | ---: | ---: | ---: | ---: |
-| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 18 | 1 | 0 | 9 |
-| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 16 | 3 | 0 | 9 |
+| [3](syllabus/year-3.md) | [Year 3 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr3_as_cd_alignment.pdf) | 19 | 0 | 0 | 9 |
+| [4](syllabus/year-4.md) | [Year 4 · 28](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr4_as_cd_alignment.pdf) | 17 | 2 | 0 | 9 |
 | [5](syllabus/year-5.md) | [Year 5 · 24](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr5_as_cd_alignment.pdf) | 14 | 2 | 0 | 8 |
 | [6](syllabus/year-6.md) | [Year 6 · 23](https://www.qcaa.qld.edu.au/downloads/aciqv9/english/curriculum/ac9_english_yr6_as_cd_alignment.pdf) | 16 | 2 | 0 | 5 |
-| **Total** | **103** | **64** | **8** | **0** | **31** |
+| **Total** | **103** | **66** | **6** | **0** | **31** |
 
 **Interpretation.** Playable means meaningful practice of the named skill at that year, not mastery of every requirement. Partial means a narrower skill; the activity names the limit. Gap means the proposed game is not built. Together gives an off-screen activity for a partner or adult. All playable links use that year's actual material. For example, the Year 5 Clause Quest revision in the Year 6 menu does not count as Year 6 provision. Word Detective remains available without being treated as explicit, year-specific spelling instruction. The existing banks and rationale are in the [Year 3](english-year3.md), [4](english-year4.md), [5](english-year5.md) and [6](english-year6.md) notes.
 
@@ -26,6 +26,15 @@ One route, `#studio`, uses a numeric `year` in `mountStudio`. The learner builds
 | 6 | AC9E6LA07 | Pin evidence in a map, process diagram or chart and select the supported detail absent from the accompanying words (11 tasks). |
 
 One coached example precedes three checks. Hints and wrong attempts mark a check as assisted; correcting work still earns a carrot. The gallery shows all four results. Completing the round earns a star; all three checks unaided earn the Camera pin. Only the existing Bunny reward system persists progress. No camera, microphone, personal uploads or tracking. Original local SVGs, text alternatives and tap controls replace drag-only actions.
+
+### Picture stories · Years 3 and 4
+
+Choose **Picture stories** before making a first edit in Picture Studio or after opening the gallery. The existing **Picture clues** and **Camera shots** activities are still the defaults, and Years 5 and 6 keep their original routes. Story Sleuth remains a complementary reading activity.
+
+- **Year 3, AC9E3LE03**: in nine short scenes, change the setting and Pip’s pose separately. Look for the event in the words and the visible clues that support the mood. A smile can make a rainy day playful; a frown can make a sunny place feel uncertain.
+- **Year 4, AC9E4LE03**: in nine new scenes, decide what to reveal in the picture and choose Pip’s next line. Both choices change the artwork. Match evidence about why tension builds, eases or shifts. For example, a boat arriving solves one problem, but Pip can still hesitate to board.
+
+The learner can try different sketches freely before checking. A carrot needs both the illustration and the evidence. The gallery reopens the four selected pictures with the story and explanation. Original local SVGs change physical shapes, distance and concealment, not only colour. Each illustration has a text alternative. The choices check clues in the specified scene, not how every reader must feel. A partner should still discuss different interpretations and longer illustrated works. No claim for independently analysing a novel or for reading culturally situated works. See [NSW Stage 2 literature, EN2-UARL-01](https://curriculum.nsw.edu.au/learning-areas/english/english-k-10-2022/content/stage-2/fab25868d7) and the national Year 3 and Year 4 links above.
 
 ## Second gap family: Bunny Post
 
@@ -147,6 +156,7 @@ Each book has nine original scenes. One guided page leads to three distinct chec
 
 ## Verification and next step
 
+- Picture stories tests check 18 independent keys, all 216 layer/evidence combinations and 54 scene states including unfinished layers. `python tests/english-studio-story.mobile.py` and `python tests/english-studio.mobile.py` passed at 320 and 390 px. Checks include actual picture pixel changes, both reading levels, the original four visual levels, corrections, hints, keyboard and 44 px touch targets, gallery review, reward conditions and reload.
 - Bunny Post map tests check independent keys for all 18 short texts, phase positions, chart values and 162 moves. `python tests/english-post-map.mobile.py` and the existing `python tests/english-post.mobile.py` passed from the root entry at 320 and 390 px. Checks include letter and map paths, switching, chart scale, correction, saved explanations, postbag review, 44 px controls, reward eligibility and reload.
 - Year 3 books tests check 18 scenes against separate keys, all 144 topic placements, 135 verb combinations, 81 syllable/sound choices, 108 ordered blends and both covered words. `python tests/english-year3-books.mobile.py` passed through the root app and Skills by Year in touch Chromium at 320 and 390 px. Checks include correction, hints, keyboard and touch, 44 px controls, edited paragraphs, covered recall, page review, revision labels, rewards and reload.
 - Dialogue Studio tests check 54 captions against independent keys, all 508 combinations, short and malformed input, the ownership contrasts and the Year 6 revision boundary. `python tests/english-dialogue-studio.mobile.py` passed through the root app and Skills by Year at 320 and 390 px, including live previews, keyboard, undo, a retained first edit, correction, 44 px controls, review, rewards, reload and the Year 6 practice label.
@@ -160,4 +170,4 @@ Each book has nine original scenes. One guided page leads to three distinct chec
 - The Sentence Workshop tests exercise all 39 briefs and check agreement, tense, joining, dual qualifiers and relative-clause position. `python tests/english-sentences.mobile.py` passed through the root menu and Skill Map in 320 and 390 px touch Chromium, with undo, correction, keyboard, comparison, saved rewards and reload.
 - `python tests/english-post.mobile.py` passed in touch Chromium at 320 and 390 px via the root home menu and Skills by Year. Tests include audience swaps, cutting lines, original/edit comparisons, corrections, postbag copies, saved rewards, hints, keyboard reselection and 44 px minimum controls.
 - `python tests/english-studio.mobile.py` passed in touch Chromium at 320 and 390 px through the root HTML, Skill Map and home menu. It exercises all four levels, corrections, hints, undo, both lenses, result galleries, reward persistence and 44 px minimum controls. Use Python Playwright and Chromium; set `CHROMIUM_PATH` when needed.
-- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: strengthen Year 4 cohesion and character development. Zero empty game gaps does not mean full coverage: eight partial rows, 31 together activities and the remaining skills in the curriculum inventory still matter. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.
+- Not verified: physical devices, classroom effectiveness, screen-reader use or the live deployment. Next: strengthen Year 4 cohesion and comparing texts across time. Zero empty game gaps does not mean full coverage: six partial rows, 31 together activities and the remaining skills in the curriculum inventory still matter. Oral discussion, extended composition and culturally situated reading still need authentic texts and a human response; do not auto-grade them.

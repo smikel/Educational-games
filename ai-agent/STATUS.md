@@ -137,3 +137,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Integrated verification: 198 Node tests; combined Chromium checks cover Map Maker, original Bunny Post, the new text maps and Skills by Year.
 - The map has 148 playable concepts, 12 partial, 1 game gap and 35 adult-led. The only wholly unserved game row is Year 3 duration.
 - Next: add duration and illustrated literature practice; do not claim oral, extended, or human-led work has been assessed. No physical learner test.
+
+## Syllabus coverage pass: duration and picture stories
+
+- Clock Quest Year 3 adds the untimed How long? mode for estimating, comparing and using seconds, minutes, hours and days. Simulated jumps avoid waiting and the original clock-hands mode remains the default. Physical timing remains separate.
+- Picture Studio Years 3–4 adds original illustrated stories. Change the scene and check how visual details affect character clues, mood or tension. Extended interpretation and human-led work remain outside the game.
+- Integrated verification: 208 Node tests; Clock Quest duration, original Picture Studio, picture stories and Skills by Year ran in Chromium.
+- 151 playable concepts, 10 partial, no wholly unserved game rows, and 35 adult-led activities. Coverage status means practice, not mastery or entire descriptions covered. Official checklists retain their detailed gaps. No physical learner test.
+- Next: deeper practice for Year 4 strategies/equations and paragraph cohesion.

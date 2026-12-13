@@ -8,7 +8,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
 | Maths | 20 | 2 | 0 | 1 |
-| English | 16 | 3 | 0 | 9 |
+| English | 17 | 2 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -58,7 +58,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Punctuating dialogue | AC9E4LA12, EN2-CWT-01 | [x] Game ready | Dialogue Studio | Repair a quote with a capital, speech marks, a comma and the right ending for a statement or question. |
 | Literature | Similar plots in different settings | AC9E4LE01, EN2-UARL-01 | [~] Practise together | — | Read a First Nations Australian story and another Australian or world story. Compare how relationships shape similar events. |
 | Literature | Explaining a response to a story | AC9E4LE02, EN2-UARL-01 | [~] Practise together | — | Tell a partner how an opening or repeated phrase affected you and support your view with a passage. |
-| Literature | What makes a story gripping? | AC9E4LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer what a character means. Next, compare how illustrations and plot details build tension. |
+| Literature | What makes a story gripping? | AC9E4LE03, EN2-UARL-01 | [x] Game ready | Picture Studio, Story Sleuth | Choose Picture stories in Picture Studio. Change what the picture reveals and Pip’s reply, then find evidence of rising or easing tension. |
 | Literature | Wordplay and literary effects | AC9E4LE04, EN2-UARL-01 | [x] Game ready | Story Sounds | Give two lines one shared word. Replace it and find which line loses its meaning and why the joke changes. |
 | Literature | Developing a character and plot | AC9E4LE05, EN2-CWT-01 | [~] Practise together | — | Write a scene where a character has a problem. Ask a reader what motivated the character and revise. |
 | Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [~] Partial | Text Trails | Compare a detail that changes or stays the same in imagined reports from two periods. Next: compare actual reports from different times. |
@@ -144,7 +144,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA12 | Write dialogue with quotation marks, capitals, commas and suitable sentence endings. | Playable practice linked | Dialogue Studio |
 | AC9E4LE01 | Trace shared plots, ideas and relationships across settings in First Nations Australian, other Australian and world literature. | Practise together | — |
 | AC9E4LE02 | Explain how structure and language affect your response when sharing a view of a literary work. | Practise together | — |
-| AC9E4LE03 | Discuss how writers and illustrators build interest through characters, settings and dramatic tension. | Partial practice linked | Story Sleuth |
+| AC9E4LE03 | Discuss how writers and illustrators build interest through characters, settings and dramatic tension. | Playable practice linked | Picture Studio, Story Sleuth |
 | AC9E4LE04 | Examine how authors and poets use wordplay and literary techniques to shape meaning. | Playable practice linked | Story Sounds |
 | AC9E4LE05 | Develop plot, characters and setting when writing and revising literature. | Practise together | — |
 | AC9E4LY01 | Compare accounts from different periods written for similar readers and purposes; notice how events are portrayed. | Partial practice linked | Text Trails |
@@ -171,7 +171,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA10 | Compare how placement and framing direct attention in a moving scene as well as a still picture. |
 | AC9E4LA11 | Gather words from varied reading and use them in new contexts rather than only selecting a synonym and opposite. |
 | AC9E4LA12 | Write a conversation with changing speakers, paragraph breaks and varied tags. Edit complete dialogue without a supplied palette. |
-| AC9E4LE03 | Discuss how an illustrator’s choices, character development and plot build tension together. |
+| AC9E4LE03 | Compare extended scenes by different writers and illustrators. Discuss how a character changes and how tension builds across a whole plot. |
 | AC9E4LE04 | Find deliberate wordplay beyond double meanings. Explain its effect in varied poems and longer literary texts. |
 | AC9E4LY01 | Compare real accounts intended for similar audiences, including a source from a different period. Fictional school reports only model the comparison. |
 | AC9E4LY02 | Follow spoken instructions, acknowledge a contrasting view and extend it on topic. A partner should check the exchange. |
