@@ -159,3 +159,9 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Text Trails adds Year 5 Build a case: restate a concern fairly, match evidence and a reason, and revise a reply. Practice uses fictional evidence; independent research and judgement using real sources remain partial.
 - The map now has 156 playable concepts, five partial English rows, no game gaps and 35 adult-led activities. Maths has 89 playable rows and four adult-led investigations. This does not assess every subskill or certify mastery.
 - Next: improve Year 6 extended writing practice and gather physical phone playtest feedback when available.
+
+## Syllabus coverage pass: make and revise a page
+
+- Year 6 Paragraph Patch now includes Make a page. Choose a story, report or proposal, plan for its reader, draft two paragraphs, choose an illustration, write a caption and review the revision. The original arrangement puzzles are unchanged.
+- The activity does not upload or retain the player's draft. An explicit download saves the revised text and a description of the picture on the device. Self-checking and a completion star do not grade the writing.
+- The Year 6 writing row stays partial: guided drafting is practice, not independent writing or an authentic reader's feedback. Counts remain 156 playable, five partial and 35 adult-led.

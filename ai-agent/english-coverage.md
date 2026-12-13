@@ -172,8 +172,23 @@ Nine short fictional debates. One coached case precedes three fresh checks on re
 
 **AC9E5LA02 stays partial.** Real-world authority and independent composing need a separate task. With an adult, compare two real sources, identify who gathered the evidence and how, then make your own case responding to a different view. See the Year 5 national source above and [NSW Stage 3: evaluating sources](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-evaluating-sources-) for EN3-RECOM-01.
 
+## Paragraph Patch · Year 6 Make a page
+
+In `#stitch`, choose **Make a page** before moving a strip, or after a round. **Order strips** remains the default; Year 5 keeps the original game only.
+
+- **Story:** give a younger reader a clue in a garden mystery. Choose a feather or a trail of paw prints.
+- **Report:** compare two invented butterfly counts for a garden club, with a picture graph or bar chart. Avoid claiming a cause from the two observations.
+- **Proposal:** recommend a reading seat to the school council. Choose a plan by the tree or flowers and account for the walkers who use the path.
+
+The learner edits one supplied example, plans two ideas, then writes a title, caption and two short paragraphs. The first draft is held for comparison with later revisions, including picture changes. Editing reopens the learner’s checks. A correct warm-up earns a carrot; the reviewed reader copy earns a completion star once per brief per visit. No score or perfect-round award is inferred from original writing.
+
+Drafts stay in memory while Paragraph Patch is open. Leaving the game or reloading clears them. **Save words (.txt)** explicitly downloads the reviewed words and a picture description, not the illustration, plan, older drafts or review notes. No public posting, account, tracking or app storage of the writing. Use invented examples, not personal details.
+
+**AC9E6LY06 / EN3-CWT-01 remain partial.** A short page is not independent extended writing or publication to a real audience. Ask someone to read it, act on their feedback and develop a longer piece. See the national Year 6 source above and the [NSW English 3–6 focus-area guide, page 9](https://education.nsw.gov.au/content/dam/main-education/en/home/teaching-and-learning/curriculum/english/documents/english-3%E2%80%936-reference-guide-focus-areas.pdf#page=9).
+
 ## Verification and next step
 
+- Make a page tests cover three briefs, six illustrations, planning and revision state, first-draft preservation and export exclusions. `python tests/english-make-page.mobile.py`, `python tests/english-year5.mobile.py` and `python tests/english-year6.mobile.py` passed at 320 and 390 px in touch Chromium. Checks include editing text and artwork, draft isolation, 44 px controls, keyboard, local downloads, safe rendering of typed markup, reward limits, reload and original rounds. Physical keyboards, phone share/download behaviour and actual learner writing are not assessed.
 - Build a case tests check nine separate answer keys, all 216 possible drafts and incomplete or invalid inputs. `python tests/english-text-cases.mobile.py` and the original `python tests/english-text-trails.mobile.py` passed at 320 and 390 px through the root menu and Skills by Year. Checks include edits, four kinds of correction, source visibility, 44 px controls, touch and keyboard selection, review, first-try rewards, replay, reload and the other year levels.
 - Paragraph trails tests check nine independent keys and all 432 combinations of words, link and continuation, plus incomplete or invalid selections. `python tests/english-clause-trails.mobile.py` checked both entries, intact text, corrections, 44 px touch, keyboard, review, rewards and reload at 320 and 390 px. The original Year 4 and Year 5 mobile suites also passed, and Year 6 still labels the Year 5 revision.
 - Picture stories tests check 18 independent keys, all 216 layer/evidence combinations and 54 scene states including unfinished layers. `python tests/english-studio-story.mobile.py` and `python tests/english-studio.mobile.py` passed at 320 and 390 px. Checks include actual picture pixel changes, both reading levels, the original four visual levels, corrections, hints, keyboard and 44 px touch targets, gallery review, reward conditions and reload.

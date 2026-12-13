@@ -1,4 +1,5 @@
 import { patches6 } from './english-stitch-year6.mjs';
+import { writingDesk } from './english-make-page.mjs';
 
 // Each sentence deliberately depends on its immediate predecessor. The first
 // sentence names a new topic, not a fact the reader must already know.
@@ -91,7 +92,9 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
   function button(cls, label, click) {
     const node = el('button', cls, label);
     node.type = 'button';
-    node.addEventListener('click', click);
+    node.addEventListener('click', () => {
+      if (host.contains(root) && root.contains(node) && !node.disabled) click();
+    });
     return node;
   }
   const root = el('section', 'english-game stitch-game');
@@ -111,6 +114,19 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
     return quilt;
   }
   let round, index, firstTry;
+  const write = year === 6 ? writingDesk({root, el, button, modes, rng, onAttempt, onComplete, onRoundStart}) : null;
+  function modes(writing = false) {
+    const bar = el('div', 'maker-choices');
+    bar.setAttribute('role', 'group');
+    bar.setAttribute('aria-label', 'Paragraph Patch activities');
+    for (const [name, selected, action] of [['Order strips', !writing, start], ['Make a page', writing, write]]) {
+      const tab = button('maker-chip', name, action);
+      tab.setAttribute('aria-pressed', String(selected));
+      tab.disabled = selected;
+      bar.append(tab);
+    }
+    return bar;
+  }
   function start() {
     round = makeStitchRound(rng, stitchPack ?? (year === 6 ? patches6 : patches));
     index = firstTry = 0;
@@ -123,6 +139,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
     const total = round.length - 1;
     summary.append(title, blanket(round.length, true), el('p', '', 'Bunny’s picnic blanket is ready!'), el('p', '', firstTry + ' of ' + total + ' checks solved without help.'));
     root.replaceChildren(summary, button('primary-btn', 'Play again', start));
+    if (write) root.append(modes());
     onComplete?.({game:'stitch', firstTry, total, solved:total});
     title.tabIndex = -1;
     title.focus();
@@ -130,6 +147,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
 
   function show() {
     const q = round[index], arranged = [];
+    const paths = write && index === 0 ? modes() : null;
     let fixed = 0, supported = false, solved = false;
     const active = () => host.contains(root) && round[index] === q;
     const status = el('div', 'play-status', q.practice ? 'Practice' : 'Check ' + index + ' of ' + (round.length - 1));
@@ -206,6 +224,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
       const available = q.choices.filter(line => !arranged.includes(line)).map(line => {
         const item = button('stitch-option', line, () => {
           if (!active() || solved || full || !strips.contains(item)) return;
+          paths?.remove();
           arranged.push(line);
           refresh();
         });
@@ -221,6 +240,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
     }
     controls.append(undo, reset, hint, check);
     root.replaceChildren(status);
+    if (paths) root.append(paths);
     if (q.practice) root.append(coach);
     root.append(title);
     if (q.spare && !q.practice) root.append(el('p', 'english-coach', 'Leave out one sentence that breaks the chain of ideas.'));

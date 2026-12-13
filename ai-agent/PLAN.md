@@ -59,5 +59,6 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Clock Quest now offers untimed Year 3 duration practice; Picture Studio adds illustrated storytelling for Years 3–4. All national concept rows now have at least playable, partial or person-led practice.
 - [x] Year 4 balances, efficient arithmetic and paragraph cohesion have verified playable activities.
 - [x] Add Year 6 fraction ordering and operations, and a guided Year 5 case-building activity. Claim evaluation with real sources remains partial.
-- [~] Add a Year 6 draft-and-revise activity for extended writing; keep independent writing and human assessment separate.
+- [x] Add a Year 6 draft-and-revise activity for extended writing; keep independent writing and human assessment separate.
+- [ ] Validate writing and source judgement with real audiences or sources; do not convert practical limits into additional multiple-choice games.
 - [ ] Maths next: learner playtest on a physical phone or adult-led investigations; no unserved maths game row remains.

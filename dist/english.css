@@ -144,3 +144,34 @@
 .trail-options { display:grid; gap:.36rem; }
 #game .clause-game .trail-ending { text-align:left; font-weight:580; }
 #game .clause-game .trail-ending[aria-pressed=true] { border-color:#694485; border-width:2px; background:#f4e8ff; color:#582f75; }
+
+/* A short private writing desk inside Year 6 Paragraph Patch. */
+.maker-heading { color:var(--en-accent); font-size:1.2rem; margin:.46rem 0; scroll-margin-top:5.25rem; }
+.maker-briefs,.maker-choices { display:grid; gap:.45rem; margin:.55rem 0; grid-template-columns:minmax(0,1fr); }
+.maker-choices { grid-template-columns:repeat(2,minmax(0,1fr)); }
+#game .stitch-game .maker-chip,#game .maker-work button { min-width:44px; min-height:46px; line-height:1.25; }
+#game .maker-work button.primary-btn:disabled { opacity:.55; }
+#game .maker-briefs button { text-align:left; padding:.67rem; font-weight:550; border-color:#bf9664; }
+#game .maker-briefs button:disabled { opacity:.65; text-decoration:line-through; }
+#game .maker-brief strong { display:block; margin-bottom:.34rem; color:#704015; font-weight:800; }
+#game .stitch-game .maker-chip[aria-pressed=true] { background:#72441d; color:#fff; border-color:#72441d; opacity:1; }
+#game .maker-briefs .maker-chip[aria-pressed=true]::before { content:"✓ "; }
+.maker-work p { margin:.42rem 0; }
+.maker-guide { font-weight:690; }
+.maker-help { color:#523c27; }
+.maker-private { font-size:.91rem; color:#5d4a37; }
+.maker-note { border-left:.2rem solid #bd8335; background:#ffedc5; padding:.38rem .5rem; }
+.maker-art { overflow:hidden; margin:.45rem auto; max-width:24rem; border-radius:.65rem; }
+.maker-art svg { width:100%; height:auto; display:block; }
+.maker-field { display:grid; grid-template-columns:minmax(0,1fr); margin:.52rem 0; gap:.25rem; font-weight:700; }
+.maker-input { width:100%; min-height:46px; padding:.56rem; font:400 1rem/1.4 system-ui,sans-serif; color:#253a2c; border:1px solid #9a7d5d; background:#fffefa; border-radius:.57rem; scroll-margin-top:5rem; resize:vertical; }
+.maker-count { color:#74421c; font-weight:630; }
+.maker-input:focus-visible { outline:3px solid #663ca2; outline-offset:2px; }
+.maker-sheet { margin:.55rem 0; padding:.65rem; color:#20392f; background:#fff; border:1px solid #c6a069; border-radius:.7rem; box-shadow:0 .12rem 0 #e0bf8d; }
+.maker-sheet h4 { font-size:1.3rem; line-height:1.22; margin:0; }
+.maker-sheet figure { margin:.45rem 0; }
+.maker-sheet figcaption { text-align:center; margin-top:-.18rem; font-size:.94rem; color:#655039; }
+.maker-sheet p { white-space:pre-wrap; }
+#game .maker-sheet p { line-height:1.5; }
+#game .maker-work .maker-return { margin-top:.5rem; }
+#game .maker-work > button + button { margin-left:.35rem; }

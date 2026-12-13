@@ -307,7 +307,7 @@ export const englishCoverage = {
       practice: 'Test two viewpoints by selecting evidence from both texts and choosing the link the clues support.' },
     { id: 'en6-ly06', strand: 'Literacy', concept: 'Editing and publishing a complete text',
       evidence: ['AC9E6LY06', 'EN3-CWT-01'], status: 'partial', games: ['press', 'stitch'],
-      practice: 'Revise punctuation and cohesion in supplied text. Independent planning, drafting and reader feedback still need practice.' },
+      practice: 'In Paragraph Patch, choose Make a page. Plan, write and revise two illustrated paragraphs. Get feedback from a real reader.' },
     { id: 'en6-ly07', strand: 'Literacy', concept: 'Presenting a clear case',
       evidence: ['AC9E6LY07', 'EN3-OLC-01'], status: 'together', games: [],
       practice: 'Plan a short presentation with a supporting visual. Rehearse, take questions and adapt it for a second audience.' },

@@ -64,7 +64,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Influencing an audience | AC9E6LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Pair an opening and closing strategy, then identify how their placement and wording influence a named audience. |
 | Literacy | Choosing a route through a text | AC9E6LY04, EN3-RECOM-01 | [x] Game ready | Info Quest | Choose the right publisher and edition, locate a detail and judge how the contents, subheadings or glossary helped. |
 | Literacy | Comparing sources and perspectives | AC9E6LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth, Text Trails | Test two viewpoints by selecting evidence from both texts and choosing the link the clues support. |
-| Literacy | Editing and publishing a complete text | AC9E6LY06, EN3-CWT-01 | [~] Partial | Comma Press, Paragraph Patch | Revise punctuation and cohesion in supplied text. Independent planning, drafting and reader feedback still need practice. |
+| Literacy | Editing and publishing a complete text | AC9E6LY06, EN3-CWT-01 | [~] Partial | Comma Press, Paragraph Patch | In Paragraph Patch, choose Make a page. Plan, write and revise two illustrated paragraphs. Get feedback from a real reader. |
 | Literacy | Presenting a clear case | AC9E6LY07, EN3-OLC-01 | [~] Practise together | — | Plan a short presentation with a supporting visual. Rehearse, take questions and adapt it for a second audience. |
 | Literacy | Uncommon sound and letter patterns | AC9E6LY08, EN3-SPELL-01 | [x] Game ready | Spelling Studio | Stamp complex words with ch, sc or final que. Find another word where the letters make the same sound. |
 | Literacy | Greek and Latin roots in specialist words | AC9E6LY09, EN3-SPELL-01 | [x] Game ready | Word Workshop | Use familiar roots and endings to distinguish technical terms and near-miss spellings. |
@@ -169,7 +169,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LY02 | Respond in a live discussion, adjusting formality while probing claims, developing counterarguments and evaluating experiences and evidence. |
 | AC9E6LY04 | Choose and compare real texts for different purposes. Judge how alternative structures help or hinder finding and checking meaning. |
 | AC9E6LY05 | Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision. |
-| AC9E6LY06 | Plan, draft, edit and publish original written and mixed-media work for each purpose. Check paragraph links, syntax, tense, imagery, visuals, punctuation and spelling. |
+| AC9E6LY06 | Plan and publish longer original texts for different audiences. Ask a reader for feedback, then revise paragraph links, sentence variety, verb groups, vocabulary, visuals and conventions. |
 | AC9E6LY07 | Develop a theme in a rehearsed spoken and mixed-media presentation using arguments, precise language and controlled delivery. |
 | AC9E6LY08 | Read and independently spell more complex words beyond the three practised patterns. Selecting tiles does not establish fluent decoding. |
 | AC9E6LY09 | Produce unfamiliar technical spellings from Greek and Latin roots and defend the spelling choice without supplied options. |
