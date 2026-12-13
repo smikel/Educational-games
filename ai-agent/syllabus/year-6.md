@@ -59,7 +59,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | An author’s distinctive style | AC9E6LE03, EN3-UARL-01 | [x] Game ready | Story Sounds | Match a mystery passage to an invented writer, then support the match with a clue about rhythm, voice or imagery. |
 | Literature | How poetry sounds and feels | AC9E6LE04, EN3-UARL-01 | [x] Game ready | Word Garden | Pair a word picture with its meaning and a repeated or imitated sound with its effect in a short poem. |
 | Literature | Reworking a literary text | AC9E6LE05, EN3-UARL-01 | [~] Practise together | — | Adapt the plot of a familiar tale and experiment with imagery. Ask a reader how the new version feels. |
-| Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth, Text Trails | Compare invented media accounts of one event from different places and periods. Next: check real reporting against its context. |
+| Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth, Text Trails | In Text Trails, choose Mars newsroom. Match NASA’s changing focus to the evidence and set aside unsupported claims. Read the originals independently. |
 | Literacy | Testing arguments respectfully | AC9E6LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s argument, challenge one reason with a question and check you understood the reply. |
 | Literacy | Influencing an audience | AC9E6LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Pair an opening and closing strategy, then identify how their placement and wording influence a named audience. |
 | Literacy | Choosing a route through a text | AC9E6LY04, EN3-RECOM-01 | [x] Game ready | Info Quest | Choose the right publisher and edition, locate a detail and judge how the contents, subheadings or glossary helped. |
@@ -165,7 +165,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E6LE01 | Compare readers’ responses to characters and events across historical, social and cultural contexts, including First Nations Australian writing. |
 | AC9E6LE03 | Compare several complete works by an actual author. Quote evidence for recurring style and explain how it varies across texts. |
 | AC9E6LE04 | Explain how sound and imagery interact across a whole poem rather than only matching effects in a pair of lines. |
-| AC9E6LY01 | Compare authentic archived and current reports. Check the circumstances of publication and separate evidence from assumptions about each community. |
+| AC9E6LY01 | Independently compare full archived and current reports from different publishers. Check publication context and distinguish evidence from assumptions beyond the guided NASA summaries. |
 | AC9E6LY02 | Respond in a live discussion, adjusting formality while probing claims, developing counterarguments and evaluating experiences and evidence. |
 | AC9E6LY04 | Choose and compare real texts for different purposes. Judge how alternative structures help or hinder finding and checking meaning. |
 | AC9E6LY05 | Combine information from several longer sources, resolve conflicts and explain when a summary or inference needs revision. |

@@ -72,3 +72,26 @@
 .case-basis { color:#374957; font-size:.95rem; }
 .case-response { border-top:1px dashed #d8c496; padding-top:.36rem; font-weight:680; color:var(--en-accent); }
 .case-summary { margin:.5rem 0; color:var(--en-accent); font-weight:650; }
+
+/* Mars newsroom: two dated clips and movable editorial labels. */
+.news-credit { font-size:.9rem; color:#60511c; font-weight:700; margin:.4rem 0; }
+.news-clip { padding:.45rem .6rem; border-left:.24rem solid #4872a3; border-radius:.4rem; background:#e9f2ff; margin:.32rem 0; }
+.news-clip:last-child { border-left-color:#ad7036; background:#fff1da; }
+.news-clip h4,.news-clip p,.news-sorted,.news-note { margin:.12rem 0; }
+.news-clip h4 { color:#244a74; font-size:.97rem; }
+.news-clip:last-child h4 { color:#6b4217; }
+.news-task,.news-lead { font-weight:700; color:var(--en-accent); margin:.42rem 0; }
+.news-board { display:grid; gap:.35rem; }
+.news-row { display:grid; grid-template-columns:5.3rem minmax(0,1fr); align-items:center; gap:.25rem; font-size:.95rem; }
+.news-row b { color:#315054; }
+#game .text-trails-game .news-strip,#game .text-trails-game .news-pin {
+  text-align:left; border-color:#83acae; font-weight:590; color:#163c42; min-height:46px; }
+#game .text-trails-game .news-strip { border-style:dashed; }
+#game .text-trails-game .news-pin { display:block; width:100%; margin:.25rem 0; }
+#game .text-trails-game :is(.news-pin,.news-strip)[aria-pressed=true] {
+  background:#18585e; color:white; border-style:solid; text-decoration:underline; text-underline-offset:.14rem; }
+.news-page { padding:.5rem .65rem; background:#fffefa; border:1px solid #aabdb5; border-radius:.65rem; margin-top:.45rem; }
+.news-note { color:#124d44; font-weight:650; padding:.4rem 0; }
+.news-sources summary,.news-sources a { display:block; padding:.65rem 0; min-height:46px; cursor:pointer; font-weight:650; color:#214e53; }
+.news-sources summary { display:list-item; }
+.news-sources p { margin:0; }

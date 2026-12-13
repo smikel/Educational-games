@@ -165,3 +165,9 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Year 6 Paragraph Patch now includes Make a page. Choose a story, report or proposal, plan for its reader, draft two paragraphs, choose an illustration, write a caption and review the revision. The original arrangement puzzles are unchanged.
 - The activity does not upload or retain the player's draft. An explicit download saves the revised text and a description of the picture on the device. Self-checking and a completion star do not grade the writing.
 - The Year 6 writing row stays partial: guided drafting is practice, not independent writing or an authentic reader's feedback. Counts remain 156 playable, five partial and 35 adult-led.
+
+## Syllabus coverage pass: Mars newsroom
+
+- In Years 4 and 6, Text Trails compares two attributed summaries of NASA reports on Ingenuity: the first flight as news in 2021 and the mission as a whole in 2024. Select evidence about how publication date, purpose and available facts changed the emphasis.
+- The original game and Year 5 case mode remain. Opening a linked NASA source is optional. Two years use the same pair of texts; independent reading across sources remains partial.
+- The map remains at 156 playable, five partial and 35 adult-led. The remaining priority is to test representative games on the target phone and practise open-ended reading, writing, speaking and investigations with a person. Do not turn these limits into extra quizzes.

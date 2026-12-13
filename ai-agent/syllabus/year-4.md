@@ -61,7 +61,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | What makes a story gripping? | AC9E4LE03, EN2-UARL-01 | [x] Game ready | Picture Studio, Story Sleuth | Choose Picture stories in Picture Studio. Change what the picture reveals and Pip’s reply, then find evidence of rising or easing tension. |
 | Literature | Wordplay and literary effects | AC9E4LE04, EN2-UARL-01 | [x] Game ready | Story Sounds | Give two lines one shared word. Replace it and find which line loses its meaning and why the joke changes. |
 | Literature | Developing a character and plot | AC9E4LE05, EN2-CWT-01 | [~] Practise together | — | Write a scene where a character has a problem. Ask a reader what motivated the character and revise. |
-| Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [~] Partial | Text Trails | Compare a detail that changes or stays the same in imagined reports from two periods. Next: compare actual reports from different times. |
+| Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [~] Partial | Text Trails | In Text Trails, choose Mars newsroom. Swap labels and link evidence in summaries of two real NASA updates. Then read the originals. |
 | Literacy | Listen, follow and build on a point | AC9E4LY02, EN2-OLC-01 | [~] Practise together | — | Follow a partner’s instructions, repeat the key idea, then add a related suggestion. |
 | Literacy | How a writer meets a purpose | AC9E4LY03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Select the opening and ending that make a piece fiction, factual reporting or an appeal. |
 | Literacy | Fluent reading and self-correction | AC9E4LY04, EN2-REFLU-01 | [~] Practise together | — | Read an unfamiliar paragraph aloud. Pause where meaning breaks down, correct it and read again. |
@@ -173,7 +173,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E4LA12 | Write a conversation with changing speakers, paragraph breaks and varied tags. Edit complete dialogue without a supplied palette. |
 | AC9E4LE03 | Compare extended scenes by different writers and illustrators. Discuss how a character changes and how tension builds across a whole plot. |
 | AC9E4LE04 | Find deliberate wordplay beyond double meanings. Explain its effect in varied poems and longer literary texts. |
-| AC9E4LY01 | Compare real accounts intended for similar audiences, including a source from a different period. Fictional school reports only model the comparison. |
+| AC9E4LY01 | Read complete accounts from different times for similar readers. Explain in your own words what changes and what stays the same beyond the guided NASA summaries. |
 | AC9E4LY02 | Follow spoken instructions, acknowledge a contrasting view and extend it on topic. A partner should check the exchange. |
 | AC9E4LY05 | Practise predicting, visualising, summarising, questioning, repairing confusion and evaluating a longer text, not just finding clues. |
 | AC9E4LY06 | Take each of a story, report and argument through to publication. Review the images, links between ideas, tense, word choice and spelling of long words. |

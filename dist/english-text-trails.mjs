@@ -1,6 +1,8 @@
 import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
 import { makeCaseRound } from './english-text-cases.mjs';
 import { showCase, caseReview } from './english-text-cases-view.mjs';
+import { makeNewsRound } from './english-news-rounds.mjs';
+import { showNews, newsReview } from './english-news-view.mjs';
 
 const guides = {
   3:'“Must” is a rule. “Should” gives advice. “Could” or “might” leaves a choice.',
@@ -26,7 +28,12 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
   const doc = host.ownerDocument;
   const root = el('section','english-game text-trails-game');
   root.setAttribute('aria-label','Text Trails');
-  let deck, index, firstTry, cases=false;
+  // One secondary activity per year; the baseline paired reading stays first.
+  const extra = year===5 ? {name:'Build a case', make:makeCaseRound, show:showCase, review:caseReview,
+    next:'Next case', done:'Cases complete!'} : year===4 || year===6 ?
+    {name:'Mars newsroom', make:makeNewsRound, show:showNews, review:newsReview,
+    next:'Next layout', done:'Newsroom complete!'} : null;
+  let deck, index, firstTry, secondary=false;
   function el(tag,cls,text='') {
     const node = doc.createElement(tag);
     node.className = cls;
@@ -60,12 +67,12 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
     const bar=el('div','case-modes');
     bar.setAttribute('role','group');
     bar.setAttribute('aria-label','Text Trails activities');
-    for(const [isCase,name] of [[false,'Pair texts'],[true,'Build a case']]) {
+    for(const [alt,name] of [[false,'Pair texts'],[true,extra.name]]) {
       const tab=button('case-tab',name,()=>{
-        cases=isCase;
+        secondary=alt;
         start();
       });
-      tab.disabled=cases===isCase;
+      tab.disabled=secondary===alt;
       tab.setAttribute('aria-pressed',String(tab.disabled));
       bar.append(tab);
     }
@@ -73,14 +80,14 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
   }
   function start() {
     if (!host.contains(root)) return;
-    deck = cases ? makeCaseRound(year,rng) : makeTrailRound(year,rng);
+    deck = secondary ? extra.make(year,rng) : makeTrailRound(year,rng);
     index = firstTry = 0;
     onRoundStart?.();
     show();
   }
   function finish() {
     const total = deck.length-1;
-    const title = el('h2','',cases?'Cases complete!':'Trail complete!');
+    const title = el('h2','',secondary?extra.done:'Trail complete!');
     const card = el('div','prompt-card english-end');
     const map = el('div','tt-map');
     map.innerHTML = track(deck.length);
@@ -90,8 +97,8 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
     function visit(i) {
       [...stops.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(j===i)));
       const task = deck[i];
-      if(cases) {
-        notes.replaceChildren(caseReview(task,el));
+      if(secondary) {
+        notes.replaceChildren(extra.review(task,el));
         return;
       }
       notes.replaceChildren(clips(task,task.pages.map(p=>p.target)),
@@ -101,7 +108,7 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
     card.append(title,map,el('p','',firstTry+' of '+total+' checks solved without help. Tap a stop to revisit the clues.'),stops);
     visit(deck.length-1);
     root.replaceChildren(card,notes,button('primary-btn','Play again',start));
-    if(year===5) root.append(modes());
+    if(extra) root.append(modes());
     onComplete?.({game:'text-trails',total,solved:total,firstTry});
     focus(title);
   }
@@ -115,9 +122,9 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
     const map = el('span','tt-map');
     map.innerHTML = track(index);
     status.append(map);
-    const paths=year===5 && index===0 ? modes() : null;
+    const paths=extra && index===0 ? modes() : null;
     function advance(actions) {
-      const label = index===deck.length-1?'View my trail':task.practice?'Start the checks':cases?'Next case':'Next pair';
+      const label = index===deck.length-1?'View my trail':task.practice?'Start the checks':secondary?extra.next:'Next pair';
       actions.replaceChildren(button('primary-btn',label,()=>{
         if (!active() || !solved) return;
         if (++index===deck.length) finish();
@@ -125,8 +132,8 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
       }));
       onAttempt?.(true);
     }
-    if(cases) {
-      showCase(task,{root,status,modes:paths,focus,el,button,onAttempt,solved:(usedHelp,controls)=>{
+    if(secondary) {
+      extra.show(task,{root,status,modes:paths,focus,el,button,onAttempt,solved:(usedHelp,controls)=>{
         if(!active() || solved) return;
         solved=true;
         if(!task.practice && !usedHelp) firstTry++;

@@ -60,5 +60,6 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Year 4 balances, efficient arithmetic and paragraph cohesion have verified playable activities.
 - [x] Add Year 6 fraction ordering and operations, and a guided Year 5 case-building activity. Claim evaluation with real sources remains partial.
 - [x] Add a Year 6 draft-and-revise activity for extended writing; keep independent writing and human assessment separate.
+- [x] Add Mars newsroom for Years 4 and 6 using dated, attributed reporting about the same event. Reading the original documents independently remains partial.
 - [ ] Validate writing and source judgement with real audiences or sources; do not convert practical limits into additional multiple-choice games.
 - [ ] Maths next: learner playtest on a physical phone or adult-led investigations; no unserved maths game row remains.
