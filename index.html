@@ -1,0 +1,87 @@
+<!doctype html>
+<!-- Generated from dist/index.html by scripts/sync-pages.mjs. -->
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#fbf8f1">
+<title>Little Thinkers · Maths &amp; spelling games</title>
+<meta name="description" content="Two quick, friendly maths and spelling games for age eight.">
+<link rel="icon" href="./dist/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="./dist/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="masthead"><a class="brand" href="#home"><img src="./dist/icon.svg" width="33" height="33" alt=""><span>little thinkers</span></a><span class="age-badge">AGE 8</span></header>
+  <main id="main">
+  <section id="home" aria-labelledby="welcome-heading">
+    <div class="welcome">
+      <div class="welcome-text"><p class="eyebrow">THE PUZZLE CLUB</p><h1 id="welcome-heading">Ready to <em>play?</em></h1><p class="subtitle">Pick a game. Take your time.</p></div>
+      <svg class="spark" viewBox="0 0 105 98" aria-hidden="true">
+        <path fill="#f7be52" stroke="#18382e" stroke-width="2.6" stroke-linejoin="round" d="M51 11c3 19 8 26 28 32-19 6-25 13-28 32-5-20-11-26-30-32 19-6 25-13 30-32Z"/>
+        <path fill="none" stroke="#184936" stroke-width="2.4" stroke-linecap="round" d="M45 44h.1m11 0h.1m-12 6q6 7 13 0M21 22l-6-5m69 8 7-5M83 69l5 7M22 71l-7 5"/>
+        <circle cx="94" cy="40" r="3.5" fill="#68469c"/><circle cx="18" cy="59" r="2.5" fill="#68469c"/>
+      </svg>
+    </div>
+    <div class="game-menu">
+      <a class="game-tile maths-tile" href="#maths">
+        <div class="tile-text"><span class="category">MATHS</span><h2>Missing Number</h2><p>Find the number that makes the equation work.</p><span class="tile-button">Play maths</span></div>
+        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#274b37" stroke-width="2.5"><rect x="10" y="27" width="59" height="73" rx="13" fill="#fff7d7" transform="rotate(-13 39 63)"/><rect x="81" y="34" width="61" height="75" rx="13" fill="#84d4aa" transform="rotate(13 110 70)"/><path stroke-linecap="round" d="M36 51v24m-12-12h24M70 17l6-8m6 14 8-3M57 111l3 9m9-13 7 5"/></g><text x="108" y="86" text-anchor="middle" font-size="51" font-family="system-ui,sans-serif" font-weight="800" fill="#164531" transform="rotate(13 110 70)">?</text></svg>
+      </a>
+      <a class="game-tile spelling-tile" href="#spelling">
+        <div class="tile-text"><span class="category">SPELLING</span><h2>Word Detective</h2><p>Six guesses to crack a five-letter word.</p><span class="tile-button">Play spelling</span></div>
+        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#533870" stroke-width="2.5"><rect x="13" y="44" width="53" height="52" rx="10" fill="#fff7d7" transform="rotate(-14 39 70)"/><rect x="59" y="25" width="53" height="52" rx="10" fill="#f9c569" transform="rotate(11 85 51)"/><circle cx="104" cy="76" r="23" fill="#dfd0fc"/><path d="m121 92 18 18" stroke-width="9" stroke-linecap="round"/></g><text x="39" y="81" text-anchor="middle" font-size="31" font-family="system-ui,sans-serif" font-weight="800" fill="#533870">A</text><text x="85" y="61" text-anchor="middle" font-size="30" font-family="system-ui,sans-serif" font-weight="800" fill="#533870">B</text><path d="M105 67a9 9 0 0 1 9 9" fill="none" stroke="#7851a7" stroke-width="2.5" stroke-linecap="round"/></svg>
+      </a>
+      <a class="game-tile columns-tile" href="#columns">
+        <div class="tile-text"><span class="category">MATHS SKILL</span><h2>Column Maths</h2><p>Line up the digits. Carry or borrow one column at a time.</p><span class="tile-button">Try columns</span></div>
+        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#917134" stroke-width="2.5"><rect x="27" y="10" width="96" height="104" rx="15" fill="#fffdf3" transform="rotate(6 75 60)"/><path stroke-linecap="round" d="M47 79h61"/></g><g font-family="system-ui,sans-serif" text-anchor="end" font-weight="800" fill="#65480e"><text x="106" y="54" font-size="29">38</text><text x="106" y="74" font-size="24">+ 27</text><text x="106" y="105" font-size="24">65</text></g><text x="82" y="30" fill="#a26c17" font-family="system-ui,sans-serif" font-size="15" font-weight="850">1</text></svg>
+      </a>
+    </div>
+    <section class="fun-zone" aria-labelledby="fun-heading">
+      <h2 id="fun-heading">Just for fun</h2>
+      <div class="fun-grid">
+        <a class="mini-game match-tile" href="#match"><span class="mini-icon" aria-hidden="true">🦊</span><span><strong>Maths Match</strong><small>Flip cards to find each equation’s answer.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#pattern"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Pattern Pop</strong><small>Spot the rule. Find the next number.</small></span></a>
+      </div>
+    </section>
+    <p class="rounds" id="rounds" hidden></p>
+  </section>
+  <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">All games</a><div class="game-shell"><h1 id="game-title"></h1>
+      <aside class="buddy" id="buddy" data-mood="calm" data-outfit="" aria-label="Your bunny">
+        <svg class="buddy-rabbit" viewBox="0 0 92 80" role="img" aria-label="Calm bunny">
+          <defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fff0d7"/></linearGradient></defs>
+          <ellipse cx="46" cy="70" rx="30" ry="5" fill="#efc99e" opacity=".45"/>
+          <g class="buddy-ears" stroke="#75483a" stroke-width="1.8">
+            <path d="M32 42C18 31 14 10 22 7c8-3 19 17 17 32Z" fill="#fff5e6"/>
+            <path d="M52 39C52 25 64 4 72 8c7 4-1 25-12 36Z" fill="#fff5e6"/>
+            <path d="M32 35C23 24 22 14 24 13c3-1 10 12 10 21M56 35c3-11 10-21 13-21 2 1-2 12-10 22" fill="#f8b6bf" stroke="none"/>
+          </g>
+          <path d="M19 52c0-14 13-25 27-25s27 11 27 25c0 12-10 17-27 17s-27-5-27-17Z" fill="url(#fur)" stroke="#75483a" stroke-width="1.8"/>
+          <g fill="#f9b5b6"><ellipse cx="28" cy="54" rx="5.4" ry="2.8"/><ellipse cx="64" cy="54" rx="5.4" ry="2.8"/></g>
+          <g class="buddy-eyes" fill="#523229"><ellipse cx="35" cy="48" rx="2.5" ry="3.6"/><ellipse cx="57" cy="48" rx="2.5" ry="3.6"/></g>
+          <path class="buddy-smile-eyes" d="M32 49q3-6 6 0m16 0q3-6 6 0" stroke="#523229" fill="none" stroke-linecap="round" stroke-width="2"/>
+          <path class="buddy-brows" d="M31 44l7-2m16 0 7 2" stroke="#75483a" fill="none" stroke-linecap="round" stroke-width="1.7"/>
+          <path d="M42 53q4-3 8 0l-4 3Z" fill="#a05655"/>
+          <path class="buddy-mouth calm-mouth" d="M42 58q4 3 8 0" stroke="#75483a" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+          <path class="buddy-mouth smile-mouth" d="M40 57q6 11 12 0Z" fill="#a05655"/>
+          <path class="buddy-mouth sad-mouth" d="M42 61q4-6 8 0" stroke="#75483a" fill="none" stroke-linecap="round" stroke-width="1.6"/>
+          <path class="gear gear-maths" d="M24 62q22 8 44 0l-2 8q-22 8-42 0Zm31 8 2 8 7-2-3-7" fill="#ed745f" stroke="#9d4c4b" stroke-width="1.4"/>
+          <path class="gear gear-spelling" d="m32 34-4-13 11 4 7-11 7 11 11-4-4 13Z" fill="#fbc75e" stroke="#a06630" stroke-width="1.6"/>
+          <path class="gear gear-match" d="M64 28 58 19l-4 10 8 4-8 4 4 10 8-10 10 4 1-9-1-9Z" fill="#8fdbc0" stroke="#4a8b76" stroke-width="1.5"/>
+          <g class="gear gear-pattern" stroke="#8860ab" fill="#e8d8fe" stroke-width="1.35"><path d="m35 41 2 5 6 .4-4 3.5.9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-3.5 6-.4Z"/><path d="m57 41 2 5 6 .4-4 3.5.9 5.4-4.9-2.6-4.9 2.6.9-5.4-4-3.5 6-.4Z"/><path d="M42 49h8" stroke-width="1.6"/></g>
+          <g class="gear gear-columns" transform="translate(68 36)"><path d="M0 13q3-6 4-9" fill="none" stroke="#488855" stroke-width="1.7"/><circle cx="1" cy="-2" r="4" fill="#ec96bc"/><circle cx="7" cy="1" r="4" fill="#ec96bc"/><circle cx="5" cy="6" r="4" fill="#ec96bc"/><circle cx="-1" cy="4" r="4" fill="#ec96bc"/><circle cx="3" cy="2" r="2.3" fill="#f9c765"/></g>
+          <g class="buddy-sparks" fill="#f8be59"><path d="M12 36q2 5 7 7-5 2-7 7-2-5-7-7 5-2 7-7ZM78 23q1 4 5 5-4 1-5 5-1-4-5-5 4-1 5-5Z"/></g>
+        </svg>
+        <div class="buddy-copy"><strong>Bunny</strong><span id="buddy-mood">Feels calm</span></div>
+        <div class="buddy-totals"><span><span aria-hidden="true">🥕</span> <span id="buddy-carrots" aria-label="0 carrots">0</span></span><span><span aria-hidden="true">⭐</span> <span id="buddy-stars" aria-label="0 stars">0</span></span></div>
+        <span id="buddy-pop" class="buddy-pop" aria-hidden="true">+1 🥕</span>
+      </aside>
+      <details class="buddy-closet" id="buddy-closet" hidden><summary>Bunny’s wardrobe</summary><label for="bunny-outfit">Wear</label> <select id="bunny-outfit"></select></details>
+      <div class="buddy-prize" id="buddy-prize" hidden role="status"><span class="prize-stars" aria-hidden="true">✦ ⭐ ✦</span><div><strong>Golden star earned!</strong><span id="buddy-prize-detail">One more star for Bunny.</span></div></div>
+      <div id="game"></div></div></section>
+  </main>
+  <footer>Little puzzles. Big ideas.</footer>
+</div>
+<script type="module" src="./dist/app.mjs"></script>
+</body>
+</html>
