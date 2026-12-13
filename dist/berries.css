@@ -1,0 +1,21 @@
+/* Full rows, not the individual berries, are movable. */
+.berry-board{background:#fff1e8;border-color:#d2ac9e;font-variant-numeric:tabular-nums}
+.berry-stage{margin:auto;max-width:25rem}
+.berry-picture{min-height:5.2rem;display:grid;place-items:center;border:1px dashed #b1a784;border-radius:.75rem;background:#fffef3;font-weight:680;color:#5a5842;padding:.4rem}
+/* Reserve the tallest patch so repeat taps cannot overshoot a moving control. */
+.berry-growing .berry-picture{min-height:10.75rem}
+.berry-picture svg{display:block;max-height:9.7rem;max-width:100%}
+.berry-status{font-weight:740;color:#453b31;text-align:center;line-height:1.24;margin-top:.4rem}
+.berry-baskets,.berry-jugs{display:flex;gap:.35rem;flex-wrap:wrap;justify-content:center;align-items:flex-end}
+#game .y3-maths .berry-basket{position:relative;flex:0 0 21%;min-height:48px;min-width:44px;border-radius:.38rem .38rem 1.1rem 1.1rem;background:#ffdd94;border:2px solid #ab7142;box-shadow:inset 0 .32rem #c5874d;color:#512e1d;font-size:1.2rem;padding:.12rem .1rem 0;margin-top:.55rem}
+#game .y3-maths .berry-basket:before{content:'';position:absolute;width:1.4rem;height:.58rem;left:50%;top:-.73rem;transform:translateX(-50%);border:2px solid #ab7142;border-bottom:0;border-radius:2rem 2rem 0 0}
+#game .y3-maths .berry-basket:disabled{opacity:1}
+.berry-jug{width:20%;max-width:3.6rem;height:5.8rem;border:2px solid #945974;border-radius:.12rem .12rem .8rem .8rem;background:repeating-linear-gradient(to top, transparent 0 calc(20% - 2px),#8a5c68 calc(20% - 2px) 20%),linear-gradient(to top,#e686a9 0 var(--fill),#fffef5 var(--fill) 100%)}
+.berry-board .berry-sides,.berry-board .berry-tags{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.berry-board .berry-tags button:last-child{grid-column:1/-1}
+#game .y3-maths .berry-board .y3-row button{font-size:1rem;min-width:44px;min-height:44px}
+#game .y3-maths .berry-board button:active:not(:disabled){scale:none;box-shadow:inset 0 0 0 2px #387158}
+@media(max-width:365px){
+ #game .y3-maths .berry-board .y3-row button{font-size:.94rem}
+ .berry-board .berry-tags{grid-template-columns:1fr 1.36fr 1fr}
+}

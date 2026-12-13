@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 7 | 3 | 13 | 1 |
-| English | 6 | 1 | 9 | 8 |
+| Maths | 12 | 2 | 9 | 1 |
+| English | 7 | 2 | 7 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -15,17 +15,17 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Number | Ordering decimals past hundredths | AC9M5N01 | [ ] Game needed | — | Place measurements above one on a line and zoom in to compare thousandths. |
-| Number | Factors, multiples and divisibility | AC9M5N02 | [ ] Game needed | — | Build every rectangle from a set of tiles to discover its factor pairs. |
+| Number | Factors, multiples and divisibility | AC9M5N02 | [x] Game ready | Berry Baskets | Test short sides, save every factor pair and see which sizes divide a harvest exactly. |
 | Number | Comparing related fractions | AC9M5N03 | [x] Game ready | Fraction Trail | Compare two equal trails by renaming their fractions with a common denominator. |
 | Number | Percentages, decimals and fractions | AC9M5N04 | [x] Game ready | Fraction Trail | Hop to part of 100% and match both the fraction and the decimal. |
 | Number | Adding and subtracting related fractions | AC9M5N05 | [x] Game ready | Fraction Trail | Rename a jump in smaller parts before moving forwards or back. |
-| Number | Multiplying by one or two digits | AC9M5N06 | [ ] Game needed | — | Split a large rectangle into partial products, then combine the areas. |
-| Number | Division and interpreting remainders | AC9M5N07 | [ ] Game needed | — | Share objects and decide whether to split, round up or leave extras. |
+| Number | Multiplying by one or two digits | AC9M5N06 | [x] Game ready | Berry Baskets | Split a two-digit by two-digit array after ten rows and combine the partial products. |
+| Number | Division and interpreting remainders | AC9M5N07 | [x] Game ready | Berry Baskets | Choose full trays to sell versus trays to carry everything, then share leftover juice as fractions. |
 | Number | Checking sensible answers | AC9M5N08 | [ ] Game needed | — | Round a shopping basket two ways and decide whether the receipt makes sense. |
 | Number | Planning quantities and costs | AC9M5N09 | [ ] Game needed | — | Compare supply packs for a school event and explain which plan fits the budget. |
 | Number | Testing divisibility rules | AC9M5N10 | [ ] Game needed | — | Build a number filter, run it on several inputs and explain what passes. |
-| Algebra | Multiplication and division families | AC9M5A01 | [ ] Game needed | — | Rotate an array to reveal two multiplication facts and two matching divisions. |
-| Algebra | Missing factors and divisors | AC9M5A02 | [~] Partial | Missing Number (Year 3 revision) | Year 3 missing factors in selected tables only. Next: balance division equations. |
+| Algebra | Multiplication and division families | AC9M5A01 | [x] Game ready | Berry Baskets | Turn an array and connect its multiplication to division using the same three numbers. |
+| Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
 | Measurement | Precision and mixed metric units | AC9M5M01 | [ ] Game needed | — | Choose a tool, then combine large and small units to measure a parcel. |
 | Measurement | Area and perimeter of irregular shapes | AC9M5M02 | [ ] Game needed | — | Split a garden into rectangles, tile it and count only exposed edges. |
 | Measurement | 12-hour and 24-hour time | AC9M5M03 | [x] Game ready | Clock Quest | Convert times around noon and midnight, select a ticket and set an arrival. |
@@ -45,7 +45,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Language | How roles change the way we speak | AC9E5LA01, EN3-OLC-01 | [~] Practise together | — | Ask a friend, a coach and a group for the same favour. Compare the greetings and explanations. |
 | Language | Supporting a claim fairly | AC9E5LA02, EN3-RECOM-01 | [~] Partial | Story Sleuth | Check claims against two reports. Next, build your own case using another view and a reliable source. |
-| Language | Stages of different kinds of texts | AC9E5LA03, EN3-RECOM-01 | [ ] Game needed | — | Reassemble a talk, a poster and a written explanation by the job of each section. |
+| Language | Stages of different kinds of texts | AC9E5LA03, EN3-RECOM-01 | [~] Partial | Bunny Post | Trim an off-purpose line and complete a written text. Next: compare spoken and multimodal versions. |
 | Language | Sentence openings that guide readers | AC9E5LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Rebuild a paragraph so each opening points back to a detail you already know. |
 | Language | Which idea leads a complex sentence? | AC9E5LA05, EN3-CWT-01 | [x] Game ready | Clause Quest | Keep one idea as the main clause and add a condition or a contrast in either order. |
 | Language | Expanding noun groups | AC9E5LA06, EN3-CWT-01 | [ ] Game needed | — | Build a precise description around a noun until only one pictured object can match it. |
@@ -59,7 +59,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Experimenting with a familiar story | AC9E5LE05, EN3-UARL-01 | [~] Practise together | — | Rewrite a scene with a new character and an original comparison. Ask a reader which image stayed with them. |
 | Literacy | Clues to a text’s time and place | AC9E5LY01, EN3-RECOM-01 | [ ] Game needed | — | Match short notices to a setting or period using details of travel, technology and daily life. |
 | Literacy | Clarify and justify an opinion | AC9E5LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s idea, ask a question and give a reason for your own view. |
-| Literacy | How a text achieves its purpose | AC9E5LY03, EN3-RECOM-01 | [ ] Game needed | — | Edit a report into an advert, then identify which changes make it persuasive. |
+| Literacy | How a text achieves its purpose | AC9E5LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post | Cut a stray sentence and match a new ending to its effect in an adventure, explanation or appeal. |
 | Literacy | Skim, scan and confirm | AC9E5LY04, EN3-RECOM-01 | [ ] Game needed | — | Pick a heading quickly, scan for a detail and check it against a second part of the page. |
 | Literacy | Weighing reports and claims | AC9E5LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Compare observations, test a claim and point to evidence that limits or supports it. |
 | Literacy | Drafting and publishing for an audience | AC9E5LY06, EN3-CWT-01 | [~] Practise together | — | Plan a story, article or argument. Add a meaningful image, revise links and punctuation, then share with a reader. |

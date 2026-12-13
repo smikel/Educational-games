@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 6 | 5 | 11 | 1 |
-| English | 5 | 5 | 9 | 9 |
+| Maths | 7 | 4 | 11 | 1 |
+| English | 7 | 3 | 9 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -19,12 +19,12 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Equivalent fractions and decimals | AC9M4N03 | [x] Game ready | Fraction Trail | Align equal lengths with different divisions, then match a decimal. |
 | Number | Fractions beyond one whole | AC9M4N04 | [x] Game ready | Fraction Trail | Read and build mixed numbers between one and two. |
 | Number | Multiplying and dividing by tens | AC9M4N05 | [ ] Game needed | — | Shift counters between place columns and reverse a multiplication by 10 or 100. |
-| Number | Efficient calculation with four operations | AC9M4N06 | [~] Partial | Column Maths (Year 3 revision), Missing Number (Year 3 revision) | Year 3 column and table revision only. Next: compare partitioning and sharing strategies. |
+| Number | Efficient calculation with four operations | AC9M4N06 | [~] Partial | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) | Split arrays and use exact division. Addition and subtraction still use Year 3 revision. |
 | Number | Rounding to check a calculation | AC9M4N07 | [ ] Game needed | — | Estimate a receipt using nearby tens, then flag a total that cannot be right. |
 | Number | Everyday costs and quantities | AC9M4N08 | [ ] Game needed | — | Plan a class stall, match a story to operations and check the change. |
 | Number | Building rules with decisions | AC9M4N09 | [~] Partial | Pattern Pop (Year 3 revision) | Year 3 skip patterns only. Next: build a rule that branches before adding or multiplying. |
 | Algebra | Unknowns and equal expressions | AC9M4A01 | [~] Partial | Missing Number (Year 3 revision) | Year 3 missing parts only. Next: balance two expressions with an unknown. |
-| Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [~] Partial | Missing Number (Year 3 revision), Maths Match (Year 3 revision) | Year 3 table subset only. Next: turn a full set of arrays into division facts. |
+| Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) | Build products up to 10 × 10, split rows at five and work out missing factors and divisors. |
 | Measurement | Reading partly marked scales | AC9M4M01 | [ ] Game needed | — | Work out the missing tick size on rulers, jugs, scales and thermometers. |
 | Measurement | Perimeter and area | AC9M4M02 | [ ] Game needed | — | Fence the outside of a garden, then cover the inside with equal tiles. |
 | Measurement | Elapsed time and time units | AC9M4M03 | [x] Game ready | Clock Quest | Convert hours and minutes, cross noon and count back to a departure. |
@@ -44,7 +44,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Language | Friendly and formal language | AC9E4LA01, EN2-OLC-01 | [~] Practise together | — | Make the same invitation to a friend and a visiting principal. Ask what changed. |
 | Language | Facts and feelings | AC9E4LA02, EN2-RECOM-01 | [ ] Game needed | — | Highlight a checkable fact, then replace opinion words to make a report neutral. |
-| Language | Different jobs for different texts | AC9E4LA03, EN2-RECOM-01 | [~] Partial | Story Sleuth | Infer purpose from a notice or report. Next, sort whole introductions, bodies and endings by text type. |
+| Language | Different jobs for different texts | AC9E4LA03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Fit a headline and final detail, a problem and solution, or a claim and request around a middle section. |
 | Language | Connecting and ordering ideas | AC9E4LA04, EN2-RECOM-01 | [~] Partial | Clause Quest | Use before and after to link events. A paragraph with conditions and related words is the next step. |
 | Language | Finding information online | AC9E4LA05, EN2-RECOM-01 | [ ] Game needed | — | Use menus, headlines, pictures and links on a pretend site to trace a short information hunt. |
 | Language | Joining ideas with time or reason | AC9E4LA06, EN2-CWT-02 | [x] Game ready | Clause Quest | Build a complex sentence with before, after or because. Try both clause orders. |
@@ -61,7 +61,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Developing a character and plot | AC9E4LE05, EN2-CWT-01 | [~] Practise together | — | Write a scene where a character has a problem. Ask a reader what motivated the character and revise. |
 | Literacy | Then and now | AC9E4LY01, EN2-RECOM-01 | [ ] Game needed | — | Pair old and recent accounts of a similar event and mark which details changed with the times. |
 | Literacy | Listen, follow and build on a point | AC9E4LY02, EN2-OLC-01 | [~] Practise together | — | Follow a partner’s instructions, repeat the key idea, then add a related suggestion. |
-| Literacy | How a writer meets a purpose | AC9E4LY03, EN2-RECOM-01 | [~] Partial | Story Sleuth | Choose a writer’s purpose and a supporting line. Next, compare techniques across three text types. |
+| Literacy | How a writer meets a purpose | AC9E4LY03, EN2-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Select the opening and ending that make a piece fiction, factual reporting or an appeal. |
 | Literacy | Fluent reading and self-correction | AC9E4LY04, EN2-REFLU-01 | [~] Practise together | — | Read an unfamiliar paragraph aloud. Pause where meaning breaks down, correct it and read again. |
 | Literacy | Main ideas and inferences | AC9E4LY05, EN2-RECOM-01 | [x] Game ready | Story Sleuth | Find the main point, purpose or implied idea and support it with a line from the text. |
 | Literacy | Creating a linked text | AC9E4LY06, EN2-CWT-01, EN2-CWT-02, EN2-CWT-03 | [~] Practise together | — | Draft a story, explanation or opinion piece with a picture. Review links and punctuation with a real reader. |

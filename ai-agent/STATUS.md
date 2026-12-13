@@ -53,3 +53,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - See [Maths audit](maths-coverage.md) and [English audit](english-coverage.md) for the official evidence and deliberate gaps. The generated Markdown is checked against the live catalogue data.
 - Combined checks cover exact-year entry, both subject filters, all eight new tier flows, correction/retry, accessible controls, persisted rewards and existing games. No physical learner test.
 - Next: hands-on arrays/sharing in Maths and purpose/audience/text structure in English; update only specific standards each shippable round actually covers.
+
+## Syllabus coverage pass: arrays and editing for readers
+
+- Berry Baskets: plant rows, share in baskets, split an array, interpret remainders and discover factor pairs. Later rounds introduce primes, squares and why 1 is neither prime nor composite. [Maths mapping and evidence](maths-coverage.md).
+- Bunny Post: edit letters and notices for real reasons and readers. Learners choose a purpose, put information in useful order, or revise what is distracting or unclear. It keeps writing and collaboration outcomes separate from assessed game practice. [English mapping and evidence](english-coverage.md).
+- The combined catalogue now records 63 playable, 23 partial, 75 gap and 35 adult-led concepts. [Checklists by year](syllabus/README.md) remain generated from the same two catalogues as the live Skills list.
+- Integrated verification: 78 Node tests and combined Chromium suites for both new games, Skills by Year, Chance Lab and Picture Studio.
+- Next: metric tools and units plus sentence editing. A physical phone or learner playtest has not been done.

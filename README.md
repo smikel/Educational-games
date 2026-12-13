@@ -1,6 +1,6 @@
 # Little Thinkers
 
-Seventeen phone-friendly games for Years 3–6, with Year 3 as the default. Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
+Nineteen phone-friendly games for Years 3–6, with Year 3 as the default. Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
 - **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left and check one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting. **Show counters** adds a tappable ones/tens/hundreds model; grouping or splitting does not change the total. After a round, **Try 3-digit exchanges** includes borrowing through zero.
@@ -43,9 +43,9 @@ In the repository's **Settings → Pages**, select **Deploy from a branch**, the
 
 After changing `dist/index.html`, run `node scripts/sync-pages.mjs` and commit the refreshed root `index.html` with the change. Run `node scripts/sync-pages.mjs --check` to check they agree. This deployment publishes a public website; only the browser on each device stores game progress.
 
-## Chance Lab, Picture Studio and Skills by Year
+## Skills by Year
 
-**Chance Lab** uses spinners and draws to teach probability and compare predicted with observed results. **Picture Studio** covers visual language through picture clues, framing, comic order and diagrams. Both progress through Years 3–6.
+**Chance Lab** uses spinners and draws to teach probability and compare predicted with observed results. **Picture Studio** covers visual language through picture clues, framing, comic order and diagrams. **Berry Baskets** turns arrays and sharing into a hands-on puzzle, then moves through remainders to factor pairs, primes and squares. **Bunny Post** lets players edit letters and notices for different readers, improving order, purpose and clarity. All four games progress through Years 3–6.
 
 
 The syllabus map separates concepts with a tested game at the selected year from partial practice, planned games and skills best practised with an adult. The same data generates [one Markdown checklist per year](ai-agent/syllabus/README.md). It aligns selected practice to Australian Curriculum v9 and NSW Stage 2/3; it is not a substitute for formal assessment.

@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 7 | 5 | 11 | 1 |
-| English | 6 | 4 | 8 | 5 |
+| Maths | 8 | 5 | 10 | 1 |
+| English | 8 | 3 | 7 | 5 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -15,7 +15,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Number | Integers on lines and grids | AC9M6N01 | [~] Partial | Treasure Map | Signed coordinates are playable. Next: plot temperatures and balances on a number line. |
-| Number | Prime, composite and square numbers | AC9M6N02 | [ ] Game needed | — | Arrange tiles into rectangles to test number properties, including the special case of one. |
+| Number | Prime, composite and square numbers | AC9M6N02 | [x] Game ready | Berry Baskets | Test factor pairs, build the largest square and classify primes, composites, squares and one. |
 | Number | Ordering and justifying fractions | AC9M6N03 | [~] Partial | Fraction Trail (Year 5 revision) | Year 5 pairs only. Next: order several fractions on one line and justify the order. |
 | Number | Adding and subtracting decimals | AC9M6N04 | [~] Partial | Garden Market | Prices and change only. Next: align decimal places and estimate before calculating. |
 | Number | Solving fraction problems by equivalence | AC9M6N05 | [~] Partial | Fraction Trail (Year 5 revision) | Year 5 trail jumps only. Next: choose a denominator to solve a multi-step recipe. |
@@ -45,7 +45,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Language | Formality and social distance | AC9E6LA01, EN3-OLC-01 | [~] Practise together | — | Role-play asking for support from a close friend and a public official. Compare what sounds respectful. |
 | Language | Spotting bias in different voices | AC9E6LA02, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Compare reports of one event and highlight wording or missing information that reveals a slant. |
-| Language | How writers adapt a familiar form | AC9E6LA03, EN3-RECOM-01 | [ ] Game needed | — | Compare a standard report with one that opens on a personal story. Move sections to match the intended effect. |
+| Language | How writers adapt a familiar form | AC9E6LA03, EN3-RECOM-01 | [x] Game ready | Bunny Post | Rework a short source for new readers, retaining its central fact while changing how it starts and finishes. |
 | Language | Repetition that holds ideas together | AC9E6LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Trace linked words to rebuild a paragraph. Reject one sentence that echoes a word but breaks the idea. |
 | Language | Embedding extra information | AC9E6LA05, EN3-CWT-01 | [ ] Game needed | — | Insert a who, which or that clause beside the noun it explains without breaking the main sentence. |
 | Language | Precise verbs, timing and detail | AC9E6LA06, EN3-CWT-01 | [ ] Game needed | — | Sharpen a vague action and shift its tense and adverb phrase until it matches a timeline. |
@@ -59,7 +59,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Reworking a literary text | AC9E6LE05, EN3-UARL-01 | [~] Practise together | — | Adapt the plot of a familiar tale and experiment with imagery. Ask a reader how the new version feels. |
 | Literacy | Where a media message comes from | AC9E6LY01, EN3-RECOM-01 | [~] Partial | Story Sleuth | Notice whose interests an advert serves. Next, compare how place and time shape media accounts. |
 | Literacy | Testing arguments respectfully | AC9E6LY02, EN3-OLC-01 | [~] Practise together | — | Summarise a partner’s argument, challenge one reason with a question and check you understood the reply. |
-| Literacy | Influencing an audience | AC9E6LY03, EN3-RECOM-01 | [~] Partial | Story Sleuth | Trace how loaded words influence a reader. Next, compare different ways of arranging the same argument. |
+| Literacy | Influencing an audience | AC9E6LY03, EN3-RECOM-01 | [x] Game ready | Bunny Post, Story Sleuth | Pair an opening and closing strategy, then identify how their placement and wording influence a named audience. |
 | Literacy | Choosing a route through a text | AC9E6LY04, EN3-RECOM-01 | [ ] Game needed | — | Use contents, subheadings and a glossary to find a fact. Compare two possible routes to the answer. |
 | Literacy | Comparing sources and perspectives | AC9E6LY05, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Match a reading of two voices to the strongest line of evidence. |
 | Literacy | Editing and publishing a complete text | AC9E6LY06, EN3-CWT-01 | [~] Partial | Comma Press, Paragraph Patch | Revise punctuation and cohesion in supplied text. Independent planning, drafting and reader feedback still need practice. |

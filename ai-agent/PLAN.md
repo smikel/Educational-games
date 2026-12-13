@@ -39,7 +39,9 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Verify each Year 3–6 key Maths and English concept against Australian Curriculum v9 and the linked NSW Stage 2/3 outcomes. Record exact level, testable practice, and remaining gaps. Do not treat a revision level as full coverage.
 - [x] Add **Skills by Year** to the app, plus one generated <year>.md checklist per year under `ai-agent/syllabus/`. Check the files against the same source data as the app.
 - [x] First release: add Chance Lab and Picture Studio at Years 3–6. Run full unit and touch tests; keep the existing apps, progress, Bunny and counters intact.
-- [ ] Next maths family: equal groups, arrays, multiplication and sharing/remainders; then metric measurement and data literacy.
-- [ ] Next English family: match purpose and audience to text structure; then sentence choices and clear vocabulary.
+- [x] Berry Baskets: equal groups, arrays, multiplication, sharing/remainders and factor reasoning at the appropriate year.
+- [~] Metric units and instruments. Data literacy remains queued.
+- [x] Bunny Post: match purpose and audience to text structure, select and order material, and revise it for the reader.
+- [~] Sentence editing with a distinct mechanic from Clause Quest. Vocabulary remains queued.
 - [ ] Recheck remaining playable/partial/gap statuses after each family and regenerate the year checklists.
 - [ ] Keep adult-led performance, conversation and longer writing visibly separate from game coverage. Make substantial milestones available at the established GitHub Pages site, with evidence and outstanding gaps recorded.

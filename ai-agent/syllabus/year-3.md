@@ -5,8 +5,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 7 | 2 | 12 | 1 |
-| English | 3 | 2 | 14 | 9 |
+| Maths | 9 | 1 | 11 | 1 |
+| English | 5 | 3 | 11 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -17,13 +17,13 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Numbers beyond 10,000 | AC9M3N01 | [ ] Game needed | — | Build five-digit numbers with place cards, then place them on a number line. |
 | Number | Equal shares and making a whole | AC9M3N02 | [x] Game ready | Fraction Trail | Hop on a divided trail, compare unit fractions and find the missing fifths. |
 | Number | Adding and subtracting in columns | AC9M3N03 | [x] Game ready | Column Maths | Bundle or split counters, then write hundreds, tens and ones in paper order. |
-| Number | Multiplying and dividing equal groups | AC9M3N04 | [ ] Game needed | — | Pack arrays into rows, then share the same objects equally and write both facts. |
+| Number | Multiplying and dividing equal groups | AC9M3N04 | [x] Game ready | Berry Baskets | Plant equal rows, share berries one at a time or in rounds, then pack full trays. |
 | Number | Estimating quantities and checking answers | AC9M3N05 | [ ] Game needed | — | Estimate a jar count in groups of ten, then pick a reasonable sum. |
 | Number | Solving everyday number problems | AC9M3N06 | [ ] Game needed | — | Pack supplies for a picnic by choosing the steps and checking the quantities. |
 | Number | Step-by-step number rules | AC9M3N07 | [~] Partial | Pattern Pop | Fixed skip sequences only. Next: arrange instructions and add a decision. |
 | Algebra | Missing values in addition and subtraction | AC9M3A01 | [x] Game ready | Missing Number | Find a missing part or starting number, then check by reversing the operation. |
 | Algebra | Mental addition and subtraction facts | AC9M3A02 | [x] Game ready | Missing Number, Maths Match | Make ten or twenty, find complements and pair short sums with answers. |
-| Algebra | Times tables and related division facts | AC9M3A03 | [~] Partial | Missing Number, Maths Match | Practise 2, 4, 5 and 10 tables. Still needs threes and related division. |
+| Algebra | Times tables and related division facts | AC9M3A03 | [x] Game ready | Berry Baskets, Missing Number, Maths Match | Build threes, fours, fives and tens and connect them to matching division facts. |
 | Measurement | Choosing and reading metric units | AC9M3M01, AC9M3M02 | [ ] Game needed | — | Choose a ruler, jug or scales, estimate the reading and measure to a mark. |
 | Measurement | Seconds, minutes, hours and days | AC9M3M03 | [ ] Game needed | — | Build a timeline and match everyday activities to sensible durations. |
 | Measurement | Reading clocks to the minute | AC9M3M04 | [x] Game ready | Clock Quest | Read both hands, build a digital time and move a clock to an exact minute. |
@@ -43,7 +43,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | --- | --- | --- | --- | --- | --- |
 | Language | Taking turns in different settings | AC9E3LA01, EN2-OLC-01 | [~] Practise together | — | Practise joining a game, then asking a teacher a question. Swap roles and wait for a reply. |
 | Language | Strong and gentle opinions | AC9E3LA02, EN2-CWT-03 | [ ] Game needed | — | Slide might, should and must along a scale to soften or strengthen a request. |
-| Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [ ] Game needed | — | Sort an opening and ending into a recipe, a story or a persuasive note. |
+| Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [~] Partial | Bunny Post | Compare clues that tell you why two short notes were written. Next: explain how whole sections fit the purpose. |
 | Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [ ] Game needed | — | Move sentence strips into topic baskets, then give each paragraph a heading. |
 | Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [ ] Game needed | — | Follow a heading, a link or a back button to find a hidden fact on a mock page. |
 | Language | Subjects and matching verbs | AC9E3LA06, EN2-CWT-02 | [ ] Game needed | — | Change the subject from one animal to a group, then repair the verb. |
@@ -57,9 +57,9 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literature | Characters, setting and mood | AC9E3LE03, EN2-UARL-01 | [~] Partial | Story Sleuth | Infer a character’s feelings from story clues. Next, compare two illustrations of the same place. |
 | Literature | Rhythm and sound words | AC9E3LE04, EN2-UARL-01 | [ ] Game needed | — | Tap out a pattern and place sound words to make a scene feel fast or quiet. |
 | Literature | Invent and edit a new story | AC9E3LE05, EN2-CWT-01 | [~] Practise together | — | Move a favourite story to a new setting, write a different ending and read it to a partner. |
-| Literacy | One message for different readers | AC9E3LY01, EN2-RECOM-01 | [ ] Game needed | — | Turn a school notice into one for families and one for new pupils by swapping details. |
+| Literacy | One message for different readers | AC9E3LY01, EN2-RECOM-01 | [x] Game ready | Bunny Post | Address paired notes with one purpose to different readers using the details each needs. |
 | Literacy | Sharing ideas in a discussion | AC9E3LY02, EN2-OLC-01 | [~] Practise together | — | Take turns planning a picnic. Add a detail to someone else’s idea before offering your own. |
-| Literacy | Who is this for and why? | AC9E3LY03, EN2-RECOM-01 | [ ] Game needed | — | Match a story, fact sheet or advert to a reader and point to a word or picture that shows why. |
+| Literacy | Who is this for and why? | AC9E3LY03, EN2-RECOM-01 | [x] Game ready | Bunny Post | Match two notes to readers, then stamp their shared job: tell a story, give facts or win support. |
 | Literacy | Reading accurately and smoothly | AC9E3LY04, EN2-REFLU-01 | [~] Practise together | — | Read a short passage aloud, fix one tricky part and reread it with a listener. |
 | Literacy | Read between the lines | AC9E3LY05, EN2-RECOM-01 | [x] Game ready | Story Sleuth | Infer a feeling, cause or meaning, then choose the strongest clue from the story. |
 | Literacy | Write for a real reader | AC9E3LY06, EN2-CWT-01, EN2-CWT-02, EN2-CWT-03 | [~] Practise together | — | Plan, draft and revise a short story, report or request. Share it with its reader and ask what was clear. |

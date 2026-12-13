@@ -4,6 +4,6 @@ export const gameTitles = Object.freeze({
   clock:'Clock Quest', workshop:'Word Workshop', sleuth:'Story Sleuth',
   map:'Treasure Map', clause:'Clause Quest', safari:'Data Safari',
   stitch:'Paragraph Patch', market:'Garden Market', press:'Comma Press',
-  chance:'Chance Lab', studio:'Picture Studio',
+  chance:'Chance Lab', studio:'Picture Studio', berries:'Berry Baskets', post:'Bunny Post',
   garden:'Bunny’s Garden', skills:'Skills by Year'
 });
