@@ -4,8 +4,8 @@ const unit = ['hundred', 'ten', 'one'];
 const digits = n => String(n).padStart(3, '0').split('').map(Number);
 const empty = () => [null, null, null];
 
-function field(slot, index, value, prompt) {
-  return {slot, index, value, prompt, size: String(value).length};
+function field(slot, index, value, prompt, hint) {
+  return {slot, index, value, prompt, hint, size: String(value).length};
 }
 
 export function buildColumnProblem(top, operator, bottom, {blankWhenNoCarry = false} = {}) {
@@ -22,9 +22,9 @@ export function buildColumnProblem(top, operator, bottom, {blankWhenNoCarry = fa
   for (let index = 2; index >= first; index--) {
     const before = notes.slice();
     const entries = [];
-    const note = (column, n, text) => {
+    const note = (column, n, text, hint) => {
       notes[column] = n;
-      entries.push(field('note', column, n, text));
+      entries.push(field('note', column, n, text, hint));
     };
     const place = places[index];
     let example, answer, instruction;
@@ -33,17 +33,22 @@ export function buildColumnProblem(top, operator, bottom, {blankWhenNoCarry = fa
       const sum = upper[index] + lower[index] + carryIn;
       const work = upper[index] + ' + ' + lower[index] + (carryIn ? ' + 1 carried' : '');
       answer = sum % 10;
-      if (index > first && (!blankWhenNoCarry || sum >= 10)) {
-        note(index - 1, Math.floor(sum / 10),
-          work + '. ' + (blankWhenNoCarry ? 'Make a new ten: put 1 in the carry box.' :
-            'If you reach 10, carry 1 to the ' + places[index - 1] + '. Otherwise write 0.'));
-        instruction = work + '. Write just the last digit in the ' + place + ' answer box.';
-      } else {
-        instruction = work + '. Write the ' + place + ' digit below.';
+      const hasCarryBox = index > first && (!blankWhenNoCarry || sum >= 10);
+      instruction = work + '. Write ' + (sum >= 10 ? 'the last digit' : 'the answer') +
+        ' in the bottom ' + place + ' box.';
+      // Like paper: write the current answer digit first, then carry.
+      entries.push(field('answer', index, answer, instruction, sum >= 10
+        ? work + ' = ' + sum + '. Write ' + answer + ' below. The ' + Math.floor(sum / 10) + ' goes in the next column.'
+        : work + ' = ' + sum + '. Write ' + answer + ' below.'));
+      if (hasCarryBox) {
+        const next = places[index - 1];
+        const carry = Math.floor(sum / 10);
+        note(index - 1, carry, carry
+          ? 'Carry 1. Write it in the small box above the ' + next + ' column.'
+          : 'Nothing to carry. Put 0 in the small box above the ' + next + ' column.',
+        work + ' = ' + sum + (carry ? '. Put the 1 above the ' + next + ' column.' : '. There is nothing to carry.'));
       }
-      example = blankWhenNoCarry && sum < 10
-        ? 'Example: 4 + 3 = 7. Write 7 below. The carry box stays blank.'
-        : 'Example: 8 + 6 = 14. Write 4 below and carry 1 to the next column. Add that 1 there.';
+      example = 'Add the digits in this column, including any small carried number above.';
     } else {
       const current = notes[index] ?? upper[index];
       if (current < lower[index]) {
@@ -53,25 +58,31 @@ export function buildColumnProblem(top, operator, bottom, {blankWhenNoCarry = fa
         if (source < first) throw new RangeError('No place available to exchange.');
         const lender = notes[source] ?? upper[source];
         const throughZero = source < index - 1;
+        const targetDigit = lower[index];
+        const sourcePlace = places[source];
         note(source, lender - 1,
-          (throughZero ? 'No tens to borrow! ' : current + ' is less than ' + lower[index] + '. ') +
-          'Trade 1 ' + unit[source] + ' for 10 ' + places[source + 1] + '. How many ' + places[source] + ' are left?');
+          (throughZero ? 'There are no tens to trade. ' : 'You can’t take ' + targetDigit + ' from ' + current + '. ') +
+          'Trade 1 ' + unit[source] + '. Above the ' + lender + ', write how many ' + sourcePlace + ' are left.',
+          lender + ' − 1 = ' + (lender - 1) + '. Write ' + (lender - 1) + ' above the crossed-out ' + lender + '.');
         for (let column = source + 1; column < index; column++) {
-          note(column, 9, 'Now trade 1 of those 10 ' + places[column] + ' for 10 ' +
-            places[column + 1] + '. How many ' + places[column] + ' remain?');
+          note(column, 9, 'You made 10 ' + places[column] + '. Trade 1 of them. Write how many are left above the 0.',
+            '10 − 1 = 9. Write 9 above the 0.');
         }
-        note(index, current + 10, 'Add 10 to the ' + current + ' ' + place + '. Write both digits above the old number.');
-        instruction = 'Use your new ' + place + ' at the top. Take away ' + lower[index] + ' and write the answer below.';
-        example = throughZero
-          ? 'Example: 304 becomes 2 hundreds and 10 tens with 4 ones. Trade a ten again: 2 hundreds, 9 tens, 14 ones.'
-          : 'Example: 32 has 3 tens and 2 ones. Trade 1 ten for 10 ones. Now you have 2 tens and 12 ones.';
+        note(index, current + 10, 'You gained 10 ' + place + '. Above the ' + current +
+          ', write ' + current + ' + 10.',
+          current + ' + 10 = ' + (current + 10) + '. Write both digits above the ' + current + '.');
+        instruction = 'Use the new top number: ' + (current + 10) + ' − ' + targetDigit +
+          '. Write the answer in the bottom ' + place + ' box.';
+        example = (current + 10) + ' − ' + targetDigit + ' = ' + ((current + 10) - targetDigit) +
+          '. Write the answer below.';
       } else {
-        instruction = 'Use ' + current + ' − ' + lower[index] + '. Write the ' + place + ' digit below.';
-        example = 'Count up from ' + lower[index] + ' to ' + current + '. How far did you go?';
+        const traded = notes[index] === null ? '' : 'Use the small number above the crossed-out digit. ';
+        instruction = traded + current + ' − ' + lower[index] + '. Write the answer in the bottom ' + place + ' box.';
+        example = current + ' − ' + lower[index] + ' = ' + (current - lower[index]) + '. Write the answer below.';
       }
       answer = (notes[index] ?? upper[index]) - lower[index];
     }
-    entries.push(field('answer', index, answer, instruction));
+    if (!adding) entries.push(field('answer', index, answer, instruction, example));
     steps.push({index, place, before, after: notes.slice(), entries, answer, example});
   }
   return {top, op, bottom, upper, lower, first, result, steps};
@@ -84,6 +95,7 @@ export function makeColumnRound(rng = Math.random, mode = 'year3') {
     return [
       add(10 * n(2, 4) + n(2, 4), 10 * n(1, 3) + n(2, 5)),
       add(10 * n(2, 4) + n(5, 8), 10 * n(1, 3) + n(5, 8)),
+      buildColumnProblem(10 * n(4, 7) + n(6, 9), '−', 10 * n(1, 2) + n(2, 5)),
       buildColumnProblem(10 * n(4, 7) + n(2, 4), '−', 10 * n(1, 2) + n(5, 8)),
       add(100 * n(1, 4) + 10 * n(1, 4) + n(1, 4), 100 * n(1, 3) + 10 * n(1, 4) + n(1, 5))
     ];
@@ -136,16 +148,17 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   pad.setAttribute('role', 'group');
   pad.setAttribute('aria-label', 'Number pad');
   const actions = make('div', 'game-actions');
-  const hint = button('outline-btn', 'Hint', () => { feedback.textContent = step.example; });
+  const hint = button('outline-btn', 'Hint', () => { feedback.textContent = step.entries[selected].hint || step.example; });
   const clear = button('outline-btn', 'Erase', erase);
   const check = button('primary-btn', 'Check', submit);
   let round, problem, step, problemIndex, stepIndex, total, firstTry;
-  let inputs, values, selected, tried, finished;
+  let inputs, values, selected, tried, finished, firstSubtraction;
 
   function begin() {
     round = makeColumnRound(rng);
     total = round.reduce((sum, q) => sum + q.steps.length, 0);
     firstTry = problemIndex = stepIndex = 0;
+    firstSubtraction = round.findIndex(q => q.op === '−');
     onRoundStart?.();
     newStep();
   }
@@ -163,7 +176,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       const tag = places[index] + ' ' + slot;
       const pos = finished ? -1 : step.entries.findIndex(f => f.slot === slot && f.index === index);
       if (pos >= 0) {
-        const el = button(cls, '', () => { selected = pos; refresh(); });
+        const el = button(cls, '', () => { selected = pos; feedback.textContent = ''; refresh(); });
         inputs[pos] = el;
         return el;
       }
@@ -204,16 +217,22 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       const f = step.entries[i];
       el.classList.toggle('selected', i === selected);
       el.classList.toggle('filled', full(i));
+      const waiting = values.slice(0, i).some((_, earlier) => !full(earlier));
+      el.disabled = waiting;
+      el.classList.toggle('waiting', waiting);
       el.setAttribute('aria-pressed', String(i === selected));
       el.textContent = values[i] || (f.size === 2 ? '··' : '·');
-      el.setAttribute('aria-label', places[f.index] + ' ' + f.slot + ': ' + (values[i] || 'blank'));
+      const title = f.slot === 'answer' ? 'answer' : (problem.op === '+' ? 'carry' : 'working');
+      el.setAttribute('aria-label', places[f.index] + ' ' + title + ': ' + (values[i] || 'blank'));
       if (problem.op === '−' && f.slot === 'note') {
         const digit = board.children[2].children[f.index + 1];
         digit.classList.toggle('crossed', full(i) || step.before[f.index] !== null);
       }
     });
     const complete = step.entries.every((_, i) => full(i));
-    guide.textContent = complete ? 'Check your ' + step.place + ' column when you’re ready.' : step.entries[selected].prompt;
+    const startsSubtraction = problemIndex === firstSubtraction && stepIndex === 0 && !values[0];
+    const start = startsSubtraction ? 'Start with the ones, on the right. ' : '';
+    guide.textContent = complete ? 'Tap Check to finish the ' + step.place + ' column.' : start + step.entries[selected].prompt;
     clear.disabled = values.every(value => !value);
     check.disabled = !complete;
   }
@@ -278,7 +297,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     }
     drawBoard();
     const last = problemIndex + 1 === round.length;
-    status.replaceChildren(make('span', '', last ? 'All four solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
+    status.replaceChildren(make('span', '', last ? 'All five solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
     guide.textContent = problem.top + ' ' + problem.op + ' ' + problem.bottom + ' = ' + problem.result;
     feedback.textContent = last ? 'You worked through all ' + total + ' columns!' : 'You checked every column.';
     const next = button('primary-btn', last ? 'Play again' : 'Next sum', () => {

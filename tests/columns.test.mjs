@@ -10,7 +10,7 @@ test('regroup across zero, twice in a row and carry between columns', () => {
   assert.deepEqual(twice.steps.map(x => x.after), [[null, 1, 14], [4, 11, 14], [4, 11, 14]]);
   assert.equal(twice.result, 337);
   const addition = buildColumnProblem(378, '+', 246);
-  assert.deepEqual(addition.steps.map(x => x.entries.map(y => y.value)), [[1,4],[1,2],[6]]);
+  assert.deepEqual(addition.steps.map(x => x.entries.map(y => y.value)), [[4,1],[2,1],[6]]);
   assert.throws(() => buildColumnProblem(999, '+', 1));
   assert.throws(() => buildColumnProblem(10, '-', 12));
 });
@@ -113,7 +113,7 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
           tap('Check');
           assert.equal(attempts.at(-1), false);
           assert.equal(btn('Check').disabled, true);
-          assert.equal(host.find(el => el.className.split(' ').includes('crossed')).length, 0);
+          assert.equal(host.find(el => el.className.split(' ').includes('crossed')).length, 2);
           type(step.answer);
           before++;
         }
@@ -125,10 +125,25 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
       if (p < round.length - 1) tap('Next sum');
     }
     assert.equal(completions.length, r + 1);
-    assert.deepEqual(completions[r], {game:'columns', total:9, firstTry:r === 0 ? 8 : 9});
+    assert.deepEqual(completions[r], {game:'columns', total:11, firstTry:r === 0 ? 10 : 11});
     if (!r) tap('Play again');
   }
-  assert.equal(attempts.length, 19);
+  assert.equal(attempts.length, 23);
   cleanup();
   assert.equal(host.children.length, 0);
+});
+
+
+test('paper order: write the answer before carrying; finish the exchange before subtracting', () => {
+  const addition = buildColumnProblem(27, '+', 18, {blankWhenNoCarry:true});
+  assert.deepEqual(addition.steps.flatMap(s=>s.entries.map(f=>[f.slot,f.index,f.value])),
+    [['answer',2,5],['note',1,1],['answer',1,4]]);
+  assert.match(addition.steps[0].entries[1].prompt,/small box above the tens/);
+  const subtraction = buildColumnProblem(52, '-', 17);
+  assert.deepEqual(subtraction.steps.flatMap(s=>s.entries.map(f=>[f.slot,f.index,f.value])),
+    [['note',1,4],['note',2,12],['answer',2,5],['answer',1,3]]);
+  assert.match(subtraction.steps[0].entries[0].prompt,/Trade 1 ten/);
+  assert.match(subtraction.steps[0].entries[1].prompt,/Above the 2, write 2 \+ 10/);
+  assert.match(subtraction.steps[0].entries[2].prompt,/12 − 7/);
+  assert.match(subtraction.steps[1].entries[0].prompt,/4 − 1/);
 });

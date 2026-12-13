@@ -3,7 +3,7 @@
 Five phone-friendly games. The maths is pitched to early NSW Stage 2 (Year 3); Word Detective keeps the full five-letter, six-guess format. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
-- **Column Maths:** start with two-digit addition without regrouping, then do one carry and one borrow. Finish with three-digit addition without regrouping. Work right to left using the carry/borrow boxes only when needed.
+- **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left with one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting.
 - **Maths Match:** addition and subtraction first; mix in simple times tables after a round.
 - **Pattern Pop:** count up or back with a constant jump of 2, 5 or 10.
 

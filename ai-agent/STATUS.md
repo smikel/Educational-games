@@ -11,3 +11,7 @@ Completed-round counts, Bunny’s carrots, golden stars and wardrobe are saved l
 ## NSW Year 3 default
 
 Rebalanced the four maths games. Missing Number uses single-operation prompts; Match starts with addition and subtraction; Pattern uses fixed skips; Columns progresses from no regrouping to one carry and one borrow. Spelling and Bunny progress keys are unchanged.
+
+## Column Maths paper-order update
+
+The bottom answer comes before the carry. Easier subtraction now comes before borrowing, with one highlighted box at a time and hints based on the current digits. The bottom answer waits until both exchange notes have been written.

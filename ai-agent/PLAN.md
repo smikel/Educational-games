@@ -11,3 +11,5 @@
 ## Maths progression
 
 Keep early Stage 2 number work as the default. Teach the written method in a short sequence before mixing skills. Good follow-ups, if requested: illustrated equal groups, place value and short one-step word problems. Do not treat all Stage 2 outcomes as entry-level Year 3.
+
+Keep the Column Maths entry order consistent with paper: answer then carry for addition; exchange both top numbers then answer for subtraction. Teach the no-exchange case first.

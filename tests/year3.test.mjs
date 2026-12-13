@@ -17,9 +17,9 @@ test('the default maths rounds begin with early Stage 2 skills', () => {
       && new Set(q.choices).size === 4
       && q.choices.filter(c => checkAnswer(q, c).correct).length === 1));
     const columns = makeColumnRound(rng);
-    assert.deepEqual(columns.map(q => q.steps.length), [2, 2, 2, 3]);
+    assert.deepEqual(columns.map(q => q.steps.length), [2, 2, 2, 2, 3]);
     assert.deepEqual(columns.map(q => q.steps.map(s => s.entries.filter(e => e.slot === 'note').length)),
-      [[0, 0], [1, 0], [2, 0], [0, 0, 0]]);
+      [[0, 0], [1, 0], [0, 0], [2, 0], [0, 0, 0]]);
     for (const q of columns) {
       assert.equal(q.result, q.steps.reduce((sum, s) => sum + s.answer * 10 ** (2 - s.index), 0));
     }
