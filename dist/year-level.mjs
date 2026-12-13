@@ -6,7 +6,7 @@ export const yearStorageKey = 'little-thinkers-year-v1';
 const levels = Object.freeze({
   maths:[3], match:[3], pattern:[3], columns:[3],
   fractions:[3,4,5], clock:[3,4,5,6], map:[4,6], market:[6], safari:[5],
-  workshop:[3,4,5,6], sleuth:[3,4,5,6], clause:[4,5], stitch:[5,6], press:[6], chance:[3,4,5,6], studio:[3,4,5,6], berries:[3,4,5,6], measures:[3,4,5,6], 'data-lab':[3,4,5,6], 'area-lab':[3,4,5,6], 'solid-lab':[3,4,5,6], 'place-lab':[3,4,5,6], 'angle-lab':[3,4,5,6], 'plan-lab':[3,4,5,6], 'info-quest':[3,4,5,6], 'story-sounds':[3,4,5,6], 'dialogue-studio':[3,4,5], 'text-trails':[3,4,5,6], 'spelling-studio':[3,4,5,6], post:[3,4,5,6], sentences:[3,4,5,6], 'word-garden':[3,4,5,6],
+  workshop:[3,4,5,6], sleuth:[3,4,5,6], clause:[4,5], stitch:[5,6], press:[6], chance:[3,4,5,6], studio:[3,4,5,6], berries:[3,4,5,6], measures:[3,4,5,6], 'data-lab':[3,4,5,6], 'area-lab':[3,4,5,6], 'solid-lab':[3,4,5,6], 'place-lab':[3,4,5,6], 'angle-lab':[3,4,5,6], 'number-machines':[3,4,5,6], 'plan-lab':[3,4,5,6], 'info-quest':[3,4,5,6], 'story-sounds':[3,4,5,6], 'word-builders':[3], 'paragraph-garden':[3], 'dialogue-studio':[3,4,5], 'text-trails':[3,4,5,6], 'spelling-studio':[3,4,5,6], post:[3,4,5,6], sentences:[3,4,5,6], 'word-garden':[3,4,5,6],
 });
 const allYears = new Set(['spelling','garden','skills']);
 

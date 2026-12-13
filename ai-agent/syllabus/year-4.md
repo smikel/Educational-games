@@ -7,7 +7,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 17 | 3 | 2 | 1 |
+| Maths | 19 | 2 | 1 | 1 |
 | English | 16 | 3 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
@@ -17,14 +17,14 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Number | Tenths and hundredths | AC9M4N01 | [x] Game ready | Place Value Lab, Fraction Trail | Read a hundredths grid, build decimals with zeros, trade a tenth for ten hundredths and order the values. |
-| Number | Odd and even numbers | AC9M4N02 | [ ] Game needed | — | Pair counters and test which combinations of odd and even totals leave one spare. |
+| Number | Odd and even numbers | AC9M4N02 | [x] Game ready | Number Machines | Use the ones digit, then explain what adding an odd number, doubling and tripling do to pairs. |
 | Number | Equivalent fractions and decimals | AC9M4N03 | [x] Game ready | Fraction Trail | Align equal lengths with different divisions, then match a decimal. |
 | Number | Fractions beyond one whole | AC9M4N04 | [x] Game ready | Fraction Trail | Read and build mixed numbers between one and two. |
 | Number | Multiplying and dividing by tens | AC9M4N05 | [x] Game ready | Place Value Lab | Double then shift for ×20. Reverse two place shifts to divide a whole number by 100. |
 | Number | Efficient calculation with four operations | AC9M4N06 | [~] Partial | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) | Split arrays and use exact division. Addition and subtraction still use Year 3 revision. |
 | Number | Rounding to check a calculation | AC9M4N07 | [x] Game ready | Plan Lab | Round to tens while keeping group counts exact. Check costs and change against a target. |
 | Number | Everyday costs and quantities | AC9M4N08 | [x] Game ready | Plan Lab | Plan fair seating, share decorations and decide whether a budget covers transport. |
-| Number | Building rules with decisions | AC9M4N09 | [~] Partial | Pattern Pop (Year 3 revision) | Year 3 skip patterns only. Next: build a rule that branches before adding or multiplying. |
+| Number | Building rules with decisions | AC9M4N09 | [x] Game ready | Number Machines, Pattern Pop (Year 3 revision) | Build two branches, feed each result back in and predict what happens when the rule switches. |
 | Algebra | Unknowns and equal expressions | AC9M4A01 | [~] Partial | Missing Number (Year 3 revision) | Year 3 missing parts only. Next: balance two expressions with an unknown. |
 | Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) | Build products up to 10 × 10, split rows at five and work out missing factors and divisors. |
 | Measurement | Reading partly marked scales | AC9M4M01 | [x] Game ready | Measure Lab | Read ruler ticks, pour to a mark and compare masses, temperatures and times. |
@@ -84,14 +84,14 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
 | AC9M4N01 | Read and represent tenths and hundredths with decimal place value. | Playable practice linked | Place Value Lab, Fraction Trail |
-| AC9M4N02 | Reason about odd and even numbers and their properties. | Game needed | — |
+| AC9M4N02 | Reason about odd and even numbers and their properties. | Playable practice linked | Number Machines |
 | AC9M4N03 | Match equivalent fractions with related denominators and connect them to decimals. | Playable practice linked | Fraction Trail |
 | AC9M4N04 | Count in fractional steps and place mixed numbers on a line. | Playable practice linked | Fraction Trail |
 | AC9M4N05 | Scale whole numbers mentally using place value, powers of ten and their multiples. | Playable practice linked | Place Value Lab |
 | AC9M4N06 | Choose efficient methods across all four operations, including exact division and digital tools. | Partial practice linked | Berry Baskets, Column Maths (Year 3 revision), Missing Number (Year 3 revision) |
 | AC9M4N07 | Explain estimates and rounding checks, including money transactions. | Playable practice linked | Plan Lab |
 | AC9M4N08 | Model everyday costs and quantities with equations, choose methods and interpret results. | Playable practice linked | Plan Lab |
-| AC9M4N09 | Write branching steps to generate addition or multiplication patterns. | Partial practice linked | Pattern Pop (Year 3 revision) |
+| AC9M4N09 | Write branching steps to generate addition or multiplication patterns. | Playable practice linked | Number Machines, Pattern Pop (Year 3 revision) |
 | AC9M4A01 | Use operation properties to solve missing terms in addition and subtraction equations. | Partial practice linked | Missing Number (Year 3 revision) |
 | AC9M4A02 | Use facts through 10 × 10 and their inverses for larger mental calculations. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision), Maths Match (Year 3 revision) |
 | AC9M4M01 | Read incomplete scales and digital tools for length, mass, capacity, temperature and duration. | Playable practice linked | Measure Lab |
@@ -115,7 +115,8 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4N05 | Choose and explain a strategy for unfamiliar multiples of ten beyond ×20 and ÷100. |
 | AC9M4N06 | Choose between strategies for all operations. Year 3 additive revision is not a Year 4 strategy lesson. |
 | AC9M4N07 | Choose and justify a rounding place without a supplied direction and compare alternative strategies for the same bill. |
-| AC9M4N09 | Write a branching addition or multiplication rule and explain the resulting pattern. |
+| AC9M4N02 | Justify subtraction cases and general parity rules beyond the supplied addition and multiplication examples. |
+| AC9M4N09 | Create your own branch condition and explain a pattern without choosing from supplied reasons. |
 | AC9M4A01 | Use addition and subtraction properties to locate unknown terms on either side of an equation. |
 | AC9M4M02 | Choose your own benchmark to estimate a real enclosed space in metres and square metres, then check it. |
 | AC9M4M04 | Find reflex angles inside unfamiliar shapes and compare them with a folded paper corner. |

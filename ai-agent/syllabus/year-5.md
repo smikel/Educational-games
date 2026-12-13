@@ -7,7 +7,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 20 | 1 | 2 | 1 |
+| Maths | 21 | 1 | 1 | 1 |
 | English | 14 | 2 | 0 | 8 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
@@ -17,7 +17,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Number | Ordering decimals past hundredths | AC9M5N01 | [x] Game ready | Place Value Lab | Build and regroup thousandths, order mixed decimal lengths and place flags on number lines below and above one. |
-| Number | Factors, multiples and divisibility | AC9M5N02 | [x] Game ready | Berry Baskets | Test short sides, save every factor pair and see which sizes divide a harvest exactly. |
+| Number | Factors, multiples and divisibility | AC9M5N02 | [x] Game ready | Berry Baskets, Number Machines | Make factor pairs, then test which numbers divide two targets or are multiples of both. |
 | Number | Comparing related fractions | AC9M5N03 | [x] Game ready | Fraction Trail | Compare two equal trails by renaming their fractions with a common denominator. |
 | Number | Percentages, decimals and fractions | AC9M5N04 | [x] Game ready | Fraction Trail | Hop to part of 100% and match both the fraction and the decimal. |
 | Number | Adding and subtracting related fractions | AC9M5N05 | [x] Game ready | Fraction Trail | Rename a jump in smaller parts before moving forwards or back. |
@@ -25,7 +25,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Division and interpreting remainders | AC9M5N07 | [x] Game ready | Berry Baskets | Choose full trays to sell versus trays to carry everything, then share leftover juice as fractions. |
 | Number | Checking sensible answers | AC9M5N08 | [x] Game ready | Plan Lab | Compare a rounded estimate with an exact result and explain why to round up when reserving money. |
 | Number | Planning quantities and costs | AC9M5N09 | [x] Game ready | Plan Lab | Build two-step plans for stall fees, sharing badges and show earnings. Check each decision in context. |
-| Number | Testing divisibility rules | AC9M5N10 | [ ] Game needed | — | Build a number filter, run it on several inputs and explain what passes. |
+| Number | Testing divisibility rules | AC9M5N10 | [x] Game ready | Number Machines | Build and run two-test filters for factors and multiples. Check matches, exceptions and patterns. |
 | Algebra | Multiplication and division families | AC9M5A01 | [x] Game ready | Berry Baskets | Turn an array and connect its multiplication to division using the same three numbers. |
 | Algebra | Missing factors and divisors | AC9M5A02 | [x] Game ready | Berry Baskets, Missing Number (Year 3 revision) | Use one array to find a missing factor and a missing divisor in related equations. |
 | Measurement | Precision and mixed metric units | AC9M5M01 | [x] Game ready | Measure Lab | Choose finer units on zoomed scales and combine big and small units to match a measurement. |
@@ -81,7 +81,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
 | AC9M5N01 | Compare, order and plot decimals beyond hundredths, including values above one. | Playable practice linked | Place Value Lab |
-| AC9M5N02 | Factor whole numbers and test multiples and divisibility. | Playable practice linked | Berry Baskets |
+| AC9M5N02 | Factor whole numbers and test multiples and divisibility. | Playable practice linked | Berry Baskets, Number Machines |
 | AC9M5N03 | Use factors to order related fractions and mixed numbers on a line. | Playable practice linked | Fraction Trail |
 | AC9M5N04 | Compare percentages against a 100% whole and equate them to fractions and decimals. | Playable practice linked | Fraction Trail |
 | AC9M5N05 | Choose strategies for adding and subtracting fractions with related denominators. | Playable practice linked | Fraction Trail |
@@ -89,7 +89,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N07 | Choose division methods and interpret leftovers as whole, decimal or fractional answers. | Playable practice linked | Berry Baskets |
 | AC9M5N08 | Justify estimates and check practical answers, including financial calculations. | Playable practice linked | Plan Lab |
 | AC9M5N09 | Plan an everyday or financial model, select operations and explain the result. | Playable practice linked | Plan Lab |
-| AC9M5N10 | Build digital decision rules to explore factors, multiples, divisibility and patterns. | Game needed | — |
+| AC9M5N10 | Build digital decision rules to explore factors, multiples, divisibility and patterns. | Playable practice linked | Number Machines |
 | AC9M5A01 | Explain the multiplication–division inverse using families of facts. | Playable practice linked | Berry Baskets |
 | AC9M5A02 | Solve missing values in products and divisions using number properties. | Playable practice linked | Berry Baskets, Missing Number (Year 3 revision) |
 | AC9M5M01 | Select finer or mixed metric units for precise length, mass and capacity. | Playable practice linked | Measure Lab |
@@ -114,7 +114,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M5N06 | Estimate and verify larger products, including multiplication by one digit, beyond the split-array example. |
 | AC9M5N07 | Choose between a whole, decimal and fraction result based on what a leftover means. |
 | AC9M5N08 | Explain a self-chosen estimation strategy for a new budget without provided reasons or rounded alternatives. |
-| AC9M5N10 | Run and revise a branching number algorithm; finding factors alone does not test this. |
+| AC9M5N10 | Design a new filter from scratch and investigate larger common factors and multiples beyond the supplied pairs. |
 | AC9M5M02 | Choose suitable metric units independently and measure a sloping boundary rather than a stepped grid. |
 | AC9M5M04 | Align a real protractor independently on sloping arms and construct angles between ten-degree marks. |
 | AC9M5SP01 | Sketch your own net for a non-cubic prism and check the edge lengths before folding it. |

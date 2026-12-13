@@ -151,8 +151,9 @@ export const nswEnglishOutcomes = {
 export const englishScopeGaps = {
   3: [
     ['AC9E3LA03', 'Go beyond the purpose of short notes: describe how a science explanation, story and request organise their sections differently.'],
+    ['AC9E3LA04', 'Plan and draft paragraphs across the stages of a longer text. Choose the topic sentences and check the order of supporting details.'],
     ['AC9E3LA05', 'Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader.'],
-    ['AC9E3LA07', 'Include verbs for speaking and relating as well as actions, thoughts and feelings. Contrast “says”, “has” and “is” in context.'],
+    ['AC9E3LA07', 'Discuss how a verb’s meaning depends on context. Include describing and identifying with forms of be, beyond having something.'],
     ['AC9E3LA10', 'Transfer a technical word to an original spoken or written example after matching its meaning in context.'],
     ['AC9E3LA11', 'Check contractions and possession independently in a draft. Include irregular plurals such as children and less common contractions.'],
     ['AC9E3LE01', 'Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators.'],
@@ -162,8 +163,10 @@ export const englishScopeGaps = {
     ['AC9E3LY05', 'Move from written clues to listening and viewing. Separate stated from implied meaning, then judge how well the text works.'],
     ['AC9E3LY06', 'Write, revise and publish each of a story, information piece and argument. Include an image, paragraphing and an independent spelling check.'],
     ['AC9E3LY07', 'Rehearse and present information, an opinion and a story. Ask a listener about the visuals, clear detail, pace, pitch, tone and volume.'],
+    ['AC9E3LY09', 'Read and write unfamiliar longer words in context, including words beyond two-part compounds. Have a reader check sound blending and fluency.'],
     ['AC9E3LY10', 'Apply unfamiliar combinations of bases and affixes while reading, then explain the new meaning rather than just choosing an ending.'],
-    ['AC9E3LY11', 'Listen for less frequent sound spellings in new words and write without a stamp bank. The game provides written sound clues, not dictation.']
+    ['AC9E3LY11', 'Listen for less frequent sound spellings in new words and write without a stamp bank. The game provides written sound clues, not dictation.'],
+    ['AC9E3LY12', 'Read and spell a broad range of high-frequency words independently in new texts. A short set of covered words does not establish mastery.']
   ],
   4: [
     ['AC9E4LA03', 'Identify the stages and language of complete texts in several subjects, not only the two missing sections of a brief.'],

@@ -1,3 +1,6 @@
+@import './english-word-builders.css';
+@import './english-paragraph-garden.css';
+@import './number-machines.css';
 @import './year3-maths.css';
 @import './english.css';
 @import './garden.css';
@@ -105,3 +108,9 @@
 .buddy[data-outfit=chance] .gear-chance,.buddy[data-outfit=studio] .gear-studio{display:inline}
 
 .buddy[data-outfit=berries] .gear-berries,.buddy[data-outfit=post] .gear-post,.buddy[data-outfit=measures] .gear-measures,.buddy[data-outfit=sentences] .gear-sentences,.buddy[data-outfit=data-lab] .gear-data-lab,.buddy[data-outfit=word-garden] .gear-word-garden,.buddy[data-outfit=area-lab] .gear-area-lab,.buddy[data-outfit=text-trails] .gear-text-trails,.buddy[data-outfit=solid-lab] .gear-solid-lab,.buddy[data-outfit=spelling-studio] .gear-spelling-studio,.buddy[data-outfit=place-lab] .gear-place-lab,.buddy[data-outfit=info-quest] .gear-info-quest,.buddy[data-outfit=angle-lab] .gear-angle-lab,.buddy[data-outfit=story-sounds] .gear-story-sounds,.buddy[data-outfit=plan-lab] .gear-plan-lab,.buddy[data-outfit=dialogue-studio] .gear-dialogue-studio{display:inline}
+
+.buddy[data-outfit=number-machines] .gear-number-machines{display:inline}
+
+.buddy[data-outfit=paragraph-garden] .gear-paragraph-garden{display:inline}
+
+.buddy[data-outfit=word-builders] .gear-word-builders{display:inline}

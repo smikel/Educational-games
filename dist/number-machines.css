@@ -1,0 +1,24 @@
+/* A small workbench: edit the blocks, run real trials, predict one more. */
+.nm-board{background:#e9f2f6;border-color:#adc6d5;font-variant-numeric:tabular-nums}
+.nm-wires,.nm-label,.nm-coach{font-size:.97rem;line-height:1.22;font-weight:720;color:#264849}
+.nm-wires{background:#214d4c;color:#fffcef;padding:.45rem .55rem;border-radius:.55rem}
+.nm-coach{background:#fff3d5;color:#584122;padding:.36rem .5rem;border-radius:.5rem;margin-top:.36rem}
+.nm-label{margin:.45rem 0 .19rem}
+#game .y3-maths .nm-board .y3-row{gap:.28rem}
+#game .y3-maths .nm-board button{min-width:44px;min-height:44px;padding:.25rem .2rem;font-size:1rem;line-height:1.15;touch-action:manipulation}
+#game .y3-maths .nm-board button:active:not(:disabled){scale:none}
+#game .y3-maths .nm-board .nm-run{display:block;width:100%;margin:.5rem 0 .42rem;background:#ffdc89;color:#4c350a;border:1px solid #9f722c}
+.nm-table{width:100%;text-align:center;font-weight:720;color:#234344;border-spacing:0;background:#fffef9;font-size:1rem;border:1px solid #a8bfb9;border-radius:.6rem;overflow:hidden}
+.nm-table th,.nm-table td{padding:.22rem .08rem;line-height:1.1}
+.nm-table th{font-size:.92rem;color:#345149;background:#d7e8df}
+.nm-table td:first-child{background:#ebf6ed;color:#205248}
+.nm-table td:last-child{font-size:.94rem;color:#724618}
+.nm-table tr+tr td{border-top:1px solid #d5e0db}
+.nm-strip{display:flex;justify-content:center;gap:1px;margin:.1rem auto 0}
+.nm-strip i{width:.41rem;height:.53rem;background:#32766c;border-radius:1px}
+.nm-strip i:nth-child(4n+5){margin-left:3px}
+.nm-strip i:nth-child(n+5){background:#a95418}
+@media(max-width:360px){
+  .nm-label,.nm-coach,.nm-wires,.nm-table,.nm-table td:last-child,#game .y3-maths .nm-board button{font-size:.93rem}
+  .nm-table th{font-size:.87rem}
+}

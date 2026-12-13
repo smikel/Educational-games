@@ -7,8 +7,8 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
-| Maths | 18 | 1 | 2 | 1 |
-| English | 13 | 2 | 4 | 9 |
+| Maths | 19 | 0 | 2 | 1 |
+| English | 17 | 2 | 0 | 9 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -22,7 +22,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Multiplying and dividing equal groups | AC9M3N04 | [x] Game ready | Berry Baskets, Area Lab | Build equal rows of tiles, find how many rows fit, share berries and pack trays. |
 | Number | Estimating quantities and checking answers | AC9M3N05 | [x] Game ready | Plan Lab | Estimate a collection of stars, regroup into tens and compare rounded calculations with exact counts. |
 | Number | Solving everyday number problems | AC9M3N06 | [x] Game ready | Plan Lab | Choose operations for fair supplies and badge change, then check whether the amount is enough. |
-| Number | Step-by-step number rules | AC9M3N07 | [~] Partial | Pattern Pop | Fixed skip sequences only. Next: arrange instructions and add a decision. |
+| Number | Step-by-step number rules | AC9M3N07 | [x] Game ready | Number Machines, Pattern Pop | Choose exits for 2s, 5s and 10s, run a rule that changes at a target and describe the next jump. |
 | Algebra | Missing values in addition and subtraction | AC9M3A01 | [x] Game ready | Missing Number | Find a missing part or starting number, then check by reversing the operation. |
 | Algebra | Mental addition and subtraction facts | AC9M3A02 | [x] Game ready | Missing Number, Maths Match | Make ten or twenty, find complements and pair short sums with answers. |
 | Algebra | Times tables and related division facts | AC9M3A03 | [x] Game ready | Berry Baskets, Missing Number, Maths Match | Build threes, fours, fives and tens and connect them to matching division facts. |
@@ -46,10 +46,10 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Language | Taking turns in different settings | AC9E3LA01, EN2-OLC-01 | [~] Practise together | — | Practise joining a game, then asking a teacher a question. Swap roles and wait for a reply. |
 | Language | Strong and gentle opinions | AC9E3LA02, EN2-VOCAB-01 | [x] Game ready | Text Trails | Pin a line in each note and compare the strength of a request, prediction or feeling. |
 | Language | How a text fits its purpose | AC9E3LA03, EN2-RECOM-01 | [~] Partial | Bunny Post | Compare clues that tell you why two short notes were written. Next: explain how whole sections fit the purpose. |
-| Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [ ] Game needed | — | Move sentence strips into topic baskets, then give each paragraph a heading. |
+| Language | One idea per paragraph | AC9E3LA04, EN2-CWT-02 | [x] Game ready | Paragraph Garden | Plant four details under two topic sentences. Read the grouped ideas as two short paragraphs. |
 | Language | Page layout and navigation | AC9E3LA05, EN2-RECOM-01 | [x] Game ready | Info Quest | Follow contents, an A to Z index or home links to bookmark a fact. Explain what the navigation words do. |
 | Language | Subjects and matching verbs | AC9E3LA06, EN2-CWT-02 | [x] Game ready | Sentence Workshop | Switch between a singular and a plural subject. Repair the matching verb, including in a second joined clause. |
-| Language | Verbs for actions, thoughts and feelings | AC9E3LA07, EN2-CWT-01 | [ ] Game needed | — | Sort verbs by what they express, then swap a thinking verb for a speaking verb. |
+| Language | Verbs for actions, thoughts and feelings | AC9E3LA07, EN2-CWT-01 | [x] Game ready | Paragraph Garden | Identify a verb’s job, then swap it to show doing, feeling, thinking, saying or relating in a short report. |
 | Language | Past, present and future | AC9E3LA08, EN2-CWT-01 | [x] Game ready | Sentence Workshop | Move a sentence along a timeline and choose the action word that matches the new day. |
 | Language | Clues only the picture gives | AC9E3LA09, EN2-RECOM-01 | [x] Game ready | Picture Studio | Read the caption, then tap the pictured detail that tells you more than the words. |
 | Language | What a word means here | AC9E3LA10, EN2-VOCAB-01 | [x] Game ready | Word Garden, Story Sleuth | Match a word to different meanings in two settings, including music, mapping, science or maths. |
@@ -67,10 +67,10 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Literacy | Write for a real reader | AC9E3LY06, EN2-CWT-01, EN2-CWT-02, EN2-CWT-03 | [~] Practise together | — | Plan, draft and revise a short story, report or request. Share it with its reader and ask what was clear. |
 | Literacy | A short talk with a clear order | AC9E3LY07, EN2-OLC-01 | [~] Practise together | — | Show a favourite object. Rehearse an opening, two details and an ending, then ask a listener about pace. |
 | Literacy | Legible joined handwriting | AC9E3LY08, EN2-HANDW-01 | [~] Practise together | — | Write a sentence on lined paper, then compare the joins and letter heights with a partner. |
-| Literacy | Sounds and syllables in long words | AC9E3LY09, EN2-SPELL-01 | [ ] Game needed | — | Snap syllable tiles into a longer word and check tricky sound groups. |
+| Literacy | Sounds and syllables in long words | AC9E3LY09, EN2-SPELL-01 | [x] Game ready | Word Builders | Split a two-syllable word, find a sound spelling and blend two syllables into a new word that fits a sentence. |
 | Literacy | Beginnings, endings and base words | AC9E3LY10, EN2-SPELL-01 | [x] Game ready | Word Workshop | Add a prefix to change meaning or decide how to spell a base word with -ing. |
 | Literacy | Less common sound spellings | AC9E3LY11, EN2-SPELL-01 | [x] Game ready | Spelling Studio | Mend a missing letter group, then use igh, ph or tch to stamp another word that fits a sentence. |
-| Literacy | Common words that sound alike | AC9E3LY12, EN2-SPELL-01 | [ ] Game needed | — | Fill gaps from context, then cover the examples and spell the missing words. |
+| Literacy | Common words that sound alike | AC9E3LY12, EN2-SPELL-01 | [x] Game ready | Word Builders | Choose a homophone in context. Cover a common word and the homophone, then spell both from memory. |
 
 ## Australian Curriculum v9: all content descriptions for this year
 
@@ -88,7 +88,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3N04 | Use arrays, diagrams and equations to multiply and divide one- or two-digit numbers. | Playable practice linked | Berry Baskets, Area Lab |
 | AC9M3N05 | Estimate collections and calculations to judge whether answers make sense. | Playable practice linked | Plan Lab |
 | AC9M3N06 | Model practical and money problems with operations, then explain the answers. | Playable practice linked | Plan Lab |
-| AC9M3N07 | Design and follow decision steps to discover patterns in numbers. | Partial practice linked | Pattern Pop |
+| AC9M3N07 | Design and follow decision steps to discover patterns in numbers. | Playable practice linked | Number Machines, Pattern Pop |
 | AC9M3A01 | Use inverse addition and subtraction to split numbers and solve unknowns. | Playable practice linked | Missing Number |
 | AC9M3A02 | Extend facts within 20 to larger mental sums and differences. | Playable practice linked | Missing Number, Maths Match |
 | AC9M3A03 | Recall the 3, 4, 5 and 10 tables and matching divisions. | Playable practice linked | Berry Baskets, Missing Number, Maths Match |
@@ -115,7 +115,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M3N03 | Compare mental partitioning with the written algorithm; the columns game teaches one representation. |
 | AC9M3N05 | Select a benchmark and rounding place for a large unfamiliar collection without provided choices. |
 | AC9M3N06 | Construct a problem from scratch and justify the chosen numbers and calculation strategy in your own words. |
-| AC9M3N07 | Create a sequence with a decision, rather than only completing a fixed pattern. |
+| AC9M3N07 | Write a new decision rule in your own words and debug a partner’s instructions without supplied blocks. |
 | AC9M3M01 | Choose a familiar benchmark and estimate an everyday mass or capacity, not only length. |
 | AC9M3M02 | Use actual labelled instruments, compare containers and explain the readings. This differs from choosing a unit. |
 | AC9M3M03 | Compare the duration of events across seconds, minutes, hours and days. Reading a clock is a different skill. |
@@ -132,10 +132,10 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LA01 | Take turns and cooperate using language suited to a casual or formal situation. | Practise together | — |
 | AC9E3LA02 | Make feelings or judgements sound stronger or gentler, including with modal verbs. | Playable practice linked | Text Trails |
 | AC9E3LA03 | Explain how purpose shapes structure and language across school subjects. | Partial practice linked | Bunny Post |
-| AC9E3LA04 | Group related ideas in paragraphs within each part of a text. | Game needed | — |
+| AC9E3LA04 | Group related ideas in paragraphs within each part of a text. | Playable practice linked | Paragraph Garden |
 | AC9E3LA05 | Explain how layout and navigation labels guide readers on paper and screens. | Playable practice linked | Info Quest |
 | AC9E3LA06 | Find the usual subject and verb in a clause and check that they agree. | Playable practice linked | Sentence Workshop |
-| AC9E3LA07 | Distinguish actions, feelings, thoughts, speech and relationships expressed by verbs. | Game needed | — |
+| AC9E3LA07 | Distinguish actions, feelings, thoughts, speech and relationships expressed by verbs. | Playable practice linked | Paragraph Garden |
 | AC9E3LA08 | Use verb tense to locate an event in time. | Playable practice linked | Sentence Workshop |
 | AC9E3LA09 | Identify information an illustration adds to the words. | Playable practice linked | Picture Studio |
 | AC9E3LA10 | Build subject and technical vocabulary; infer which meaning of a word fits its setting. | Playable practice linked | Word Garden, Story Sleuth |
@@ -153,18 +153,19 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LY06 | Plan, draft, edit and publish stories, information and arguments in writing and mixed media. Use paragraphs, layout, images, tense, topic words and accurate common and regular spelling. | Practise together | — |
 | AC9E3LY07 | Prepare, practise and deliver a short talk or mixed-media story, explanation or opinion. Organise details, choose precise words and visuals, and vary voice and pace. | Practise together | — |
 | AC9E3LY08 | Write joined letters clearly with consistent sizing. | Practise together | — |
-| AC9E3LY09 | Blend and separate sounds and syllables to read and write longer words with complex letter patterns fluently. | Game needed | — |
+| AC9E3LY09 | Blend and separate sounds and syllables to read and write longer words with complex letter patterns fluently. | Playable practice linked | Word Builders |
 | AC9E3LY10 | Use bases, prefixes, suffixes and suffix rules to decode and understand new words made of several parts. | Playable practice linked | Word Workshop |
 | AC9E3LY11 | Spell from sound–letter knowledge, including less frequent letter patterns. | Playable practice linked | Spelling Studio |
-| AC9E3LY12 | Recognise and write common words, distinguishing some that sound alike. | Game needed | — |
+| AC9E3LY12 | Recognise and write common words, distinguishing some that sound alike. | Playable practice linked | Word Builders |
 
 #### Skills the current games still do not cover
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
 | AC9E3LA03 | Go beyond the purpose of short notes: describe how a science explanation, story and request organise their sections differently. |
+| AC9E3LA04 | Plan and draft paragraphs across the stages of a longer text. Choose the topic sentences and check the order of supporting details. |
 | AC9E3LA05 | Compare a paper book with a different digital layout. Explain how the navigation words and page design help a real reader. |
-| AC9E3LA07 | Include verbs for speaking and relating as well as actions, thoughts and feelings. Contrast “says”, “has” and “is” in context. |
+| AC9E3LA07 | Discuss how a verb’s meaning depends on context. Include describing and identifying with forms of be, beyond having something. |
 | AC9E3LA10 | Transfer a technical word to an original spoken or written example after matching its meaning in context. |
 | AC9E3LA11 | Check contractions and possession independently in a draft. Include irregular plurals such as children and less common contractions. |
 | AC9E3LE01 | Compare events and places across whole works by First Nations Australian, other Australian and world creators, including illustrators. |
@@ -174,8 +175,10 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9E3LY05 | Move from written clues to listening and viewing. Separate stated from implied meaning, then judge how well the text works. |
 | AC9E3LY06 | Write, revise and publish each of a story, information piece and argument. Include an image, paragraphing and an independent spelling check. |
 | AC9E3LY07 | Rehearse and present information, an opinion and a story. Ask a listener about the visuals, clear detail, pace, pitch, tone and volume. |
+| AC9E3LY09 | Read and write unfamiliar longer words in context, including words beyond two-part compounds. Have a reader check sound blending and fluency. |
 | AC9E3LY10 | Apply unfamiliar combinations of bases and affixes while reading, then explain the new meaning rather than just choosing an ending. |
 | AC9E3LY11 | Listen for less frequent sound spellings in new words and write without a stamp bank. The game provides written sound clues, not dictation. |
+| AC9E3LY12 | Read and spell a broad range of high-frequency words independently in new texts. A short set of covered words does not establish mastery. |
 
 ## Primary sources
 

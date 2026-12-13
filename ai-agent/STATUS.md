@@ -121,3 +121,11 @@ The bottom answer comes before the carry. Easier subtraction now comes before bo
 - Integrated verification: 168 Node tests plus Plan Lab, Dialogue Studio and Skills by Year in Chromium.
 - The practice map has 131 playable concepts, 16 partial, 14 gaps and 35 adult-led. The four remaining English game gaps are all in Year 3 and listed separately from the remaining subskills or person-led work.
 - Next: number rules, paragraph groups and verb meaning, and building words. No physical learner test.
+
+## Syllabus coverage pass: numerical rules and Year 3 English
+
+- Number Machines: build a rule, watch and check its steps, predict a fresh output and justify it. Progresses from sorting and repeat rules to parity, divisibility, fractional patterns and brackets.
+- Paragraph Garden: group details into coherent paragraphs and test verb choices. Word Builders: segment longer words in print, rebuild with a new spelling pattern, then use and recall homophones in context. Both are native Year 3, earlier practice for other year levels.
+- Integrated verification: 184 Node tests and combined touch checks for all three routes and Skills by Year.
+- The practice map now has 142 playable concepts, 14 partial, 5 game gaps and 35 adult-led. All five wholly unserved game rows are in Maths; English still has partial and adult-led work and is not fully covered.
+- Next: map and transformation skills, plus whole-text structure within Bunny Post. No physical learner test.

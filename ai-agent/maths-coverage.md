@@ -1,6 +1,6 @@
 # Maths coverage audit · Years 3–6
 
-**13 December 2026 · Plan Lab source baseline `66ff1ec`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
+**13 December 2026 · Number Machines source baseline `3248743`.** The [data index](../dist/maths-coverage.mjs) feeds Skills by Year and the generated [Year 3](syllabus/year-3.md), [Year 4](syllabus/year-4.md), [Year 5](syllabus/year-5.md) and [Year 6](syllabus/year-6.md) checklists. Edit the source rows, not generated Markdown. A game is practice, not a test of the whole outcome or a record of what a child has mastered.
 
 ## How the audit works
 
@@ -10,10 +10,10 @@
 
 | Year | Ready | Partial | Game needed | Together | Year-specific references |
 | --- | ---: | ---: | ---: | ---: | --- |
-| 3 | 18 | 1 | 2 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
-| 4 | 17 | 3 | 2 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
-| 5 | 20 | 1 | 2 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
-| 6 | 17 | 2 | 4 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
+| 3 | 19 | 0 | 2 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-3/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr3_as_cd_alignment.pdf) |
+| 4 | 19 | 2 | 1 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-4/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr4_as_cd_alignment.pdf) |
+| 5 | 21 | 1 | 1 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-5/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr5_as_cd_alignment.pdf) |
+| 6 | 20 | 2 | 1 | 1 | [ACARA v9](https://www.australiancurriculum.edu.au/f-10-curriculum/learning-areas/mathematics/year-6/) · [QCAA alignment](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_yr6_as_cd_alignment.pdf) |
 
 The Year 5 algorithm code is **AC9M5N10**. The year-specific QCAA sheet prints an extra zero; the [QCAA sequence](https://www.qcaa.qld.edu.au/downloads/aciqv9/mathematics/curriculum/ac9_maths_prep-yr10_as_cd_sequence_aspects.pdf) and [Australian Government Mathematics Hub](https://www.mathematicshub.edu.au/planning-tool/5/number/follow-and-create-algorithms/) agree on N10.
 
@@ -155,7 +155,7 @@ See the year table for the ACARA and QCAA descriptions. NSW [Stage 2 geometric m
 
 ## Plan Lab · #plan-lab · Years 3–6
 
-**72 playable, 7 partial, 10 gaps and 4 adult investigations** across 93 maths rows. Seven missing concepts and one partial concept gained practice. In a school fair setting, players build a number sentence, estimate, find the exact quantity and make a decision. Each year includes a guided example and five independent challenges. Trials, undo and changing a sign are free. Only Check submits work.
+Seven missing concepts and one partial concept gained practice. In a school fair setting, players build a number sentence, estimate, find the exact quantity and make a decision. Each year includes a guided example and five independent challenges. Trials, undo and changing a sign are free. Only Check submits work.
 
 - **Year 3 · AC9M3N05, AC9M3N06, AC9M3M06:** estimate a scattered star collection, rearrange it in tens and check how many badges can be made. Plan flags and cone supplies. Build two genuinely different [coin mixes](https://www.mathematicshub.edu.au/planning-tool/3/measurement/money/) for the same fee and give change from a dollar. Reordering the same coins does not count.
 - **Year 4 · AC9M4N07, AC9M4N08:** [model fair tasks](https://www.mathematicshub.edu.au/planning-tool/4/number/mathematical-modelling/) using all four operations, including finding seats, sharing paper birds and checking change. A bus budget deliberately lies between the rounded estimate and the actual ticket total. Identify which one would exceed the limit.
@@ -168,10 +168,27 @@ The year table links to ACARA and QCAA. NSW [Stage 2 additive relations A](https
 
 - [x] `node --test tests/*.test.mjs`: **162/162** in the separate staged QA shell `f63519d`, omitting only the then-unavailable Dialogue Studio import, mount and stylesheet. Tests independently enumerate coin mixes up to eight coins, compare possible operations, check every thousandth from 0 to 20, reject incomplete entries, verify interval boundaries and keep group counts exact when rounding. The offline official inventory check matched 94 AC codes, 43 NSW stage outcomes and 40 focus parts.
 - [x] `python tests/plan-lab.mobile.py` with Python Playwright and optional `CHROMIUM` path: **16/16 rounds** over 96 screens on locally served root and dist entries. Tested both random boundaries at 320×640 touch, assisted play at 390×844 touch and 1280×900 desktop. Verified 44 px controls, star regrouping, distinct and repeated coin mixes, editing signs, decimal alignment and erasing, budget decisions, first-try accounting, Plan badge, and persistence of 24 carrots and four stars after reload. No physical phone or learner trial.
+- [x] Integrated with Dialogue Studio in local wave 9 source `6d6ac52`.
+
+## Number Machines · #number-machines · Years 3–6
+
+**79 playable, 5 partial, 5 gaps and 4 adult investigations** across 93 maths rows. Five gaps and two partial rows gained exact-year practice. One additional existing row links to new examples. Each year has a worked example and five independent challenges. Choose two blocks, run four trials, predict a new input and explain the pattern. The machine follows the player's actual branches, even when wrong. Editing a block clears the old trial and prediction. Only Check submits an attempt.
+
+- **Year 3 · AC9M3N07:** [build decision rules](https://www.mathematicshub.edu.au/planning-tool/3/number/follow-and-create-algorithms/) for twos, fives and tens. Swap the exits. Make a sequence change from equal jumps to doubles or the reverse.
+- **Year 4 · AC9M4N02 and AC9M4N09:** [test ones digits](https://www.mathematicshub.edu.au/planning-tool/4/number/odd-and-even/) and [branch on parity or a threshold](https://www.mathematicshub.edu.au/planning-tool/4/number/follow-and-create-algorithms/). Use pairs to explain odd jumps, doubling and tripling.
+- **Year 5 · AC9M5N10 and AC9M5N02:** [combine two divisibility tests](https://www.mathematicshub.edu.au/planning-tool/5/number/follow-and-create-algorithms/). Check for a common factor, a shared multiple, either condition or an exception. Distinguish a factor of a number from a multiple of it.
+- **Year 6 · AC9M6A01, AC9M6A03 and AC9M6A02:** [grow quarter-tile strips and compare equal decimal jumps with doubling](https://www.mathematicshub.edu.au/planning-tool/6/algebra/use-rules-and-algorithms/). For two [bracketed rules](https://www.mathematicshub.edu.au/planning-tool/6/algebra/find-unknown-values/), find the same missing key across inputs. Test operation order and identify the inverse chain.
+
+These tasks also practise selected NSW [Stage 2 multiplicative relations A](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-2/fa3feef933) and [Stage 3 multiplicative relations B](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/content/stage-3/fa1ff4d43b) skills. Conditions, blocks and explanations are supplied. The game does not establish that learners can invent their own algorithms, explain a general proof independently, create original growth patterns or solve equations with two unknowns. See the [residual tasks](../dist/maths-curriculum-inventory.mjs).
+
+### Verification and handoff
+
+- [x] `node --test tests/*.test.mjs`: **178/178** on an isolated copy of staged shell `4da2068`, omitting only the then-missing Word Builders and Paragraph Garden imports, mounts and styles. Every available block combination was tested across 252 generated rounds per year for unique solutions, both branches and independent prediction and reasoning. The tests caught a Year 5 input where all possible machines would stop. A replacement input now distinguishes a factor from a multiple. Independent checks cover decimal and fraction boundaries, parity, inversion and filters. The offline official comparison matched all 94 AC descriptions, 43 NSW stage outcome entries and 40 focus parts.
+- [x] `python tests/number-machines.mobile.py` using Python Playwright and an optional `CHROMIUM` path: **16/16 rounds** (96 screens) across locally served root and dist entries. Both random boundaries at 320×640 touch, assisted 390×844 touch, and desktop 1280×900. Confirmed 44 px controls, no horizontal overflow, block edits clearing prior results, error and hint paths, Skill Map links, Machine pin on perfect play, and 24 carrots/four stars per profile after reload. No physical phone or learner trial.
 - [ ] Integration owner: regenerate annual and stage docs and verify the combined release.
 
 ## Priorities after this milestone
 
-1. **Algorithms:** construct decision steps, use parity, test number rules and explain outputs.
-2. **Spatial features:** make a landmark map, compose reflections, slides and turns and build repeating tilings.
-3. **Remaining single-year gaps:** Year 3 durations and Year 6 fractional or decimal patterns and equations with brackets.
+1. **Maps and transformations:** place landmarks in Year 3, complete symmetry in Year 4, plot coordinates and move shapes in Year 5, then build a tiling in Year 6.
+2. **Year 3 measurement:** compare durations using seconds, minutes, hours and days.
+3. **Partial concepts:** compare calculation strategies and balance equations in Year 4. Order fractions and solve multi-step fraction problems in Year 6.

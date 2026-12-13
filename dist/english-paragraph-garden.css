@@ -1,0 +1,25 @@
+.paragraph-garden-game { --en-accent:#235c41; --en-edge:#8cb79c; --en-paper:#e1f4e5; }
+.paragraph-garden-game .english-question { margin:.55rem 0 .3rem; font-size:1.12rem; }
+.pg-leaf,.pg-preview { background:#fff4d2; color:#51390d; border:1px solid #ddb86c; border-radius:1rem .35rem 1rem .35rem; padding:.55rem .68rem; margin:.4rem 0; font-size:1.08rem; }
+.pg-leaf small { display:block; color:#74520f; font-size:.92rem; margin-bottom:.18rem; }
+.pg-leaf mark,.pg-story mark { color:#123b24; background:#b0e09e; border-radius:.18rem; padding-inline:.14rem; font-weight:800; }
+.pg-garden { display:grid; gap:.46rem; margin:.58rem 0; }
+.pg-bed { --plant:#22603b; --pot:#e5f5e6; --rim:#83af90; background:var(--pot); color:var(--plant); border-radius:.85rem; border:1px solid var(--rim); padding:.3rem; }
+.pg-bed:nth-child(2) { --plant:#713963; --pot:#fbeaf5; --rim:#cc9bbd; }
+#game .paragraph-garden-game button { min-height:46px; min-width:44px; padding:.48rem .58rem; line-height:1.27; }
+#game .paragraph-garden-game .pg-plant { display:block; width:100%; border:0; background:var(--plant); color:white; text-align:left; }
+#game .paragraph-garden-game .pg-plant:not(:disabled)::before { content:'+ '; }
+.paragraph-garden-game button small { display:block; font-weight:520; font-size:.94rem; margin-top:.08rem; }
+#game .paragraph-garden-game .pg-lift { display:block; width:100%; text-align:left; margin-top:.25rem; color:var(--plant); font-size:1rem; font-weight:550; border:1px dashed var(--rim); background:#fff; }
+.pg-jobs,.pg-words,.paragraph-garden-game .book-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.4rem; margin:.55rem 0; }
+.pg-jobs button:last-child { grid-column:1/-1; }
+.pg-words { display:flex; flex-wrap:wrap; }
+.pg-words button { flex:1 0 auto; }
+#game .paragraph-garden-game :is(.pg-option,.book-tab) { color:var(--en-accent); border-color:var(--en-edge); background:var(--en-paper); }
+#game .paragraph-garden-game [aria-pressed=true] { background:var(--en-accent); color:white; border-color:#123b24; }
+#game .paragraph-garden-game .game-actions button:disabled { opacity:.5; }
+.pg-story { padding:.62rem .8rem; border-radius:.8rem; border:1px solid var(--en-edge); background:white; margin:.6rem 0; }
+.pg-story h4 { margin:0; color:var(--en-accent); font-size:1.12rem; }
+.pg-story p { margin:.22rem 0 .65rem; font-size:1.05rem; }
+.pg-story p:last-child { background:var(--en-paper); color:var(--en-accent); font-weight:670; border-radius:.48rem; font-size:1rem; padding:.44rem .52rem; margin-bottom:0; }
+.paragraph-garden-game .english-feedback { scroll-margin-top:5rem; }

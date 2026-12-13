@@ -1,0 +1,28 @@
+.word-builders-game { --en-accent:#574180; --en-edge:#bda6d7; --en-paper:#f3ecff; }
+.word-builders-game .english-question { margin:.6rem 0 .38rem; font-size:1.12rem; }
+.wb-options,.word-builders-game .book-tabs { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.42rem; margin:.56rem 0; }
+.wb-options.wb-cuts { grid-template-columns:minmax(0,1fr); }
+.wb-options.wb-sounds { grid-template-columns:repeat(3,minmax(0,1fr)); }
+.wb-options.wb-pairs { display:flex; flex-wrap:wrap; }
+.wb-pairs button { flex:1 0 auto; }
+#game .word-builders-game button { min-height:46px; min-width:44px; padding:.44rem .56rem; line-height:1.25; }
+#game .word-builders-game :is(.wb-tile,.book-tab,.wb-key) { background:var(--en-paper); color:#4b346f; border:1px solid var(--en-edge); border-bottom-width:3px; font-size:1.09rem; }
+#game .word-builders-game [aria-pressed=true] { color:white; background:var(--en-accent); border-color:#49306d; }
+#game .word-builders-game button:disabled { opacity:.5; }
+#game .word-builders-game .wb-pairs button:disabled { text-decoration:line-through; }
+.wb-model,.wb-line,.wb-write-line { display:block; padding:.68rem; margin:.55rem 0; border:1px solid #deb979; border-radius:.8rem; background:#fff3d8; color:#5c3b0c; font-size:1.12rem; font-weight:660; }
+.wb-line mark { display:inline; color:#482276; background:#e4d6fb; padding:.05rem .15rem; border-radius:.17rem; }
+.wb-result { font-size:1.03rem; padding:.52rem .67rem; background:#def3e2; color:#1d522f; border-radius:.72rem; margin:.54rem 0; }
+.wb-write-line { line-height:1.45; padding:.46rem .5rem; }
+#game .word-builders-game .wb-slot { margin:.1rem 0; border:1px dashed #986b30; font-weight:720; min-width:3.48rem; }
+#game .word-builders-game .wb-slot[aria-pressed=true] { border:1px solid #3d2567; }
+.wb-keys { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.24rem; }
+#game .word-builders-game .wb-key { padding:.28rem .06rem; font-size:1.16rem; }
+#game .word-builders-game .wb-erase { grid-column:span 2; padding:.32rem .09rem; font-size:.93rem; }
+.wb-page { margin:.6rem 0; }
+.wb-page p { margin:.35rem 0; }
+.wb-page .wb-model { background:var(--en-paper); color:var(--en-accent); border-color:var(--en-edge); }
+.word-builders-game .english-feedback { scroll-margin-top:5rem; }
+@media (max-width:19rem) {
+  .wb-keys { grid-template-columns:repeat(5,minmax(0,1fr)); }
+}
