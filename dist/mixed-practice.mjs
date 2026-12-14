@@ -40,7 +40,7 @@ function pickChoice(prompt, context, choices, answer, tip, why, change, {element
     choice = value;
     change(true);
   });
-  if (choices.some(value=>String(value).length>15)) row.classList.add('mix-stacked');
+  if (choices.some(value=>String(value).length>8)) row.classList.add('mix-stacked');
   board.append(context, row);
   return {board, prompt, tip, why, check:() => ({ok: choice === answer, message: tip})};
 }
