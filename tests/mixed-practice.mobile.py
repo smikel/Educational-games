@@ -38,6 +38,13 @@ def exercise(browser,width):
     hit(page.locator('a[href="#mix"]'))
     after_change('Mix it up')
     assert 'Challenge 1 of 6' in page.locator('.play-status').inner_text()
+    # The independent English bank can grow without fixing its fixture to one exact story.
+    english=page.evaluate('''async () => {
+      const {createMixedRounds}=await import('/dist/mixed-practice.mjs');
+      return Object.fromEntries(createMixedRounds(3,()=>.6)()
+        .filter(q=>['Word Workshop','Story Sleuth'].includes(q.activity))
+        .map(q=>[q.activity,q.question.answer]));
+    }''')
     seen=[]
     for i,activity in enumerate(['Missing Number','Word Workshop','Clock hands','Measure Lab','Story Sleuth','Data Lab']):
         label=page.locator('.mix-topic').inner_text()
@@ -49,7 +56,7 @@ def exercise(browser,width):
             assert page.locator('#buddy-carrots').inner_text()=='0'
             press('4')
         elif i==1:
-            press('re-')
+            press(english[activity])
         elif i==2:
             svg=page.locator('.y3-face')
             assert svg.locator('text').count()==12
@@ -62,7 +69,7 @@ def exercise(browser,width):
             press('Ruler')
             press('8 cm')
         elif i==4:
-            press('He frowned and pushed it away when the last piece would not fit.')
+            press(english[activity])
         else:
             for animal in ['Fox','Owl','Owl','Fox','Bee','Owl']:
                 hit(page.get_by_role('button',name='Record '+animal+',',exact=False))
