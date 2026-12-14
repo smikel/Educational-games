@@ -70,10 +70,10 @@ AC9E4LA06 and AC9E5LA05 already had Clause Quest; these receive another practice
 
 | Year | Practice | Limits |
 | --- | --- | --- |
-| 3 | AC9E3LA10: tell two senses apart for each of nine words, including map scale, musical pitch, electric current and data tables. | Short paired contexts, not an assessment of a whole topic. |
-| 4 | AC9E4LA11: find a near synonym and an opposite that fit each of nine sentences. Foils can suit another sense. | Similar words are not interchangeable in all contexts. |
-| 5 | AC9E5LA08: pair a precise word for a situation with the origin of another word. Ten terms yield 24 possible ordered pairings. | A sample of blends, borrowings and names, not a full account of word history. |
-| 6 | AC9E6LA08 and AC9E6LE04: identify an image and its effect, then connect an imitated or repeated sound with its effect in nine original couplets. | Focused choices with evidence in the lines. A learner’s own poem or interpretation still needs a reader. |
+| 3 | AC9E3LA10: tell two senses apart for each of 18 words, including map scale, musical pitch, electric current and data tables. | Short paired contexts, not an assessment of a whole topic. |
+| 4 | AC9E4LA11: find a near synonym and an opposite that fit each of 18 sentences. Foils can suit another sense. | Similar words are not interchangeable in all contexts. |
+| 5 | AC9E5LA08: pair a precise word for a situation with the origin of another word. 16 terms yield 70 possible ordered pairings. | A sample of blends, borrowings and names, not a full account of word history. |
+| 6 | AC9E6LA08 and AC9E6LE04: identify an image and its effect, then connect an imitated or repeated sound with its effect in 18 original couplets. | Focused choices with evidence in the lines. A learner’s own poem or interpretation still needs a reader. |
 
 NSW connections: [Stage 2 vocabulary in context](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-2/reading/stage-2-vocabulary), [Stage 3 vocabulary in context](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-vocabulary) and [literary devices](https://education.nsw.gov.au/teaching-and-learning/curriculum/literacy-and-numeracy/teaching-and-learning-resources/literacy/teaching-strategies/stage-3/reading/stage-3-literary-devices). Word Garden supplements Story Sleuth where it already practised part of an outcome; no duplicate credit for spelling or inference.
 
@@ -81,6 +81,21 @@ Year 5 origin checks:
 - Blends: Oxford Learner’s Dictionaries entries for [smog](https://www.oxfordlearnersdictionaries.com/definition/english/smog), [brunch](https://www.oxfordlearnersdictionaries.com/us/definition/english/brunch), [motel](https://www.oxfordlearnersdictionaries.com/definition/english/motel) and [infotainment](https://www.oxfordlearnersdictionaries.com/definition/english/infotainment).
 - Japanese borrowings: NOAA on [tsunami](https://www.noaa.gov/jetstream/tsunamis), Smithsonian Learning Lab on [origami](https://learninglab.si.edu/collections/ky8FkTbDT9EpUP1i) and Oxford on [emoji](https://www.oxfordlearnersdictionaries.com/definition/english/emoji).
 - Names: NIST on [Celsius](https://www.nist.gov/si-redefinition/kelvin/kelvin-history), Australian Braille Authority on [braille](https://brailleaustralia.org/about-braille/international-honour/) and The Met on [Sax](https://www.metmuseum.org/exhibitions/listings/2014/celebrating-sax).
+
+Additional Year 5 origin checks: Merriam-Webster on [spork](https://www.merriam-webster.com/dictionary/spork), [netiquette](https://www.merriam-webster.com/dictionary/netiquette), [manga](https://www.merriam-webster.com/dictionary/manga), [cardigan](https://www.merriam-webster.com/dictionary/cardigan) and [sandwich](https://www.merriam-webster.com/dictionary/sandwich); Oxford Learner’s Dictionaries on [bento](https://www.oxfordlearnersdictionaries.com/definition/english/bento).
+
+## Question bank depth
+
+Counts below are for the three expanded games, not the whole English catalogue or the number of random option orders. Each Sleuth case supplies two linked decisions (an inference and its supporting line). Year 5 Word Garden pairs two different terms from the same word-history group, so it has more playable pairings than source terms.
+
+| Year | Word Workshop prompts | Story Sleuth cases | Word Garden source prompts or terms |
+| --- | ---: | ---: | ---: |
+| 3 | 56 (was 38) | 29 (was 17) | 18 (was 9) |
+| 4 | 47 (was 29) | 26 (was 14) | 18 (was 9) |
+| 5 | 46 (was 28) | 26 (was 14) | 16 (was 10) |
+| 6 | 46 (was 28) | 26 (was 14) | 18 (was 9) |
+
+All added contexts and passages are original. Round lengths and year-level skills stay the same: early morphology and inference; homophones and purpose; grammar and evidence; then roots, viewpoint and poetic effects. Rounds sample from separate skill pools and can repeat after replay. Next to the richer English pools, Missing Number generates arithmetic using finite ranges: number fact practice has many variations but is not unlimited either.
 
 ## Fifth gap family: Text Trails
 

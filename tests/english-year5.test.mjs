@@ -13,7 +13,7 @@ test('Year 5 keeps practice and checks separate and draws all of its own items',
   const words = new Set(), cases = new Set();
   const rng = seeded();
   const answers = new Set(('completion construction mice geese discovery explanation arrival improvement decision applause ' +
-    'helpful carefully silently successful powerful patiently children teeth feet oxen sheep deer shelves loaves leaves halves cliffs wolves').split(' '));
+    'helpful carefully silently successful powerful patiently children teeth feet oxen sheep deer shelves loaves leaves halves cliffs wolves departure donation Attendance women eyes men length clarity addition steadily working accurately platypuses ponies moose safes proofs knives').split(' '));
   for (const random of [() => 0, () => 0.999999, ...Array(500).fill(rng)]) {
     const workshop = makeWorkshopRound(random, 5);
     const story = makeSleuthRound(random, 5);

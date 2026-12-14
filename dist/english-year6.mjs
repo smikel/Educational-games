@@ -1,3 +1,6 @@
+import { words6 } from './english-bank-words.mjs';
+import { stories6 } from './english-bank-stories.mjs';
+
 // Stage 3: hear a word part in a familiar word, then apply it to a new one.
 // [sentence, correct, alternatives, nudge, explanation]. Pools 0 and 1 teach;
 // the next four mix new technical terms with meaning-based spelling decisions.
@@ -6,13 +9,15 @@ export const roots = [
     ['Jin spoke into the ___ so everyone could hear.', 'microphone', ['microscope', 'microfone'],
       'Think of the ph in telephone. Both have to do with sound.', 'The Greek part phon means sound. Keep ph in microphone.'],
     ['A ___ measured the temperature in the greenhouse.', 'thermometer', ['telescope', 'thermometre'],
-      'Thermal blankets keep you warm. Look for therm and the ending for a measuring tool.', 'Greek therm means heat. An instrument uses -meter; a unit of length is a metre.']
+      'Thermal blankets keep you warm. Look for therm and the ending for a measuring tool.', 'Greek therm means heat. An instrument uses -meter; a unit of length is a metre.'],
+    ...words6[0]
   ],
   [
     ['A safety officer came to ___ the new climbing frame.', 'inspect', ['inspekt', 'inject'],
       'An inspector looks closely. Keep the same letters for looking.', 'Latin spect means look. Inspect means to check by looking closely.'],
     ['We used a trolley to ___ the books to the hall.', 'transport', ['transplant', 'transpourt'],
-      'A portable radio is easy to carry. Find the same part here.', 'Latin port means carry. Transport means to carry something from one place to another.']
+      'A portable radio is easy to carry. Find the same part here.', 'Latin port means carry. Transport means to carry something from one place to another.'],
+    ...words6[1]
   ],
   [
     ['Kai used a ___ to see cells in a leaf.', 'microscope', ['microphone', 'microskope'],
@@ -26,7 +31,8 @@ export const roots = [
     ['A ___ is a written account of someone’s life.', 'biography', ['geography', 'biografy'],
       'Bio has to do with life. Look for the spelling of graph.', 'Bio means life and graph relates to writing. Biography keeps the ph.'],
     ['To learn about rocks and the history of the Earth, we studied ___.', 'geology', ['biology', 'geolegy'],
-      'Look for the start of geography and the ending for a field of study.', 'Greek geo means earth. Add -logy to make geology.']
+      'Look for the start of geography and the ending for a field of study.', 'Greek geo means earth. Add -logy to make geology.'],
+    ...words6[2]
   ],
   [
     ['One ___ cheered from the grandstand.', 'spectator', ['spectater', 'projector'],
@@ -40,7 +46,8 @@ export const roots = [
     ['The clock has a swinging weight called a ___.', 'pendulum', ['pendulom', 'projector'],
       'A pendant hangs down. Keep pend and finish with -ulum.', 'Latin pend means hang. A pendulum hangs and swings.'],
     ['The tiny charm hanging from the chain is a ___.', 'pendant', ['pendulum', 'pendunt'],
-      'Use the same start as pendulum, then -ant.', 'The Latin root pend means hang. A pendant hangs from a chain.']
+      'Use the same start as pendulum, then -ant.', 'The Latin root pend means hang. A pendant hangs from a chain.'],
+    ...words6[3]
   ],
   [
     ['A ___ made the coach’s voice louder across the oval.', 'megaphone', ['megafone', 'megaphon'],
@@ -54,7 +61,8 @@ export const roots = [
     ['The council uses ___ power from flowing water.', 'hydroelectric', ['hidroelectric', 'hydroelektric'],
       'Think of the water in a hydrant. Then add electric.', 'Greek hydr means water. Hydroelectric power uses moving water to generate electricity.'],
     ['After a hot run, the team drank water to avoid ___.', 'dehydration', ['dehidration', 'dehydrasion'],
-      'Hydrate has a y. Drop its final e before -ion.', 'Keep hydr, from the Greek for water. Dehydration happens when you lose too much water.']
+      'Hydrate has a y. Drop its final e before -ion.', 'Keep hydr, from the Greek for water. Dehydration happens when you lose too much water.'],
+    ...words6[4]
   ],
   [
     ['Regular ___ of the bridge helps the council spot cracks.', 'inspection', ['inspektion', 'inspecshun'],
@@ -68,7 +76,8 @@ export const roots = [
     ['The tiny print was barely ___ without a magnifying glass.', 'visible', ['visable', 'vizible'],
       'Think of vision. Keep vis and finish with -ible.', 'The Latin part vis relates to seeing. Visible means able to be seen.'],
     ['The first draft needed ___ before we published it.', 'revision', ['revition', 'revizion'],
-      'Read it again with fresh eyes. Think about the spelling of vision.', 'Re- means again. The Latin part vis means see. Revision means looking again to make changes.']
+      'Read it again with fresh eyes. Think about the spelling of vision.', 'Re- means again. The Latin part vis means see. Revision means looking again to make changes.'],
+    ...words6[5]
   ]
 ];
 
@@ -81,7 +90,8 @@ export const storyPools = [
       'Which speaker makes the old park sound boring?', '“At last” shows eagerness. “Dull” tells us what Ari thought of the old park.'],
     [['Record: Our school planted twelve trees.', 'Jo: We planted them next to the courts.', 'Sam: Just twelve? What a tiny effort!', 'Record: Two classes helped.'],
       'Who makes the number sound disappointing?', 'Sam, by making twelve sound too few.', 'Jo, by naming the courts.', 'The record keeper, by counting trees.', 2,
-      'Find a judgement rather than a count or a place.', '“Just” and “tiny” make the count sound disappointing. The number itself does not.']
+      'Find a judgement rather than a count or a place.', '“Just” and “tiny” make the count sound disappointing. The number itself does not.'],
+    ...stories6[0]
   ],
   [
     [['Report: The lunch break grew by ten minutes.', 'Ali: Ten more minutes means another round of tiggy.', 'Bea: Those endless minutes drag on forever.', 'Report: Lunch starts at noon.'],
@@ -95,7 +105,8 @@ export const storyPools = [
       'Which comparison makes the bus sound vital?', 'Calling the bus a “lifeline” compares it to something that keeps people safe. Lou notices a drawback instead.'],
     [['Billie: A sea of rubbish swallowed the beach.', 'Count: We collected 16 wrappers.', 'Rae: I found fewer wrappers than last week.', 'Count: The clean-up took half an hour.'],
       'Who uses dramatic imagery instead of a measurement?', 'Billie, to make the problem feel enormous.', 'Rae, to compare two visits.', 'The counter, to report how long it took.', 0,
-      'A beach cannot literally be swallowed by wrappers.', 'Billie’s “sea of rubbish” paints a dramatic picture. The count and comparison give other ways to judge the problem.']
+      'A beach cannot literally be swallowed by wrappers.', 'Billie’s “sea of rubbish” paints a dramatic picture. The count and comparison give other ways to judge the problem.'],
+    ...stories6[1]
   ],
   [
     [['Shop advert: Our new jackets are half price!', 'Parent: The discount applies to adult sizes only.', 'Receipt: An adult jacket cost $30.', 'Shop advert: Visit our store today.'],
@@ -109,7 +120,8 @@ export const storyPools = [
       'Compare the offer with the cost of getting to the ride.', 'The entry fee matters even when the ride costs nothing. The flyer only describes one part of the visit.'],
     [['Team post: We won every game this month!', 'Scores: Two wins at home.', 'Coach: That post counts home games only.', 'Scores: The next match is on Friday.'],
       'Why is the team post less conclusive than it sounds?', 'Its claim is broader than the games it counts.', 'It reports a match that has not happened.', 'The scores do not list any wins.', 2,
-      'Which voice tells you what the team left out?', 'The coach explains the limit. Two wins at home tell us nothing about games played away.']
+      'Which voice tells you what the team left out?', 'The coach explains the limit. Two wins at home tell us nothing about games played away.'],
+    ...stories6[2]
   ],
   [
     [['Reporter: The music festival moved to the oval.', 'Resident: My baby could finally sleep at home.', 'Organiser: We lost our shelter from the rain.', 'Reporter: Six bands played.'],
@@ -123,6 +135,7 @@ export const storyPools = [
       'Whose evening changes once work finishes later?', 'Missing bedtime is a personal cost. The teacher focuses on extra study time for pupils.'],
     [['News: A new bridge has opened.', 'Ferry owner: Half my regular customers now walk across.', 'Walker: I no longer need to wait for a boat.', 'News: The bridge is 90 metres long.'],
       'Why might the owner feel differently from the walker?', 'The shortcut may cost the ferry business.', 'The owner takes longer to cross on foot.', 'The walker now needs more ferry tickets.', 1,
-      'Which change affects the owner’s income?', 'When regular customers walk instead, the ferry can lose fares. The walker saves time.']
+      'Which change affects the owner’s income?', 'When regular customers walk instead, the ferry can lose fares. The walker saves time.'],
+    ...stories6[3]
   ]
 ];
