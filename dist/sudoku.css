@@ -1,0 +1,30 @@
+.sudoku{max-width:25.5rem;margin:auto}
+.sudoku-modes,.sudoku-pad{display:grid;gap:.32rem;margin:.45rem 0 .6rem}
+.sudoku-modes{grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .sudoku-modes button{padding:.3rem .45rem;font-size:.9rem}
+.sudoku-rules{margin-bottom:.45rem;padding:.08rem .6rem;background:#fff8e7;border:1px solid #ddd0a9;border-radius:.65rem}
+.sudoku-rules summary{cursor:pointer;min-height:2.5rem;line-height:2.5rem;font-weight:760;color:#365547}
+.sudoku-rules summary:focus-visible{outline:3px solid #6a37a4;outline-offset:2px}
+.sudoku-rules p{margin:0 0 .62rem;font-size:.89rem}
+.sudoku-progress{margin:.42rem 0;font-size:.89rem;color:#486558;font-weight:750}
+.sudoku-grid{border:2px solid #233c31;border-radius:.4rem;background:#fffdf8;max-width:100%;overflow:hidden}
+.sudoku-row{display:grid;grid-template-columns:repeat(var(--sudoku-size),minmax(0,1fr))}
+#game .sudoku-cell{position:relative;display:grid;place-items:center;width:100%;padding:0;min-height:0;aspect-ratio:1;border:0;border-right:1px solid #8ca897;border-bottom:1px solid #8ca897;border-radius:0;background:#fffdf8;color:#275e49;font-size:clamp(1.1rem,6vw,1.95rem);font-weight:730;font-variant-numeric:tabular-nums}
+#game .sudoku-cell:active{scale:none}
+#game .sudoku-cell:last-child{border-right:0}
+#game .sudoku-row:last-child .sudoku-cell{border-bottom:0}
+#game .sudoku-cell.sudoku-box-right{border-right:2px solid #233c31}
+#game .sudoku-box-bottom .sudoku-cell{border-bottom:2px solid #233c31}
+#game .sudoku-cell.sudoku-given{background:#eef2ec;color:#263d32;font-weight:900}
+#game .sudoku-cell.sudoku-peer{background:#e8f4e7}
+#game .sudoku-cell.sudoku-focus{background:#d6eedc;z-index:1;box-shadow:inset 0 0 0 2px #426350}
+#game .sudoku-cell:focus-visible{outline:3px solid #6a37a4;outline-offset:-4px;z-index:2}
+#game .sudoku-cell.sudoku-conflict{background:#ffeadf;color:#712d22}
+.sudoku-alert{position:absolute;inset:.09rem .13rem auto auto;border:1px solid currentColor;border-radius:50%;font-size:.62rem;font-weight:900;line-height:.87rem;width:.87rem;text-align:center}
+.sudoku-pad{grid-template-columns:repeat(auto-fit,minmax(2.4rem,1fr))}
+#game .sudoku-pad button{padding:.2rem;font-size:1.08rem}
+.sudoku-actions{gap:.35rem}
+#game .sudoku-actions button{padding:.38rem .56rem}
+.sudoku-status{margin:.52rem 0;min-height:2.7em;font-weight:680;color:#4f4027;font-size:.92rem}
+.sudoku-finished{margin:.45rem 0}
+
