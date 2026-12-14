@@ -1,0 +1,30 @@
+.tiles-game{max-width:25rem;margin:auto}
+.tiles-modes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin:.42rem 0 .55rem}
+#game .tiles-modes button{padding:.31rem .36rem;font-size:.89rem}
+.tiles-rules{margin-bottom:.55rem;padding:0 .65rem;border:1px solid #ded0ab;border-radius:.65rem;background:#fff8e7}
+.tiles-rules summary{cursor:pointer;min-height:2.5rem;line-height:2.5rem;font-weight:760;color:#365547}
+.tiles-rules summary:focus-visible{outline:3px solid #6a37a4;outline-offset:2px}
+.tiles-rules p{margin:0 0 .6rem;font-size:.89rem}
+.tiles-scores{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.38rem;margin:.25rem 0 .4rem;font-size:.93rem}
+.tiles-scores strong{padding:.24rem .47rem;border:1px solid #ced8c6;border-radius:.5rem;background:#ecf5e7;color:#203f32}
+.tiles-board{display:grid;grid-template-columns:repeat(var(--tiles-size),minmax(0,1fr));gap:.30rem;max-width:23rem;margin:auto;padding:.36rem;border-radius:.75rem;background:#4c6357;touch-action:none;user-select:none}
+.tiles-board[data-size="3"]{max-width:18rem}
+.tile-value{display:grid;place-items:center;aspect-ratio:1;border-radius:.42rem;background:#d8e0d2;color:#203e32;font-variant-numeric:tabular-nums;font-size:clamp(1.18rem,6.2vw,2.05rem);font-weight:880}
+.tile-value[data-power="1"]{background:#f7f2d9}
+.tile-value[data-power="2"]{background:#f5db93}
+.tile-value[data-power="3"]{background:#f7c87a}
+.tile-value[data-power="4"]{background:#f4b395}
+.tile-value[data-power="5"]{background:#e7b5e0;color:#442f4e}
+.tile-value[data-power="6"],.tile-value[data-power="7"]{background:#c2b3e9;color:#38254b}
+.tile-value[data-power="8"],.tile-value[data-power="9"]{background:#b8e2d1}
+.tile-value[data-power="10"],.tile-value[data-power="11"]{background:#225846;color:#fffdf5}
+.tile-value.tile-big{font-size:clamp(.91rem,4.7vw,1.5rem)}
+.tiles-arrows{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin:.52rem auto;max-width:18rem}
+#game .tiles-arrows button{min-height:2.85rem;padding:.16rem .2rem;font-size:1.37rem}
+.tiles-actions{justify-content:center;gap:.4rem;margin:.4rem 0}
+.tiles-warning{margin:.42rem 0;padding:.6rem .65rem;border:1px solid #dba974;border-radius:.65rem;background:#fff3d9}
+.tiles-warning p{margin:0 0 .42rem;font-size:.94rem}
+.tiles-warning button+button{margin-left:.3rem}
+.tiles-status{margin:.42rem 0;min-height:1.5em;color:#4c492e;font-size:.91rem;font-weight:690}
+.tiles-ending{margin:.5rem 0}
+
