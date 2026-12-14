@@ -101,3 +101,44 @@ test('a win is possible on the sixth try, then the round stops', () => {
   }
 });
 
+
+test('each supported length has its own large answer bank and accepts valid same-length guesses', async () => {
+  const { WORD_LENGTHS, answersForLength, guessCounts } = await import('../dist/spelling.mjs');
+  assert.deepEqual(WORD_LENGTHS, [4,5,6,7]);
+  const examples = { 4:'TYRE', 5:'MATHS', 6:'COLOUR', 7:'HARBOUR' };
+  for (const length of WORD_LENGTHS) {
+    const answers = answersForLength(length);
+    assert.ok(answers.length > 150);
+    assert.ok(guessCounts[length] > 5000);
+    assert.equal(new Set(answers).size, answers.length);
+    assert.ok(isWord(examples[length].toLowerCase()));
+    for (const answer of answers) {
+      assert.match(answer, new RegExp('^[A-Z]{' + length + '}$'));
+      assert.ok(isWord(answer), answer);
+      const initial = createRound(answer);
+      const wrongLength = answersForLength(length === 4 ? 5 : 4)[0];
+      assert.match(submitGuess(initial, wrongLength).error, /letters/);
+      assert.ok(submitGuess(initial, answer.slice(0, -1) + '\n').error);
+      const solved = submitGuess(initial, answer).round;
+      assert.equal(solved.outcome, 'won');
+      assert.deepEqual(solved.rows[0].states, Array(length).fill('right'));
+    }
+    let round = createRound(answers[0]);
+    for (const guess of answers.slice(1, 7)) round = submitGuess(round, guess).round;
+    assert.equal(round.rows.length, 6);
+    assert.equal(round.outcome, 'revealed');
+  }
+  assert.equal(answersForLength(3).length, 0);
+  assert.equal(answersForLength('__proto__').length, 0);
+  assert.ok(!isWord('EIGHTLET'));
+  assert.throws(() => evaluateGuess('MOON', 'BOOKS'), RangeError);
+  assert.throws(() => evaluateGuess('MOON\n', 'BOOK\n'), RangeError);
+});
+
+test('seven-letter Hard mode keeps two revealed copies without reducing guesses', () => {
+  const round = submitGuess(createRound('BALLOON', true), 'LOONIES').round;
+  assert.deepEqual(round.rows[0].states, ['move','move','move','move','out','out','out']);
+  assert.match(submitGuess(round, 'NATURAL').error, /Use O at least 2 times/);
+  assert.equal(round.rows.length, 1);
+  assert.equal(submitGuess(round, 'BALLOON').round.outcome, 'won');
+});
