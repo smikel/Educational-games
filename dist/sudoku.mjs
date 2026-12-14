@@ -1,5 +1,6 @@
-// Little Sudoku: a fresh, untimed, no-guess puzzle for each round.
+// Little Sudoku: untimed, no-guess puzzles with local progress.
 const sizes = [4,6];
+const storageKey = 'little-thinkers-sudoku-v1';
 const boxRows = 2;
 const span = size => size / boxRows;
 const fullMask = size => (1 << size) - 1;
@@ -113,6 +114,27 @@ export function conflictsAt(size,values,index) {
   return [...conflicts];
 }
 
+export function readSudokuSave(value) {
+  const empty = {size:4, boards:{}};
+  let saved;
+  try { saved=JSON.parse(value); } catch { return empty; }
+  for (const size of sizes) {
+    const row=saved?.boards?.[size];
+    if (!row || !Array.isArray(row.givens) || !Array.isArray(row.values) ||
+        row.givens.length!==size*size || row.values.length!==size*size ||
+        row.values.some((n,i)=>!Number.isInteger(n)||n<0||n>size||(row.givens[i]&&n!==row.givens[i])) ||
+        !row.givens.includes(0) || !quickSolve(size,row.givens)) continue;
+    const {solution}=solveSudoku(size,row.givens,{limit:1});
+    const selected=Number.isInteger(row.selected) && row.selected>=0 && row.selected<size*size ?
+      row.selected : row.givens.indexOf(0);
+    empty.boards[size]={puzzle:{size,givens:row.givens,solution},values:row.values,selected,
+      checked:row.checked===true,
+      hinted:row.hinted===true || row.values.some((n,i)=>n!==0 && n!==solution[i])};
+  }
+  if (sizes.includes(saved?.size) && empty.boards[saved.size]) empty.size=saved.size;
+  return empty;
+}
+
 export function mountSudoku(host,{onAttempt,onRoundStart,onComplete,rng=Math.random}={}) {
   const doc=host.ownerDocument;
   const make=(tag,className,text)=>{
@@ -155,7 +177,7 @@ export function mountSudoku(host,{onAttempt,onRoundStart,onComplete,rng=Math.ran
   const erase=button('Erase',()=>write(0));
   const check=button('Check',review,'outline-btn');
   const hint=button('Hint',help,'outline-btn');
-  const fresh=button('New puzzle',()=>start(size,true),'outline-btn');
+  const fresh=button('New puzzle',()=>start(size,true,true),'outline-btn');
   actions.append(check,hint,erase,fresh);
   const finish=make('div','prompt-card sudoku-finished');
   finish.hidden=true;
@@ -163,19 +185,36 @@ export function mountSudoku(host,{onAttempt,onRoundStart,onComplete,rng=Math.ran
   finishHeading.tabIndex=-1;
   finish.append(finishHeading,make('p','','Every row, column and box fits.'));
   root.append(controls,how,progress,board,pad,actions,status,finish);
-  let size=4, puzzle, values, selected, cells, nums, checked, completed, hinted;
-  const lastBySize=new Map();
+  let saved=readSudokuSave(null);
+  try { saved=readSudokuSave(doc.defaultView.localStorage.getItem(storageKey)); } catch {}
+  let size=saved.size, puzzle, values, selected, cells, nums, checked, completed, hinted;
 
-  function start(nextSize,focus=false) {
+  function persist() {
+    saved.size=size;
+    saved.boards[size]={puzzle,values,selected,checked,hinted};
+    const boards=Object.fromEntries(Object.entries(saved.boards).map(([key,state])=>
+      [key,{givens:state.puzzle.givens,values:state.values,selected:state.selected,
+        checked:state.checked,hinted:state.hinted}]));
+    try { doc.defaultView.localStorage.setItem(storageKey,JSON.stringify({size,boards})); } catch {}
+  }
+
+  function start(nextSize,focus=false,fresh=false) {
     size=nextSize;
-    for(let tries=0;tries<5;tries++) {
-      puzzle=makeSudoku(size,rng);
-      if (puzzle.givens.join('')!==lastBySize.get(size)) break;
+    const existing=saved.boards[size];
+    if (existing && !fresh) {
+      ({puzzle,values,selected,checked,hinted}=existing);
+    } else {
+      const previous=existing?.puzzle.givens.join('');
+      for (let tries=0;tries<5;tries++) {
+        puzzle=makeSudoku(size,rng);
+        if (puzzle.givens.join('')!==previous) break;
+      }
+      values=[...puzzle.givens];
+      selected=values.indexOf(0);
+      checked=hinted=false;
     }
-    lastBySize.set(size,puzzle.givens.join(''));
-    values=[...puzzle.givens];
-    selected=values.indexOf(0);
-    checked=completed=hinted=false;
+    completed=values.every((n,i)=>n===puzzle.solution[i]);
+    persist();
     cells=[]; nums=[];
     board.style.setProperty('--sudoku-size',size);
     board.setAttribute('aria-label',size+' by '+size+' Sudoku board');
@@ -203,14 +242,16 @@ export function mountSudoku(host,{onAttempt,onRoundStart,onComplete,rng=Math.ran
     modes.forEach((mode,i)=>mode.setAttribute('aria-pressed',String(sizes[i]===size)));
     rules.textContent='Use 1 to '+size+' once in each row, column and thick-outlined '+boxRows+' × '+span(size)+
       ' box. Tap a blank square, then a number. Printed numbers stay put. Look for a square with only one number that fits.';
-    finish.hidden=true;
-    status.textContent='Try a row, column or box that is nearly full.';
+    finish.hidden=!completed;
+    status.textContent=completed ? 'Board complete.' : existing && !fresh ?
+      'Your puzzle is right where you left it.' : 'Try a row, column or box that is nearly full.';
     onRoundStart?.();
     render();
     if (focus) cells[selected].focus({preventScroll:true});
   }
   function select(index,focus=false) {
     selected=index;
+    persist();
     render();
     if (focus) cells[index].focus({preventScroll:true});
   }
@@ -251,8 +292,9 @@ export function mountSudoku(host,{onAttempt,onRoundStart,onComplete,rng=Math.ran
     const conflict=conflictsAt(size,values,selected);
     status.textContent=conflict.length ? n+' repeats in this '+conflict.join(' and ')+'. Try a different number.' :
       n ? 'Placed '+n+'.' : 'Square cleared.';
-    if (values.every((v,i)=>v===puzzle.solution[i])) {
-      completed=true;
+    completed=values.every((v,i)=>v===puzzle.solution[i]);
+    persist();
+    if (completed) {
       const total=puzzle.givens.filter(n=>!n).length;
       status.textContent='Board complete.';
       finish.hidden=false;
@@ -266,6 +308,7 @@ export function mountSudoku(host,{onAttempt,onRoundStart,onComplete,rng=Math.ran
     checked=true;
     const wrong=values.filter((n,i)=>n&&n!==puzzle.solution[i]).length;
     if (wrong) hinted=true;
+    persist();
     status.textContent=wrong ? 'Look again at the '+(wrong===1?'square marked !.':wrong+' squares marked !.') :
       'Everything entered so far fits. Keep going!';
     render();

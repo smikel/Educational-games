@@ -60,6 +60,28 @@ def exercise(browser,width):
     expect(page.locator('.sudoku-status')).to_contain_text('Only')
     assert not page.locator('.sudoku-cell.sudoku-conflict').count()
 
+    # Navigate via the real catalogue, reload, then keep a different entry on each board.
+    hit(cells.nth(1))
+    press('Place 3')
+    expect(cells.nth(1)).to_have_text('3')
+    hit(page.locator('#back'))
+    hit(page.locator('#home a[href="#sudoku"]'))
+    expect(cells.nth(1)).to_have_text('3')
+    expect(cells.nth(1)).to_have_attribute('aria-selected','true')
+    press('6 × 6 · Challenge')
+    first_blank=next(i for i in range(36) if cells.nth(i).get_attribute('aria-readonly')!='true')
+    hit(cells.nth(first_blank))
+    press('Place '+ '234561561342345126612453423615156234'[first_blank])
+    six_entry=cells.nth(first_blank).inner_text()
+    page.reload()
+    grid_resize(6)
+    expect(cells.nth(first_blank)).to_have_text(six_entry)
+    press('4 × 4 · Start here')
+    expect(cells.nth(1)).to_have_text('3')
+    press('6 × 6 · Challenge')
+    expect(cells.nth(first_blank)).to_have_text(six_entry)
+    press('4 × 4 · Start here')
+
     for size, expected in [(4,'2341413232141423'),(6,'234561561342345126612453423615156234')]:
         if size==6:
             press('6 × 6 · Challenge')
@@ -77,10 +99,17 @@ def exercise(browser,width):
         expect(page.get_by_role('heading',name='Sudoku solved!')).to_be_visible()
         expect(page.locator('#buddy-stars')).to_have_text(str(size//2-1))
         assert page.evaluate('document.documentElement.scrollWidth')==width
+    page.reload()
+    grid_resize(6)
+    expect(page.get_by_role('heading',name='Sudoku solved!')).to_be_visible()
+    expect(page.get_by_role('button',name='Place 1')).to_be_disabled()
+    expect(page.locator('#buddy-stars')).to_have_text('2')
     press('New puzzle')
     expect(page.get_by_role('heading',name='Sudoku solved!')).to_have_count(0)
     press('4 × 4 · Start here')
     grid_resize(4)
+    expect(page.get_by_role('heading',name='Sudoku solved!')).to_be_visible()
+    expect(page.locator('#buddy-stars')).to_have_text('2')
     hit(page.locator('#back'))
     expect(page.locator('#home a[href="#mix"]')).to_be_visible()
     assert not errors,errors

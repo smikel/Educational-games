@@ -10,6 +10,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 - **Clock Quest:** read and set analogue clocks, or estimate and compare durations in the Year 3 How long? mode.
 - **Word Workshop:** choose prefixes and spell words when adding a suffix.
 - **Story Sleuth:** infer an answer and choose the sentence that best supports it.
+- **Sudoku:** solve a 4 × 4 or 6 × 6 board with no timer. Both boards remember their place on this device if you leave or refresh the page.
 - **Word Detective:** choose four, five, six or seven letters (five by default); each round has six guesses and optional Hard mode.
 - **Year 4 and up:** Treasure Map (grid references, directions and route planning) and Clause Quest (join ideas by time or reason). Year 4 extends Fraction Trail, Clock Quest, Word Workshop and Story Sleuth.
 - **Year 5 and up:** Data Safari (tap graph points and sort wildlife sightings) and Paragraph Patch (organise sentences into a paragraph). Year 5 adds new levels to Fraction Trail, Clock Quest, Word Workshop, Story Sleuth and Clause Quest.
@@ -33,7 +34,7 @@ Use the **Play at** selector on the home screen. Your selection stays in this br
 
 Choose **Surprise me** to try an eligible game other than the one you just played.
 
-Bunny’s expression changes as you play. The carrots and stars you’ve earned decorate **Bunny’s Garden**. Finish rounds in three different games to bring butterflies, and choose which rewards to display. Nothing is spent or lost. Correct solutions give a carrot and completed rounds give a star. Perfect independent checks, first-try rounds, a solved word, and a matching round with no misses can unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. It does not save names, guesses or answers.
+Bunny’s expression changes as you play. The carrots and stars you’ve earned decorate **Bunny’s Garden**. Finish rounds in three different games to bring butterflies, and choose which rewards to display. Nothing is spent or lost. Correct solutions give a carrot and completed rounds give a star. Perfect independent checks, first-try rounds, a solved word, and a matching round with no misses can unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. Bunny’s progress does not include names, guesses or answers.
 
 Run engine tests with `node --test tests/*.test.mjs`.
 

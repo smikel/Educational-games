@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import { conflictsAt, makeSudoku, oneFit, quickSolve, solveSudoku } from '../dist/sudoku.mjs';
+import { conflictsAt, makeSudoku, oneFit, quickSolve, readSudokuSave, solveSudoku } from '../dist/sudoku.mjs';
 
 const random = value => () => {
   value=(Math.imul(value,1664525)+1013904223)>>>0;
@@ -41,3 +41,32 @@ test('an empty board has multiple solutions and duplicate givens have none',()=>
   assert.deepEqual(solveSudoku(6,board),{count:0,solution:null});
 });
 
+
+
+test('a valid Sudoku save restores both sizes and keeps a mistaken entry',()=>{
+  const tiny=makeSudoku(4,random(8)), large=makeSudoku(6,random(9));
+  const selected=tiny.givens.indexOf(0), values=[...tiny.givens];
+  values[selected]=tiny.solution[selected] === 1 ? 2 : 1;
+  const save=readSudokuSave(JSON.stringify({size:6,boards:{
+    4:{givens:tiny.givens,values,selected,checked:true},
+    6:{givens:large.givens,values:large.solution,selected:-1}
+  }}));
+  assert.equal(save.size,6);
+  assert.deepEqual(save.boards[4],{puzzle:tiny,values,selected,checked:true,hinted:true});
+  assert.deepEqual(save.boards[6],{puzzle:large,values:large.solution,
+    selected:large.givens.indexOf(0),checked:false,hinted:false});
+});
+
+test('invalid saves are isolated from a valid board and cannot replace givens',()=>{
+  const tiny=makeSudoku(4,random(8)), large=makeSudoku(6,random(9));
+  const corrupt=[...large.givens];
+  corrupt[corrupt.findIndex(Boolean)]=0;
+  const good={givens:tiny.givens,values:tiny.givens};
+  assert.deepEqual(readSudokuSave('{'),{size:4,boards:{}});
+  const restored=readSudokuSave(JSON.stringify({size:6,boards:{
+    4:good,6:{givens:large.givens,values:corrupt}
+  }}));
+  assert.deepEqual(Object.keys(restored.boards),['4']);
+  assert.equal(restored.size,4);
+  assert.equal(readSudokuSave(JSON.stringify({size:'4',boards:{4:good}})).size,4);
+});
