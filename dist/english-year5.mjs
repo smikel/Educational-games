@@ -1,3 +1,6 @@
+import { words5 } from './english-bank-words.mjs';
+import { stories5 } from './english-bank-stories.mjs';
+
 // Original Year 5 practice: choose the word form a sentence actually needs.
 // [cloze, correct, distractors, nudge, explanation, base word]
 export const wordPools = [
@@ -5,13 +8,15 @@ export const wordPools = [
     ['Our class celebrated the ___ of the new bridge.', 'completion', ['complete', 'completely'],
       'Which word names the finished event?', 'Complete can be an action. Completion is a noun that names the result.', 'complete'],
     ['The ___ of our hall took six months.', 'construction', ['construct', 'constructive'],
-      'Which form names the process of building?', 'Construct is an action. Construction is the noun that names that process.', 'construct']
+      'Which form names the process of building?', 'Construct is an action. Construction is the noun that names that process.', 'construct'],
+    ...words5[0]
   ],
   [
     ['One mouse crept out. Then three more ___ followed.', 'mice', ['mouses', 'mouse'],
       'This animal changes the middle of its name in the plural.', 'One mouse, several mice. There is no extra s.', 'mouse'],
     ['The two ___ waddled across the path, honking loudly.', 'geese', ['gooses', 'goose'],
-      'The vowel sound in this plural changes.', 'One goose, two geese. The oo changes to ee.', 'goose']
+      'The vowel sound in this plural changes.', 'One goose, two geese. The oo changes to ee.', 'goose'],
+    ...words5[1]
   ],
   [
     ['The ___ of a new star delighted the astronomers.', 'discovery', ['discover', 'discoverable'],
@@ -25,7 +30,8 @@ export const wordPools = [
     ['We waited for the judges to announce their ___.', 'decision', ['decide', 'decisive'],
       'The sentence needs a noun for what the judges chose.', 'Decide is the action. A decision is the result.', 'decide'],
     ['The audience burst into ___ as the curtain fell.', 'applause', ['applaud', 'applauded'],
-      'Choose the noun for the sound of clapping.', 'Applaud is the action. Applause names the sound.', 'applaud']
+      'Choose the noun for the sound of clapping.', 'Applaud is the action. Applause names the sound.', 'applaud'],
+    ...words5[2]
   ],
   [
     ['The ___ guide showed us where the path divided.', 'helpful', ['helpfully', 'helpfulness'],
@@ -39,7 +45,8 @@ export const wordPools = [
     ['The ___ storm tore several branches from the tree.', 'powerful', ['powerfully', 'powers'],
       'The missing word must describe a storm.', 'Powerful is an adjective. Powerfully tells how an action happened.', 'power'],
     ['The visitors waited ___ for the tour to begin.', 'patiently', ['patience', 'patient'],
-      'Find an adverb that tells us how they waited.', 'Adding -ly to patient gives the adverb patiently.', 'patient']
+      'Find an adverb that tells us how they waited.', 'Adding -ly to patient gives the adverb patiently.', 'patient'],
+    ...words5[3]
   ],
   [
     ['Ten ___ joined the school garden club.', 'children', ['childs', 'childrens'],
@@ -53,7 +60,8 @@ export const wordPools = [
     ['Seven ___ grazed in the paddock.', 'sheep', ['sheeps', 'sheepes'],
       'The plural sounds just like the singular.', 'The word sheep does not change after a number.', 'sheep'],
     ['The ranger counted six ___ near the creek.', 'deer', ['deers', 'deeres'],
-      'The name of this animal stays the same in the plural.', 'One deer, six deer. No extra ending is needed.', 'deer']
+      'The name of this animal stays the same in the plural.', 'One deer, six deer. No extra ending is needed.', 'deer'],
+    ...words5[4]
   ],
   [
     ['The high ___ held all the heavy books.', 'shelves', ['shelfs', 'shelfes'],
@@ -67,7 +75,8 @@ export const wordPools = [
     ['Three tall ___ rose above the beach.', 'cliffs', ['clives', 'cliffes'],
       'Try simply adding s to cliff.', 'Cliff becomes cliffs. Not every f changes to v.', 'cliff'],
     ['The pack of ___ howled in the distance.', 'wolves', ['wolfs', 'wolfes'],
-      'Listen for a v sound in the plural.', 'One wolf, several wolves. The final f changes to -ves.', 'wolf']
+      'Listen for a v sound in the plural.', 'One wolf, several wolves. The final f changes to -ves.', 'wolf'],
+    ...words5[5]
   ]
 ];
 
@@ -84,7 +93,8 @@ export const storyPools = [
       'What does the record support?', 'The garden beds cover twice the area.', 'Twice as many people joined the club.', 'Plant sales have doubled.',
       3, 'Check what the gardener actually measured.',
       'The figures compare area, not people or sales. Eight square metres is twice four.'
-    ]
+    ],
+    ...stories5[0]
   ],
   [
     [
@@ -110,7 +120,8 @@ export const storyPools = [
       'Which statement is accurate?', 'The collection grew, but it did not double.', 'The number of books stayed the same.', 'There are now 400 books.',
       2, 'Use the latest book count, not the number of shelves.',
       'An increase of 60 brings the total to 260. Twice the old count would be 400.'
-    ]
+    ],
+    ...stories5[1]
   ],
   [
     [
@@ -136,7 +147,8 @@ export const storyPools = [
       'What advice is best supported for today?', 'Follow the marked path instead.', 'Use the bridge shown on the postcard.', 'Assume all walking tracks are closed.',
       1, 'Which report is current and comes from the person managing the track?',
       'The ranger gives current instructions. Older pictures cannot show today’s closure.'
-    ]
+    ],
+    ...stories5[2]
   ],
   [
     [
@@ -162,6 +174,7 @@ export const storyPools = [
       'What else might explain the difference?', 'The new copy was easier to spot.', 'The two books had different plots.', 'Nobody borrowed the new copy.',
       3, 'Think about where each copy was displayed.',
       'Readers could see and reach the new copy more easily, so the cover is not the only possible reason.'
-    ]
+    ],
+    ...stories5[3]
   ]
 ];

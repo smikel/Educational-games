@@ -8,7 +8,7 @@ import { gameYear } from '../dist/year-level.mjs';
 function* rounds(year) {
   let seed = 629;
   const next = () => (seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
-  for (const draw of [()=>0,()=>.999999,...Array(250).fill(next)]) yield makeWordGardenRound(year,draw);
+  for (const draw of [()=>0,()=>.999999,...Array(1000).fill(next)]) yield makeWordGardenRound(year,draw);
 }
 
 test('Word Garden: a coached pair, then three different groups and no recycled pairs',()=>{
@@ -39,10 +39,11 @@ test('Word Garden: a coached pair, then three different groups and no recycled p
           assert.match(task.plots[0][1],/^(Metaphor|Simile|Personification|Idiom|Hyperbole):/);
           assert.equal(task.plots[1][0],'Line 2 · Sound');
         }
-        seen.add(year===5 ? task.plots.map(([,term])=>term).join('|') : task.title);
+        assert.match(task.id,/^[3-6]-[0-2]-[a-z0-9-]+$/);
+        seen.add(task.id);
       }
     }
-    assert.equal(seen.size,year===5 ? 24 : 9);
+    assert.equal(seen.size,year===5 ? 70 : 18);
   }
 });
 

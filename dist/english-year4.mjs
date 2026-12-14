@@ -1,3 +1,6 @@
+import { words4 } from './english-bank-words.mjs';
+import { stories4 } from './english-bank-stories.mjs';
+
 // Australian Curriculum v9 Year 4, NSW Stage 2. All passages written for this game.
 // Word rows: sentence, answer, other choices, nudge, explanation, optional base and ending.
 export const words = {
@@ -5,13 +8,15 @@ export const words = {
     ['Will you read the poem ___ so everyone can hear?', 'aloud', ['allowed', 'around'],
       'The class needs to hear the poem.', 'Aloud means out loud. Allowed means permitted.'],
     ['The baker mixed ___ and water to make dough.', 'flour', ['flower', 'floor'],
-      'Which word is an ingredient?', 'Flour goes into dough. A flower grows on a plant.']
+      'Which word is an ingredient?', 'Flour goes into dough. A flower grows on a plant.'],
+    ...words4.warmSound
   ],
   warmEnding: [
     ['The baby waved ___ at the puppy.', 'happily', ['happyly', 'happilly'],
       'What happens to the y after a consonant?', 'Change the y to i, then add -ly.', 'happy', 'ly'],
     ['The puzzle looked ___, but we solved it.', 'tricky', ['trickey', 'triky'],
-      'Look at the letters that end trick.', 'Keep the whole base trick and add -y.', 'trick', 'y']
+      'Look at the letters that end trick.', 'Keep the whole base trick and add -y.', 'trick', 'y'],
+    ...words4.warmEnding
   ],
   sound: [
     ['Please put the library books over ___.', 'there', ['their', 'they’re'],
@@ -25,7 +30,8 @@ export const words = {
     ['My friend and I each bought a ticket. That makes ___ tickets.', 'two', ['to', 'too'],
       'You need a word that tells how many.', 'Two is the number. Too can mean also.'],
     ['I take the bus ___ school every morning.', 'to', ['too', 'two'],
-      'Find the word that shows where you are going.', 'To points to a destination here. Too can mean also.']
+      'Find the word that shows where you are going.', 'To points to a destination here. Too can mean also.'],
+    ...words4.sound
   ],
   meaning: [
     ['Our robot needs a new ___ of wheels.', 'pair', ['pear', 'pare'],
@@ -43,7 +49,8 @@ export const words = {
     ['The puppy wagged its ___ as we opened the gate.', 'tail', ['tale', 'tile'],
       'Look for the name of a body part.', 'A tail belongs to the puppy. A tale is a story.'],
     ['Grandpa told us a ___ about a giant wombat.', 'tale', ['tail', 'tile'],
-      'What can you tell someone at story time?', 'A tale is a story. A tail is a body part.']
+      'What can you tell someone at story time?', 'A tale is a story. A tail is a body part.'],
+    ...words4.meaning
   ],
   change: [
     ['The campers packed their bags ___ before the storm.', 'quickly', ['quickley', 'quikly'],
@@ -55,7 +62,8 @@ export const words = {
     ['The kitten slept ___ beside the fire.', 'peacefully', ['peacefuly', 'peacefullly'],
       'How many ls meet where the two parts join?', 'Keep the l in peaceful. Add the l and y of -ly.', 'peaceful', 'ly'],
     ['The visitor spoke ___ to the worried child.', 'kindly', ['kindley', 'kindlly'],
-      'Say the two parts separately: kind, then -ly.', 'Keep the word kind and add -ly to say how the visitor spoke.', 'kind', 'ly']
+      'Say the two parts separately: kind, then -ly.', 'Keep the word kind and add -ly to say how the visitor spoke.', 'kind', 'ly'],
+    ...words4.change
   ],
   family: [
     ['The tiny fish slipped ___ through the net.', 'easily', ['easyly', 'easely'],
@@ -69,7 +77,8 @@ export const words = {
     ['The parcel took up a lot of space. I noticed its ___.', 'bulkiness', ['bulkyness', 'bulkinness'],
       'Start with bulky. Change the final y before -ness.', 'Bulky changes to bulki- before -ness.', 'bulky', 'ness'],
     ['The baby rubbed her eyes with ___.', 'sleepiness', ['sleepyness', 'sleepines'],
-      'Think about the y in sleepy and the two ss in -ness.', 'Change the y to i and keep both ss in -ness.', 'sleepy', 'ness']
+      'Think about the y in sleepy and the two ss in -ness.', 'Change the y to i and keep both ss in -ness.', 'sleepy', 'ness'],
+    ...words4.family
   ]
 };
 
@@ -87,7 +96,8 @@ export const storyPools = [
       'Why did Jin use the tray?', 'To model what flowing water does.', 'To wash the sand.', 'To choose a colour for a tray.',
       2, 'What did Jin want his classmates to notice?',
       'Jin tells the class what the channel shows. The tray is a model of a much larger process.'
-    ]
+    ],
+    ...stories4[0]
   ],
   [
     [
@@ -113,7 +123,8 @@ export const storyPools = [
       'Which is the best summary?', 'Worms help reuse our food scraps.', 'The school needs a bigger bin.', 'Painting is our new lunchtime activity.',
       2, 'What happens to the scraps now?',
       'The worms turn waste into something the garden can use. The painted sign is a smaller detail.'
-    ]
+    ],
+    ...stories4[1]
   ],
   [
     [
@@ -139,7 +150,8 @@ export const storyPools = [
       'What is the purpose of this notice?', 'To tell walkers how to protect nesting birds.', 'To advertise a new pet shop.', 'To describe the view from the lookout.',
       0, 'Find the instruction and the reason for it.',
       'The notice explains both what dog walkers should do and why it matters for the chicks.'
-    ]
+    ],
+    ...stories4[2]
   ],
   [
     [
@@ -165,6 +177,7 @@ export const storyPools = [
       'What can you infer about Theo?', 'He values his drawing more than he says.', 'He wants to throw it away.', 'He dislikes drawing with a pencil.',
       2, 'Compare what Theo said with how he treated the picture.',
       'Framing and displaying a picture takes care. His actions suggest the drawing matters to him.'
-    ]
+    ],
+    ...stories4[3]
   ]
 ];

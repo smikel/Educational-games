@@ -17,7 +17,7 @@ test('Year 6: technical spelling and viewpoint evidence have distinct guided and
   const answers = new Set(), cases = new Set();
   const expected = new Set(('microphone thermometer inspect transport microscope telescope photograph biology biography geology ' +
     'spectator portable projector eject pendulum pendant megaphone thermal hydrophone barometer hydroelectric dehydration ' +
-    'inspection projection import export visible revision').split(' '));
+    'inspection projection import export visible revision telephone phonograph kaleidoscope retrieve sign illuminate cartography symmetry stethoscope pedestrian interlude subsequent periscope horizontal trilogy impression introduction duplicate').split(' '));
   for (const rng of draws()) {
     const words = makeWorkshopRound(rng, 6);
     assert.equal(words.length, 6);

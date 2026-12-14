@@ -1,3 +1,6 @@
+import { words3 } from './english-bank-words.mjs';
+import { stories3 } from './english-bank-stories.mjs';
+
 // Original, short read-aloud-friendly prompts. Each group is sampled separately:
 // two examples with coaching, then four independent words in a mixed order.
 // Prefix rows: [word part, base, sentence]. Suffix rows: [base, sentence, two near misses].
@@ -7,7 +10,8 @@ export const workshop = {
       ['re', 'fill', 'My bottle is empty. I need to ___ it with water again.'],
       ['un', 'lock', 'The gate is locked. Can you ___ it with this key?'],
       ['mis', 'count', 'If you count one shell twice, you will ___ the shells.'],
-      ['pre', 'heat', 'The cook must ___ the oven before putting in the cake.']
+      ['pre', 'heat', 'The cook must ___ the oven before putting in the cake.'],
+      ...words3.prefix.warm
     ],
     familiar: [
       ['re', 'read', 'I missed a clue. I will ___ the story from the start.'],
@@ -17,7 +21,8 @@ export const workshop = {
       ['re', 'play', 'The song was so good. Please ___ it so I can hear it again.'],
       ['un', 'well', 'My throat hurts and I feel ill. I am ___.'],
       ['re', 'paint', 'The old paint is peeling. Let’s ___ the fence.'],
-      ['un', 'pack', 'We are home. Please ___ your bag and put your clothes away.']
+      ['un', 'pack', 'We are home. Please ___ your bag and put your clothes away.'],
+      ...words3.prefix.familiar
     ],
     stretch: [
       ['mis', 'spell', 'If I leave out a letter, I will ___ the word.'],
@@ -27,13 +32,15 @@ export const workshop = {
       ['mis', 'hear', 'Did I ___ you? I thought you said “goat”, not “coat”.'],
       ['pre', 'order', 'The new book comes out next month. I can ___ a copy now.'],
       ['mis', 'print', 'The sign says “sotp” instead of “stop”. It has a ___.'],
-      ['pre', 'wash', 'Before the main wash, Mum will ___ the muddy socks.']
+      ['pre', 'wash', 'Before the main wash, Mum will ___ the muddy socks.'],
+      ...words3.prefix.stretch
     ]
   },
   suffix: {
     warm: [
       ['hop', 'The rabbit is ___ over a log.', 'hoping', 'hopeing'],
-      ['wave', 'Dad is ___ to us from the train.', 'waveing', 'wavving']
+      ['wave', 'Dad is ___ to us from the train.', 'waveing', 'wavving'],
+      ...words3.suffix.warm
     ],
     double: [
       ['run', 'I am ___ in the school carnival.', 'runing', 'runneing'],
@@ -43,7 +50,8 @@ export const workshop = {
       ['cut', 'We are ___ circles out of paper.', 'cuting', 'cuteing'],
       ['swim', 'The penguin is ___ under the ice.', 'swiming', 'swimeing'],
       ['skip', 'Lee is ___ over a rope.', 'skiping', 'skipeing'],
-      ['tap', 'Rain is ___ on the tin roof.', 'taping', 'tapeing']
+      ['tap', 'Rain is ___ on the tin roof.', 'taping', 'tapeing'],
+      ...words3.suffix.double
     ],
     drop: [
       ['ride', 'Zoe is ___ her bike to the park.', 'rideing', 'ridding'],
@@ -53,7 +61,8 @@ export const workshop = {
       ['bake', 'Auntie is ___ a loaf of bread.', 'bakeing', 'bakking'],
       ['hide', 'A little lizard is ___ under the rock.', 'hideing', 'hidding'],
       ['write', 'I am ___ a postcard to my friend.', 'writeing', 'writting'],
-      ['slide', 'The otter is ___ down the bank.', 'slideing', 'slidding']
+      ['slide', 'The otter is ___ down the bank.', 'slideing', 'slidding'],
+      ...words3.suffix.drop
     ]
   }
 };
@@ -73,7 +82,8 @@ export const cases = {
       'What is Leo about to do?', 'Play cricket.', 'Eat a picnic lunch.', 'Walk the dog.',
       2, 'What is Leo holding? Think about when you use it.',
       'A cricket bat and batting gloves are clues that Leo is getting ready to play.'
-    ]
+    ],
+    ...stories3.warm
   ],
   feelings: [
     [
@@ -105,7 +115,8 @@ export const cases = {
       'How does Mina feel about her work?', 'Proud.', 'Worried.', 'Upset.',
       0, 'What does Mina’s face tell you about her scarf?',
       'Beaming means smiling widely. She is proud that she made it herself.'
-    ]
+    ],
+    ...stories3.feelings
   ],
   cause: [
     [
@@ -137,7 +148,8 @@ export const cases = {
       'Why is Ben probably running?', 'To catch the lost kite.', 'To join a race.', 'To fetch his lunch.',
       0, 'Look at what happened just before Ben ran.',
       'The line broke and the kite flew away. Chasing it is the best explanation for Ben’s rush.'
-    ]
+    ],
+    ...stories3.cause
   ],
   meaning: [
     [
@@ -169,6 +181,7 @@ export const cases = {
       'What does “jingled” mean here?', 'Made a light ringing sound.', 'Fell to the ground.', 'Shone in the light.',
       0, 'Look for a sound the coins made together.',
       'The first sentence describes the sound. Jingling means making a light ringing noise.'
-    ]
+    ],
+    ...stories3.meaning
   ]
 };

@@ -10,7 +10,7 @@ function seeded(seed) {
 test('every Year 3 prompt has a unique answer and all affixes form the expected word', () => {
   const desired = new Set(('refill unlock miscount preheat reread unfair rebuild untie replay unwell repaint unpack ' +
     'misspell preview misplace prepay mishear preorder misprint prewash hopping waving running sitting digging hugging cutting ' +
-    'swimming skipping tapping riding making smiling taking baking hiding writing sliding').split(' '));
+    'swimming skipping tapping riding making smiling taking baking hiding writing sliding recheck unclip precut replant unfold rename misjudge prebook misbehave clapping raking rubbing jogging drumming spinning closing chasing wiping').split(' '));
   const words = new Set();
   const questions = new Set();
   const random = seeded(39);

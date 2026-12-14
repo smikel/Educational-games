@@ -1,3 +1,7 @@
+import { answers as words4, guesses as guesses4 } from './spelling-words-4.mjs';
+import { answers as words6, guesses as guesses6 } from './spelling-words-6.mjs';
+import { answers as words7, guesses as guesses7 } from './spelling-words-7.mjs';
+
 // The 950 puzzle answers are chosen separately from the much larger guess
 // dictionary below. Only this hand-picked list is used to set puzzles.
 export const WORDS = `
@@ -64,23 +68,31 @@ WOULD WRECK WRIST YEAST YIELD YUMMY
 `.trim().split(/\s+/);
 
 const TRIES = 6;
-const WIDTH = 5;
+export const WORD_LENGTHS = Object.freeze([4, 5, 6, 7]);
+export const answersForLength = length => supportedLength(length) ? WORD_BANKS[length] : EMPTY_BANK;
+const EMPTY_BANK = Object.freeze([]);
+const WORD_BANKS = Object.freeze({ 4: words4, 5: WORDS, 6: words6, 7: words7 });
+const hasNonLetters = /[^A-Z]/i;
+const supportedLength = length => WORD_LENGTHS.includes(length);
+const lengthWords = { 4: 'four', 5: 'five', 6: 'six', 7: 'seven' };
 const MARK = { right: '✓', move: '↔', out: '×' };
 const MEANING = { right: 'right spot', move: 'move it', out: 'not needed' };
 const RANK = { right: 3, move: 2, out: 1 };
 
 export function evaluateGuess(answer, guess) {
-  if (![answer, guess].every(word => /^[A-Z]{5}$/.test(word))) {
-    throw new RangeError('Use five uppercase letters.');
+  const width = answer?.length;
+  if (!supportedLength(width) || typeof guess !== 'string' || typeof answer !== 'string' ||
+      width !== guess.length || [answer, guess].some(word => /[^A-Z]/.test(word))) {
+    throw new RangeError('Use equal-length words with four to seven uppercase letters.');
   }
   // Count unmatched letters only after reserving all exact spots.
   const spare = new Map();
-  const states = Array(WIDTH).fill('out');
-  for (let i = 0; i < WIDTH; i++) {
+  const states = Array(width).fill('out');
+  for (let i = 0; i < width; i++) {
     if (answer[i] === guess[i]) states[i] = 'right';
     else spare.set(answer[i], (spare.get(answer[i]) || 0) + 1);
   }
-  for (let i = 0; i < WIDTH; i++) {
+  for (let i = 0; i < width; i++) {
     if (states[i] !== 'right' && spare.get(guess[i]) > 0) {
       states[i] = 'move';
       spare.set(guess[i], spare.get(guess[i]) - 1);
@@ -90,16 +102,17 @@ export function evaluateGuess(answer, guess) {
 }
 
 export function createRound(answer, hard = false) {
-  if (!isWord(answer)) throw new RangeError('Choose a five-letter word.');
+  if (!isWord(answer)) throw new RangeError('Choose a valid four- to seven-letter word.');
   return { answer: answer.toUpperCase(), rows: [], keys: {}, outcome: null, hard };
 }
 
 // In challenge mode all revealed letters must be reused. A letter which is
 // marked twice in one guess is required twice, not merely once.
 function hardModeError(rows, guess) {
+  const width = guess.length;
   for (const row of rows) {
     const required = {};
-    for (let i = 0; i < WIDTH; i++) {
+    for (let i = 0; i < width; i++) {
       const ch = row.guess[i];
       if (row.states[i] === 'right' && guess[i] !== ch) return 'Keep ' + ch + ' in spot ' + (i + 1) + '.';
       if (row.states[i] === 'move' && guess[i] === ch) return 'Move ' + ch + ' from spot ' + (i + 1) + '.';
@@ -116,7 +129,10 @@ function hardModeError(rows, guess) {
 
 export function submitGuess(round, word) {
   if (round.outcome) return { error: 'This round is over.' };
-  if (typeof word !== 'string' || !/^[a-z]{5}$/i.test(word)) return { error: 'Use five letters, then tap Check.' };
+  const width = round.answer.length;
+  if (typeof word !== 'string' || word.length !== width || hasNonLetters.test(word)) {
+    return { error: 'Use ' + lengthWords[width] + ' letters, then tap Check.' };
+  }
   const guess = word.toUpperCase();
   if (!isWord(guess)) return { error: 'Not on our word list. Try another.' };
   if (round.rows.some(r => r.guess === guess)) {
@@ -128,7 +144,7 @@ export function submitGuess(round, word) {
   }
   const states = evaluateGuess(round.answer, guess);
   const keys = { ...round.keys };
-  for (let i = 0; i < WIDTH; i++) {
+  for (let i = 0; i < width; i++) {
     if (RANK[states[i]] > (RANK[keys[guess[i]]] || 0)) keys[guess[i]] = states[i];
   }
   const rows = [...round.rows, { guess, states }];
@@ -151,7 +167,23 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
     return node;
   };
   const game = make('section', 'spelling-game');
-  game.setAttribute('aria-label', 'Guess the five-letter word');
+  const lengthBar = make('div', 'spell-length-bar');
+  const lengthLabel = make('label', 'spell-length-label', 'Word length');
+  const lengthSelect = make('select', 'spell-length-select');
+  for (const length of WORD_LENGTHS) {
+    const option = make('option', '', length + ' letters');
+    option.value = String(length);
+    lengthSelect.append(option);
+  }
+  lengthLabel.append(lengthSelect);
+  const pendingChange = make('div', 'spell-length-pending');
+  pendingChange.hidden = true;
+  const pendingNote = make('p', 'spell-length-note');
+  pendingNote.setAttribute('role', 'status');
+  const keep = button('outline-btn', 'Keep playing', 'keep-length');
+  const switchLength = button('outline-btn', 'Start new round', 'change-length');
+  pendingChange.append(pendingNote, keep, switchLength);
+  lengthBar.append(lengthLabel);
   const toolbar = make('div', 'spell-toolbar');
   const status = make('span', 'play-status');
   const mode = button('outline-btn spell-clue-btn spell-mode', 'Hard mode', 'mode');
@@ -162,20 +194,25 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   const board = make('div', 'spell-board');
   board.setAttribute('role', 'group');
   board.setAttribute('aria-label', 'Your guesses');
-  const rows = Array.from({ length: TRIES }, () => {
-    const row = make('div', 'spell-row');
-    row.setAttribute('role', 'img');
-    const tiles = Array.from({ length: WIDTH }, () => {
-      const tile = make('span', 'spell-tile');
-      const face = make('span', 'spell-letter');
-      const mark = make('small', 'spell-mark');
-      tile.append(face, mark);
-      row.append(tile);
-      return { tile, face, mark };
+  let rows;
+  function buildBoard(width) {
+    board.style.setProperty('--spell-length', String(width));
+    board.replaceChildren();
+    rows = Array.from({ length: TRIES }, () => {
+      const row = make('div', 'spell-row');
+      row.setAttribute('role', 'img');
+      const tiles = Array.from({ length: width }, () => {
+        const tile = make('span', 'spell-tile');
+        const face = make('span', 'spell-letter');
+        const mark = make('small', 'spell-mark');
+        tile.append(face, mark);
+        row.append(tile);
+        return { tile, face, mark };
+      });
+      board.append(row);
+      return { row, tiles };
     });
-    board.append(row);
-    return { row, tiles };
-  });
+  }
   const legend = make('div', 'spell-legend');
   for (const [state, symbol] of Object.entries(MARK)) {
     const item = make('span', '');
@@ -206,19 +243,47 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   const again = button('primary-btn', 'Play again', 'again');
   again.setAttribute('aria-describedby', summary.id);
   finish.append(summary, again);
-  game.append(toolbar, message, board, legend, keyboard, finish);
+  game.append(lengthBar, pendingChange, toolbar, message, board, legend, keyboard, finish);
   host.replaceChildren(game);
 
-  let deck = [], round, typed, rejected;
-  function newRound() {
-    if (!deck.length) deck = WORDS.slice();
+  const decks = new Map(), lastAnswer = new Map();
+  let width = 5, round, typed, rejected, requestedLength;
+  function cancelLengthChange() {
+    requestedLength = null;
+    lengthSelect.value = String(width);
+    pendingChange.hidden = true;
+    pendingNote.textContent = '';
+  }
+
+  function newRound(nextWidth = width) {
+    if (!rows || width !== nextWidth) buildBoard(nextWidth);
+    width = nextWidth;
+    game.setAttribute('aria-label', 'Guess the ' + lengthWords[width] + '-letter word');
+    const deck = decks.get(width)?.length ? decks.get(width) : [...answersForLength(width)];
+    decks.set(width, deck);
     let at = Math.floor(rng() * deck.length);
-    if (round?.answer === deck[at]) at = (at + 1) % deck.length;
-    round = createRound(deck.splice(at, 1)[0], hard);
+    if (lastAnswer.get(width) === deck[at]) at = (at + 1) % deck.length;
+    const [answer] = deck.splice(at, 1);
+    lastAnswer.set(width, answer);
+    round = createRound(answer, hard);
     onRoundStart?.();
     typed = '';
     rejected = false;
+    cancelLengthChange();
     render();
+  }
+
+  function onLengthSelect() {
+    const nextWidth = Number(lengthSelect.value);
+    if (!supportedLength(nextWidth) || nextWidth === width) {
+      cancelLengthChange();
+    } else if (round.outcome || (!typed && !round.rows.length)) {
+      newRound(nextWidth);
+    } else {
+      requestedLength = nextWidth;
+      pendingNote.textContent = 'Start a ' + nextWidth + '-letter round? Your current guesses will reset.';
+      pendingChange.hidden = false;
+    }
   }
 
   function render(note = '') {
@@ -233,8 +298,10 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
     finish.hidden = !done;
     message.textContent = done
       ? (round.outcome === 'won' ? 'Solved in ' + tries + ' of ' + TRIES + '!' : 'A tricky one! Try another?')
-      : note || (round.hard ? 'Keep correct letters and move the others.' : 'Guess a 5-letter word.');
-    if (done) summary.textContent = round.outcome === 'won' ? 'You got it! ' + round.answer : 'The word was ' + round.answer + '.';
+      : note || (round.hard ? 'Keep correct letters and move the others.' : 'Guess a ' + width + '-letter word.');
+    summary.textContent = done
+      ? (round.outcome === 'won' ? 'You got it! ' + round.answer : 'The word was ' + round.answer + '.')
+      : '';
     rows.forEach(({ row, tiles }, r) => {
       const current = !done && r === tries;
       const guess = round.rows[r]?.guess ?? (current ? typed : '');
@@ -260,6 +327,12 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   }
 
   function play(key) {
+    if (key === 'keep-length' || (key === 'change-length' && requestedLength)) {
+      if (key === 'change-length') newRound(requestedLength);
+      else cancelLengthChange();
+      lengthSelect.focus({ preventScroll: true });
+      return;
+    }
     if (key === 'again' && round.outcome) {
       newRound();
       mode.focus({ preventScroll: true });
@@ -275,12 +348,12 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
     } else if (/^[A-Z]$/.test(key)) {
       if (rejected) typed = '';
       rejected = false;
-      if (typed.length < WIDTH) typed += key;
+      if (typed.length < width) typed += key;
       else return render('Tap Check or delete a letter.');
     } else if (key === 'Enter') {
       const result = submitGuess(round, typed);
       if (result.error) {
-        rejected = typed.length === WIDTH; // Backspace to edit, or start a new word.
+        rejected = typed.length === width; // Backspace to edit, or start a new word.
         return render(result.error);
       }
       rejected = false;
@@ -329,9 +402,11 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   }
   newRound();
   game.addEventListener('click', onClick);
+  lengthSelect.addEventListener('change', onLengthSelect);
   doc.addEventListener('keydown', onKey);
   return () => {
     game.removeEventListener('click', onClick);
+    lengthSelect.removeEventListener('change', onLengthSelect);
     doc.removeEventListener('keydown', onKey);
     game.remove();
   };
@@ -1072,6 +1147,11 @@ ZINES ZINGS ZINGY ZINKE ZINKY ZIPPO ZIPPY ZIRAM ZITIS ZIZEL ZIZIT ZLOTE ZLOTY ZO
 ZOEAL ZOEAS ZOISM ZOIST ZOMBI ZONAE ZONAL ZONDA ZONED ZONER ZONES ZONKS ZOOEA ZOOEY ZOOID ZOOKS ZOOMS ZOONS
 ZOOTY ZOPPA ZOPPO ZORIL ZORIS ZORRO ZOUKS ZOWIE ZULUS ZUPAN ZUPAS ZURFS ZUZIM ZYGAL ZYGON ZYMES ZYMIC
 `.trim().split(/\s+/));
+const dictionaries = { 4: guesses4, 5: DICTIONARY, 6: guesses6, 7: guesses7 };
 export const guessCount = DICTIONARY.size;
-export const isWord = word => typeof word === 'string' && DICTIONARY.has(word.toUpperCase());
+export const guessCounts = Object.freeze(Object.fromEntries(
+  WORD_LENGTHS.map(length => [length, dictionaries[length].size])
+));
+export const isWord = word => typeof word === 'string' && supportedLength(word.length) &&
+  !hasNonLetters.test(word) && dictionaries[word.length].has(word.toUpperCase());
 
