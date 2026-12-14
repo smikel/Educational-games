@@ -54,8 +54,8 @@ export function describeBox(problem, step, field) {
     return 'Take ' + problem.lower[field.index] + ' from ' + n + '. Write what’s left below the line.';
   }
   if (problem.op === '+') return 'Write the carried 1 above the ' + name + '.';
-  if (field.index === step.index) return 'Write the new total of ' + name + ' after adding the ten you made.';
+  if (field.index === step.index) return 'Write the new total of ' + name + ' above the crossed-out number. Include the ten you made.';
   if ((step.before[field.index] ?? problem.upper[field.index]) === 0)
     return 'You made 10 ' + name + ', then gave 1 away. Write how many are left.';
-  return 'Trade 1 ' + single[field.index] + '. Write how many ' + name + ' are left.';
+  return 'Exchange 1 ' + single[field.index] + '. Write how many ' + name + ' are left.';
 }

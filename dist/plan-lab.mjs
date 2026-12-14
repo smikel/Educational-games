@@ -148,7 +148,7 @@ export function decisionFor(q) {
     correct:comparison(q.estimate,q.exact),why:display(q.estimate)+(q.estimate===q.exact?' equals ':q.estimate<q.exact?' is below ':' is above ')+display(q.exact)+'.'};
 }
 
-function renderPlan(q,update,{element,button,optionsGroup}) {
+export function renderPlan(q,update,{element,button,optionsGroup}) {
   const board=element('div','y3-board pl-board');
   const text=(value,css='pl-label')=>{
     const node=element('div',css,value);

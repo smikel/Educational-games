@@ -63,22 +63,21 @@ export function buildColumnProblem(top, operator, bottom, {blankWhenNoCarry = fa
         const targetDigit = lower[index];
         const sourcePlace = places[source];
         note(source, lender - 1,
-          (throughZero ? 'There are no tens to trade. ' : 'You can’t take ' + targetDigit + ' from ' + current + '. ') +
-          'Trade 1 ' + unit[source] + '. Above the ' + lender + ', write how many ' + sourcePlace + ' are left.',
+          (throughZero ? 'There are no tens to exchange. ' : 'You can’t take ' + targetDigit + ' from ' + current + '. ') +
+          'Exchange 1 ' + unit[source] + '. Above the ' + lender + ', write how many ' + sourcePlace + ' are left.',
           lender + ' − 1 = ' + (lender - 1) + '. Write ' + (lender - 1) + ' above the crossed-out ' + lender + '.');
         for (let column = source + 1; column < index; column++) {
-          note(column, 9, 'You made 10 ' + places[column] + '. Trade 1 of them. Write how many are left above the 0.',
+          note(column, 9, 'You made 10 ' + places[column] + '. Exchange 1 of them. Write how many are left above the 0.',
             '10 − 1 = 9. Write 9 above the 0.');
         }
-        note(index, current + 10, 'You gained 10 ' + place + '. Above the ' + current +
-          ', write ' + current + ' + 10.',
+        note(index, current + 10, 'You gained 10 ' + place + '. Write the new total above this column.',
           current + ' + 10 = ' + (current + 10) + '. Write both digits above the ' + current + '.');
         instruction = 'Use the new top number: ' + (current + 10) + ' − ' + targetDigit +
           '. Write the answer in the bottom ' + place + ' box.';
         example = (current + 10) + ' − ' + targetDigit + ' = ' + ((current + 10) - targetDigit) +
           '. Write the answer below.';
       } else {
-        const traded = notes[index] === null ? '' : 'Use the small number above the crossed-out digit. ';
+        const traded = notes[index] === null ? '' : 'Use the new number above the crossed-out digit. ';
         instruction = traded + current + ' − ' + lower[index] + '. Write the answer in the bottom ' + place + ' box.';
         example = current + ' − ' + lower[index] + ' = ' + (current - lower[index]) + '. Write the answer below.';
       }
@@ -192,6 +191,8 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   function drawBoard() {
     board.replaceChildren();
     board.setAttribute('aria-label', problem.top + (problem.op === '+' ? ' plus ' : ' minus ') + problem.bottom);
+    const subtracting = problem.op === '−';
+    board.classList.toggle('column-subtraction', subtracting);
     const active = finished ? -1 : step.index;
     const notes = finished ? step.after : validNotes;
     const answers = empty();
@@ -227,11 +228,19 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     row('column-head', '', i => make('span', i === active ? 'current' : '', places[i]));
     row('column-notes', '', i => box('note', i, notes[i]));
     row('column-top', '', i => {
-      const el = make('span', 'column-digit' + (i === active ? ' current' : ''), problem.upper[i]);
-      if (problem.op === '−' && notes[i] !== null) el.classList.add('crossed');
+      const el = make('span', 'column-digit' + (i === active ? ' current' : ''));
+      const digit = make('span', 'column-numeral', problem.upper[i]);
+      const editing = !finished && subtracting && step.entries[selected].slot === 'note' && step.entries[selected].index === i;
+      if (subtracting && (notes[i] !== null || editing)) {
+        el.classList.add('crossed');
+        digit.setAttribute('aria-label', problem.upper[i] + ', crossed out');
+      }
+      el.append(digit);
       return el;
     });
-    row('column-bottom', problem.op, i => make('span', 'column-digit' + (i === active ? ' current' : ''), problem.lower[i]));
+    const lowerFirst = problem.bottom >= 100 ? 0 : problem.bottom >= 10 ? 1 : 2;
+    row('column-bottom', problem.op, i => make('span', 'column-digit' + (i === active ? ' current' : ''),
+      i < lowerFirst ? '' : problem.lower[i]));
     row('column-answers', '', i => box('answer', i, answers[i]));
   }
 

@@ -15,7 +15,7 @@
   <main id="main">
   <section id="home" aria-labelledby="welcome-heading">
     <div class="welcome">
-      <div class="welcome-text"><p class="eyebrow">THE PUZZLE CLUB</p><h1 id="welcome-heading">Ready to <em>play?</em></h1><p class="subtitle">Pick a game. Take your time.</p></div>
+      <div class="welcome-text"><p class="eyebrow">THE PUZZLE CLUB</p><h1 id="welcome-heading">Ready to <em>play?</em></h1><p class="subtitle">A few puzzles, at your pace.</p></div>
       <svg class="spark" viewBox="0 0 105 98" aria-hidden="true">
         <path fill="#f7be52" stroke="#18382e" stroke-width="2.6" stroke-linejoin="round" d="M51 11c3 19 8 26 28 32-19 6-25 13-28 32-5-20-11-26-30-32 19-6 25-13 30-32Z"/>
         <path fill="none" stroke="#184936" stroke-width="2.4" stroke-linecap="round" d="M45 44h.1m11 0h.1m-12 6q6 7 13 0M21 22l-6-5m69 8 7-5M83 69l5 7M22 71l-7 5"/>
@@ -23,30 +23,17 @@
       </svg>
     </div>
     <div class="year-picker"><label for="year-level">Play at</label><select id="year-level"></select></div>
-    <div class="quick-pick" aria-label="More ways to play">
-      <a href="#garden"><span aria-hidden="true">🌷</span> Bunny’s Garden</a>
-      <a href="#skills"><span aria-hidden="true">☷</span> Skills by Year</a>
-      <button type="button" id="surprise-game"><span aria-hidden="true">✦</span> Surprise me</button>
-      <small id="garden-home-status"></small>
-    </div>
-    <div class="game-menu">
-      <a class="game-tile maths-tile" href="#maths">
-        <div class="tile-text"><span class="category">MATHS</span><h2>Missing Number</h2><p>Find a missing number or balance two expressions.</p><span class="tile-button">Play maths</span></div>
-        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#274b37" stroke-width="2.5"><rect x="10" y="27" width="59" height="73" rx="13" fill="#fff7d7" transform="rotate(-13 39 63)"/><rect x="81" y="34" width="61" height="75" rx="13" fill="#84d4aa" transform="rotate(13 110 70)"/><path stroke-linecap="round" d="M36 51v24m-12-12h24M70 17l6-8m6 14 8-3M57 111l3 9m9-13 7 5"/></g><text x="108" y="86" text-anchor="middle" font-size="51" font-family="system-ui,sans-serif" font-weight="800" fill="#164531" transform="rotate(13 110 70)">?</text></svg>
-      </a>
-      <a class="game-tile spelling-tile" href="#spelling">
-        <div class="tile-text"><span class="category">SPELLING</span><h2>Word Detective</h2><p>Six guesses to crack a five-letter word.</p><span class="tile-button">Play spelling</span></div>
-        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#533870" stroke-width="2.5"><rect x="13" y="44" width="53" height="52" rx="10" fill="#fff7d7" transform="rotate(-14 39 70)"/><rect x="59" y="25" width="53" height="52" rx="10" fill="#f9c569" transform="rotate(11 85 51)"/><circle cx="104" cy="76" r="23" fill="#dfd0fc"/><path d="m121 92 18 18" stroke-width="9" stroke-linecap="round"/></g><text x="39" y="81" text-anchor="middle" font-size="31" font-family="system-ui,sans-serif" font-weight="800" fill="#533870">A</text><text x="85" y="61" text-anchor="middle" font-size="30" font-family="system-ui,sans-serif" font-weight="800" fill="#533870">B</text><path d="M105 67a9 9 0 0 1 9 9" fill="none" stroke="#7851a7" stroke-width="2.5" stroke-linecap="round"/></svg>
-      </a>
-      <a class="game-tile columns-tile" href="#columns">
-        <div class="tile-text"><span class="category">MATHS SKILL</span><h2>Column Maths</h2><p>Start with two digits. Learn to carry and borrow one step at a time.</p><span class="tile-button">Try columns</span></div>
-        <svg class="tile-art" viewBox="0 0 152 126" aria-hidden="true"><g stroke="#917134" stroke-width="2.5"><rect x="27" y="10" width="96" height="104" rx="15" fill="#fffdf3" transform="rotate(6 75 60)"/><path stroke-linecap="round" d="M47 79h61"/></g><g font-family="system-ui,sans-serif" text-anchor="end" font-weight="800" fill="#65480e"><text x="106" y="54" font-size="29">38</text><text x="106" y="74" font-size="24">+ 27</text><text x="106" y="105" font-size="24">65</text></g><text x="82" y="30" fill="#a26c17" font-family="system-ui,sans-serif" font-size="15" font-weight="850">1</text></svg>
-      </a>
-    </div>
-    <section class="fun-zone" aria-labelledby="extra-maths"><h2 id="extra-maths">Explore maths</h2>
+    <a class="mix-start" href="#mix">
+      <span class="mix-icon" aria-hidden="true">✦</span>
+      <span><strong>Mix it up</strong><small>Six puzzles with a different skill each time.</small></span>
+      <span class="mix-arrow" aria-hidden="true">→</span>
+    </a>
+    <section class="fun-zone game-catalogue" aria-labelledby="extra-maths"><h2 id="extra-maths">Choose a maths game</h2>
       <div class="fun-grid">
+        <a class="mini-game" href="#maths"><span class="mini-icon" aria-hidden="true">➕</span><span><strong>Missing Number</strong><small>Find the number that balances the equation.</small></span></a>
+        <a class="mini-game" href="#columns"><span class="mini-icon" aria-hidden="true">📝</span><span><strong>Column Maths</strong><small>Practise carrying and exchanging on the page.</small></span></a>
         <a class="mini-game match-tile" href="#fractions"><span class="mini-icon" aria-hidden="true">🐾</span><span><strong>Fraction Trail</strong><small>Hop along a number line, compare and combine fractions.</small></span></a>
-        <a class="mini-game pattern-tile-link" href="#clock"><span class="mini-icon" aria-hidden="true">🕒</span><span><strong>Clock Quest</strong><small>Read clock hands or try How long? in Year 3.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#clock"><span class="mini-icon" aria-hidden="true">🕒</span><span><strong>Clock Quest</strong><small>Read an analogue clock or practise time problems.</small></span></a>
         <a class="mini-game match-tile" href="#map" data-year-route="map" hidden><span class="mini-icon" aria-hidden="true">🧭</span><span><strong>Treasure Map</strong><small>Follow directions and read a grid to find Bunny’s treasure.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#safari" data-year-route="safari" hidden><span class="mini-icon" aria-hidden="true">🔭</span><span><strong>Data Safari</strong><small>Read wildlife charts and spot changes in the sightings.</small></span></a>
         <a class="mini-game match-tile" href="#market" data-year-route="market" hidden><span class="mini-icon" aria-hidden="true">🧺</span><span><strong>Garden Market</strong><small>Fill a basket, compare discounts and stay within budget.</small></span></a>
@@ -63,8 +50,9 @@
         <a class="mini-game pattern-tile-link" href="#map-maker"><span class="mini-icon" aria-hidden="true">🗺️</span><span><strong>Map Maker</strong><small>Place landmarks, move shapes and make patterns.</small></span></a>
       </div>
     </section>
-    <section class="fun-zone" aria-labelledby="extra-english"><h2 id="extra-english">Explore English</h2>
+    <section class="fun-zone game-catalogue" aria-labelledby="extra-english"><h2 id="extra-english">Choose an English game</h2>
       <div class="fun-grid">
+        <a class="mini-game" href="#spelling"><span class="mini-icon" aria-hidden="true">🔍</span><span><strong>Word Detective</strong><small>Find the hidden word in six guesses.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#workshop"><span class="mini-icon" aria-hidden="true">✏️</span><span><strong>Word Workshop</strong><small>Choose word parts and spellings to fit a sentence.</small></span></a>
         <a class="mini-game match-tile" href="#sleuth"><span class="mini-icon" aria-hidden="true">🔎</span><span><strong>Story Sleuth</strong><small>Read a short text. Find the line that backs your answer.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#clause" data-year-route="clause" hidden><span class="mini-icon" aria-hidden="true">📚</span><span><strong>Clause Quest</strong><small>Build sentences to show time, reasons or surprises.</small></span></a>
@@ -83,13 +71,20 @@
         <a class="mini-game match-tile" href="#word-builders"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Word Builders</strong><small>Put word parts together and choose the spelling that fits.</small></span></a>
       </div>
     </section>
-    <section class="fun-zone" aria-labelledby="fun-heading">
+    <section class="fun-zone game-catalogue" aria-labelledby="fun-heading">
       <h2 id="fun-heading">Just for fun</h2>
       <div class="fun-grid">
         <a class="mini-game match-tile" href="#match"><span class="mini-icon" aria-hidden="true">🦊</span><span><strong>Maths Match</strong><small>Flip cards to find each equation’s answer.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#pattern"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Pattern Pop</strong><small>Count forwards and backwards in 2s, 5s and 10s.</small></span></a>
       </div>
     </section>
+    <div class="quick-pick" aria-label="More ways to play">
+      <a href="#garden"><span aria-hidden="true">🌷</span> Bunny’s Garden</a>
+      <a href="#skills"><span aria-hidden="true">☷</span> Skills by Year</a>
+      <button type="button" id="surprise-game" aria-describedby="surprise-note"><span aria-hidden="true">✦</span> Surprise me</button>
+      <small id="surprise-note">Open one full game at random.</small>
+      <small id="garden-home-status"></small>
+    </div>
     <p class="rounds" id="rounds" hidden></p>
   </section>
   <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">All games</a><div class="game-shell"><h1 id="game-title"></h1><p class="game-level-note" id="game-level-note" hidden></p>

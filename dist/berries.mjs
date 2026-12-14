@@ -131,7 +131,7 @@ function picture(element,rows,each,split=0) {
   return frame;
 }
 
-function renderBerry(q,change,{element,button,optionsGroup}) {
+export function renderBerry(q,change,{element,button,optionsGroup}) {
   const board=element('div','y3-board berry-board');
   const row=(...items)=>{
     const group=element('div','y3-row');

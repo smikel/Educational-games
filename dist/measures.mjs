@@ -148,7 +148,7 @@ function drawEstimate(frame,q) {
     '<path d="M120 52V108M228 84V108" stroke-dasharray="4 3" stroke="#183e3c" stroke-width="2"/></svg>';
 }
 
-function renderMeasure(q,change,{element,button,optionsGroup}) {
+export function renderMeasure(q,change,{element,button,optionsGroup}) {
   const board=element('div','y3-board measure-board');
   const frame=element('div','measure-frame');
   const live=element('div','measure-live');

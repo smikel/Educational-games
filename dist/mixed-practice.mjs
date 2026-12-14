@@ -1,0 +1,210 @@
+import { gameTitles } from './game-titles.mjs';
+import { availableYears, gameYear } from './year-level.mjs';
+import { mountJourney, fractionBoard, makeFractionRound, makeClockRound, clockBoard } from './year3-maths.mjs';
+import { makeFractionRound4, renderFraction4, makeClockRound4, renderClock4, makeMapRound, renderMap4 } from './year4-maths.mjs';
+import { makeFractionRound5, renderFraction5, makeClockRound5, renderClock5, makeSafariRound, renderSafari5 } from './year5-maths.mjs';
+import { makeMapRound6, renderMap6, makeMarketRound, renderMarket6, makeClockRound6, renderClock6 } from './year6-maths.mjs';
+import { makeFractionRound6, renderFraction6 } from './fraction-line.mjs';
+import { makeDurationRound, renderDuration } from './clock-duration.mjs';
+import { makeRound, hintFor, checkAnswer, equationGroups } from './math.mjs';
+import { makePatternRound, patternHint } from './pattern.mjs';
+import { makeBalanceRound, renderBalance } from './equation-balance.mjs';
+import { makeBerryRound, renderBerry } from './berries.mjs';
+import { makePlaceRound, renderPlace } from './place-lab.mjs';
+import { makeMachineRound, machineBoard } from './number-machines.mjs';
+import { makePlanRound, renderPlan } from './plan-lab.mjs';
+import { makeMeasureRound, renderMeasure } from './measures.mjs';
+import { makeAreaRound, renderArea } from './area-lab.mjs';
+import { makeSolidRound, renderSolid } from './solid-lab.mjs';
+import { makeAngleRound, renderAngle } from './angle-lab.mjs';
+import { makeMapMakerRound, renderMapMaker } from './map-maker.mjs';
+import { makeDataRound, renderData } from './data-lab.mjs';
+import { makeChanceRound, renderChance } from './chance.mjs';
+import { makeWorkshopRound, makeSleuthRound } from './english.mjs';
+import { makeWordGardenRound } from './english-word-garden-rounds.mjs';
+import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
+import { makeSentenceRound, checkSentence } from './english-sentences-rounds.mjs';
+
+function shuffled(items, rng) {
+  const copy = [...items];
+  for (let i = copy.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    [copy[i], copy[j]] = [copy[j], copy[i]];
+  }
+  return copy;
+}
+function pickChoice(prompt, context, choices, answer, tip, why, change, {element, optionsGroup}) {
+  const board = element('div', 'y3-board');
+  let choice;
+  const row = optionsGroup('Choose an answer', choices, String, value => {
+    choice = value;
+    change(true);
+  });
+  if (choices.some(value=>String(value).length>15)) row.classList.add('mix-stacked');
+  board.append(context, row);
+  return {board, prompt, tip, why, check:() => ({ok: choice === answer, message: tip})};
+}
+function arithmetic(q, change, ui) {
+  const missing = q.missing === 'left' ? {...q,left:'?'} : {...q,right:'?'};
+  const context = ui.element('p','mix-context', equationGroups(missing).flat().join(' '));
+  return pickChoice('What number is missing?', context, q.choices, q.answer, hintFor(q), checkAnswer(q,q.answer).fact, change, ui);
+}
+function numberPattern(q, change, ui) {
+  const context = ui.element('p','mix-context', q.sequence.join(' · ') + ' · ?');
+  return pickChoice('What comes next?', context, q.choices, q.answer, patternHint(q), q.fact, change, ui);
+}
+function word(q, change, ui) {
+  const context = ui.element('div','mix-context');
+  context.append(ui.element('p','',q.text));
+  if (q.base) context.append(ui.element('p','', 'Start with: ' + q.base + (q.ending ? ' + ' + q.ending : '')));
+  return pickChoice(q.question, context, q.choices, q.answer, q.hint, q.explain, change, ui);
+}
+function reading(q, change, ui) {
+  const context = ui.element('div','mix-context');
+  for (const line of q.lines) context.append(ui.element('p','',line));
+  return pickChoice('Which line supports this idea: ' + q.inference, context, q.choices, q.answer, q.hint, q.explain, change, ui);
+}
+
+function vocabulary(q, change, ui) {
+  const [clue, answer] = q.plots[0];
+  const context = ui.element('div','mix-context');
+  for (const line of [...q.excerpt,clue]) context.append(ui.element('p','',line));
+  return pickChoice('Which word or meaning fits?',context,q.seeds,answer,q.hint,q.explain,change,ui);
+}
+function sentence(q, change, {element, optionsGroup}) {
+  const board = element('div','y3-board');
+  const settings = q.switches.map(item=>item.start);
+  const context = element('p','mix-context',q.line(settings));
+  context.setAttribute('aria-live','polite');
+  board.append(context);
+  if (q.matches) q.matches.forEach(([before,after],i)=>
+    board.append(element('p','y3-coach','ABC'[i] + ' · ' + before + ' ' + q.noun + ' ' + after)));
+  q.switches.forEach((item,i)=>{
+    const row = optionsGroup(item.label,item.choices,String,choice=>{
+      settings[i] = choice;
+      context.textContent = q.line(settings);
+      change(true);
+    });
+    if (item.choices.some(choice=>String(choice).length>15)) row.classList.add('mix-stacked');
+    const initial = item.choices.indexOf(item.start);
+    row.children[initial]?.setAttribute('aria-pressed','true');
+    board.append(element('span','y3-label',item.label),row);
+  });
+  return {board,prompt:q.brief,tip:'Read the edited sentence against the goal above.',why:q.why,check:()=>{
+    const result = checkSentence(q,settings);
+    return {ok:result.correct,message:result.note};
+  }};
+}
+function pairedReading(q,change,{element,optionsGroup}) {
+  const board = element('div','y3-board');
+  const pins = [null,null];
+  let link;
+  const update = ()=>change(pins.every(Number.isInteger) && link !== undefined);
+  q.pages.forEach((page,i)=>{
+    const label = (i?'B':'A') + ' · ' + page.label;
+    const row = optionsGroup(label,page.lines.map((_,j)=>j),j=>page.lines[j],value=>{pins[i]=value;update();});
+    row.classList.add('mix-stacked');
+    board.append(element('span','y3-label',label),row);
+  });
+  const conclusion = optionsGroup('What links these texts?',q.options,String,value=>{link=value;update();});
+  conclusion.classList.add('mix-stacked');
+  board.append(element('span','y3-label','What links these texts?'),conclusion);
+  return {board,prompt:q.instruction,tip:q.hint,why:q.why,check:()=>{
+    const result = checkTrail(q,pins,link);
+    return {ok:result.correct,message:result.note};
+  }};
+}
+
+// A round is four maths and two English domains. Pick one independent question
+// per domain, rotating source activities over replays rather than launching nested rounds.
+const adaptable = (route, generate, draw, label) => ({
+  route, label, make:(year,rng) => ({questions:generate(year,rng),draw})
+});
+const subjectLevel = (route, versions) => ({
+  route, make:(year,rng) => {
+    const [generate, draw] = versions[gameYear(route,year)];
+    return {questions:generate(rng),draw};
+  }
+});
+const spareClocks = {
+  3:[makeDurationRound,renderDuration],4:[makeClockRound4,renderClock4],
+  5:[makeClockRound5,renderClock5],6:[makeClockRound6,renderClock6]
+};
+const pools = [
+  ['Number', [
+    {route:'maths', make:(year,rng) => gameYear('maths',year) === 4
+      ? {questions:makeBalanceRound(rng),draw:renderBalance}
+      : {questions:makeRound('year3',rng),draw:arithmetic}},
+    subjectLevel('fractions',{3:[makeFractionRound,fractionBoard],4:[makeFractionRound4,renderFraction4],
+      5:[makeFractionRound5,renderFraction5],6:[makeFractionRound6,renderFraction6]}),
+    adaptable('pattern',(_year,rng)=>makePatternRound(rng),numberPattern),
+    adaptable('place-lab',makePlaceRound,renderPlace),
+    adaptable('berries',makeBerryRound,renderBerry),
+    adaptable('number-machines',makeMachineRound,machineBoard),
+    adaptable('plan-lab',makePlanRound,renderPlan),
+    adaptable('market',(_year,rng)=>makeMarketRound(rng),renderMarket6)
+  ]],
+  ['Time', [
+    {...adaptable('clock',(_year,rng)=>makeClockRound(rng),clockBoard,'Clock hands'), years:[3]},
+    subjectLevel('clock',spareClocks)
+  ]],
+  ['Shape and measure', [
+    adaptable('measures',makeMeasureRound,renderMeasure),
+    adaptable('area-lab',makeAreaRound,renderArea),
+    adaptable('solid-lab',makeSolidRound,renderSolid),
+    adaptable('angle-lab',makeAngleRound,renderAngle),
+    adaptable('map-maker',makeMapMakerRound,renderMapMaker),
+    subjectLevel('map',{4:[makeMapRound,renderMap4],6:[makeMapRound6,renderMap6]})
+  ]],
+  ['Data and chance', [
+    adaptable('data-lab',makeDataRound,renderData),
+    {route:'chance',make:(year,rng)=>({questions:makeChanceRound(year,rng),draw:(q,change,ui)=>renderChance(q,change,ui,rng)})},
+    adaptable('safari',(_year,rng)=>makeSafariRound(rng),renderSafari5)
+  ]],
+  ['Words and sentences', [
+    adaptable('workshop',(year,rng)=>makeWorkshopRound(rng,year),word),
+    adaptable('word-garden',makeWordGardenRound,vocabulary),
+    adaptable('sentences',makeSentenceRound,sentence)
+  ]],
+  ['Reading', [
+    adaptable('sleuth',(year,rng)=>makeSleuthRound(rng,year).filter(q=>q.kind==='evidence'),reading),
+    adaptable('text-trails',makeTrailRound,pairedReading)
+  ]]
+];
+
+export function createMixedRounds(year, rng = Math.random) {
+  if (!availableYears.includes(year)) throw new RangeError('Choose Year 3 to 6.');
+  const groups = pools.map(([topic,sources]) => ({
+    topic, sources:sources.filter(s=>gameYear(s.route,year)===year && (!s.years || s.years.includes(year))), bag:[], last:null
+  }));
+  let lastTopic;
+  const questionKeys = new Map();
+  return () => {
+    const order = shuffled(groups,rng);
+    // The final topic of one round isn't also the start of the next.
+    if (order[0].topic === lastTopic) order.push(order.shift());
+    lastTopic = order.at(-1).topic;
+    return order.map(group => {
+      if (!group.bag.length) {
+        group.bag = shuffled(group.sources,rng);
+        if (group.bag.length > 1 && group.bag[0] === group.last) group.bag.push(group.bag.shift());
+      }
+      const source = group.bag.shift();
+      group.last = source;
+      const {questions,draw} = source.make(year,rng);
+      const candidates = shuffled(questions.filter(q=>!q.practice),rng);
+      // Choices can be shuffled; identify by the rest of the prompt instead.
+      const identify = q => JSON.stringify(q, (key,value)=>['choices','options','hours','minutes'].includes(key) ? undefined : value);
+      const question = candidates.find(q=>identify(q) !== questionKeys.get(source)) ?? candidates[0];
+      questionKeys.set(source,identify(question));
+      return {topic:group.topic, activity:source.label ?? gameTitles[source.route], question, draw};
+    });
+  };
+}
+
+export function mountMix(host, options = {}) {
+  const generate = createMixedRounds(options.year ?? 3, options.rng);
+  return mountJourney(host,'mix',generate,
+    ({question,draw},change,ui)=>draw(question,change,ui),options);
+}
+

@@ -199,7 +199,7 @@ function drawCut(host,name,quarter) {
     art+'<path d="M108 55h22l-6-6m6 6-6 6" stroke="#345d56" stroke-width="2" fill="none"/>'+section+
     caption(52,125,'Cut here')+caption(181,125,'Cut face'));
 }
-function renderSolid(q,change,{element,button,optionsGroup}) {
+export function renderSolid(q,change,{element,button,optionsGroup}) {
   const board=element('div','y3-board sl-board');
   function add(tag,cls,text){const node=element(tag,cls,text);board.append(node);return node;}
   const note=text=>add('p','y3-coach',text);

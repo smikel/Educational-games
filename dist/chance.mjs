@@ -377,8 +377,12 @@ function experiment(q,change,ui,rng) {
   })};
 }
 
+export function renderChance(q,change,ui,rng) {
+  return q.batches ? experiment(q,change,ui,rng) : lesson(q,change,ui);
+}
+
 export function mountChance(host,options={}) {
   const {year=3,rng=Math.random}=options;
   return mountJourney(host,'chance',random=>makeChanceRound(year,random),
-    (q,change,ui)=>q.batches?experiment(q,change,ui,rng):lesson(q,change,ui),options);
+    (q,change,ui)=>renderChance(q,change,ui,rng),options);
 }

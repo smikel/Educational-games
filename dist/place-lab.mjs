@@ -106,7 +106,7 @@ export function makePlaceRound(year=3,rng=Math.random) {
   ];
 }
 
-function renderPlace(q,update,{element,button,optionsGroup}) {
+export function renderPlace(q,update,{element,button,optionsGroup}) {
   const board=element('div','y3-board pv-board');
   const text=(value,css='pv-note')=>{
     const el=element('div',css,value);

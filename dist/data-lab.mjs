@@ -122,7 +122,7 @@ function chart(host,labels,groups,{picture=false,step=1,top=5,base=0}={}) {
   host.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 156" text-anchor="middle">'+grid+marks+'</svg>';
 }
 
-function renderData(q,change,{element,button,optionsGroup}) {
+export function renderData(q,change,{element,button,optionsGroup}) {
   const board=element('div','y3-board dl-board');
   const frame=()=>element('div','dl-chart');
   const note=text=>board.append(element('p','y3-coach',text));

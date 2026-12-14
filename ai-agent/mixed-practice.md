@@ -1,0 +1,13 @@
+# Little Thinkers: navigation and mixed practice
+
+The home screen starts with one mixed-practice card and keeps the full maths and English catalogues below it. Missing Number, Word Detective, and Column Maths have the same card weight as the other games, not a priority implied by their position. A badge marks a game whose most recent level predates the selected year. All original routes and browser-stored rewards remain.
+
+A **Mix it up** round contains one challenge from each of six areas: number, time, shape and measure, data and chance, words and sentences, and reading. It shuffles the order, selects modules with a level for the chosen year, and draws from those games' own question generators. On **Play again**, each area rotates through its eligible sources before repeating one, without carrying the same area from the previous last slot into the next first slot. The deck remembers only the current session. Pure warm-ups, earlier-year revision, and activities that need their full game, such as the six-guess Word Detective, Maths Match and Column Maths, remain available in the catalogue. Mix gives the usual per-question carrot and a round star, but does not mark its six sources as individually completed.
+
+**Clock hands** is available inside Clock Quest in all four years, without replacing a year’s default activity: Year 3 analogue reading and setting, Year 4 elapsed time, Year 5 conversion, or Year 6 timetables. Switching activity preserves both boards. The dial uses real proportional hour movement and 60 minute marks. An independent read challenge describes the hand positions without emitting the numerical time; a guided example explains how to read it.
+
+**Column Maths** shows each replacement amount immediately above its crossed-out digit in the same place-value column. For 402 − 178, the crossed-out 4, 0 and 2 are replaced by 3 hundreds, 9 tens and 12 ones before subtracting. Where some schools write the extra 1 beside the ones digit, that is another notation for the same 12 ones; we use the entire replacement number above the column to keep it visibly aligned. The [Australian school workshop handout, page 8](https://newsroomassets.s3.amazonaws.com/media/stpeters/newsletters/2024/04/05/Parent_Workshop_Handout_3-6.pdf#page=8) shows this family of above-digit trading annotations, not a universal notation rule.
+
+Local checks:
+- `node --test tests/*.test.mjs`
+- `python3 tests/mixed-practice.mobile.py`, `python3 tests/columns-counters.mobile.py`, and `python3 tests/clock-duration.mobile.py` with Python Playwright Chromium installed. Use `CHROMIUM_PATH` for the first two or `CHROMIUM` for the last script if using another executable.

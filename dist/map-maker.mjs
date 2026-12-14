@@ -241,7 +241,7 @@ function placeIcon(name) {
   return svg;
 }
 
-function renderMapMaker(q, update, {element, button, optionsGroup}) {
+export function renderMapMaker(q, update, {element, button, optionsGroup}) {
   const board = element('div','y3-board mm-board');
   const label = text=>element('div','mm-label',text);
   const controls = element('div','mm-controls');

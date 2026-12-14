@@ -181,7 +181,7 @@ function picture(host,plot,{track,travel=0,clip=false,dimensions=false,label=''}
   host.innerHTML='<svg aria-hidden="true" viewBox="-'+padding+' -'+padding+' '+(rw+padding+9)+' '+(rh+padding+9)+'">'+art+'</svg>';
 }
 
-function renderArea(q,change,{element,button,optionsGroup}) {
+export function renderArea(q,change,{element,button,optionsGroup}) {
   const board=element('div','y3-board al-board');
   function add(tag,css,text) {const item=element(tag,css,text); board.append(item); return item;}
   const note=text=>add('p','y3-coach',text);

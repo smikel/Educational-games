@@ -2,6 +2,7 @@ import { mountWordBuilders } from './english-word-builders.mjs';
 import { mountParagraphGarden } from './english-paragraph-garden.mjs';
 import { mountMapMaker } from './map-maker.mjs';
 import { mountNumberMachines } from './number-machines.mjs';
+import { mountMix } from './mixed-practice.mjs';
 import { mountMath } from './math.mjs';
 import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
@@ -42,7 +43,7 @@ const gameTitle = document.getElementById('game-title');
 const levelNote = document.getElementById('game-level-note');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
-const games = { maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, chance: mountChance, studio: mountStudio, berries: mountBerries, measures: mountMeasures, 'data-lab': mountDataLab, 'area-lab': mountAreaLab, 'solid-lab': mountSolidLab, 'place-lab': mountPlaceLab, 'angle-lab': mountAngleLab, 'number-machines': mountNumberMachines, 'map-maker': mountMapMaker, 'plan-lab': mountPlanLab, 'info-quest': mountInfoQuest, 'story-sounds': mountStorySounds, 'word-builders': mountWordBuilders, 'paragraph-garden': mountParagraphGarden, 'dialogue-studio': mountDialogueStudio, 'text-trails': mountTextTrails, 'spelling-studio': mountSpellingStudio, post: mountPost, sentences: mountSentences, 'word-garden': mountWordGarden, garden: mountGarden, skills: mountSkills };
+const games = { mix: mountMix, maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, chance: mountChance, studio: mountStudio, berries: mountBerries, measures: mountMeasures, 'data-lab': mountDataLab, 'area-lab': mountAreaLab, 'solid-lab': mountSolidLab, 'place-lab': mountPlaceLab, 'angle-lab': mountAngleLab, 'number-machines': mountNumberMachines, 'map-maker': mountMapMaker, 'plan-lab': mountPlanLab, 'info-quest': mountInfoQuest, 'story-sounds': mountStorySounds, 'word-builders': mountWordBuilders, 'paragraph-garden': mountParagraphGarden, 'dialogue-studio': mountDialogueStudio, 'text-trails': mountTextTrails, 'spelling-studio': mountSpellingStudio, post: mountPost, sentences: mountSentences, 'word-garden': mountWordGarden, garden: mountGarden, skills: mountSkills };
 const yearSelect = document.getElementById('year-level');
 const yearBadge = document.getElementById('year-badge');
 let savedYear;
@@ -57,8 +58,18 @@ for (const item of availableYears) {
 function paintYear() {
   yearSelect.value = String(year);
   yearBadge.textContent = 'YEAR ' + year;
-  home.querySelectorAll('a[data-year-route]').forEach(link => {
-    link.hidden = !availableAt(link.dataset.yearRoute, year);
+  home.querySelectorAll('.game-catalogue a').forEach(link => {
+    const level = gameYear(link.hash.slice(1), year);
+    link.hidden = level === null;
+    let badge = link.querySelector('.catalogue-revision');
+    if (level !== null && level < year) {
+      if (!badge) {
+        badge = document.createElement('span');
+        badge.className = 'catalogue-revision';
+        link.querySelector('strong').after(badge);
+      }
+      badge.textContent = 'Year ' + level + ' review';
+    } else badge?.remove();
   });
 }
 function setYear() {
@@ -114,7 +125,7 @@ function saveGarden(hidden) {
   try { localStorage.setItem(gardenKey, JSON.stringify(gardenHidden)); } catch {}
 }
 document.getElementById('surprise-game').addEventListener('click', () => {
-  const next = surpriseRoute(Object.keys(games).filter(route => availableAt(route, year)), lastPlayed);
+  const next = surpriseRoute(Object.keys(games).filter(route => route !== 'mix' && availableAt(route, year)), lastPlayed);
   if (next) location.hash = next;
 });
 function paintBunny() {
@@ -177,7 +188,7 @@ function showProgress() {
 function completed(result) {
   const reward = finishBuddy(bunny, previousRoute, result);
   bunny = reward.state;
-  if (Object.hasOwn(games, previousRoute) && previousRoute !== 'garden' && !gardenGames.includes(previousRoute)) {
+  if (Object.hasOwn(games, previousRoute) && !['garden','skills','mix'].includes(previousRoute) && !gardenGames.includes(previousRoute)) {
     gardenGames.push(previousRoute);
     try { localStorage.setItem(gardenGamesKey, JSON.stringify(gardenGames)); } catch {}
   }

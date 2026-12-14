@@ -145,8 +145,8 @@ test('paper order: write the answer before carrying; finish the exchange before 
   const subtraction = buildColumnProblem(52, '-', 17);
   assert.deepEqual(subtraction.steps.flatMap(s=>s.entries.map(f=>[f.slot,f.index,f.value])),
     [['note',1,4],['note',2,12],['answer',2,5],['answer',1,3]]);
-  assert.match(subtraction.steps[0].entries[0].prompt,/Trade 1 ten/);
-  assert.match(subtraction.steps[0].entries[1].prompt,/Above the 2, write 2 \+ 10/);
+  assert.match(subtraction.steps[0].entries[0].prompt,/Exchange 1 ten/);
+  assert.match(subtraction.steps[0].entries[1].prompt,/Write the new total above this column/);
   assert.match(subtraction.steps[0].entries[2].prompt,/12 − 7/);
   assert.match(subtraction.steps[1].entries[0].prompt,/4 − 1/);
 });

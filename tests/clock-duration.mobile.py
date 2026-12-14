@@ -197,7 +197,12 @@ def play(browser,url,w,h,assist=False,maximum=False):
         page.locator('#year-level').select_option(str(year))
         hit(page.locator('#home a[href="#clock"]'))
         page.wait_for_selector('.y3-question')
-        assert game.locator('.cd-modes').count()==int(year==3)
+        assert game.locator('.cd-modes').count()==1
+        assert game.get_by_role('button',name='Clock hands',exact=True).is_visible()
+        if year!=3:
+            press('Clock hands')
+            assert game.locator('.clock-hour-hand').is_visible()
+            assert game.locator('.clock-minute-hand').count()==1
         assert game.locator('.cd-board').count()==0
         hit(page.locator('#back'))
     page.reload()

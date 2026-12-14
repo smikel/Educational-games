@@ -160,7 +160,8 @@ export function renderClock5(q,change,ui) {
     prompt = 'Pick the ferry ticket for ' + stamp(q.time) + '.';
     tip = 'Find the correct afternoon hour. Check the minutes match the ticket as well.';
     why = 'The ferry leaves at ' + time24(q.time) + ', which is ' + stamp(q.time) + '.';
-    board.append(element('p','y5-ticket','FERRY  •  Island Pier'),optionsGroup('Choose a ticket',q.options,String,v=>{
+    card.append(element('span','y3-label','Ferry leaves'),element('strong','y4-time',stamp(q.time)));
+    board.append(face,element('p','y5-ticket','FERRY  •  Island Pier'),optionsGroup('Choose a ticket',q.options,String,v=>{
       value = v;
       change(true);
     }));

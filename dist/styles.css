@@ -117,3 +117,38 @@
 .buddy[data-outfit=word-builders] .gear-word-builders{display:inline}
 
 .buddy[data-outfit=map-maker] .gear-map-maker{display:inline}
+
+/* One clear start action; individual games are a quieter catalogue. */
+#home .welcome{margin-bottom:.82rem}
+#home .year-picker{justify-content:flex-start;margin:0 0 .65rem}
+.mix-start{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:.74rem;padding:.82rem .85rem;min-height:5.15rem;border-radius:1rem;background:#275a43;color:#fffdf5;text-decoration:none;box-shadow:0 3px 0 #174733}
+.mix-start:hover{background:#1d4e39}
+.mix-start:active{transform:translateY(2px);box-shadow:0 1px 0 #174733}
+.mix-start strong,.mix-start small{display:block}
+.mix-start strong{font-size:1.42rem;line-height:1.15}
+.mix-start small{margin-top:.18rem;color:#e1efe4;font-size:.91rem;line-height:1.3}
+.mix-icon{display:grid;place-items:center;width:2.4rem;height:2.4rem;border-radius:.64rem;background:#f7cf71;color:#294631;font-size:1.58rem}
+.mix-arrow{font-size:1.65rem}
+.game-catalogue{margin-top:1.05rem}
+.game-catalogue>h2{font-size:1.1rem}
+.game-catalogue .fun-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));gap:.34rem}
+.game-catalogue .mini-game{gap:.42rem;min-height:3.05rem;padding:.36rem .47rem;background:#fffdf7;border-color:#e1e3d5;border-radius:.59rem}
+.game-catalogue .mini-icon{font-size:1.12rem}
+.game-catalogue .mini-game strong{font-size:.92rem;line-height:1.2}
+.game-catalogue .mini-game small{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+#home .quick-pick{margin:.9rem 0 .5rem}
+.mix-topic{color:var(--strong);font-size:.86rem;font-weight:760;margin:.28rem 0 .2rem}
+.mix-context{padding:.65rem .8rem;background:#fcf5e6;border:1px solid #e4d7b8;border-radius:.65rem}
+.mix-context p:last-child{margin-bottom:0}
+
+/* Put complete replacement numbers over their own columns, like written working. */
+.column-subtraction .column-digit,
+.columns-game .column-subtraction .column-box{min-width:2.75rem;width:2.75rem;padding-inline:0 .72rem;place-items:center end;text-align:right}
+.column-subtraction .column-digit.crossed{text-decoration:none}
+.column-subtraction .crossed .column-numeral{position:relative}
+.column-subtraction .crossed .column-numeral::after{content:"";position:absolute;top:53%;inset-inline:-.09em;height:2px;rotate:-27deg;background:#964b36}
+.column-board.column-subtraction .column-notes{min-height:2.75rem}
+.column-board.column-subtraction .column-notes .column-box.done{border:0;background:#fff2cf;color:#61411e;font-size:1.08rem}
+
+.catalogue-revision{display:block;color:#4c6355;font-size:.73rem;line-height:1.18;margin-top:.12rem}
+[data-game="mix"] .mix-stacked{display:grid;grid-template-columns:minmax(0,1fr);gap:.28rem}

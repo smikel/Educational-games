@@ -199,7 +199,7 @@ function reasoningPicture(scene,q,attempt) {
   diagram(scene,description,art+edges+labels+pivot,line?'-120 -110 240 130':'-120 -105 240 210');
 }
 
-function renderAngle(q,update,{element,button,optionsGroup}) {
+export function renderAngle(q,update,{element,button,optionsGroup}) {
   const board=element('div','y3-board al-board');
   const scene=element('div','al-view');
   scene.setAttribute('role','img');

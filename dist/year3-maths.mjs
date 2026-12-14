@@ -136,7 +136,7 @@ function trail(d, position, name = '', extent = 1) {
   </svg>`;
   return scene;
 }
-function fractionBoard(q, change) {
+export function fractionBoard(q, change) {
   const board = element('div', 'y3-board');
   let value = null, prompt, tip, why;
   if (q.kind === 'hop') {
@@ -196,7 +196,7 @@ function fractionBoard(q, change) {
 }
 
 // Continuous hour hand: at 4:45 it is 3/4 of the way from 4 to 5, not on 4.
-function clockFace(time) {
+export function clockFace(time) {
   const face = element('div', 'y3-face');
   const {hour, minute} = hands(time);
   const h = clockHour(Math.floor(time / 60)), m = time % 60;
@@ -206,9 +206,6 @@ function clockFace(time) {
   face.setAttribute('role', 'img');
   face.setAttribute('aria-label', 'Short hand ' + (m === 0 ? 'on ' + h : 'between ' + h + ' and ' + clockHour(h + 1)) +
     '. Long hand ' + longHand + '.');
-  // Break the pointer across the number ring. A continuous vertical hand
-  // would otherwise cover exactly the 6 that the example asks a child to read.
-  const minutePath = m % 5 === 0 ? 'M100 107V42 M100 17V13' : 'M100 107V16';
   const ticks = Array.from({length:60}, (_, i) =>
     `<path transform="rotate(${6 * i} 100 100)" d="M100 9v${i % 5 ? 4 : 8}" stroke-width="${i % 5 ? 1.5 : 3}"/>`).join('');
   const numbers = Array.from({length:12}, (_, i) => {
@@ -216,19 +213,19 @@ function clockFace(time) {
     return `<text x="${100 + 71 * Math.sin(a)}" y="${106 - 71 * Math.cos(a)}">${i || 12}</text>`;
   }).join('');
   face.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="100" r="96" fill="#fffef6" stroke="#27695c" stroke-width="5"/>
+    <circle cx="100" cy="100" r="96" fill="#fffdf6" stroke="#27695c" stroke-width="5"/>
     <g stroke="#41655b" stroke-linecap="round">${ticks}</g>
-    <g fill="#254b40" text-anchor="middle" font-size="18" font-weight="800">${numbers}</g>
     <g stroke-linecap="round">
-      <path d="M100 100V54" transform="rotate(${hour} 100 100)" stroke="#254b40" stroke-width="9"/>
-      <path d="${minutePath}" transform="rotate(${minute} 100 100)" stroke="#fffef6" stroke-width="7"/>
-      <path d="${minutePath}" transform="rotate(${minute} 100 100)" stroke="#b64b29" stroke-width="4.2"/>
+      <path class="clock-hour-hand" d="M100 100V55" transform="rotate(${hour} 100 100)" stroke="#153f34" stroke-width="9"/>
+      <path d="M100 102V15" transform="rotate(${minute} 100 100)" stroke="#fffdf6" stroke-width="7"/>
+      <path class="clock-minute-hand" d="M100 102V15" transform="rotate(${minute} 100 100)" stroke="#a83923" stroke-width="4.2"/>
     </g>
+    <g fill="#153f34" stroke="#fffdf6" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-size="18" font-weight="800">${numbers}</g>
     <circle cx="100" cy="100" r="5" fill="#f4c752" stroke="#254b40" stroke-width="2"/>
   </svg>`;
   return face;
 }
-function clockBoard(q, change) {
+export function clockBoard(q, change) {
   const board = element('div', 'y3-board y3-clock');
   const visual = element('div', 'y3-dial');
   const note = element('div', 'y3-note');
@@ -284,6 +281,7 @@ function clockBoard(q, change) {
 }
 
 const journeyNames = {
+  mix:['Mix it up','Mix complete!'],
   maths:['Missing Number','All pans balanced!'],
   'map-maker':['Map Maker','Designs complete!'],
   'number-machines':['Number Machines','Machines ready!'],
@@ -326,10 +324,11 @@ export function mountJourney(host, game, generate, draw, options = {}) {
   function show(focus) {
     const q = round[index];
     let solved = false, assisted = false;
-    const status = element('div', 'play-status', q.practice ? 'Learn together' : 'Challenge ' + index + ' of ' + total);
+    const challenge = round.slice(0, index + 1).filter(item => !item.practice).length;
+    const status = element('div', 'play-status', q.practice ? 'Learn together' : 'Challenge ' + challenge + ' of ' + total);
     const dots = element('span', 'math-progress');
     dots.setAttribute('aria-hidden', 'true');
-    for (let i = 1; i <= total; i++) dots.append(element('i', i === index ? 'active' : i < index ? 'done' : ''));
+    for (let i = 1; i <= total; i++) dots.append(element('i', i === challenge && !q.practice ? 'active' : i < challenge ? 'done' : ''));
     status.append(dots);
     const feedback = element('p', 'y3-feedback');
     feedback.setAttribute('role', 'status');
@@ -381,7 +380,8 @@ export function mountJourney(host, game, generate, draw, options = {}) {
     heading.setAttribute('aria-level', '2');
     heading.tabIndex = -1;
     actions.append(hint, check);
-    root.replaceChildren(status, heading, puzzle.board, actions, feedback);
+    const topic = q.activity ? [element('p', 'mix-topic', q.topic + ' · ' + q.activity)] : [];
+    root.replaceChildren(status, ...topic, heading, puzzle.board, actions, feedback);
     if (focus) heading.focus();
   }
   host.replaceChildren(root);
@@ -396,13 +396,13 @@ export function mountFractions(host, options) {
   return mountJourney(host, 'fractions', makeFractionRound, fractionBoard, options);
 }
 export function mountClock(host, options) {
-  if (options?.year === 6) return mountJourney(host, 'clock', makeClockRound6, renderClock6, options);
-  if (options?.year === 5) return mountJourney(host, 'clock', makeClockRound5, renderClock5, options);
-  if (options?.year === 4) return mountJourney(host, 'clock', makeClockRound4, renderClock4, options);
+  const hands = ['Clock hands',makeClockRound,clockBoard];
+  const choices = options?.year === 6 ? [['Timetables',makeClockRound6,renderClock6],hands]
+    : options?.year === 5 ? [['12- and 24-hour time',makeClockRound5,renderClock5],hands]
+    : options?.year === 4 ? [['Elapsed time',makeClockRound4,renderClock4],hands]
+    : [hands,['How long?',makeDurationRound,renderDuration]];
 
-  // Create the second activity only when selected. Switching back restores the
-  // current board without replaying a solved step or changing its first-try flag.
-  const choices = [['Clock hands',makeClockRound,clockBoard],['How long?',makeDurationRound,renderDuration]];
+  // Keep each board in memory; changing activities doesn't restart the puzzle.
   const bar = element('div','cd-modes');
   bar.setAttribute('role','group');
   bar.setAttribute('aria-label','Choose a Clock Quest activity');

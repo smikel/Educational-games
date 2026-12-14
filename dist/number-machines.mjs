@@ -271,7 +271,7 @@ export function checkMachine(q, blocks, prediction, reason) {
   return {ok:true};
 }
 
-function machineBoard(q, update, {element, button, optionsGroup}) {
+export function machineBoard(q, update, {element, button, optionsGroup}) {
   const board = element('div','y3-board nm-board');
   const blocks = [null,null];
   const label = text => element('div','nm-label',text);
