@@ -9,7 +9,9 @@ MIME = {'.html': 'text/html', '.mjs': 'text/javascript', '.css': 'text/css', '.s
 
 
 def serve(route):
-    name = urlparse(route.request.url).path.lstrip('/') or 'index.html'
+    name = urlparse(route.request.url).path.lstrip('/')
+    if not name or name.endswith('/'):
+        name += 'index.html'
     path = (ROOT / name).resolve()
     if (path.parent != ROOT / 'dist' and path != ROOT / 'index.html') or not path.is_file():
         return route.abort()
@@ -97,11 +99,65 @@ def exercise(browser, width):
         print(f'{width}px: subject and skill filter, game launch, return, year eligibility and reload passed')
 
 
+
+def exercise_return(browser, entry, width, height, replay):
+    # Authors' fixed Year 4 progression; the real board, checks, score and
+    # completion controls are still active for all ten scored challenges.
+    first = [('Right', '1'), ('Obtuse', '1'), ('Straight', '2'),
+             ('Reflex', '2'), ('Revolution', '4'), ('Acute', '0')]
+    with browser.new_context(viewport={'width': width, 'height': height},
+                             has_touch=True, is_mobile=True) as context:
+        page = context.new_page()
+        page.route('https://catalogue.test/**', serve)
+        page.add_init_script('Math.random=()=>0;')
+        page.goto('https://catalogue.test' + entry + '?year=4')
+        hit = lambda parent, name: parent.get_by_role('button', name=name, exact=True).tap()
+        home = page.locator('#home')
+        angle = home.get_by_role('link', name='Angle Lab', exact=False)
+        game = page.locator('#game')
+        hit(home, 'Maths')
+        if replay:
+            home.get_by_role('searchbox').fill('turns')
+        else:
+            assert angle.evaluate("a => a.getBoundingClientRect().top > innerHeight")
+        angle.tap()
+        expect(page.locator('#game-title')).to_have_text('Angle Lab')
+        for index, (kind, count) in enumerate([*first, *first[1:]]):
+            expect(game.locator('.play-status')).to_contain_text(
+                'Learn together' if not index else f'Challenge {index} of 10')
+            for choice in (kind, count, 'Check'):
+                hit(game, choice)
+            expect(game.locator('.y3-feedback')).to_contain_text('Yes!')
+            hit(game, 'Start challenges' if not index else 'Finish' if index == 10 else 'Next')
+        expect(game.locator('.round-end')).to_contain_text('All 10 challenges solved!')
+        if replay:
+            hit(game, 'Play again')
+            expect(game.locator('.play-status')).to_contain_text('Learn together')
+            page.locator('#back').tap()
+        else:
+            game.get_by_role('link', name='Choose another game', exact=True).tap()
+        expect(angle).to_be_focused()
+        assert angle.evaluate("a => {const r=a.getBoundingClientRect(); return r.top>=0 && r.bottom<=innerHeight}")
+        expect(home.get_by_role('button', name='Maths', exact=True)).to_have_attribute('aria-pressed', 'true')
+        expect(home.get_by_role('searchbox')).to_have_value('turns' if replay else '')
+        assert page.evaluate('document.documentElement.scrollWidth') == width
+
+        # A new load has no originating catalogue card.
+        page.goto('https://catalogue.test' + entry + '?year=4&direct=1#angle-lab')
+        expect(page.locator('#game-title')).to_have_text('Angle Lab')
+        page.locator('#back').tap()
+        expect(home.get_by_role('heading', name='Ready to play?')).to_be_focused()
+        assert page.evaluate('window.scrollY') == 0
+        print(f'{entry} {width}×{height}: all ten, catalogue position, and direct-link fallback passed')
+
+
 if __name__ == '__main__':
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=getenv('CHROMIUM_PATH') or None)
         try:
             for width in [320, 390, 1280]:
                 exercise(browser, width)
+            exercise_return(browser, '/', 320, 568, replay=False)
+            exercise_return(browser, '/dist/', 390, 640, replay=True)
         finally:
             browser.close()

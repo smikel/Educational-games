@@ -145,6 +145,15 @@ window.addEventListener('popstate', () => {
 paintYear();
 let unmount = null;
 let previousRoute = '';
+// The launcher stays mounted while a game runs. Remember the clicked card
+// for this visit only, including when a round is replayed before returning.
+let returnToCard = null;
+home.addEventListener('click', event => {
+  if (event.defaultPrevented || event.button !== 0 || event.ctrlKey ||
+      event.metaKey || event.shiftKey || event.altKey) return;
+  const card = event.target.closest('.game-catalogue a[href^="#"]');
+  if (card && !card.closest('[hidden]')) returnToCard = card;
+});
 let count = 0;
 const buddyKey = 'little-thinkers-bunny-v1';
 const buddy = document.getElementById('buddy');
@@ -304,10 +313,17 @@ function showRoute(moveFocus) {
   showProgress();
   document.title = (isHome ? '' : titles[route] + ' · ') + 'Little Thinkers';
   if (moveFocus) {
-    window.scrollTo(0, 0);
-    const title = isHome ? document.getElementById('welcome-heading') : gameTitle;
-    title.tabIndex = -1;
-    title.focus({ preventScroll: true });
+    const card = isHome ? returnToCard : null;
+    if (isHome) returnToCard = null;
+    if (card?.isConnected && !card.closest('[hidden]')) {
+      card.focus({ preventScroll: true });
+      card.scrollIntoView({ block: 'center', inline: 'nearest' });
+    } else {
+      window.scrollTo(0, 0);
+      const title = isHome ? document.getElementById('welcome-heading') : gameTitle;
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+    }
   }
 }
 window.addEventListener('hashchange', () => showRoute(true));
