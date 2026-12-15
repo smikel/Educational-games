@@ -18,7 +18,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 
 The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They practise selected Stage 2 skills, not the whole curriculum.
 
-**Find a game:** Tap Maths, English or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top. Sudoku and 2048 are optional Puzzles for fun, separate from the selected year, Mixed Practice, Surprise me and learning rewards. Both keep their own boards on this device.
+**Find a game:** Tap Maths, English or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top. In a mixed round, Spelling Studio can ask players to repair a spelling in context and, in later years, apply the rule to another word. Sudoku and 2048 are optional Puzzles for fun, separate from the selected year, Mixed Practice, Surprise me and learning rewards. Both keep their own boards on this device.
 
 ## Run locally
 

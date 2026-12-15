@@ -24,6 +24,7 @@ import { makeWorkshopRound, makeSleuthRound } from './english.mjs';
 import { makeWordGardenRound } from './english-word-garden-rounds.mjs';
 import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
 import { makeSentenceRound, checkSentence } from './english-sentences-rounds.mjs';
+import { spellingStudioRound } from './english-spelling-studio-rounds.mjs';
 
 function shuffled(items, rng) {
   const copy = [...items];
@@ -95,6 +96,36 @@ function sentence(q, change, {element, optionsGroup}) {
     return {ok:result.correct,message:result.note};
   }};
 }
+function spellingPattern(q, change, {element, optionsGroup}) {
+  const board = element('div','y3-board');
+  let stamp, bonus;
+  const update = () => change(stamp !== undefined && (!q.bonus || bonus !== undefined));
+  const gap = element('p','y3-coach','Missing letters: '+q.gap.replace('_','___'));
+  gap.setAttribute('aria-label','Missing letters: '+q.gap.split('').map(c=>c==='_'?'blank':c).join(' '));
+  board.append(
+    element('p','mix-context',q.clue),
+    gap,
+    optionsGroup('Choose the missing letters',q.stamps,String,value=>{stamp=value;update();})
+  );
+  if (q.bonus) {
+    board.append(
+      element('p','mix-context',q.context.replace('___',q.word)),
+      element('p','y3-coach',q.bonus.prompt),
+      optionsGroup(q.bonus.prompt,q.bonus.options,String,value=>{bonus=value;update();})
+    );
+  }
+  return {
+    board,prompt:'Fix the word to fit the sentence.',
+    tip:'Read the sentence and listen for '+q.firstSound+' in the missing word.',
+    why:q.modelNote+(q.bonus?' '+q.finishNote:''),
+    check:()=>stamp!==q.letters
+      ? {ok:false,message:'Check the missing letters in the first sentence.'}
+      : q.bonus && bonus!==q.bonus.key
+        ? {ok:false,message:'Your missing letters fit. '+q.bonus.hint}
+        : {ok:true}
+  };
+}
+
 function pairedReading(q,change,{element,optionsGroup}) {
   const board = element('div','y3-board');
   const pins = [null,null];
@@ -164,7 +195,8 @@ const pools = [
   ['Words and sentences', [
     adaptable('workshop',(year,rng)=>makeWorkshopRound(rng,year),word),
     adaptable('word-garden',makeWordGardenRound,vocabulary),
-    adaptable('sentences',makeSentenceRound,sentence)
+    adaptable('sentences',makeSentenceRound,sentence),
+    adaptable('spelling-studio',spellingStudioRound,spellingPattern)
   ]],
   ['Reading', [
     adaptable('sleuth',(year,rng)=>makeSleuthRound(rng,year).filter(q=>q.kind==='evidence'),reading),

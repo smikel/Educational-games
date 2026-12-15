@@ -1,7 +1,7 @@
 """Chromium touch and wide-screen regression for the Little Thinkers entry."""
 from pathlib import Path
 from urllib.parse import urlparse
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import expect, sync_playwright
 import os
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -142,10 +142,48 @@ def exercise(browser,width):
     context.close()
     print(str(width)+'px: home, six-topic round, retries and rewards, clocks and 402 − 178 passed.')
 
+def spelling_in_mix(browser, year, width, answer, transfer=None):
+    with browser.new_context(viewport={'width':width,'height':820},has_touch=True,is_mobile=True) as context:
+        page=context.new_page()
+        page.route('https://learning.test/**',serve)
+        page.add_init_script("""{
+          const draws=[.999,0,.999,.999,.999,0,.999,.999];
+          Math.random=()=>draws.shift()??.6;
+        }""")
+        page.goto(f'https://learning.test/?year={year}')
+        page.locator('a[href="#mix"]').tap()
+        expect(page.locator('.mix-topic')).to_have_text('Words and sentences · Spelling Studio')
+        check=page.get_by_role('button',name='Check',exact=True)
+        expect(check).to_be_disabled()
+        letters=page.get_by_role('group',name='Choose the missing letters')
+        letter=letters.get_by_role('button',name=answer,exact=True)
+        if transfer:
+            letter.tap()
+            expect(check).to_be_disabled()
+            options=page.get_by_role('group',name='Which other word uses',exact=False)
+            wrong=options.get_by_role('button',name='chest',exact=True)
+            wrong.tap()
+            check.tap()
+            expect(page.locator('.y3-feedback')).to_contain_text('Your missing letters fit.')
+            expect(page.locator('#buddy-carrots')).to_have_text('0')
+            options.get_by_role('button',name=transfer,exact=True).tap()
+        else:
+            letter.tap()
+        check.tap()
+        expect(page.locator('.y3-success')).to_contain_text('Yes!')
+        expect(page.locator('#buddy-carrots')).to_have_text('1')
+        assert page.evaluate('document.documentElement.scrollWidth')==width
+        page.get_by_role('button',name='Next',exact=True).tap()
+        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 6')
+        print(f'{width}px: Year {year} mixed spelling challenge and feedback passed')
+
+
 if __name__=='__main__':
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None)
         try:
             for width in [320,390,1280]: exercise(browser,width)
+            spelling_in_mix(browser,3,320,"igh")
+            spelling_in_mix(browser,6,390,"ch","chorus")
         finally: browser.close()
 

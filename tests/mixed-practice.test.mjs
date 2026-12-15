@@ -9,7 +9,7 @@ for (const year of [3,4,5,6]) {
   test('mixed Year ' + year + ' has six distinct topics and rotates through eligible games',()=>{
     for (const rng of [()=>0,()=>.999999,Math.random]) {
       const draw = createMixedRounds(year,rng);
-      let last, stories = new Set(), numbers = new Set();
+      let last, stories = new Set(), numbers = new Set(), english = new Set();
       for (let i=0;i<18;i++) {
         const round = draw();
         assert.deepEqual(round.map(q=>q.topic).sort(),expected);
@@ -19,6 +19,7 @@ for (const year of [3,4,5,6]) {
           assert.equal(typeof render,'function');
           assert.ok(question && !question.practice);
           if (topic==='Reading') stories.add(activity);
+          if (topic==='Words and sentences') english.add(activity);
           if (topic==='Number') numbers.add(activity);
           if (year!==3) assert.notEqual(activity,'Clock hands');
           if (year>4) assert.notEqual(activity,'Missing Number');
@@ -27,6 +28,7 @@ for (const year of [3,4,5,6]) {
         }
       }
       assert.deepEqual([...stories].sort(),['Story Sleuth','Text Trails']);
+      assert.ok(english.has('Spelling Studio'));
       assert.ok(numbers.has('Fraction Trail'));
       assert.ok(numbers.has('Place Value Lab'));
     }
