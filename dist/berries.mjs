@@ -1,5 +1,6 @@
 // Untimed, reversible berry arrangements. No saved answers or personal data.
 import {mountJourney} from './year3-maths.mjs';
+import {arrayArt,basketArt} from './berry-counting-art.mjs';
 
 const range = n => Array.from({length:n},(_,i)=>i+1);
 const pick = (items,rng) => items[Math.floor(rng()*items.length)];
@@ -120,14 +121,7 @@ function picture(element,rows,each,split=0) {
     frame.textContent='Empty patch';
     return frame;
   }
-  const fruit = range(rows).map(r=>range(each).map(c=>
-    '<g transform="translate('+((c-1)*20)+' '+((r-1)*20)+')">'+
-      '<path d="M3 8Q4 2 10 5Q16 2 17 8Q17 15 10 19Q3 15 3 8" fill="'+(split&&r>split?'#854eaf':'#c43451')+'"/>'+
-      '<path d="M5 2L9 4L10 0L12 4L16 2L14 7H6Z" fill="#236037"/>'+
-      '<path d="M7 10v1m5-1v1m-2 2v1" stroke="#fff5aa" stroke-width="1.6" stroke-linecap="round"/></g>'
-  ).join('')).join('');
-  const line=split?'<path d="M0 '+split*20+'H'+each*20+'" stroke="#174939" stroke-width="2"/>':'';
-  frame.innerHTML='<svg aria-hidden="true" viewBox="0 0 '+each*20+' '+rows*20+'" width="'+each*23+'" height="'+rows*23+'">'+fruit+line+'</svg>';
+  frame.innerHTML=arrayArt(rows,each,split);
   return frame;
 }
 
@@ -205,7 +199,7 @@ export function renderBerry(q,change,{element,button,optionsGroup}) {
     update=()=>{
       const left=total-counts.reduce((a,b)=>a+b,0);
       baskets.forEach((b,i)=>{
-        b.textContent=String(counts[i]);
+        b.innerHTML='<strong class="berry-basket-count">'+counts[i]+'</strong>'+basketArt(counts[i]);
         b.setAttribute('aria-label','Basket '+(i+1)+', '+numberOf(counts[i],'berry','berries'));
         b.disabled=!left;
       });

@@ -95,9 +95,49 @@ export function arcPath(start,sweep,r) {
   if(Math.abs(sweep)===360) return head+segment(start+sweep/2,0)+segment(start+sweep,0);
   return head+segment(start+sweep,Math.abs(sweep)>180?1:0);
 }
-function wedge(start,sweep,r,fill) {
+// The icing is an annular sector, not a rotated decoration. Both edges use
+// the same start, sweep and center as the rays; the return arc runs backwards.
+export function doughnutSlicePath(start,sweep,outer,inner) {
+  if (!sweep) return '';
+  return arcPath(start,sweep,outer)+' '+arcPath(start+sweep,-sweep,inner).replace(/^M/,'L')+' Z';
+}
+const icing = {
+  pink:['#ef8bad','#8e3058'],
+  mint:['#9ad8bd','#286c59'],
+  honey:['#f7c86d','#8d521c'],
+  blueberry:['#9ec9e7','#315b7c']
+};
+function sprinkles(start,sweep,outer,inner,colour) {
+  const marks=[], shades=[colour,'#fff7de','#9b537f','#675e9b'];
+  const direction=Math.sign(sweep);
+  const wrap=x=>(x%360+360)%360;
+  for (let i=0;i<19;i++) {
+    const a=i*360/19+10, progress=wrap((a-start)*direction);
+    if (Math.abs(sweep)<360&&(progress<7||progress>Math.abs(sweep)-7)) continue;
+    const r=inner+(outer-inner)*[.34,.71,.49][i%3], [x,y]=polar(a,r);
+    marks.push(i%5===2
+      ? '<circle cx="'+x+'" cy="'+y+'" r="1.45" fill="'+shades[i%4]+'"/>'
+      : '<path d="M-2.6 0 h5.2" transform="translate('+x+' '+y+') rotate('+(58-(i%4)*33-a)+
+        ')" stroke="'+shades[i%4]+'" stroke-width="2.2" stroke-linecap="round"/>');
+  }
+  return marks.join('');
+}
+function pastry(start,sweep,outer,inner) {
+  const plate=Math.abs(sweep)===360
+    ? '<circle class="al-sweet-plate" r="'+(outer+13)+'"/><circle class="al-sweet-plate-rim" r="'+(outer+8)+'"/>'
+    : '';
+  return '<g class="al-sweet-base">'+plate+'<path class="al-sweet-crust" d="'+
+    doughnutSlicePath(start,sweep,outer,inner)+'"/><path class="al-sweet-glaze" d="'+
+    doughnutSlicePath(start,sweep,outer-3,inner+3)+'"/>'+
+    sprinkles(start,sweep,outer,inner,'#ca814d')+'</g>';
+}
+function frosting(start,sweep,outer,inner,flavour,extra='') {
   if(!sweep) return '';
-  return '<path d="'+arcPath(start,sweep,r)+' L0 0 Z" fill="'+fill+'"/>';
+  const [fill,ink]=icing[flavour];
+  return '<g class="al-sweet-frosting '+extra+'"><path class="al-sweet-sector" d="'+
+    doughnutSlicePath(start,sweep,outer,inner)+'" fill="'+fill+'"/>'+
+    '<path d="'+arcPath(start,sweep,outer-2)+'" fill="none" stroke="'+ink+'" stroke-opacity=".5" stroke-width="1.4"/>'+
+    sprinkles(start,sweep,outer,inner,ink)+'</g>';
 }
 function ray(angle,length,colour,width=4,inner=0,dashed=false) {
   return '<path d="M'+point(angle,inner)+' L'+point(angle,length)+'" stroke="'+colour+
@@ -108,7 +148,7 @@ function label(angle,r,text,colour='#19433a',size=16,dy=0) {
   return '<text x="'+x+'" y="'+(y+dy)+'" fill="'+colour+'" font-size="'+size+
     '" text-anchor="middle" dominant-baseline="central" stroke="#fffef5" stroke-width="4" paint-order="stroke">'+text+'</text>';
 }
-const pivot='<circle r="5" fill="#fcfcf7" stroke="#164d41" stroke-width="3"/>';
+const pivot='<circle class="al-pivot" r="5" fill="#fcfcf7" stroke="#164d41" stroke-width="3"/>';
 function diagram(scene,label,content,view='-120 -105 240 210') {
   scene.setAttribute('aria-label',label);
   // Source data is all local: generated geometry, fixed words and integer labels.
@@ -121,9 +161,9 @@ function turnPicture(scene,q,value,start=q.start,longFirst=false) {
   const moving=q.kind==='turn';
   const sweep=value*sign;
   const finish=start+sweep;
-  const colour=moving?'#006953':'#a04907';
+  const colour=moving?'#006953':'#82224a';
   const distance=longFirst?94:67;
-  let art=wedge(start,sweep,56,moving?'#b4e5d0':'#ffda8b');
+  let art=pastry(0,360,72,27)+frosting(start,sweep,70,29,moving?'mint':'pink','al-selected-sweep');
   if(moving) {
     // A card corner beside the pivot is a right-angle template. It turns
     // with the starting arm instead of always facing the top of the page.
@@ -135,9 +175,9 @@ function turnPicture(scene,q,value,start=q.start,longFirst=false) {
   art+=ray(start,moving?98:distance,'#34506c',4,0,moving);
   art+=ray(finish,moving?75:161-distance,colour,5);
   if(sweep) {
-    art+='<path d="'+arcPath(start,sweep,47)+'" fill="none" stroke="'+colour+'" stroke-width="3"/>';
+    art+='<path d="'+arcPath(start,sweep,53)+'" fill="none" stroke="'+colour+'" stroke-width="3"/>';
     const head=finish-sign*8;
-    art+='<polygon points="'+point(head,47)+' '+point(head-sign*14,40)+' '+point(head-sign*14,54)+'" fill="'+colour+'"/>';
+    art+='<polygon points="'+point(head,53)+' '+point(head-sign*14,46)+' '+point(head-sign*14,60)+'" fill="'+colour+'"/>';
   }
   art+=pivot;
   const direction=sign===1?'anticlockwise':'clockwise';
@@ -145,8 +185,8 @@ function turnPicture(scene,q,value,start=q.start,longFirst=false) {
   const clock=a=>((90-a)/30%12+12)%12||12;
   const plain=moving?'Start '+side(start)+'. Turn '+direction+'. '+(goal?'Gold line '+side(start+angle*sign)+'. ':'')+
     'Now pointing '+side(finish)+'. '+value/45+' of 8 steps.':
-    'Gold turn goes '+direction+' from '+clock(start)+' o’clock to '+clock(finish)+' o’clock.'+
-    (angle===360?' The whole circle is shaded.':'')+' The first arm is '+(longFirst?'longer.':'shorter.');
+    'Pink icing goes '+direction+' from '+clock(start)+' o’clock to '+clock(finish)+' o’clock.'+
+    (angle===360?' The whole doughnut is highlighted.':'')+' The first arm is '+(longFirst?'longer.':'shorter.');
   diagram(scene,plain,art);
 }
 
@@ -154,7 +194,7 @@ export function protractorPicture(scene,start,value,visible,row) {
   const reading=scaleReading(start,value);
   const base=start==='right'?0:180;
   const end=reading.inner;
-  let art=wedge(base,end-base,63,'#ffe1a2');
+  let art=pastry(0,180,66,26)+frosting(base,end-base,64,28,'pink','al-selected-sweep');
   if(visible) {
     art+='<path d="'+arcPath(0,180,132)+'" fill="none" stroke="#3b665f" stroke-width="2"/>';
     if(row) art+='<path d="'+arcPath(0,180,row==='Inner'?82:108)+'" fill="none" stroke="#b4e7d5" stroke-width="19"/>';
@@ -180,23 +220,22 @@ export function protractorPicture(scene,start,value,visible,row) {
 
 function reasoningPicture(scene,q,attempt) {
   const sectors=sectorsOf(q);
-  let start=q.start,art='',edges='',labels='';
+  const line=q.rule==='line'&&!q.cross;
+  let start=q.start,art=pastry(start,line?180:360,87,23),trial='',edges='',labels='';
   for(const {size,label:name} of sectors) {
     const unknown=name==='?';
-    art+=wedge(start,size,85,unknown?'#ffda8a':name?'#cde9db':'#edf0ed');
+    if(unknown||name) art+=frosting(start,size,85,25,unknown?'honey':'pink',unknown?'al-missing-sweep':'');
     if(unknown&&attempt>0&&attempt<360) {
-      art+=wedge(start,attempt,39,'#64b4c6');
-      edges+=ray(start+attempt,39,'#065373',2);
+      trial=frosting(start,attempt,47,24,'blueberry','al-attempt-sweep')+ray(start+attempt,47,'#065373',2);
     }
     edges+=ray(start,100,'#33554d',2.8);
-    if(name) labels+=label(start+size/2,63,name,unknown?'#814109':'#173e36',16);
+    if(name) labels+=label(start+size/2,62,name,unknown?'#66340e':'#402539',16);
     start+=size;
   }
-  const line=q.rule==='line'&&!q.cross;
   if(line) edges+=ray(start,100,'#33554d',2.8);
   const context=q.cross?'Two lines cross.':line?'Angles along one edge.':'Angles meet at one point.';
   const description=context+' In order: '+sectors.map(a=>a.label||'unmarked').join(', ')+'.';
-  diagram(scene,description,art+edges+labels+pivot,line?'-120 -110 240 130':'-120 -105 240 210');
+  diagram(scene,description,art+trial+edges+labels+pivot,line?'-120 -110 240 130':'-120 -105 240 210');
 }
 
 export function renderAngle(q,update,{element,button,optionsGroup}) {
@@ -241,20 +280,20 @@ export function renderAngle(q,update,{element,button,optionsGroup}) {
     const spinner=object==='spinner';
     const count=angle/90;
     let value=0;
-    prompt=spinner?'Give the spinner '+({1:'a quarter turn',2:'half a turn',3:'three quarters of a turn'})[count]+'.':
-      'Open the '+object+' from the dotted blue line to the gold line.';
+    prompt=spinner?'Give the doughnut '+({1:'a quarter turn',2:'half a turn',3:'three quarters of a turn'})[count]+'.':
+      'Turn the doughnut slice from the dotted blue line to the dashed gold line.';
     const message=status();
-    const less=button(spinner?'Turn back':'Close a bit',()=>{value-=45;paint();});
-    const more=button(spinner?'Turn more':'Open more',()=>{value+=45;paint();});
+    const less=button('Turn back',()=>{value-=45;paint();});
+    const more=button('Turn more',()=>{value+=45;paint();});
     actions(less,more);
     if(spinner) {
       ask('How many right angles is that turn?',['1','2','3','4'],String(count),
         'One right angle is a quarter turn. Count how many quarters you made.');
     } else {
       ask('Compare with one square corner.',['Smaller','Same','Bigger'],angle===90?'Same':angle<90?'Smaller':'Bigger',
-        'The little square is one right angle. Compare the opening with its corner, not the length of the door.');
+        'The little square is one right angle. Compare the opening with its corner, not the length of the rays.');
     }
-    if(q.practice) note('Tap Open more twice, then Same. The corner of a book makes a right angle.');
+    if(q.practice) note('Tap Turn more twice, then Same. The corner of a book makes a right angle.');
     ready=()=>value>0;
     verify=()=>value===angle?'':(value<angle?'Not quite far enough. ':'You went too far. ')+
       (spinner?'Every two steps make a quarter turn.':'Line up the green arm with the gold tip.');
@@ -262,13 +301,13 @@ export function renderAngle(q,update,{element,button,optionsGroup}) {
       turnPicture(scene,q,value);
       less.disabled=value===0;
       more.disabled=value===(spinner?360:180);
-      message.textContent=spinner?'Two taps turn the arm one quarter of the way around.':
-        'The little square marks a right angle.';
+      message.textContent=value/45+' of 8 steps. '+(spinner?'Two steps make a quarter turn.':
+        'The little square marks a right angle.');
       refresh();
     }
     paint();
     tip=spinner?'Two taps make a quarter turn. Four make half a turn. Each quarter is one square corner.':
-      'Tap Open more until green reaches the gold line. A square corner is one right angle.';
+      'Tap Turn more until the green arm reaches the gold line. A square corner is one right angle.';
     why=spinner?count+(count===1?' quarter is one right angle.':' quarters make '+count+' right angles.'):
       'The opening is '+(angle<90?'smaller than':angle===90?'the same as':'bigger than')+' one right angle.';
   } else if(q.kind==='name') {
@@ -276,12 +315,12 @@ export function renderAngle(q,update,{element,button,optionsGroup}) {
     let {start,longFirst}=q;
     const draw=()=>turnPicture(scene,q,angle,start,longFirst);
     draw();
-    prompt='Name the gold turn. How many whole right angles fit inside it?';
+    prompt='Name the pink icing angle. How many whole right angles fit inside it?';
     actions(button('Rotate picture',()=>{start=(start+60)%360;draw();}),
       button('Swap lengths',()=>{longFirst=!longFirst;draw();}));
     const label=angleName(angle),quarters=Math.floor(angle/90);
     ask('Angle name',['Acute','Right','Obtuse','Straight','Reflex','Revolution'],label,
-      'Look at the whole gold sweep. The length of either arm does not change its angle.',null,'al-three');
+      'Look at the whole pink sweep. The length of either arm does not change its angle.',null,'al-three');
     ask('Whole right angles that fit',[0,1,2,3,4],quarters,
       'Count complete quarter turns only. A partial corner does not count.');
     if(q.practice) note('This is a right angle. Choose Right and 1. Try spinning the picture or swapping the arm lengths.');
@@ -348,7 +387,7 @@ export function renderAngle(q,update,{element,button,optionsGroup}) {
     const target=missingAngle(q.rule,q.given);
     const expected=rules[q.rule];
     let digits='';
-    prompt='Build the missing gold angle. Which rule uses just the labelled angles?';
+    prompt='Complete the missing gold slice. Which rule uses just the labelled angles?';
     if(q.rule==='line'&&!q.cross) scene.classList.add('al-half');
     ask('Pick the reason',Object.values(rules),expected,
       'Use only the labelled angles. Do they sit side by side on a line, fit all the way around, or face each other across a crossing?',null,'al-rules');
@@ -369,7 +408,7 @@ export function renderAngle(q,update,{element,button,optionsGroup}) {
     ready=()=>digits.length>0;
     verify=()=>Number(digits)===target?'':Number(digits)===0?'The gold angle is bigger than zero.':Number(digits)>=360?'The missing part must be less than a whole turn.':
       q.rule==='opposite'?'The two angles face each other across the crossing. Check the labelled angle.':
-        'Add the known parts, then subtract from '+(q.rule==='line'?180:360)+'°. The blue slice shows your attempt.';
+        'Add the known parts, then subtract from '+(q.rule==='line'?180:360)+'°. The blueberry icing shows your attempt.';
     function paint() {
       reasoningPicture(scene,q,Number(digits));
       entry.textContent='Angle: '+(digits||'?')+'°';

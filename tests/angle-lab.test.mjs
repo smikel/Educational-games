@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  angleName,arcPath,makeAngleRound,missingAngle,polar,protractorPicture,
+  angleName,arcPath,doughnutSlicePath,makeAngleRound,missingAngle,polar,protractorPicture,
   scaleReading,sectorsOf
 } from '../dist/angle-lab.mjs';
 import {mathsCoverage} from '../dist/maths-coverage.mjs';
@@ -134,4 +134,18 @@ test('Angle Lab: only year-specific measurement gaps linked; each round starts w
     }
   }
   assert.deepEqual(makeAngleRound(undefined,()=>.71),makeAngleRound(3,()=>.71));
+});
+
+test('doughnut icing traces both exact rays and leaves the central hole',()=>{
+  assert.equal(doughnutSlicePath(30,0,70,29),'');
+  for (const start of [0,30,90,240,360]) for (const sweep of [45,90,120,180,270,360,-45,-90,-120,-180,-270,-360]) {
+    const path=doughnutSlicePath(start,sweep,70,29);
+    assert.ok(path.startsWith('M'+polar(start,70).join(' ')));
+    assert.ok(path.includes(' '+polar(start+sweep,70).join(' ')+' L'+polar(start+sweep,29).join(' ')));
+    assert.ok(path.endsWith(' '+polar(start,29).join(' ')+' Z'));
+    assert.equal(path.split(' A').length-1,Math.abs(sweep)===360?4:2);
+    const large=Math.abs(sweep)>180&&Math.abs(sweep)<360?1:0;
+    assert.ok(path.includes(' A70 70 0 '+large+' '+Number(sweep<0)+' '));
+    assert.ok(path.includes(' A29 29 0 '+large+' '+Number(sweep>0)+' '));
+  }
 });

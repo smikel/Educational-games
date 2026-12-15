@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {arrayArt,basketArt} from '../dist/berry-counting-art.mjs';
 import {deal, factorRows, labelsFor, makeBerryRound, partition, shortSides} from '../dist/berries.mjs';
 import {mathsCoverage} from '../dist/maths-coverage.mjs';
 
@@ -168,4 +169,16 @@ test('Year 6 investigates all factor pairs, classifies one, and constructs the l
     offered(square.options,square.answer);
   }
   assert.equal(orders.size,2);
+});
+
+test('berry art shows exactly one glyph per object, even in dense arrays and uneven baskets', () => {
+  const count = (svg,kind) => [...svg.matchAll(new RegExp('data-berry="'+kind+'"','g'))].length;
+  const plain = arrayArt(3,2);
+  assert.equal(count(plain,'strawberry'),6);
+  assert.equal(count(plain,'blueberry'),0);
+  const split = arrayArt(15,16,10);
+  assert.equal([...split.matchAll(/data-berry-row/g)].length,15);
+  assert.equal(count(split,'strawberry'),160);
+  assert.equal(count(split,'blueberry'),80);
+  for (const amount of [0,1,5,6,10,80]) assert.equal(count(basketArt(amount),'strawberry'),amount);
 });

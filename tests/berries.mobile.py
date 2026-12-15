@@ -91,6 +91,9 @@ def play(browser,url,w,h,assist,maximum=False):
         else:
             hit(page.locator('#home a[href="#berries"]'))
         page.wait_for_selector('.berry-board')
+        # With the fixed RNG, the five scored prompts repeat in the same
+        # order to make ten. The authored warm-up still runs only once.
+        rounds=rounds+[round_actions for round_actions in rounds[1:]]
         for index,actions in enumerate(rounds):
             assert page.locator('#game .primary-btn').is_disabled()
             layout()
@@ -102,10 +105,10 @@ def play(browser,url,w,h,assist,maximum=False):
                 for item in wrong: press(item)
                 press('Check')
                 assert page.locator('.y3-feedback').inner_text()
-                assert number('carrots')==6*(year-3)+index
+                assert number('carrots')==11*(year-3)+index
                 if year in [3,4]: press('Remove row')
                 if year==5:
-                    assert page.locator('[aria-pressed="true"]').all_text_contents()==['3','3']
+                    assert page.locator('.berry-board [aria-pressed="true"]').all_text_contents()==['3','3']
                     actions=['Trays:4']
                 if year==6: press('Remove pair')
             if assist and index==2: press('Hint')
@@ -130,11 +133,11 @@ def play(browser,url,w,h,assist,maximum=False):
             press('Check')
             assert 'Yes!' in page.locator('.y3-feedback').inner_text(),(year,index,page.locator('#game').inner_text())
             assert page.locator('.y3-feedback').evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight+1')
-            assert number('carrots')==6*(year-3)+index+1
+            assert number('carrots')==11*(year-3)+index+1
             assert number('stars')==year-3
-            press('Start challenges' if index==0 else 'Finish' if index==5 else 'Next')
+            press('Start challenges' if index==0 else 'Finish' if index==len(rounds)-1 else 'Next')
         assert number('stars')==year-2
-        earned=3 if assist else 5
+        earned=8 if assist else 10
         assert str(earned)+' without hints' in page.locator('.round-end').inner_text()
         if assist:
             assert page.locator('#buddy-closet').is_hidden()
@@ -148,7 +151,7 @@ def play(browser,url,w,h,assist,maximum=False):
     assert page.locator('#year-level').input_value()=='6'
     hit(page.locator('#home a[href="#berries"]'))
     page.wait_for_selector('.berry-board')
-    assert number('carrots')==24 and number('stars')==4
+    assert number('carrots')==44 and number('stars')==4
     assert not errors,errors
     print(w,'×',h,'Years 3–6 passed, assisted:',assist,'maximum:',maximum,flush=True)
     context.close()

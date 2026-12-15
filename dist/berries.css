@@ -19,3 +19,15 @@
  #game .y3-maths .berry-board .y3-row button{font-size:.94rem}
  .berry-board .berry-tags{grid-template-columns:1fr 1.36fr 1fr}
 }
+
+/* A strawberry stand: outlined berries and shaded rows are the counting
+   surface, with no decorative glyphs masquerading as quantities. */
+.berry-picture{border-style:solid;border-color:#d7b69e;background:#fffbf0;box-shadow:inset 0 2px 0 #fffefa}
+#game .y3-maths .berry-basket{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ background:#f9dc99;border-color:#96633f;color:#522b2a;overflow:visible;
+ box-shadow:inset 0 .28rem #d2995c,inset 0 -.24rem #e6ad6a;
+ padding:.2rem .12rem .13rem;
+}
+.berry-basket-count{display:block;font-size:.94rem;line-height:1.05}
+.berry-basket-fruit{display:block;width:100%;height:1.33rem}

@@ -1,7 +1,13 @@
 /* Scaled diagrams never need a precision tap; all actions are real buttons. */
-.al-board{background:#ebf4ef;border-color:#b3cdbc;font-variant-numeric:tabular-nums}
+.al-board{background:#fff3ef;border-color:#e0bfb5;font-variant-numeric:tabular-nums}
 .al-board>*+*,.al-tool>.al-group+.al-group{margin-top:.46rem}
-.al-view{background:#fffef5;border-radius:.75rem;border:1px solid #c3d7c8;max-width:24rem;margin-inline:auto}
+.al-view{background:#fffaf6;border-radius:.75rem;border:1px solid #e3c9bd;max-width:24rem;margin-inline:auto}
+.al-sweet-plate{fill:#fffefa;stroke:#e5cec5;stroke-width:1.5}
+.al-sweet-plate-rim{fill:none;stroke:#f0dbd2;stroke-width:1.4}
+.al-sweet-crust{fill:#e9ae6b}
+.al-sweet-glaze{fill:#fce0b5}
+.al-sweet-base>path:not(.al-sweet-crust):not(.al-sweet-glaze),
+.al-sweet-base>circle:not(.al-sweet-plate):not(.al-sweet-plate-rim){opacity:.46}
 .al-view svg{display:block;width:100%;height:12rem;font-weight:780}
 .al-view.al-half svg{height:8.4rem}
 .al-view.al-protractor svg{height:auto}

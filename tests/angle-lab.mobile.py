@@ -60,7 +60,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
 
     def hit(item):
         if w<500: item.tap()
-        else: item.click()
+        else: item.press('Enter')
     def press(label):
         hit(game.get_by_role('button',name=label,exact=True))
     def score(key):
@@ -73,6 +73,16 @@ def play(browser,url,w,h,assist=False,maximum=False):
     view=board.locator('.al-view')
     def measure():
         assert view.get_attribute('aria-label')
+        assert view.get_attribute('role')=='img'
+        assert view.locator('svg').get_attribute('aria-hidden')=='true'
+        assert view.locator('.al-sweet-base').count()==1
+        assert view.locator('.al-pivot').count()==1
+        assert view.locator('svg').evaluate("""svg=>{
+            const plate=svg.querySelector('.al-sweet-crust');
+            return !plate.isPointInFill(new DOMPoint(0,0))
+              && plate.isPointInFill(new DOMPoint(0,-39))
+              && !plate.isPointInFill(new DOMPoint(104,0))
+        }"""),view.inner_html()
         assert view.locator('svg').evaluate("""s=>{
             const b=s.getBoundingClientRect();
             return [...s.querySelectorAll("text")].every(t=>{
@@ -80,7 +90,10 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 return r.left>=b.left && r.right<=b.right && r.top>=b.top && r.bottom<=b.bottom;
             })
         }"""),view.inner_html()
-    for year,tasks in (largest if maximum else rounds).items():
+    for year,fixture in (largest if maximum else rounds).items():
+        # An extreme constant RNG reproduces the first five independent
+        # exercises on the second pass. The worked example runs only once.
+        tasks=fixture+fixture[1:]
         page.locator('#year-level').select_option(str(year))
         if year in (3,5) or maximum:
             hit(page.locator('#home a[href="#skills"]'))
@@ -101,27 +114,43 @@ def play(browser,url,w,h,assist=False,maximum=False):
             wrong=assist and index==1
             if year==3:
                 taps,answer=data
-                back,forward=('Close a bit','Open more') if index<3 else ('Turn back','Turn more')
+                back,forward=('Turn back','Turn more')
                 assert game.get_by_role('button',name=back).is_disabled()
                 press(forward);press(back)
                 assert check.is_disabled()
                 for _ in range(taps+wrong): press(forward)
                 assert str(taps+wrong)+' of 8' in view.get_attribute('aria-label')
+                assert view.locator('.al-selected-sweep .al-sweet-sector').count()==1
                 press(answer)
             elif year==4:
                 name,count=data
                 first=view.get_attribute('aria-label')
+                if index==0: assert view.locator('.al-selected-sweep .al-sweet-sector').is_visible()
                 press('Rotate picture')
                 rotated=view.get_attribute('aria-label')
                 assert first!=rotated
+                shape=view.locator('.al-selected-sweep .al-sweet-sector')
+                rotated_path=shape.get_attribute('d')
                 press('Swap lengths')
+                assert shape.get_attribute('d')==rotated_path
                 changed=view.get_attribute('aria-label')
                 assert rotated!=changed and rotated.split('.')[0]==changed.split('.')[0]
                 press('Acute' if wrong else name)
                 press(count)
+                # Test painted area, not just SVG flags. A reflex wedge
+                # must contain a point on the far side; a full turn has no seam.
+                sweep={'Acute':60 if maximum else 30,'Right':90,'Obtuse':150 if maximum else 120,
+                       'Straight':180,'Reflex':330 if maximum else 210,'Revolution':360}[name]
+                assert shape.evaluate('''(ring,n)=>{
+                    const at=angle=>new DOMPoint(61*Math.cos(angle*Math.PI/180),61*Math.sin(angle*Math.PI/180));
+                    // Both inside and outside are sampled apart from the exact edges.
+                    let inside=0;
+                    for(let d=0;d<360;d+=5) inside+=ring.isPointInFill(at(d+.19));
+                    return !ring.isPointInFill(new DOMPoint(0,0)) && Math.abs(inside*5-n)<=5;
+                }''',sweep)
                 if name=='Revolution':
-                    assert 'whole circle' in changed
-                    assert view.locator('path').first.get_attribute('d').count(' A')==2
+                    assert 'whole doughnut' in changed
+                    assert shape.get_attribute('d').count(' A')==4
             elif year==5:
                 estimate,scale,degrees=data
                 if estimate:
@@ -152,29 +181,31 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 for n in str(degrees+wrong): press(n)
                 assert board.locator('.al-answer').inner_text()=='Angle: '+str(degrees+wrong)+'°'
                 assert view.locator('text').all_text_contents().count('?')==1,view.inner_html()
+                assert view.locator('.al-missing-sweep .al-sweet-sector').count()==1
+                assert view.locator('.al-attempt-sweep .al-sweet-sector').count()==1
             assert check.is_enabled(),(year,index,game.inner_text())
             if wrong:
                 press('Check')
-                expected={3:'too far',4:'gold sweep',5:'0°',6:'subtract'}
+                expected={3:'too far',4:'pink sweep',5:'0°',6:'subtract'}
                 assert expected[year] in feedback.inner_text(),game.inner_text()
                 assert check.is_disabled()
-                assert score('carrots')==6*(year-3)+index
+                assert score('carrots')==11*(year-3)+index
                 if year==3: press(back)
                 if year==4: press(name)
                 if year==5: press(scale)
                 if year==6:
                     press('Erase');press(str(degrees)[-1])
             layout();measure()
-            if os.environ.get('ANGLE_SCREENSHOTS'):
+            if os.environ.get('ANGLE_SCREENSHOTS') and year==4 and name=='Reflex' and index<6:
                 page.screenshot(path=os.environ['ANGLE_SCREENSHOTS']+'/'+str(w)+('-max-' if maximum else '-')+str(year)+'-'+str(index)+'.png',full_page=True)
             press('Check')
             assert 'Yes!' in feedback.inner_text(),(year,index,game.inner_text())
             assert feedback.evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight+1')
-            assert score('carrots')==6*(year-3)+index+1
+            assert score('carrots')==11*(year-3)+index+1
             assert score('stars')==year-3
-            press('Start challenges' if index==0 else 'Finish' if index==5 else 'Next')
+            press('Start challenges' if index==0 else 'Finish' if index==len(tasks)-1 else 'Next')
         assert score('stars')==year-2
-        earned=3 if assist else 5
+        earned=8 if assist else 10
         assert str(earned)+' without hints' in game.locator('.round-end').inner_text()
         if assist:
             assert page.locator('#buddy-closet').is_hidden()
@@ -188,7 +219,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
     assert page.locator('#year-level').input_value()=='6'
     hit(page.locator('#home a[href="#angle-lab"]'))
     page.wait_for_selector('.al-board')
-    assert score('carrots')==24 and score('stars')==4
+    assert score('carrots')==44 and score('stars')==4
     assert not errors,errors
     print(w,'×',h,'Years 3–6 passed, assisted:',assist,'maximum:',maximum,flush=True)
     context.close()
