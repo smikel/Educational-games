@@ -99,8 +99,14 @@ def exercise(browser,width):
     assert page.locator('#buddy-stars').inner_text()=='1'
     assert page.locator('#buddy-carrots').inner_text()=='10'
     assert '8 without hints' in page.locator('.round-end').inner_text()
+    review=page.get_by_role('region',name='Try next: Missing Number')
+    expect(review).to_contain_text('You needed another try on this challenge.')
+    follow_up=review.get_by_role('link',name='Open Missing Number')
+    expect(follow_up).to_have_attribute('href','#maths')
+    assert follow_up.evaluate("a => {const r=a.getBoundingClientRect(); return r.width>=44 && r.height>=44}")
     assert page.get_by_role('link',name='Choose another game').is_visible()
     press('Play again')
+    expect(review).to_have_count(0)
     assert not page.locator('.mix-topic').inner_text().startswith(seen[-1]+' ·')
     assert 'Challenge 1 of 10' in page.locator('.play-status').inner_text()
     assert page.get_by_role('link',name='Choose another game').count()==0

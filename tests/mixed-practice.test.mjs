@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import { createMixedRounds } from '../dist/mixed-practice.mjs';
+import { createMixedRounds, chooseMixedFollowUp } from '../dist/mixed-practice.mjs';
+import { gameYear } from '../dist/year-level.mjs';
 import { contextClueRounds } from '../dist/english-context-clues.mjs';
 import { evidenceRounds } from '../dist/english-reading-evidence.mjs';
 import { buildColumnProblem } from '../dist/columns.mjs';
@@ -20,7 +21,9 @@ for (const year of [3,4,5,6]) {
         assert.equal(round.length,10);
         assert.equal(new Set(round.slice(6).map(q=>q.topic)).size,4);
         assert.ok(round.every((item,i)=>i===0 || item.topic!==round[i-1].topic));
-        for (const {activity,topic,question,draw:render} of round) {
+        for (const {activity,topic,route,question,draw:render} of round) {
+          assert.equal(gameYear(route,year),year);
+          assert.ok(!['sudoku','2048'].includes(route));
           assert.equal(typeof render,'function');
           assert.ok(question && !question.practice);
           if (topic==='Reading') stories.add(activity);
@@ -105,4 +108,27 @@ test('four mixed bonus slots balance across three rounds',()=>{
   const generate = createMixedRounds(5,()=>.62);
   const extras=Array.from({length:3},()=>generate().slice(6)).flat();
   for (const topic of expected) assert.equal(extras.filter(task=>task.topic===topic).length,2);
+});
+
+
+test('mixed follow-up chooses the repeated elapsed-time retries, not a measurement hint or another skill', () => {
+  const round = createMixedRounds(4,()=>.6)();
+  const outcomes = round.map((task,i)=>({task, hinted:[2,3].includes(i), retried:[2,7].includes(i)}));
+  assert.deepEqual(chooseMixedFollowUp(outcomes,4), {route:'clock', skill:'Elapsed time', seen:2, retries:2, hintOnly:0});
+  const distinct = {route:'clock', activity:'Clock Quest', question:{kind:'convert'}};
+  assert.deepEqual(chooseMixedFollowUp([...outcomes,{task:distinct, hinted:true}],4),
+    {route:'clock', skill:'Elapsed time', seen:2, retries:2, hintOnly:0});
+});
+
+test('mixed follow-up separates hints from retries, preserves the same year, and ignores fun or unavailable routes', () => {
+  const round = createMixedRounds(6,()=>.6)();
+  const outcomes = round.map((task,i)=>({task, hinted:i===2}));
+  for (const route of ['sudoku','2048','maths']) {
+    outcomes.push({task:{route,activity:route}, retried:true});
+  }
+  assert.deepEqual(chooseMixedFollowUp(outcomes,6), {route:'clock', skill:'Timetables', seen:2, retries:0, hintOnly:1});
+  assert.equal(chooseMixedFollowUp(round.map(task=>({task})),6),null);
+  const [first]=createMixedRounds(3,()=>.6)().filter(task=>task.route==='clock'&&task.activity!=='Clock hands');
+  assert.deepEqual(chooseMixedFollowUp([{task:first,hinted:true}],3),
+    {route:'clock', skill:'Durations', seen:1, retries:0, hintOnly:1});
 });

@@ -22,7 +22,7 @@ The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-are
 
 ## Round length
 
-Mix it up and regular learning practice have ten scored challenges. Warm-ups are extra. A hint, wrong answer, or part of a multi-step challenge does not advance the challenge counter in the scored round. Mix it up covers all six learning topics and rotates the four extra slots. Small authored question banks can repeat after using available variants.
+Mix it up and regular learning practice have ten scored challenges. Warm-ups are extra. A hint, wrong answer, or part of a multi-step challenge does not advance the challenge counter in the scored round. Mix it up covers all six learning topics and rotates the four extra slots. If a challenge needed retries or a hint, the result offers one related activity to practise next at that same year level. Small authored question banks can repeat after using available variants.
 
 Shorter, authored activities keep their own endings: the Clause Quest trail, Picture Studio story album, Bunny Post whole-text map, Text Trails case/newsroom modes, Comma Press newspaper, and Paragraph Patch writing desk keep their complete project shape. Paragraph Garden and Word Builders keep the steps in their short books. Word Detective is one word with six guesses, and Maths Match is one six-pair memory board. Sudoku and 2048 remain free-play puzzles, outside learning rounds.
 

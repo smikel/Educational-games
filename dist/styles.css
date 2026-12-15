@@ -111,6 +111,11 @@
 .mix-topic{color:var(--strong);font-size:.86rem;font-weight:760;margin:.28rem 0 .2rem}
 .mix-context{padding:.65rem .8rem;background:#fcf5e6;border:1px solid #e4d7b8;border-radius:.65rem}
 .mix-context p:last-child{margin-bottom:0}
+.mix-review{display:grid;justify-items:start;gap:.38rem;margin:.65rem auto 0;padding:.7rem .8rem;border:1px solid #a2b7a7;border-radius:.72rem;text-align:left;background:#fffdf5;color:var(--ink);max-width:27rem}
+.mix-review h3{font-size:1.02rem;line-height:1.24;margin:0;color:var(--strong)}
+#game .mix-review p{margin:0}
+.mix-review-link{display:inline-flex;align-items:center;min-width:2.75rem;min-height:2.75rem;padding:.36rem .65rem;border:1px solid #728f7d;border-radius:.55rem;font-weight:750;color:var(--strong);text-underline-offset:.18em;background:white}
+.mix-review-mode{font-size:.93rem;color:var(--muted)}
 
 
 .catalogue-revision{display:block;color:#4c6355;font-size:.73rem;line-height:1.18;margin-top:.12rem}

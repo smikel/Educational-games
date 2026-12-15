@@ -287,14 +287,60 @@ export function createMixedRounds(year, rng = Math.random, size = practiceRoundS
         question = candidates.find(q=>identify(q) !== questionKeys.get(source)) ?? candidates[0];
         questionKeys.set(source,identify(question));
       }
-      return {topic:group.topic, activity:source.label ?? gameTitles[source.route], question, draw};
+      return {topic:group.topic, activity:source.label ?? gameTitles[source.route], route:source.route, question, draw};
     });
   };
 }
 
+const mixedStudyRoutes = new Set(pools.flatMap(([, sources]) => sources.map(source => source.route)));
+const clockSkills = {3:'Durations', 4:'Elapsed time', 5:'12- and 24-hour time', 6:'Timetables'};
+
+export function chooseMixedFollowUp(outcomes, year) {
+  const skills = new Map();
+  for (const {task, hinted, retried} of outcomes) {
+    if (!task?.activity || !mixedStudyRoutes.has(task.route) || gameYear(task.route, year) !== year) continue;
+    const clock = task.route === 'clock' && task.activity !== 'Clock hands';
+    const skill = clock
+      ? year === 4 && task.question?.kind === 'convert' ? 'Hours and minutes' : clockSkills[year]
+      : task.activity;
+    const key = task.route + ':' + skill;
+    if (!skills.has(key)) skills.set(key, {route:task.route, skill, seen:0, retries:0, hintOnly:0});
+    const result = skills.get(key);
+    result.seen++;
+    // Count challenges, not failed submissions or how often Hint was tapped.
+    if (retried) result.retries++;
+    else if (hinted) result.hintOnly++;
+  }
+  // A retry is stronger evidence of a practice opportunity than using a hint.
+  // Ties keep round order. Nothing here claims to measure overall mastery.
+  return [...skills.values()].filter(s => s.retries || s.hintOnly)
+    .sort((a,b) => b.retries-a.retries || b.hintOnly-a.hintOnly)[0] ?? null;
+}
+
+function drawMixedFollowUp(outcomes, year, {element}) {
+  const next = chooseMixedFollowUp(outcomes, year);
+  if (!next) return null;
+  const section = element('section', 'mix-review');
+  const heading = element('h3', '', 'Try next: ' + next.skill);
+  heading.id = 'mix-review-heading';
+  section.setAttribute('aria-labelledby', heading.id);
+  const reason = next.retries ? 'You needed another try' : 'You used a hint';
+  const count = next.seen === 1 ? 'this challenge' :
+    (next.retries || next.hintOnly) + ' of ' + next.seen + ' challenges for this skill in this mix';
+  const link = element('a', 'mix-review-link', 'Open ' + gameTitles[next.route]);
+  link.href = '#' + next.route;
+  section.append(heading, element('p', '', reason + ' on ' + count + '.'), link);
+  if (year === 3 && next.route === 'clock' && next.skill === 'Durations') {
+    section.append(element('p', 'mix-review-mode', 'In Clock Quest, choose How long?'));
+  }
+  return section;
+}
+
 export function mountMix(host, options = {}) {
-  const generate = createMixedRounds(options.year ?? 3, options.rng);
+  const year = options.year ?? 3;
+  const generate = createMixedRounds(year, options.rng);
   return mountJourney(host,'mix',generate,
-    ({question,draw},change,ui)=>draw(question,change,ui),options);
+    ({question,draw},change,ui)=>draw(question,change,ui),
+    {...options, renderRoundReview:(outcomes,ui)=>drawMixedFollowUp(outcomes,year,ui)});
 }
 

@@ -305,14 +305,15 @@ const journeyNames = {
   market:['Garden Market','Market orders filled!']
 };
 export function mountJourney(host, game, generate, draw, options = {}) {
-  const {onComplete, onRoundStart, onAttempt, rng = Math.random} = options;
+  const {onComplete, onRoundStart, onAttempt, renderRoundReview, rng = Math.random} = options;
   const root = element('section', 'y3-maths');
   root.setAttribute('aria-label', journeyNames[game][0]);
-  let round, index, firstTry, total;
+  let round, index, firstTry, total, review;
   function start(focus) {
     round = game === 'mix' ? generate(rng) : practiceRound(() => generate(rng));
     total = round.filter(q => !q.practice).length;
     index = firstTry = 0;
+    review = renderRoundReview ? [] : null;
     onRoundStart?.();
     show(focus);
   }
@@ -321,13 +322,15 @@ export function mountJourney(host, game, generate, draw, options = {}) {
     const heading = element('h2', '', journeyNames[game][1]);
     heading.tabIndex = -1;
     end.append(heading, element('p', '', 'All ' + total + ' challenges solved! ' + firstTry + ' without hints or retries.'));
+    const nextStep = renderRoundReview?.(review, {element});
+    if (nextStep) end.append(nextStep);
     root.replaceChildren(end, button('Play again', () => start(true), 'primary-btn'));
     onComplete?.({game, total, solved:total, firstTry});
     heading.focus();
   }
   function show(focus) {
     const q = round[index];
-    let solved = false, assisted = false;
+    let solved = false, hinted = false, retried = false;
     const challenge = round.slice(0, index + 1).filter(item => !item.practice).length;
     const status = element('div', 'play-status', q.practice ? 'Learn together' : 'Challenge ' + challenge + ' of ' + total);
     const dots = element('span', 'math-progress');
@@ -346,7 +349,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
       }
     }
     const hint = button('Hint', () => {
-      assisted = true;
+      hinted = true;
       explain(puzzle.tip);
     }, 'outline-btn');
     const check = button('Check', () => {
@@ -355,12 +358,15 @@ export function mountJourney(host, game, generate, draw, options = {}) {
       solved = outcome.ok;
       onAttempt?.(solved);
       if (!solved) {
-        assisted = true;
+        retried = true;
         explain(outcome.message);
         check.disabled = true;
         return;
       }
-      if (!q.practice && !assisted) firstTry++;
+      if (!q.practice) {
+        if (!hinted && !retried) firstTry++;
+        review?.push({task:q, hinted, retried});
+      }
       puzzle.board.querySelectorAll('button').forEach(btn => { btn.disabled = true; });
       dots.querySelector('.active')?.classList.replace('active', 'done');
       feedback.classList.add('y3-success');
