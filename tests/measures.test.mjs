@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeMeasureRound,movePoint,tickAt} from '../dist/measures.mjs';
+import {makeMeasureRound,movePoint,tickAt,ribbonRuler} from '../dist/measures.mjs';
 import {mathsCoverage} from '../dist/maths-coverage.mjs';
+import {practiceRound} from '../dist/practice-round.mjs';
 
 function offered(values,answer) {
   assert.equal(new Set(values).size,3);
@@ -132,4 +133,44 @@ test('Year 6 conversion sense changes; juice, tracks and parcels use exact base-
     assert.ok([juice,trip,box].every(q=>q.choices.every(v=>Number(v)>0)));
   }
   assert.deepEqual(orders,new Set(['m','cm']));
+});
+
+
+test('The tailor’s pin and ribbon edge line up with the correct visible graduation at every position',()=>{
+  for(const year of [3,4,5]) {
+    const q=makeMeasureRound(year,()=>0).find(q=>q.instrument==='ruler');
+    for(let at=0;at<=q.count;at++) {
+      const {svg,description}=ribbonRuler(q,at);
+      const stops=[...svg.matchAll(/class="measure-ruler-tick" d="M([\d.]+) 66v(\d+)/g)]
+        .map(([,x,depth])=>[Number(x),Number(depth)]);
+      const edge=Number(svg.match(/class="measure-ribbon-edge" d="M([\d.]+)/)[1]);
+      assert.equal(stops.length,q.count+1);
+      assert.equal(edge,stops[at][0]);
+      for(const [i,[x,depth]] of stops.entries()) {
+        assert.ok(Math.abs(x-(22+256*i/q.count))<.001);
+        assert.equal(depth,i%q.every===0?17:9);
+      }
+      const labels=[...svg.matchAll(/class="measure-ruler-number" x="([\d.]+)" y="103">(\d+)<\/text>/g)]
+        .map(([,x,value])=>[Number(x),Number(value)]);
+      assert.deepEqual(labels,stops.flatMap(([x],i)=>i%q.every===0?[[x,tickAt(q,i)]]:[]));
+      const cloth=svg.match(/class="measure-ribbon-cloth" d="M([\d.]+) 34H([\d.]+)/);
+      if(q.min>0||at>0) assert.deepEqual(cloth.slice(1).map(Number),[q.min?8:stops[0][0],edge]);
+      else assert.equal(cloth,null);
+      assert.equal(svg.includes('measure-ribbon-origin'),q.min===0);
+      assert.equal(svg.includes('measure-ribbon-continues'),q.min>0);
+      assert.match(description,q.min>0?/continues off the left/:/starts at zero/);
+      if(at>0) assert.match(description,new RegExp(at+' spaces? after the first mark'));
+      else assert.match(description,/with the first mark/);
+    }
+  }
+});
+
+test('A Year 4 round cannot count the same graduations twice just by shuffling the offered steps',()=>{
+  let seed=17, rng=()=> (seed=Math.imul(1664525,seed)+1013904223>>>0)/2**32;
+  const [demo,...scored]=practiceRound(()=>makeMeasureRound(4,rng));
+  assert.equal(demo.practice,true);
+  assert.equal(scored.length,10);
+  const keys=scored.map(({options,gaps,...prompt})=>JSON.stringify(prompt));
+  assert.equal(new Set(keys).size,10);
+  assert.deepEqual(scored.filter(q=>q.instrument==='ruler').map(q=>q.value),[8,6]);
 });

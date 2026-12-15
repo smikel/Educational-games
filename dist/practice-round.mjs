@@ -3,7 +3,7 @@ export const practiceRoundSize = 10;
 // Put the authored introduction first, but count only the independent tasks.
 // Sample fresh material before repeating a prompt from a small deck.
 const promptKey = task => JSON.stringify(task,(key,value) =>
-  ['choices','options','hours','minutes'].includes(key) ? undefined :
+  ['choices','options','hours','minutes','gaps'].includes(key) ? undefined :
   typeof value === 'function' ? String(value) : value);
 
 export function practiceRound(generate, size = practiceRoundSize) {

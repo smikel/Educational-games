@@ -24,7 +24,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | Garden Market (`market`) | Picnic Food Trucks | Read clear price tags, compare offers and fill a receipt. Use exact cents and genuine change, not decorative coin counts. |
 | Chance Lab (`chance`) | Tiny Prize Fair | Use the same shape badges on spinner sectors and draw tokens. Equal outcomes stay visibly equal; colour is never the only signal. |
 | Berry Baskets (`berries`) | Strawberry Stand (built) | Smiling strawberries form exact rows; blueberries distinguish split groups by shape. Baskets show one visible berry per item. |
-| Measure Lab (`measures`) | Moth’s Tailor Shop | Line up ribbon at ruler zero or fill a marked jug. Major and minor ticks, scale values and units stay clear. |
+| Measure Lab (`measures`) | Moth’s Tailor Shop (ruler built) | Follow the pin at the stitched ribbon edge to the aligned ruler mark. Make the ribbon longer or shorter without tapping tiny marks. A left chevron distinguishes a zoomed scale from a ribbon laid out at zero. |
 | Data Lab (`data-lab`) | Penguin Weather Bureau | Sort weather cards and plot them on a labelled chart. The penguin stays off the axes. |
 | Area Lab (`area-lab`) | Turtle Courtyard (built) | Lay square paving and walk a turtle along the actual boundary. In fenced court challenges, select a placed tile to see its solid fence sides and dashed shared joins without moving anything or revealing the total. |
 | Solid Lab (`solid-lab`) | Tiny Toy Factory | Build toy cubes by layer or fold flat carton panels. Crisp edges make visible and hidden cubes distinguishable. |

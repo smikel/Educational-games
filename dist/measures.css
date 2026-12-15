@@ -2,6 +2,23 @@
 .measure-board{font-variant-numeric:tabular-nums;background:#eef5ff;border-color:#98beba}
 .measure-frame{margin:auto;max-width:23rem;background:#fffdf6;border:1px solid #b7cabe;border-radius:.75rem;padding:.2rem}
 .measure-frame svg{display:block;width:100%;font-size:17px;font-weight:760;fill:#1a4544}
+.measure-ribbon-frame{background:#fcf6ff;border-color:#cdbcd7}
+.measure-ribbon-heading{fill:#523363;font-size:17px;font-weight:820}
+.measure-ribbon-unit{fill:#544457;text-anchor:end;font-size:16px}
+.measure-ribbon-moth{fill:#c190d3;stroke:#533557;stroke-width:1.1}
+.measure-ribbon-antennae{fill:none;stroke-linecap:round}
+.measure-ribbon-moth .measure-ribbon-moth-body{fill:#fbd6a5}
+.measure-ribbon-moth circle{fill:#51314d;stroke:none}
+.measure-ribbon-cloth{fill:#e8b7e5;stroke:#81426c;stroke-width:1.4}
+.measure-ribbon-hem,.measure-ribbon-continues{fill:none;stroke:#783861;stroke-width:1.4}
+.measure-ribbon-hem{stroke-dasharray:3 2}
+.measure-ribbon-continues{stroke-width:2.1;stroke-linejoin:round}
+.measure-ribbon-origin{stroke:#494254;stroke-width:1.8;stroke-dasharray:2 2}
+.measure-ribbon-edge,.measure-ribbon-pin{stroke:#8a234c;stroke-width:2.4}
+.measure-ribbon-pin{fill:#8a234c;stroke-width:1}
+.measure-ruler-body{fill:#ffefb5;stroke:#96733f;stroke-width:1.1}
+.measure-ruler-tick{stroke:#3e3528;stroke-width:2}
+.measure-ruler-number{fill:#342c24;text-anchor:middle;font-size:19px;font-weight:820}
 .measure-live,.measure-count,.measure-digital{font-weight:760;text-align:center}
 .measure-digital,.measure-point{padding:.45rem;color:#fff7d2;background:#174a47;border-radius:.65rem;line-height:1.22}
 .measure-digital{font-size:1.04rem;margin-top:.55rem}

@@ -95,9 +95,53 @@ export function makeMeasureRound(year=3,rng=Math.random) {
   ];
 }
 
+// The pin, ribbon end and graduations share one coordinate scale. On a
+// cropped ruler the off-screen ribbon has no visible starting edge.
+export function ribbonRuler(q,at) {
+  const x=i=>Number((22+256*i/q.count).toFixed(3)), end=x(at), cropped=q.min>0;
+  const ticks=Array.from({length:q.count+1},(_,i)=>i);
+  const labels=ticks.filter(i=>i%q.every===0);
+  const tickMarks=ticks.map(i=>'<path class="measure-ruler-tick" d="M'+x(i)+' 66v'+
+    (i%q.every===0?17:9)+'"/>').join('');
+  const values=labels.map(i=>'<text class="measure-ruler-number" x="'+x(i)+'" y="103">'+
+    tickAt(q,i)+'</text>').join('');
+  const from=cropped?8:x(0);
+  const ribbon=end>from?'<path class="measure-ribbon-cloth" d="M'+from+' 34H'+end+'V54H'+from+'Z"/>'+
+    '<path class="measure-ribbon-hem" d="M'+from+' 39H'+end+'M'+from+' 49H'+end+'"/>':'';
+  const origin=cropped
+    ? '<path class="measure-ribbon-continues" d="M17 38l-5 6 5 6"/>'
+    : '<path class="measure-ribbon-origin" d="M'+from+' 31V58"/>';
+  const marker='<path class="measure-ribbon-edge" d="M'+end+' 33V66"/>'+
+    '<path class="measure-ribbon-pin" d="M'+(end-5)+' 60H'+(end+5)+'L'+end+' 66Z"/>';
+  const moth='<g transform="translate(276 19)" class="measure-ribbon-moth">'+
+    '<path d="M0 1C-4-12-15-10-13-2Q-12 4-4 6c-5 3-2 9 4 4 6 5 9-1 4-4q8-2 9-8C15-10 4-12 0 1Z"/>'+
+    '<path class="measure-ribbon-antennae" d="M-2-2q-3-6-6-6M2-2q3-6 6-6"/>'+
+    '<ellipse cx="0" cy="2" rx="3.4" ry="5.8" class="measure-ribbon-moth-body"/>'+
+    '<circle cx="-1.1" cy=".2" r=".6"/><circle cx="1.1" cy=".2" r=".6"/></g>';
+  const svg='<svg aria-hidden="true" viewBox="0 0 300 114">'+
+    '<text class="measure-ribbon-heading" x="12" y="21">Moth’s Ribbons</text>'+
+    '<text class="measure-ribbon-unit" x="252" y="21">'+(cropped?'Zoom':'Ruler')+' · '+q.unit+'</text>'+
+    moth+
+    '<rect class="measure-ruler-body" x="8" y="66" width="284" height="43" rx="4"/>'+
+    ribbon+origin+tickMarks+values+marker+'</svg>';
+  const description=(cropped?'Zoomed ruler. The ribbon continues off the left.':'Ruler. The ribbon starts at zero.')+
+    ' Printed labels in '+q.unit+': '+labels.map(i=>tickAt(q,i)).join(', ')+'. '+
+    q.every+(q.every===1?' space':' spaces')+' between the labels. The pin at the stitched end lines up '+
+    (at===0?'with the first mark.':at+(at===1?' space':' spaces')+' after the first mark.');
+  return {description,svg};
+}
+
 // The scale is an illustration, not a touch target or a physical ruler.
 // Describe tick positions rather than giving away the result in alt text.
 function drawGauge(frame,q,at) {
+  if(q.instrument==='ruler') {
+    const picture=ribbonRuler(q,at);
+    frame.classList.add('measure-ribbon-frame');
+    frame.setAttribute('role','img');
+    frame.setAttribute('aria-label',picture.description);
+    frame.innerHTML=picture.svg;
+    return;
+  }
   const vertical=['jug','thermometer'].includes(q.instrument);
   const ticks=Array.from({length:q.count+1},(_,i)=>i);
   const labels=ticks.filter(i=>i%q.every===0).map(i=>tickAt(q,i));
@@ -135,7 +179,6 @@ function drawGauge(frame,q,at) {
   frame.innerHTML='<svg aria-hidden="true" viewBox="0 0 300 105" text-anchor="middle">'+
     text(150,21,name+' · '+q.unit)+
     '<rect x="8" y="56" width="284" height="46" rx="4" fill="#fce4a7"/>'+
-    (q.instrument==='ruler'?'<rect x="'+(q.min?0:22)+'" width="'+(point-(q.min?0:22))+'" y="31" height="16" rx="2" fill="#638abf"/>':'')+
     '<path d="M'+point+' 27v29m0 0l-6 -9h12Z" stroke="#993d21" stroke-width="3" fill="#993d21"/>'+marks+'</svg>';
 }
 
@@ -259,6 +302,10 @@ export function renderMeasure(q,change,{element,button,optionsGroup}) {
     const gapReason=q.every===1?'Each mark has a label.':
       'There are '+q.every+' equal steps from '+q.min+' to '+tickAt(q,q.every)+'. Each step is '+gapLabel+'.';
     tip='Count spaces, not lines. '+gapReason;
+    if(q.instrument==='ruler') tip='Follow the pin at the stitched edge down to the ruler. '+
+      (q.every===1?'The ribbon starts at 0, so read the number at the pin.':
+      'Find '+q.every+' equal spaces between '+q.min+' and '+tickAt(q,q.every)+' '+q.unit+
+      '. Divide the difference by '+q.every+' to find one step.');
     why=gapReason+' '+(q.min?q.min+' + ':'')+q.position+' × '+q.step+' = '+target+'.';
     board.append(frame);
     let position;
@@ -268,7 +315,8 @@ export function renderMeasure(q,change,{element,button,optionsGroup}) {
       position=stepper(0,q.count,jug?'Pour out':'Shorter',jug?'Pour in':'Longer');
       draw=()=>drawGauge(frame,q,position.value);
       started=()=>position.value>0;
-      if(q.practice) note('Start at zero. Tap Longer four times. Check that the ribbon ends at 4, then tap Check.');
+      if(!jug) frame.setAttribute('aria-live','polite');
+      if(q.practice) note('The ribbon starts at zero. Tap Longer four times. The pin should line up with 4 before you check.');
       else note('Each tap moves one mark. You can pour some out again.');
     } else {
       prompt=q.precise?'Read the zoomed-in '+(q.instrument==='ruler'?'ruler':'jug')+'. Which unit gives an exact whole number?':
@@ -279,7 +327,10 @@ export function renderMeasure(q,change,{element,button,optionsGroup}) {
     if(q.gap) choose('How big is one step?',q.gaps,q.unit);
     if(q.precise) {
       choose('Choose the unit',q.precise);
-      tip='The scale starts at '+label(q.min,q.unit)+'. Count the small steps past that number. Use a unit that needs no rounding.';
+      tip=(q.instrument==='ruler'?'This close-up starts at '+label(q.min,q.unit)+
+        ', not zero. Count the small steps from there to the pin.':
+        'The scale starts at '+label(q.min,q.unit)+'. Count the small steps past that number.')+
+        ' Use a unit that needs no rounding.';
       why+=' A larger unit would need a fraction or decimal.';
     }
     if(!make) choose(q.precise?'How many of that unit?':'Reading',q.options,q.precise?'':q.unit);
@@ -300,7 +351,13 @@ export function renderMeasure(q,change,{element,button,optionsGroup}) {
     check=()=>{
       if(q.gap && answers[0]!==q.step) return result(false);
       if(q.precise && answers[0]!==q.unit) return result(false,tip);
-      if(make) return result(position.value===q.position,position.value<q.position?'Not there yet. Move up one mark at a time.':'Past the target. Go back one mark at a time.');
+      if(make) {
+        const short=position.value<q.position;
+        return result(position.value===q.position,q.instrument==='ruler'
+          ? (short?'Not there yet. Move the pin one mark at a time with Longer.':
+            'Past the target. Use Shorter to move the pin back a mark.')
+          : (short?'Not there yet. Move up one mark at a time.':'Past the target. Go back one mark at a time.'));
+      }
       if(answers[Number(!!(q.gap||q.precise))]!==q.value) return result(false,tip);
       return result(!expected || answers.at(-1)===expected,'The reading is right. Compare the '+subject+' with the other number.');
     };
