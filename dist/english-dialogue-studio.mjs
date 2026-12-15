@@ -1,5 +1,10 @@
-import { practiceRound } from './practice-round.mjs';
-import {dialogueRound,initialEdit,checkDialogue,captionDraft} from './english-dialogue-studio-rounds.mjs';
+import {dialogueSession,initialEdit,checkDialogue,captionDraft,reportChanges} from './english-dialogue-studio-rounds.mjs';
+
+const geckoArt=new URL('./comic-gecko.svg',import.meta.url).href;
+const editLabels={
+  direct:'Exact speech', report:'Later narration', contract:'Shortened speech',
+  owner:'Ownership caption', names:'Ownership caption', comma:'Opening phrase'
+};
 
 // A visible reading of each symbol also distinguishes similar-looking marks
 // on phone keyboards. No keyboard punctuation or drag gesture is required.
@@ -11,8 +16,8 @@ const symbols = {
 };
 const coach = {
   contract:'An apostrophe can take a missing letter’s place. For example, it is becomes it’s.',
-  direct:'Keep the exact words inside single speech marks. Try each change in the caption below.',
-  report:'A report tells the meaning without quotes. The speaker’s name and pronouns are above the bubble.',
+  direct:'Keep the exact words inside single speech marks. Try each change in the speech bubble.',
+  report:'A report tells the meaning without quotes. Use the speaker’s name and pronouns from the original bubble.',
   comma:'An opening phrase can tell when or where. In this book, put a comma after the whole phrase.',
   names:'For a shared item, mark the last name. For separate items, mark both names.'
 };
@@ -43,38 +48,69 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
     if (r.top<80 || r.bottom>doc.documentElement.clientHeight-12) node.scrollIntoView({block:'start'});
   }
   function start() {
-    deck = practiceRound(() => dialogueRound(year,rng));
+    deck = dialogueSession(year,rng);
     index = firstTry = 0;
     onRoundStart?.();
     show();
   }
+  function sceneCard(q) {
+    const card=el('div','ds-studio');
+    const art=el('img','ds-gecko');
+    art.src=geckoArt;
+    art.alt='';
+    art.width=60;
+    art.height=52;
+    const words=el('div','ds-title');
+    words.append(el('span','ds-kicker','GECKO COMIC BOOTH'),el('strong','',q.title));
+    card.append(art,words);
+    return card;
+  }
   function solved(step) {
     const caption = el('div','ds-correct');
+    caption.dataset.style=step.kind;
     const line = captionDraft(step,step.fields.map(f=>f.key));
-    caption.append(el('strong','',line),el('p','',step.rule));
+    caption.append(el('span','ds-panel-label',editLabels[step.kind]),el('strong','',line),el('p','',step.rule));
     return caption;
   }
   function pair(q) {
     const page = el('article','ds-pair');
-    page.append(el('h3','english-question',q.title),...q.steps.map(solved));
+    const panels=el('div','ds-pair-panels');
+    panels.append(...q.steps.map(solved));
+    page.append(sceneCard(q),panels);
+    const changes=reportChanges(q.steps[1]);
+    if(changes.length) {
+      const explain=el('div','ds-edits');
+      const list=el('ul','');
+      for(const [from,to] of changes) list.append(el('li','',from+' → '+to));
+      explain.append(el('h3','','What changed in the later caption?'),list);
+      page.append(explain);
+    }
     return page;
   }
   function finish() {
     const total = deck.length-1;
     const title = el('h2','','Dialogue complete!');
     const card = el('div','prompt-card english-end');
-    card.append(title,el('p','',firstTry+' of '+total+' checks solved without help. Revisit a scene to compare the captions.'));
-    const tabs = el('div','ds-tabs');
+    card.append(title,el('p','',firstTry+' of '+total+' checks solved without help. Revisit any scene to compare the edits.'));
+    const picker = el('label','ds-scene-picker');
+    const menu = el('select','');
     const book = el('div','ds-book');
     book.setAttribute('aria-live','polite');
+    deck.forEach((q,i)=>{
+      const option=el('option','',q.title+(q.practice?' · practice':''));
+      option.value=String(i);
+      menu.append(option);
+    });
+    picker.append(el('span','','Review a scene'),menu);
     function open(i) {
-      [...tabs.children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+      if (!deck[i]) return;
+      menu.value = String(i);
       book.replaceChildren(pair(deck[i]));
     }
-    deck.forEach((q,i)=>tabs.append(button('ds-option',q.title,()=>open(i))));
+    menu.addEventListener('change',()=>open(Number(menu.value)));
     open(deck.length-1);
     root.dataset.phase = 'review';
-    root.replaceChildren(card,tabs,book,button('primary-btn','Play again',start));
+    root.replaceChildren(card,picker,book,button('primary-btn','Play again',start));
     onComplete?.({game:'dialogue-studio',total,solved:total,firstTry});
     focus(title);
   }
@@ -84,12 +120,12 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
     const status = el('div','play-status');
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
-    deck.forEach((_,i)=>dots.append(el('i',i<index?'done':i===index?'active':'')));
+    deck.slice(1).forEach((_,i)=>dots.append(el('i',i+1<index?'done':i+1===index?'active':'')));
     const label = q.practice?'Practice':'Check '+index+' of '+(deck.length-1);
     let assisted = false;
     function done() {
       if (!q.practice && !assisted) firstTry++;
-      dots.children[index].className = 'done';
+      if (index) dots.children[index-1].className = 'done';
       const next = button('primary-btn',q.practice?'Start the checks':index===deck.length-1?'See my scenes':'Next scene',()=>{
         if (++index===deck.length) finish();
         else show();
@@ -105,10 +141,16 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
       let picks = initialEdit(step);
       const history = [];
       status.replaceChildren(label+' · Edit '+(n+1)+'/2',dots);
+      const source = el('div','ds-comic-source');
       const bubble = el('div','ds-bubble');
-      bubble.append(el('small','',step.speaker),el('p','',step.bubble));
+      const original = step.kind==='direct'||step.kind==='report'?'Original speech':'Scene clue';
+      bubble.append(el('span','ds-panel-label',original),el('small','',step.speaker),el('p','',step.bubble));
+      source.append(sceneCard(q),bubble);
+      const preview = el('div','ds-preview');
+      preview.dataset.style=step.kind;
       const draft = el('p','ds-draft');
       draft.setAttribute('aria-live','polite');
+      preview.append(el('span','ds-panel-label',editLabels[step.kind]+' · draft'),draft);
       const form = el('div','ds-form');
       const feedback = el('p','english-feedback help');
       feedback.setAttribute('role','status');
@@ -191,9 +233,9 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
         check.disabled = !checkDialogue(step,picks).ready;
       }
       controls.append(undo,hint,check);
-      const nodes = [status,bubble];
+      const nodes = [status,source];
       if (q.practice && coach[step.kind]) nodes.push(el('p','english-coach',coach[step.kind]));
-      nodes.push(el('h3','english-question',step.prompt),draft,form,feedback,controls);
+      nodes.push(el('h3','english-question',step.prompt),preview,form,feedback,controls);
       if (n===1) {
         const previous = el('details','ds-last');
         previous.append(el('summary','','Read the first edit'),solved(q.steps[0]));

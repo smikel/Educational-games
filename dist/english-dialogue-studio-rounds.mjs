@@ -5,34 +5,46 @@ const cards = {
     [
       ['Treasure hunt',['I','am','a','ready to start.'],['Do','not','o','forget the map.']],
       ['Pet show',['She','is','i','grooming a pony.'],['We','are','a','brushing the dog.']],
-      ['Music practice',['They','are','a','learning a tune.'],['He','is','i','playing a drum.']]
+      ['Music practice',['They','are','a','learning a tune.'],['He','is','i','playing a drum.']],
+      ['Kite field',['We','are','a','ready to fly.'],['Do','not','o','step on the string.']],
+      ['Puppet stage',['I','am','a','hiding behind the curtain.'],['She','is','i','holding the puppet.']]
     ],
     [
       ['Tinkling bell','cat','bell','rang.'],
       ['Soup time','dog','bowl','was full.'],
-      ['A high home','bird','nest','was in a gum tree.']
+      ['A high home','bird','nest','was in a gum tree.'],
+      ['Rain puddle','duck','pond','was full after the rain.'],
+      ['Lilypad hop','frog','ledge','was slippery.']
     ],
     [
       ['Warm shelter','hen','house','kept out the rain.'],
       ['Open gate','goat','gate','swung open.'],
-      ['Tree hollow','owl','hollow','was deep.']
+      ['Tree hollow','owl','hollow','was deep.'],
+      ['Sunny ledge','lamb','blanket','was warm.'],
+      ['Feather trail','emu','track','crossed the sand.']
     ]
   ],
   4:[
     [
       ['Practice run','Nina','she','sing on stage'],
       ['A surprise','Kai','he','bring a present'],
-      ['Star club','Ella','she','pack a telescope']
+      ['Star club','Ella','she','pack a telescope'],
+      ['Craft club','Mila','she','build a kite'],
+      ['Library visit','Leo','he','return a book']
     ],
     [
       ['Bike shop','Ari','he','bike'],
       ['Market day','Tia','she','stall'],
-      ['Game day','Ben','he','uniform']
+      ['Game day','Ben','he','uniform'],
+      ['Practice match','Oli','he','helmet'],
+      ['Library desk','Lena','she','book']
     ],
     [
       ['Paper boat','Ivy','she','boat','afloat'],
       ['Art class','Noah','he','painting','dry'],
-      ['Lunch break','Mei','she','lunch','cold']
+      ['Lunch break','Mei','she','lunch','cold'],
+      ['Lantern walk','Mina','she','lantern','bright'],
+      ['Model show','Tariq','he','bridge','safe']
     ]
   ],
   5:[
@@ -41,17 +53,23 @@ const cards = {
     [
       ['Harbour trip','At the end of the wooden jetty','we spotted','Bo','Lulu','net'],
       ['Band night','Behind the tall school curtain','I found','Tom','Ali','drum'],
-      ['Autumn fair','Near the busiest stall at the fair','we admired','Rae','Ned','kite']
+      ['Autumn fair','Near the busiest stall at the fair','we admired','Rae','Ned','kite'],
+      ['Creek walk','Below the stepping stones at the crossing','we spotted','Pip','Sam','boot'],
+      ['School concert','Just before the final song of the evening','we heard','Liv','Cam','trumpet']
     ],
     [
       ['Race finish','Beyond the last bend in the track','I saw','Kim','Max','bike'],
       ['Watercolour class','On the long table by the window','we found','May','Sol','brush'],
-      ['Music club','After the final song of the concert','we collected','Ira','Lou','flute']
+      ['Music club','After the final song of the concert','we collected','Ira','Lou','flute'],
+      ['Drawing desk','On the wide shelf beside the easels','we found','Jo','Kit','pencil'],
+      ['School race','At the finish line beyond the flags','I saw','Meg','Dan','shoe']
     ],
     [
       ['Camping gear','Under the back seat of the van','we found','Nell','Jay','tent'],
       ['Garden club','Beside the garden shed at school','I counted','Ash','Fran','spade'],
-      ['Book sale','Inside the box by the library door','we saw','Sid','Eve','book']
+      ['Book sale','Inside the box by the library door','we saw','Sid','Eve','book'],
+      ['Craft fair','Behind the paper screen in the hall','we saw','Tess','Ari','mask'],
+      ['Cake stall','Beside the largest bowl in the kitchen','I found','Bea','Rob','plate']
     ]
   ]
 };
@@ -184,6 +202,30 @@ export function dialogueRound(year,rng=Math.random) {
   const practice = scene(year,0,pools[0][1],true,rng);
   const checks = pools.map(([row],i)=>scene(year,i,row,false,rng));
   return [practice,...shuffle(checks,rng)];
+}
+
+// Draw without replacement. The practice scene is not repeated as a
+// scored scene, and the three skills contribute 3, 3 and 4 checks.
+export function dialogueSession(year,rng=Math.random,size=10) {
+  if (!Number.isInteger(year) || !Object.hasOwn(cards,year)) throw new RangeError('Choose Year 3 to 5.');
+  if (!Number.isInteger(size) || size<1 || size>10) throw new RangeError('Choose 1 to 10 checks.');
+  const pools = cards[year].map(rows=>shuffle(rows,rng));
+  const steps = [scene(year,0,pools[0].shift(),true,rng)];
+  while (steps.length<=size) {
+    for (const group of shuffle([0,1,2],rng)) {
+      if (steps.length>size) break;
+      steps.push(scene(year,group,pools[group].shift(),false,rng));
+    }
+  }
+  return steps;
+}
+
+export function reportChanges(s) {
+  if (s.kind!=='report') return [];
+  const destinations=s.fields.map(f=>f.key);
+  if (s.group===0) return ['I','will','tomorrow'].map((from,i)=>[from,destinations[i]]);
+  if (s.group===1) return [['my',destinations[1]],['is',destinations[2]]];
+  return ['my','is','now'].map((from,i)=>[from,destinations[i]]);
 }
 
 export function initialEdit(step) {

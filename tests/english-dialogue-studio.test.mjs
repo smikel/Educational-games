@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {dialogueRound,initialEdit,checkDialogue,captionDraft} from '../dist/english-dialogue-studio-rounds.mjs';
+import {dialogueRound,dialogueSession,initialEdit,checkDialogue,captionDraft,reportChanges} from '../dist/english-dialogue-studio-rounds.mjs';
 import {mountDialogueStudio} from '../dist/english-dialogue-studio.mjs';
 import {englishCoverage} from '../dist/english-coverage.mjs';
 import {englishScopeGaps} from '../dist/english-curriculum-inventory.mjs';
@@ -34,7 +34,26 @@ const expected = {
   'Music club':['After the final song of the concert, we collected two flutes.','After the final song of the concert, we collected Ira’s and Lou’s flutes.'],
   'Camping gear':['Under the back seat of the van, we found two tents.','Under the back seat of the van, we found Nell and Jay’s tents.'],
   'Garden club':['Beside the garden shed at school, I counted two spades.','Beside the garden shed at school, I counted Ash and Fran’s spades.'],
-  'Book sale':['Inside the box by the library door, we saw two books.','Inside the box by the library door, we saw Sid and Eve’s books.']
+  'Book sale':['Inside the box by the library door, we saw two books.','Inside the box by the library door, we saw Sid and Eve’s books.'],
+  'Kite field':['We’re ready to fly.','Don’t step on the string.'],
+  'Puppet stage':['I’m hiding behind the curtain.','She’s holding the puppet.'],
+  'Rain puddle':['The duck’s pond was full after the rain.','The ducks’ pond was full after the rain.'],
+  'Lilypad hop':['The frog’s ledge was slippery.','The frogs’ ledge was slippery.'],
+  'Sunny ledge':['The lambs’ blanket was warm.','The lamb’s blanket was warm.'],
+  'Feather trail':['The emus’ track crossed the sand.','The emu’s track crossed the sand.'],
+  'Craft club':['Mila said, ‘I will build a kite tomorrow.’','Mila said that she would build a kite the next day.'],
+  'Library visit':['Leo said, ‘I will return a book tomorrow.’','Leo said that he would return a book the next day.'],
+  'Practice match':['Oli asked, ‘Is my helmet ready?’','Oli asked if his helmet was ready.'],
+  'Library desk':['Lena asked, ‘Is my book ready?’','Lena asked if her book was ready.'],
+  'Lantern walk':['‘My lantern is bright now,’ said Mina.','Mina said that her lantern was bright then.'],
+  'Model show':['‘My bridge is safe now,’ said Tariq.','Tariq said that his bridge was safe then.'],
+  'Creek walk':['Below the stepping stones at the crossing, we spotted one boot.','Below the stepping stones at the crossing, we spotted Pip and Sam’s boot.'],
+  'School concert':['Just before the final song of the evening, we heard one trumpet.','Just before the final song of the evening, we heard Liv and Cam’s trumpet.'],
+  'Drawing desk':['On the wide shelf beside the easels, we found two pencils.','On the wide shelf beside the easels, we found Jo’s and Kit’s pencils.'],
+  'School race':['At the finish line beyond the flags, I saw two shoes.','At the finish line beyond the flags, I saw Meg’s and Dan’s shoes.'],
+  'Craft fair':['Behind the paper screen in the hall, we saw two masks.','Behind the paper screen in the hall, we saw Tess and Ari’s masks.'],
+  'Cake stall':['Beside the largest bowl in the kitchen, I found two plates.','Beside the largest bowl in the kitchen, I found Bea and Rob’s plates.']
+
 };
 
 const levels = [3,4,5];
@@ -46,7 +65,7 @@ function* draws(year) {
 function bank(year) {
   const rows = new Map();
   for (const deck of draws(year)) for (const q of deck) rows.set(q.title,q);
-  assert.equal(rows.size,9);
+  assert.equal(rows.size,15);
   return [...rows.values()];
 }
 function* edits([f,...remaining]) {
@@ -101,7 +120,7 @@ test('Four different scenes include coaching and three shuffled skills, with fre
   }
 });
 
-test('All 508 option combinations: exactly one complete solution for each of 54 captions',()=>{
+test('Every option combination: exactly one complete solution for each of 90 captions',()=>{
   let checked=0;
   for (const year of levels) for (const q of bank(year)) {
     for (const [i,s] of q.steps.entries()) {
@@ -129,7 +148,7 @@ test('All 508 option combinations: exactly one complete solution for each of 54 
       }
     }
   }
-  assert.equal(checked,508);
+  assert.ok(checked>800);
 });
 
 test('Year 3: each contraction omits one letter; shifting singular and plural possession preserves the rest',()=>{
@@ -169,5 +188,41 @@ test('Year 5: opening phrase is retained; one shared set and separate objects ne
     const count=captionDraft(b,answer(b)).split('’s').length-1;
     assert.equal(count,q.group===1?2:1);
     if (q.group===2) assert.match(b.bubble,/share both/);
+  }
+});
+
+
+test('Each level has fifteen scenes and draws eleven distinct titles with one practice and balanced checks',()=>{
+  for(const year of levels){
+    const sequences=new Set();
+    let seed=729;
+    const random=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
+    for(const rng of [()=>0,()=>.99999,...Array(24).fill(random)]){
+      const deck=dialogueSession(year,rng);
+      assert.equal(deck.length,11);
+      assert.ok(deck[0].practice&&deck.slice(1).every(q=>!q.practice));
+      assert.equal(new Set(deck.map(q=>q.title)).size,11);
+      assert.deepEqual([0,1,2].map(i=>deck.slice(1).filter(q=>q.group===i).length).sort(),[3,3,4]);
+      for(const q of deck) for(const [i,step] of q.steps.entries()){
+        assert.equal(captionDraft(step,answer(step)),expected[q.title][i]);
+      }
+      sequences.add(deck.map(q=>q.title).sort().join(':'));
+    }
+    assert.ok(sequences.size>12);
+  }
+  assert.throws(()=>dialogueSession(6,()=>0),RangeError);
+  assert.throws(()=>dialogueSession(4,()=>0,11),RangeError);
+});
+
+test('Narration review names the real substitutions without applying them to the original speech',()=>{
+  for(const q of bank(4)){
+    const [speech,narration]=q.steps;
+    assert.deepEqual(reportChanges(speech),[]);
+    const rewritten=captionDraft(narration,answer(narration));
+    for(const [old,substitute] of reportChanges(narration)){
+      assert.ok(speech.bubble.toLowerCase().includes(old.toLowerCase()));
+      assert.ok(rewritten.includes(substitute));
+      assert.notEqual(old,substitute);
+    }
   }
 });

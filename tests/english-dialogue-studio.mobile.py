@@ -15,10 +15,10 @@ def run(browser, width):
     draw = 0 if width == 320 else .99999
     decks = json.loads(subprocess.check_output([
         'node', '--input-type=module', '-e', """
-        import {dialogueRound,captionDraft,initialEdit} from './dist/english-dialogue-studio-rounds.mjs';
+        import {dialogueSession,captionDraft,initialEdit} from './dist/english-dialogue-studio-rounds.mjs';
         const d={};
         for(const y of [3,4,5]) {
-          d[y]=dialogueRound(y,()=>Number(process.argv[1]));
+          d[y]=dialogueSession(y,()=>Number(process.argv[1]));
           for(const q of d[y]) for(const step of q.steps) {
             step.clean=captionDraft(step,step.fields.map(f=>f.key));
             step.draft=captionDraft(step,initialEdit(step));
@@ -50,7 +50,7 @@ def run(browser, width):
     def layout(phase):
         assert panel.get_attribute('data-phase') == phase
         assert page.evaluate('document.documentElement.scrollWidth') == width
-        assert panel.locator('button:visible,summary:visible').evaluate_all(
+        assert panel.locator('button:visible,summary:visible,select:visible').evaluate_all(
             '(nodes)=>nodes.length>0 && nodes.every(n=>{const r=n.getBoundingClientRect();return r.width>=44 && r.height>=44})')
 
     def capture(name):
@@ -127,14 +127,16 @@ def run(browser, width):
             carrots+=1
             assert int(page.locator('#buddy-carrots').inner_text())==carrots
             assert int(page.locator('#buddy-stars').inner_text())==stars
-            tap('Start the checks' if i==0 else 'Next scene' if i<3 else 'See my scenes')
+            tap('Start the checks' if i==0 else 'Next scene' if i<10 else 'See my scenes')
         layout('review')
         stars+=1
         assert int(page.locator('#buddy-stars').inner_text())==stars
-        assert ('1 of 3' if width==320 else '3 of 3') in page.locator('.english-end').inner_text()
+        assert ('8 of 10' if width==320 else '10 of 10') in page.locator('.english-end').inner_text()
         assert page.locator('.gear-dialogue-studio').is_visible()==(width==390)
-        for q in decks[str(year)]:
-            tap(q['title'])
+        review=panel.get_by_role('combobox',name='Review a scene')
+        assert len(set(q['title'] for q in decks[str(year)]))==11
+        for i,q in enumerate(decks[str(year)]):
+            review.select_option(str(i))
             assert panel.locator('.ds-correct strong').all_inner_texts()==[s['clean'] for s in q['steps']]
             assert panel.locator('.ds-correct p').all_inner_texts()==[s['rule'] for s in q['steps']]
         tap('Play again')
@@ -150,7 +152,7 @@ def run(browser, width):
     panel.wait_for()
     assert page.locator('#game-level-note').inner_text()=='Year 5 practice'
     assert int(page.locator('#buddy-stars').inner_text())==3
-    assert int(page.locator('#buddy-carrots').inner_text())==12
+    assert int(page.locator('#buddy-carrots').inner_text())==33
     assert not errors, errors
     ctx.close()
     print(f'{width}px Dialogue Studio: native levels, touch edits, undo, report, Year 6 revision label, awards and reload passed.')
