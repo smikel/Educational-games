@@ -52,6 +52,12 @@ def exercise(browser,width):
     expect(page.locator('#home a[href="#2048"]')).to_be_visible()
     hit(page.locator('#home a[href="#2048"]'))
     expect(page.get_by_role('heading',name='2048',exact=True)).to_be_visible()
+    expect(page.locator('#year-badge')).to_have_text('JUST FOR FUN')
+    expect(page.locator('#buddy')).to_be_hidden()
+    tracked = lambda: page.evaluate("""() => [
+      'little-thinkers-progress-v1', 'little-thinkers-bunny-v1', 'little-thinkers-garden-games-v1'
+    ].map(key => localStorage.getItem(key))""")
+    before = tracked()
     grid=page.locator('.tiles-board')
     expect(grid).to_have_attribute('data-size','3')
     check_width(3)
@@ -76,7 +82,7 @@ def exercise(browser,width):
         restored=page.get_by_role('button',name='Slide left',exact=True)
     expect(page.get_by_role('heading',name='You made 64!',exact=True)).to_be_visible()
     expect(page.locator('.tiles-score')).to_have_text('Score 64')
-    expect(page.locator('#buddy-stars')).to_have_text('1')
+    assert tracked() == before
     assert tiles()[:3]==['64','2','']
     # CDP injects the swipe; a keyboard activation checks its exact restored focus
     # without mixing CDP and Playwright synthesised touch in consecutive calls.
@@ -90,7 +96,7 @@ def exercise(browser,width):
     expect(page.get_by_role('button',name='Undo',exact=True)).to_be_disabled()
     press('Slide left')
     assert tiles()[:3]==['64','2','']
-    expect(page.locator('#buddy-stars')).to_have_text('1')
+    assert tracked() == before
     press('4 × 4 · Classic')
     check_width(4)
     expect(page.locator('.tiles-target')).to_have_text('Goal 2048')
@@ -115,11 +121,11 @@ def exercise(browser,width):
     grid.focus()
     page.keyboard.press('ArrowLeft')
     expect(page.get_by_role('heading',name='You made 2048!',exact=True)).to_be_visible()
-    expect(page.locator('#buddy-stars')).to_have_text('2')
+    assert tracked() == before
     press('Keep playing')
     press('Slide down')
     assert '2048' in tiles()
-    expect(page.locator('#buddy-stars')).to_have_text('2')
+    assert tracked() == before
     reset_to(3,[2,4,8,0,16,32,64,128,256],True)
     press('Slide left')
     expect(page.get_by_role('heading',name='No moves left',exact=True)).to_be_visible()

@@ -39,6 +39,12 @@ def exercise(browser,width):
     assert not page.locator('#home a[href="#sudoku"] .catalogue-revision').count()
     hit(page.locator('a[href="#sudoku"]'))
     expect(page.get_by_role('heading',name='Sudoku',exact=True)).to_be_visible()
+    expect(page.locator('#year-badge')).to_have_text('JUST FOR FUN')
+    expect(page.locator('#buddy')).to_be_hidden()
+    tracked = lambda: page.evaluate("""() => [
+      'little-thinkers-progress-v1', 'little-thinkers-bunny-v1', 'little-thinkers-garden-games-v1'
+    ].map(key => localStorage.getItem(key))""")
+    before = tracked()
     cells=page.get_by_role('gridcell')
     grid_resize(4)
     assert 'Use 1 to 4 once' in page.locator('.sudoku-rules').inner_text()
@@ -97,19 +103,19 @@ def exercise(browser,width):
             if width<500: press('Place '+n)
             else: page.keyboard.press(n)
         expect(page.get_by_role('heading',name='Sudoku solved!')).to_be_visible()
-        expect(page.locator('#buddy-stars')).to_have_text(str(size//2-1))
+        assert tracked() == before
         assert page.evaluate('document.documentElement.scrollWidth')==width
     page.reload()
     grid_resize(6)
     expect(page.get_by_role('heading',name='Sudoku solved!')).to_be_visible()
     expect(page.get_by_role('button',name='Place 1')).to_be_disabled()
-    expect(page.locator('#buddy-stars')).to_have_text('2')
+    assert tracked() == before
     press('New puzzle')
     expect(page.get_by_role('heading',name='Sudoku solved!')).to_have_count(0)
     press('4 × 4 · Start here')
     grid_resize(4)
     expect(page.get_by_role('heading',name='Sudoku solved!')).to_be_visible()
-    expect(page.locator('#buddy-stars')).to_have_text('2')
+    assert tracked() == before
     hit(page.locator('#back'))
     expect(page.locator('#home a[href="#mix"]')).to_be_visible()
     assert not errors,errors

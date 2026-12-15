@@ -64,7 +64,7 @@ function goalText(item, totals) {
 export function mountGarden(host, { gardenTotals, gardenHidden, onGardenChange }) {
   const earned = earnedGarden(gardenTotals);
   let hidden = readGarden(gardenHidden);
-  host.innerHTML = '<section class="garden"><p class="garden-intro">Correct answers earn carrots and finished rounds earn stars. Try three different games to bring butterflies. Tap something you’ve earned to show or hide it.</p><div class="garden-art">' + landscape + '</div><p class="garden-progress" role="status"></p><div class="garden-list" aria-label="Garden collection"></div></section>';
+  host.innerHTML = '<section class="garden"><p class="garden-intro">Correct answers in learning games earn carrots, and finished rounds earn stars. Try three different learning games to bring butterflies. Tap something you’ve earned to show or hide it.</p><div class="garden-art">' + landscape + '</div><p class="garden-progress" role="status"></p><div class="garden-list" aria-label="Garden collection"></div></section>';
   const list = host.querySelector('.garden-list');
   const buttons = new Map();
   for (const item of gardenRewards) {

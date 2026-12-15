@@ -46,6 +46,8 @@ const levelNote = document.getElementById('game-level-note');
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
 const games = { mix: mountMix, maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, chance: mountChance, studio: mountStudio, berries: mountBerries, measures: mountMeasures, 'data-lab': mountDataLab, 'area-lab': mountAreaLab, 'solid-lab': mountSolidLab, 'place-lab': mountPlaceLab, 'angle-lab': mountAngleLab, 'number-machines': mountNumberMachines, 'map-maker': mountMapMaker, 'plan-lab': mountPlanLab, 'info-quest': mountInfoQuest, 'story-sounds': mountStorySounds, 'word-builders': mountWordBuilders, 'paragraph-garden': mountParagraphGarden, 'dialogue-studio': mountDialogueStudio, 'text-trails': mountTextTrails, 'spelling-studio': mountSpellingStudio, post: mountPost, sentences: mountSentences, 'word-garden': mountWordGarden, sudoku: mountSudoku, '2048': mount2048, garden: mountGarden, skills: mountSkills };
+// These are saved, replayable board games, not year-level practice or garden credit.
+const funPuzzles = new Set(['sudoku','2048']);
 const yearSelect = document.getElementById('year-level');
 const yearBadge = document.getElementById('year-badge');
 let savedYear;
@@ -72,6 +74,7 @@ try {
 function paintCatalogue() {
   const terms = searchText(catalogueQuery.value).split(' ').filter(Boolean);
   let matches = 0;
+  let funMatches = 0;
   for (const section of catalogueSections) {
     let sectionMatches = 0;
     for (const link of section.querySelectorAll('a')) {
@@ -93,15 +96,17 @@ function paintCatalogue() {
       } else badge?.remove();
     }
     section.hidden = sectionMatches === 0;
-    matches += sectionMatches;
+    if (section.dataset.subject === 'puzzles') funMatches += sectionMatches;
+    else matches += sectionMatches;
   }
   for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.filter === subject));
   catalogueClear.hidden = catalogueQuery.value === '';
-  catalogueStatus.textContent = matches === 0
-    ? 'No matches for Year ' + year + '. Try another word or choose All.'
-    : subject !== 'all' || terms.length
-      ? matches + (matches === 1 ? ' game' : ' games') + ' for Year ' + year
-      : '';
+  const results = [];
+  if (matches) results.push(matches + (matches === 1 ? ' learning game' : ' learning games') + ' for Year ' + year);
+  if (funMatches) results.push(funMatches + (funMatches === 1 ? ' just-for-fun puzzle' : ' just-for-fun puzzles'));
+  catalogueStatus.textContent = results.length === 0
+    ? 'No matches. Try another word or choose All.'
+    : subject !== 'all' || terms.length ? results.join(' · ') : '';
 }
 for (const button of filterButtons) button.addEventListener('click', () => {
   subject = button.dataset.filter;
@@ -165,14 +170,14 @@ const gardenTotals = () => ({ stars:bunny.stars, carrots:bunny.carrots, games:ga
 let gardenAtRoundStart = gardenTotals();
 function paintGardenHome() {
   const unlocked = earnedGarden(gardenTotals()).length;
-  gardenHomeStatus.textContent = unlocked ? unlocked + ' of ' + gardenRewards.length + ' decorations earned' : 'Finish a round to plant your first flowers.';
+  gardenHomeStatus.textContent = unlocked ? unlocked + ' of ' + gardenRewards.length + ' decorations earned' : 'Finish a learning round to plant your first flowers.';
 }
 function saveGarden(hidden) {
   gardenHidden = readGarden(hidden);
   try { localStorage.setItem(gardenKey, JSON.stringify(gardenHidden)); } catch {}
 }
 document.getElementById('surprise-game').addEventListener('click', () => {
-  const next = surpriseRoute(Object.keys(games).filter(route => !['2048','mix'].includes(route) && availableAt(route, year)), lastPlayed);
+  const next = surpriseRoute(Object.keys(games).filter(route => route !== 'mix' && !funPuzzles.has(route) && availableAt(route, year)), lastPlayed);
   if (next) location.hash = next;
 });
 function paintBunny() {
@@ -259,13 +264,15 @@ function showRoute(moveFocus) {
   unmount = null;
   game.replaceChildren();
   const isHome = route === 'home';
+  const isFun = funPuzzles.has(route);
   home.hidden = !isHome;
   if (isHome) paintGardenHome();
   play.hidden = isHome;
-  buddy.hidden = route === 'skills';
+  buddy.hidden = isFun || route === 'skills';
+  yearBadge.textContent = isFun ? 'JUST FOR FUN' : 'YEAR ' + year;
   document.documentElement.dataset.game = route;
   const lessonYear = gameYear(route, year);
-  levelNote.hidden = isHome || lessonYear === year;
+  levelNote.hidden = isHome || isFun || lessonYear === year;
   if (!isHome) {
     gameTitle.textContent = titles[route];
     levelNote.textContent = 'Year ' + lessonYear + ' practice';
@@ -278,6 +285,8 @@ function showRoute(moveFocus) {
     buddyPrize.hidden = true;
     closet.hidden = true;
     unmount = mountSkills(game, {year, catalogue:{Maths:mathsCoverage,English:englishCoverage},gameTitles:titles,gameYear});
+  } else if (isFun) {
+    unmount = games[route](game);
   } else if (!isHome) {
     lastPlayed = route;
     unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year: lessonYear });

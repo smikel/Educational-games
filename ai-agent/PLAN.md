@@ -25,6 +25,7 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Year 6 Pages index, selector and Year 6 game modules matched the tested source byte-for-byte.
 - [x] Fix a phone-use continuity issue: Sudoku saves 4 × 4 and 6 × 6 separately in this browser when switching, returning to the catalogue or reloading, without re-awarding completed boards.
 - [x] Make the catalogue easier to scan with Maths, English and Puzzles filters and title/skill search; keep Mixed Practice prominent and preserve year eligibility and review labels.
+- [x] Keep Sudoku and 2048 only in Puzzles for fun. Retain their boards, but leave them out of the year-level picker, randomized learning activities and new garden rewards.
 - [ ] Optional learner playtest on a physical phone; use feedback to identify genuinely useful adjustments, no further year bands requested.
 - See [status](STATUS.md) for evidence and [curriculum roadmap](YEAR-LEVELS.md) for progression and definition of done.
 

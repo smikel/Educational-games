@@ -18,7 +18,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 
 The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They practise selected Stage 2 skills, not the whole curriculum.
 
-**Find a game:** Tap Maths, English or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top.
+**Find a game:** Tap Maths, English or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top. Sudoku and 2048 are optional Puzzles for fun, separate from the selected year, Mixed Practice, Surprise me and learning rewards. Both keep their own boards on this device.
 
 ## Run locally
 
@@ -40,7 +40,7 @@ Open http://127.0.0.1:8000. Stop the server with Ctrl+C. There is nothing to ins
 
 Use the **Play at** selector on the home screen. Your selection stays in this browser. See [the Years 3–6 plan](ai-agent/YEAR-LEVELS.md) for the progression and verification checklist.
 
-Choose **Surprise me** to try an eligible game other than the one you just played.
+Choose **Surprise me** to try an eligible Maths or English game other than the one you just played.
 
 Bunny’s expression changes as you play. The carrots and stars you’ve earned decorate **Bunny’s Garden**. Finish rounds in three different games to bring butterflies, and choose which rewards to display. Nothing is spent or lost. Correct solutions give a carrot and completed rounds give a star. Perfect independent checks, first-try rounds, a solved word, and a matching round with no misses can unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. Bunny’s progress does not include names, guesses or answers.
 

@@ -26,7 +26,7 @@
     <div class="year-picker"><label for="year-level">Play at</label><select id="year-level"></select></div>
     <a class="mix-start" href="#mix">
       <span class="mix-icon" aria-hidden="true">✦</span>
-      <span><strong>Mix it up</strong><small>Six puzzles with a different skill each time.</small></span>
+      <span><strong>Mix it up</strong><small>Six Maths and English challenges with a different skill each time.</small></span>
       <span class="mix-arrow" aria-hidden="true">→</span>
     </a>
     <div class="catalogue-picker" aria-label="Find a game">
@@ -47,6 +47,8 @@
       <div class="fun-grid">
         <a class="mini-game" href="#maths"><span class="mini-icon" aria-hidden="true">➕</span><span><strong>Missing Number</strong><small>Find the number that balances the equation.</small></span></a>
         <a class="mini-game" href="#columns" data-search="addition subtraction borrowing regrouping"><span class="mini-icon" aria-hidden="true">📝</span><span><strong>Column Maths</strong><small>Practise carrying and exchanging on the page.</small></span></a>
+        <a class="mini-game match-tile" href="#match"><span class="mini-icon" aria-hidden="true">🦊</span><span><strong>Maths Match</strong><small>Flip cards to find each equation’s answer.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#pattern"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Pattern Pop</strong><small>Count forwards and backwards in 2s, 5s and 10s.</small></span></a>
         <a class="mini-game match-tile" href="#fractions"><span class="mini-icon" aria-hidden="true">🐾</span><span><strong>Fraction Trail</strong><small>Hop along a number line, compare and combine fractions.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#clock" data-search="time analog digital"><span class="mini-icon" aria-hidden="true">🕒</span><span><strong>Clock Quest</strong><small>Read an analogue clock or practise time problems.</small></span></a>
         <a class="mini-game match-tile" href="#map" data-year-route="map" hidden><span class="mini-icon" aria-hidden="true">🧭</span><span><strong>Treasure Map</strong><small>Follow directions and read a grid to find Bunny’s treasure.</small></span></a>
@@ -88,18 +90,17 @@
     </section>
     <section class="fun-zone game-catalogue" data-subject="puzzles" aria-labelledby="fun-heading">
       <h2 id="fun-heading">Puzzles for fun</h2>
+      <p class="zone-note">Take a break with a board game. These don’t count toward learning rewards.</p>
       <div class="fun-grid">
         <a class="mini-game" href="#sudoku"><span class="mini-icon" aria-hidden="true">🧠</span><span><strong>Sudoku</strong><small>Fill a small logic grid. Start with 4 × 4.</small></span></a>
         <a class="mini-game" href="#2048"><span class="mini-icon" aria-hidden="true">🎯</span><span><strong>2048</strong><small>Slide matching numbers together. Try the small grid first.</small></span></a>
-        <a class="mini-game match-tile" href="#match"><span class="mini-icon" aria-hidden="true">🦊</span><span><strong>Maths Match</strong><small>Flip cards to find each equation’s answer.</small></span></a>
-        <a class="mini-game pattern-tile-link" href="#pattern"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Pattern Pop</strong><small>Count forwards and backwards in 2s, 5s and 10s.</small></span></a>
       </div>
     </section>
     <div class="quick-pick" aria-label="More ways to play">
       <a href="#garden"><span aria-hidden="true">🌷</span> Bunny’s Garden</a>
       <a href="#skills"><span aria-hidden="true">☷</span> Skills by Year</a>
       <button type="button" id="surprise-game" aria-describedby="surprise-note"><span aria-hidden="true">✦</span> Surprise me</button>
-      <small id="surprise-note">Open one full game at random.</small>
+      <small id="surprise-note">Open a random Maths or English game.</small>
       <small id="garden-home-status"></small>
     </div>
     <p class="rounds" id="rounds" hidden></p>
