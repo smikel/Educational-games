@@ -57,22 +57,67 @@ for (const item of availableYears) {
   option.textContent = 'Year ' + item;
   yearSelect.append(option);
 }
+const catalogueSections = [...home.querySelectorAll('[data-subject]')];
+const filterButtons = [...home.querySelectorAll('[data-filter]')];
+const catalogueQuery = document.getElementById('catalogue-query');
+const catalogueClear = document.getElementById('catalogue-clear');
+const catalogueStatus = document.getElementById('catalogue-status');
+const subjectKey = 'little-thinkers-catalogue-subject-v1';
+const searchText = text => text.toLowerCase().normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
+let subject = 'all';
+try {
+  const saved = localStorage.getItem(subjectKey);
+  if (filterButtons.some(button => button.dataset.filter === saved)) subject = saved;
+} catch {}
+function paintCatalogue() {
+  const terms = searchText(catalogueQuery.value).split(' ').filter(Boolean);
+  let matches = 0;
+  for (const section of catalogueSections) {
+    let sectionMatches = 0;
+    for (const link of section.querySelectorAll('a')) {
+      const level = gameYear(link.hash.slice(1), year);
+      const title = link.querySelector('strong');
+      const label = searchText(title.textContent + ' ' + link.querySelector('small').textContent + ' ' + (link.dataset.search || ''));
+      const visible = level !== null && (subject === 'all' || subject === section.dataset.subject) &&
+        terms.every(term => label.includes(term));
+      link.hidden = !visible;
+      if (visible) sectionMatches += 1;
+      let badge = link.querySelector('.catalogue-revision');
+      if (level !== null && level < year) {
+        if (!badge) {
+          badge = document.createElement('span');
+          badge.className = 'catalogue-revision';
+          title.after(badge);
+        }
+        badge.textContent = 'Year ' + level + ' review';
+      } else badge?.remove();
+    }
+    section.hidden = sectionMatches === 0;
+    matches += sectionMatches;
+  }
+  for (const button of filterButtons) button.setAttribute('aria-pressed', String(button.dataset.filter === subject));
+  catalogueClear.hidden = catalogueQuery.value === '';
+  catalogueStatus.textContent = matches === 0
+    ? 'No matches for Year ' + year + '. Try another word or choose All.'
+    : subject !== 'all' || terms.length
+      ? matches + (matches === 1 ? ' game' : ' games') + ' for Year ' + year
+      : '';
+}
+for (const button of filterButtons) button.addEventListener('click', () => {
+  subject = button.dataset.filter;
+  try { localStorage.setItem(subjectKey, subject); } catch {}
+  paintCatalogue();
+});
+catalogueQuery.addEventListener('input', paintCatalogue);
+catalogueClear.addEventListener('click', () => {
+  catalogueQuery.value = '';
+  catalogueQuery.focus();
+  paintCatalogue();
+});
 function paintYear() {
   yearSelect.value = String(year);
   yearBadge.textContent = 'YEAR ' + year;
-  home.querySelectorAll('.game-catalogue a').forEach(link => {
-    const level = gameYear(link.hash.slice(1), year);
-    link.hidden = level === null;
-    let badge = link.querySelector('.catalogue-revision');
-    if (level !== null && level < year) {
-      if (!badge) {
-        badge = document.createElement('span');
-        badge.className = 'catalogue-revision';
-        link.querySelector('strong').after(badge);
-      }
-      badge.textContent = 'Year ' + level + ' review';
-    } else badge?.remove();
-  });
+  paintCatalogue();
 }
 function setYear() {
   year = chooseYear(yearSelect.value);

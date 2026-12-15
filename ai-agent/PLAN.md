@@ -24,6 +24,7 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Year 6: combine Garden Market, Comma Press and five Year 6 progressions along with earlier-level revision labels; cover ACARA v9 and NSW Stage 3 outcomes.
 - [x] Year 6 Pages index, selector and Year 6 game modules matched the tested source byte-for-byte.
 - [x] Fix a phone-use continuity issue: Sudoku saves 4 × 4 and 6 × 6 separately in this browser when switching, returning to the catalogue or reloading, without re-awarding completed boards.
+- [x] Make the catalogue easier to scan with Maths, English and Puzzles filters and title/skill search; keep Mixed Practice prominent and preserve year eligibility and review labels.
 - [ ] Optional learner playtest on a physical phone; use feedback to identify genuinely useful adjustments, no further year bands requested.
 - See [status](STATUS.md) for evidence and [curriculum roadmap](YEAR-LEVELS.md) for progression and definition of done.
 

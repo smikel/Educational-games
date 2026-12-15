@@ -30,14 +30,26 @@
       <span><strong>Mix it up</strong><small>Six puzzles with a different skill each time.</small></span>
       <span class="mix-arrow" aria-hidden="true">→</span>
     </a>
-    <section class="fun-zone game-catalogue" aria-labelledby="extra-maths"><h2 id="extra-maths">Choose a maths game</h2>
+    <div class="catalogue-picker" aria-label="Find a game">
+      <div class="catalogue-filters" role="group" aria-label="Game subject">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" data-filter="maths" aria-pressed="false">Maths</button>
+        <button type="button" data-filter="english" aria-pressed="false">English</button>
+        <button type="button" data-filter="puzzles" aria-pressed="false">Puzzles</button>
+      </div>
+      <div class="catalogue-search">
+        <label for="catalogue-query" class="catalogue-visually-hidden">Find a game by name or skill</label>
+        <input id="catalogue-query" type="search" placeholder="Find a game or skill" maxlength="80" autocomplete="off">
+        <button id="catalogue-clear" type="button" hidden>Clear search</button>
+      </div>
+    </div>
+    <p id="catalogue-status" class="catalogue-status" role="status"></p>
+    <section class="fun-zone game-catalogue" data-subject="maths" aria-labelledby="extra-maths"><h2 id="extra-maths">Choose a maths game</h2>
       <div class="fun-grid">
         <a class="mini-game" href="#maths"><span class="mini-icon" aria-hidden="true">➕</span><span><strong>Missing Number</strong><small>Find the number that balances the equation.</small></span></a>
-        <a class="mini-game" href="#columns"><span class="mini-icon" aria-hidden="true">📝</span><span><strong>Column Maths</strong><small>Practise carrying and exchanging on the page.</small></span></a>
-        <a class="mini-game" href="#sudoku"><span class="mini-icon" aria-hidden="true">🧠</span><span><strong>Sudoku</strong><small>Fill a small logic grid. Start with 4 × 4.</small></span></a>
-        <a class="mini-game" href="#2048"><span class="mini-icon" aria-hidden="true">🎯</span><span><strong>2048</strong><small>Slide matching numbers together. Try the small grid first.</small></span></a>
+        <a class="mini-game" href="#columns" data-search="addition subtraction borrowing regrouping"><span class="mini-icon" aria-hidden="true">📝</span><span><strong>Column Maths</strong><small>Practise carrying and exchanging on the page.</small></span></a>
         <a class="mini-game match-tile" href="#fractions"><span class="mini-icon" aria-hidden="true">🐾</span><span><strong>Fraction Trail</strong><small>Hop along a number line, compare and combine fractions.</small></span></a>
-        <a class="mini-game pattern-tile-link" href="#clock"><span class="mini-icon" aria-hidden="true">🕒</span><span><strong>Clock Quest</strong><small>Read an analogue clock or practise time problems.</small></span></a>
+        <a class="mini-game pattern-tile-link" href="#clock" data-search="time analog digital"><span class="mini-icon" aria-hidden="true">🕒</span><span><strong>Clock Quest</strong><small>Read an analogue clock or practise time problems.</small></span></a>
         <a class="mini-game match-tile" href="#map" data-year-route="map" hidden><span class="mini-icon" aria-hidden="true">🧭</span><span><strong>Treasure Map</strong><small>Follow directions and read a grid to find Bunny’s treasure.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#safari" data-year-route="safari" hidden><span class="mini-icon" aria-hidden="true">🔭</span><span><strong>Data Safari</strong><small>Read wildlife charts and spot changes in the sightings.</small></span></a>
         <a class="mini-game match-tile" href="#market" data-year-route="market" hidden><span class="mini-icon" aria-hidden="true">🧺</span><span><strong>Garden Market</strong><small>Fill a basket, compare discounts and stay within budget.</small></span></a>
@@ -54,9 +66,9 @@
         <a class="mini-game pattern-tile-link" href="#map-maker"><span class="mini-icon" aria-hidden="true">🗺️</span><span><strong>Map Maker</strong><small>Place landmarks, move shapes and make patterns.</small></span></a>
       </div>
     </section>
-    <section class="fun-zone game-catalogue" aria-labelledby="extra-english"><h2 id="extra-english">Choose an English game</h2>
+    <section class="fun-zone game-catalogue" data-subject="english" aria-labelledby="extra-english"><h2 id="extra-english">Choose an English game</h2>
       <div class="fun-grid">
-        <a class="mini-game" href="#spelling"><span class="mini-icon" aria-hidden="true">🔍</span><span><strong>Word Detective</strong><small>Find the hidden word in six guesses.</small></span></a>
+        <a class="mini-game" href="#spelling" data-search="wordle spelling vocabulary"><span class="mini-icon" aria-hidden="true">🔍</span><span><strong>Word Detective</strong><small>Find the hidden word in six guesses.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#workshop"><span class="mini-icon" aria-hidden="true">✏️</span><span><strong>Word Workshop</strong><small>Choose word parts and spellings to fit a sentence.</small></span></a>
         <a class="mini-game match-tile" href="#sleuth"><span class="mini-icon" aria-hidden="true">🔎</span><span><strong>Story Sleuth</strong><small>Read a short text. Find the line that backs your answer.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#clause" data-year-route="clause" hidden><span class="mini-icon" aria-hidden="true">📚</span><span><strong>Clause Quest</strong><small>Build sentences to show time, reasons or surprises.</small></span></a>
@@ -75,9 +87,11 @@
         <a class="mini-game match-tile" href="#word-builders"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Word Builders</strong><small>Put word parts together and choose the spelling that fits.</small></span></a>
       </div>
     </section>
-    <section class="fun-zone game-catalogue" aria-labelledby="fun-heading">
-      <h2 id="fun-heading">Just for fun</h2>
+    <section class="fun-zone game-catalogue" data-subject="puzzles" aria-labelledby="fun-heading">
+      <h2 id="fun-heading">Puzzles for fun</h2>
       <div class="fun-grid">
+        <a class="mini-game" href="#sudoku"><span class="mini-icon" aria-hidden="true">🧠</span><span><strong>Sudoku</strong><small>Fill a small logic grid. Start with 4 × 4.</small></span></a>
+        <a class="mini-game" href="#2048"><span class="mini-icon" aria-hidden="true">🎯</span><span><strong>2048</strong><small>Slide matching numbers together. Try the small grid first.</small></span></a>
         <a class="mini-game match-tile" href="#match"><span class="mini-icon" aria-hidden="true">🦊</span><span><strong>Maths Match</strong><small>Flip cards to find each equation’s answer.</small></span></a>
         <a class="mini-game pattern-tile-link" href="#pattern"><span class="mini-icon" aria-hidden="true">🧩</span><span><strong>Pattern Pop</strong><small>Count forwards and backwards in 2s, 5s and 10s.</small></span></a>
       </div>
@@ -91,7 +105,7 @@
     </div>
     <p class="rounds" id="rounds" hidden></p>
   </section>
-  <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">All games</a><div class="game-shell"><h1 id="game-title"></h1><p class="game-level-note" id="game-level-note" hidden></p>
+  <section id="play" hidden aria-label="Play a game"><a id="back" class="back-link" href="#home">Back to games</a><div class="game-shell"><h1 id="game-title"></h1><p class="game-level-note" id="game-level-note" hidden></p>
       <aside class="buddy" id="buddy" data-mood="calm" data-outfit="" aria-label="Your bunny">
         <svg class="buddy-rabbit" viewBox="0 0 92 80" role="img" aria-label="Calm bunny">
           <defs><linearGradient id="fur" x2="0" y2="1"><stop stop-color="#fffefa"/><stop offset="1" stop-color="#fff0d7"/></linearGradient></defs>

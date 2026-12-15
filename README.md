@@ -18,6 +18,8 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 
 The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They practise selected Stage 2 skills, not the whole curriculum.
 
+**Find a game:** Tap Maths, English or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top.
+
 ## Run locally
 
 Serve the static `dist/` directory over HTTP, for example:
@@ -26,7 +28,13 @@ Serve the static `dist/` directory over HTTP, for example:
 python3 -m http.server 8000 --directory dist
 ```
 
-Open http://localhost:8000. Browser module imports require HTTP rather than double-clicking the HTML file.
+On Windows, extract the playtest ZIP first, open the extracted folder in VS Code, and run this in its PowerShell terminal:
+
+```powershell
+py -m http.server 8000 --bind 127.0.0.1
+```
+
+Open http://127.0.0.1:8000. Stop the server with Ctrl+C. There is nothing to install if Python is already available. Browser module imports require HTTP rather than double-clicking the HTML file.
 
 ## Add another age level
 
