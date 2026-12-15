@@ -44,3 +44,58 @@
 }
 .spell-length-pending[hidden] { display: none; }
 .spell-length-note { flex: 1 0 100%; margin: 0; }
+
+/* Word Detective: a single twilight case. Pane shapes are decorative;
+   the letters, ✓ / ↔ / × and spoken feedback carry the clues. */
+.spell-lantern-case {
+  box-sizing: border-box;
+  max-width: 26rem;
+  margin-inline: auto;
+  padding: .46rem;
+  background:
+    radial-gradient(circle at 8% 13%, #ffda72 0 1px, transparent 2px),
+    radial-gradient(circle at 92% 82%, #ebc777 0 1px, transparent 2px),
+    linear-gradient(155deg, #303857, #25273d);
+  border: 1px solid #243147;
+  border-radius: .85rem;
+}
+.spell-lantern-case .spell-row { gap: .22rem; }
+.spell-lantern-case .spell-tile {
+  border: 1px solid #8189aa;
+  border-radius: .56rem .56rem .34rem .34rem;
+  background: #394360;
+  color: #fff9e8;
+  box-shadow: inset 0 0 0 2px #303956;
+}
+.spell-lantern-case .spell-tile::before {
+  content: '';
+  position: absolute;
+  top: .13rem;
+  left: 50%;
+  translate: -50%;
+  width: .48rem;
+  height: .18rem;
+  border-radius: .22rem .22rem 0 0;
+  background: currentColor;
+  opacity: .58;
+  pointer-events: none;
+}
+.spell-lantern-case .spell-tile.is-lit:not([data-state]) {
+  background: #fff3cf;
+  border-color: #dcb96e;
+  color: #3e3141;
+  box-shadow: inset 0 0 0 2px #efdbac;
+}
+.spell-lantern-case .spell-tile.is-next {
+  border: 2px solid #fff0a5;
+  box-shadow: inset 0 0 0 1px #453b58;
+}
+.spell-lantern-case .spell-tile[data-state] { box-shadow: inset 0 0 0 2px #0001; }
+.spell-lantern-case .spell-tile[data-state=right] { background:#b9efd0; color:#163c2d; border-color:#9ed7b3; }
+.spell-lantern-case .spell-tile[data-state=move] { background:#ffdf8a; color:#553a13; border-color:#e7b963; }
+.spell-lantern-case .spell-tile[data-state=out] { background:#e0def0; color:#413950; border-color:#b6b3ca; }
+.spell-lantern-case .spell-mark { inset: auto .15rem .1rem auto; font-size: .74rem; }
+.spell-lantern-case .spell-tile[data-state] .spell-letter { translate: -.08rem -.07rem; }
+@media (forced-colors: active) {
+  .spell-lantern-case .spell-tile.is-next { outline: 1px solid Highlight; outline-offset: -4px; }
+}

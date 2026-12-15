@@ -1,6 +1,6 @@
 # Little Thinkers: visual theme map
 
-Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden and the Clock Quest railway theme are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
+Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden, the Clock Quest railway theme and Word Detective’s firefly lanterns are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
 
 ## Visual direction
 
@@ -38,7 +38,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 
 | Game | Theme | What the theme does in play |
 | --- | --- | --- |
-| Word Detective (`spelling`) | Firefly Lanterns | Each guessed letter lights a pane. Positional feedback uses marks and accessible labels as well as colour. |
+| Word Detective (`spelling`) | Firefly Lanterns (built) | Each guessed letter lights a pane. Positional feedback uses marks and accessible labels as well as colour. |
 | Word Workshop (`workshop`) | Woodland Signmaker | Join word-part stamps and see the resulting word on a little carved sign. Keep spelling changes visible in plain text. |
 | Story Sleuth (`sleuth`) | Raccoon Detective Desk | Read the passage as a case file and pin the answer and its supporting sentence in separate slots. |
 | Clause Quest (`clause`) | Cable-Car Couplings | Two cars carry clauses; the chosen connector links them. Tap or use keys and read the whole joined sentence without side-scrolling. |
@@ -69,7 +69,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 ## Recommended build order
 
 1. **Clock Quest (built)**: the railway theme makes both analogue reading and elapsed-time play feel like part of the same game. Prioritise the clock face and ticket strips over decorative scenery.
-2. **Word Detective**: firefly lanterns give a familiar mechanic more character with no change to its 4–7-letter modes or guess rules.
+2. **Word Detective (built)**: firefly lanterns give a familiar mechanic more character with no change to its 4–7-letter modes or guess rules.
 3. **Column Maths**: use the parcel depot as an optional place-value visual next to the written method, never as a substitute for the written notation.
 4. **Story Sleuth**: a two-slot clue desk pairs answers and evidence and can be reused by Mixed Practice.
 5. **Number Machines and Dialogue Studio**: labelled operation modules and speech-vs-caption both have a clear teaching purpose.

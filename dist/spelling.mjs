@@ -191,7 +191,9 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   toolbar.append(status, mode);
   const message = make('p', 'spell-message');
   message.setAttribute('role', 'status');
+  const lanternCase = make('div', 'spell-lantern-case');
   const board = make('div', 'spell-board');
+  lanternCase.append(board);
   board.setAttribute('role', 'group');
   board.setAttribute('aria-label', 'Your guesses');
   let rows;
@@ -243,7 +245,7 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   const again = button('primary-btn', 'Play again', 'again');
   again.setAttribute('aria-describedby', summary.id);
   finish.append(summary, again);
-  game.append(lengthBar, pendingChange, toolbar, message, board, legend, keyboard, finish);
+  game.append(lengthBar, pendingChange, toolbar, message, lanternCase, legend, keyboard, finish);
   host.replaceChildren(game);
 
   const decks = new Map(), lastAnswer = new Map();
@@ -312,6 +314,7 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
       tiles.forEach(({ tile, face, mark }, i) => {
         face.textContent = guess[i] || '';
         mark.textContent = states ? MARK[states[i]] : '';
+        tile.classList.toggle('is-lit', Boolean(guess[i]));
         if (states) tile.dataset.state = states[i];
         else delete tile.dataset.state;
         tile.classList.toggle('is-next', current && typed.length === i);
