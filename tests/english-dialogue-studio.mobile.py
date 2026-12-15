@@ -1,4 +1,4 @@
-"""Play Dialogue Studio through the real app and Skill Map with Chromium touch input."""
+"""Play Dialogue Studio through the game catalogue with Chromium touch input."""
 import json
 import os
 from pathlib import Path
@@ -60,12 +60,8 @@ def run(browser, width):
     for year in [3,4,5]:
         page.goto(f'https://dialogue.test/?year={year}')
         if width==320:
-            page.get_by_role('link',name='Skills by Year',exact=True).tap()
             tap('English')
-            tap('Play now')
-            page.get_by_role('link',name='Dialogue Studio',exact=True).first.tap()
-        else:
-            page.locator('#home a[href="#dialogue-studio"]').tap()
+        page.locator('#home a[href="#dialogue-studio"]').tap()
         panel.wait_for()
         assert page.locator('#game-title').inner_text() == 'Dialogue Studio'
         assert page.locator('#game-level-note').is_hidden()
