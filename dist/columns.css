@@ -1,0 +1,178 @@
+/* A parcel label around the written method. Nothing overlaps the working. */
+/* The regular sticky score bar would cover the working above the digits. */
+[data-game="columns"] .buddy { position: static }
+.columns-game {
+  max-width: 26rem;
+  margin-inline: auto;
+  font-variant-numeric: tabular-nums;
+  --depot-ink: #193f51;
+  --depot-pale: #e5f4f4;
+}
+.columns-game .play-status {
+  padding: .2rem .55rem;
+  border: 1px solid #9bbfc2;
+  border-radius: .85rem .85rem 0 0;
+  background:
+    repeating-linear-gradient(-50deg, #ce6450 0 10px, #fffefa 10px 18px, #347c88 18px 28px, #fffefa 28px 36px)
+    top / 100% 4px no-repeat var(--depot-pale);
+  padding-block-start: .45rem;
+  color: var(--depot-ink);
+  font-size: .9rem;
+  line-height: 1.2;
+}
+.parcel-depot {
+  display: flex;
+  gap: .35rem;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: 850;
+}
+.parcel-depot::before {
+  content: "";
+  background: center / contain no-repeat url('./parcel.svg');
+  width: 3.25rem;
+  height: 2.65rem;
+  flex: none;
+}
+.columns-game .play-status span {
+  flex-shrink: 0;
+  text-align: center;
+  border-inline-start: 1px dashed #82a9ad;
+  padding-inline-start: .5rem;
+}
+.columns-game .play-status small { display: block; font-size: .8rem; font-weight: 600 }
+.column-board, .column-counters {
+  background: #fffefa;
+  border: 1px solid #9bbfc2;
+  padding: .45rem;
+  border-radius: .75rem;
+}
+.column-board { border-block-start: none; border-radius: 0 0 .75rem .75rem }
+.column-row, .counter-bins {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: .26rem;
+}
+.column-row { position: relative; align-items: center; justify-items: center }
+.column-sign { position: absolute; left: .25rem }
+.column-short .column-sign { left: 30% }
+.column-head, .counter-tally {
+  font-size: clamp(.75rem, 3.2vw, .87rem);
+  text-transform: capitalize;
+  color: var(--depot-ink);
+  font-weight: 760;
+  line-height: 1.3;
+}
+.column-head span { padding: .08rem .22rem; border-radius: .35rem }
+.column-head .current { background: var(--depot-ink); color: white }
+.column-top, .column-bottom { min-height: 2rem; font-size: 1.4rem; font-weight: 800 }
+.column-bottom { border-bottom: 2px solid var(--depot-ink); padding-bottom: .18rem; margin-bottom: .25rem }
+.column-digit { display: inline-grid; place-items: center; width: 2.75rem; border-radius: .4rem }
+.column-digit.current { background: var(--depot-pale) }
+.column-notes { margin: .2rem 0; min-height: 1.2rem }
+.column-board .column-box, #game .column-board button.column-box {
+  display: inline-grid;
+  place-items: center;
+  width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border-radius: .6rem;
+  background: var(--depot-pale);
+  font-size: 1.25rem;
+  font-weight: 760;
+  line-height: 1;
+}
+.column-board .column-box.waiting { background: #f8f7f2; border: 1px dashed #abb9b8 }
+.column-board .column-notes .done { background: #fff2cf; color: #61411e; font-size: 1.12rem }
+#game .column-board button.column-box.selected { border: 2px solid #955607; background: #ffe59f; color: #53320c }
+
+/* Align the units edge, including the whole two-digit replacement above a strike. */
+.column-board.column-subtraction .column-notes { min-height: 2.75rem }
+.column-subtraction .column-digit,
+.column-subtraction .column-box,
+#game .column-board.column-subtraction button.column-box {
+  justify-items: end;
+  padding-inline-end: .72rem;
+  text-align: right;
+}
+#game .column-board.column-subtraction button.column-box { padding-inline-end: calc(.72rem - 2px) }
+.column-subtraction .crossed .column-numeral { position: relative }
+.column-subtraction .crossed .column-numeral::after {
+  content: "";
+  position: absolute;
+  top: 53%;
+  inset-inline: -.09em;
+  height: 2px;
+  rotate: -27deg;
+  background: #964b36;
+}
+.column-lesson {
+  padding: .45rem .6rem;
+  background: #fff3d9;
+  border-left: 4px solid #c87930;
+  border-radius: .4rem;
+  margin-block: .38rem;
+  color: #4e371e;
+}
+.column-task { display: block; font-size: .95rem; line-height: 1.25 }
+.column-guide { margin: .16rem 0 0; font-size: .9rem; line-height: 1.35; font-weight: 600 }
+.column-help-line { display: flex; justify-content: flex-start; margin-bottom: .3rem }
+.columns-game button { scroll-margin: .6rem 0 }
+.column-pad {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: .3rem;
+  max-width: 22rem;
+  margin: .55rem auto;
+}
+#game .column-pad button.column-key { font-size: 1.16rem; min-height: 2.75rem; padding: .2rem }
+.column-feedback { min-height: 1.25rem; margin: .42rem 0 .65rem }
+.columns-game .game-actions { justify-content: center }
+.columns-game .game-actions button { min-width: 4.3rem }
+
+/* Ten parcels form two rows of five. Hundreds never need another exchange. */
+.counter-bin {
+  min-width: 0;
+  min-height: 3.8rem;
+  border-radius: .5rem;
+  padding: .2rem .14rem .26rem;
+  background: #f6f3ee;
+  border: 1px solid #d8d4cd;
+}
+.counter-bin.counter-active { border-color: #396673; background: var(--depot-pale) }
+.counter-tally { text-align: center; margin: 0 0 .25rem }
+.parcel-stack { display: grid; gap: .25rem }
+.parcel-tray {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 1px;
+  padding: 2px;
+}
+.parcel-tray.packed { outline: 1px dashed #315965; border-radius: .18rem }
+.parcel {
+  --box: #ffd593;
+  --tape: #b86826;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(90deg, transparent 32%, var(--tape) 32% 68%, transparent 68%) top / 100% 23% no-repeat var(--box);
+  padding-top: .2rem;
+  border: 1px solid var(--tape);
+  border-radius: .14rem;
+  font-size: clamp(.54rem, 2.5vw, .72rem);
+  font-weight: 850;
+  color: #253437;
+  line-height: 1.22;
+}
+.counter-bin[data-place="tens"] .parcel { --box: #aee2da; --tape: #317572 }
+.counter-bin[data-place="hundreds"] .parcel { --box: #e2d4fa; --tape: #8162a0 }
+.counter-bin[data-place="hundreds"] .parcel-tray { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+.counter-zero { text-align: center; color: #5a6f61 }
+.counter-message { font-size: .86rem; margin: .32rem .12rem .2rem; color: var(--depot-ink) }
+.counter-controls { display: flex; flex-wrap: wrap; gap: .28rem }
+#game .counter-controls button { min-height: 2.75rem; font-size: .87rem; padding: .3rem .45rem }
+.counter-to { outline: 2px solid #357267; outline-offset: -1px }
+.counter-from { box-shadow: inset 0 0 0 1px #9c8c56 }
+@media (prefers-reduced-motion: no-preference) {
+  .counter-to { animation: counter-in .27s ease-out }
+  @keyframes counter-in { from { transform: translateY(3px) } to { transform: translateY(0) } }
+}

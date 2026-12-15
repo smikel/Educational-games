@@ -13,8 +13,11 @@ test('grouping ten ones or tens moves one counter left without changing value', 
   assert.equal(counterTotal(moved.counts),counterTotal(a));
   assert.equal(moveCounters(q,ones,moved.counts,false,'bundle'),null);
   const tens = q.steps[1], b = counterStart(q,tens);
-  assert.deepEqual(b,[3,12,0]);
-  assert.deepEqual(moveCounters(q,tens,b,false,'bundle').counts,[4,2,0]);
+  // Four checked ones must still be on the tray when adding the four tens.
+  assert.deepEqual(b,[3,12,4]);
+  assert.equal(counterTotal(b), counterTotal(moved.counts) + 40);
+  assert.deepEqual(moveCounters(q,tens,b,false,'bundle').counts,[4,2,4]);
+  assert.equal(counterTotal(counterStart(q,q.steps[2])),624);
 });
 
 test('split across zero: hundred to ten to one, then take away in the current place', () => {
@@ -34,6 +37,16 @@ test('split across zero: hundred to ten to one, then take away in the current pl
   assert.equal(counterActions(q,s,c.counts,c.taken).length,0);
 });
 
+test('402 minus 178 keeps completed places and ends at 224 parcels', () => {
+  const q = buildColumnProblem(402, '−', 178);
+  const [ones, tens, hundreds] = q.steps;
+  assert.deepEqual(ones.entries.map(f => f.value), [3, 9, 12, 4]);
+  assert.deepEqual(counterStart(q, tens), [3, 9, 4]);
+  assert.deepEqual(counterStart(q, hundreds), [3, 2, 4]);
+  const final = moveCounters(q, hundreds, counterStart(q, hundreds), false, 'take');
+  assert.equal(counterTotal(final.counts), 224);
+});
+
 test('generated counter rounds produce the paper answer and pay no attention to unchecked input', () => {
   let state = 583241;
   const random = () => ((state = (Math.imul(state,1664525)+1013904223)>>>0) / 2**32);
@@ -51,6 +64,10 @@ test('generated counter rounds produce the paper answer and pay no attention to 
           if (action.id!=='take') assert.equal(counterTotal(counts),before);
         }
         assert.equal(counts[s.index],s.answer);
+        // After each column, the depot equals the top row plus/minus the
+        // portion of the bottom row already processed (including exchanges).
+        const delta = q.bottom % (10 ** (3 - s.index));
+        assert.equal(counterTotal(counts), q.top + (q.op === '+' ? delta : -delta));
         assert.ok(s.entries.every(field=>describeBox(q,s,field)));
       }
     }

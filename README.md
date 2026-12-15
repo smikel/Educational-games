@@ -3,7 +3,7 @@
 Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. Word Detective keeps six guesses, with a choice of four to seven letters. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
-- **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left and check one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting. **Show counters** adds a tappable ones/tens/hundreds model; grouping or splitting does not change the total. After a round, **Try 3-digit exchanges** includes borrowing through zero.
+- **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left and check one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting. **Show counters** opens the Tiny Parcel Depot. Pack ten parcels or split a bundle without changing its value. On the paper, write each replacement above the crossed-out digit. Type a number and press Enter in the active box, or use the keypad and **Check box**. After a round, **Try 3-digit exchanges** includes borrowing through zero.
 - **Maths Match:** addition and subtraction first; mix in simple times tables after a round.
 - **Pattern Pop:** count up or back with a constant jump of 2, 5 or 10.
 - **Fraction Trail:** find, compare and combine parts of a whole on number lines.

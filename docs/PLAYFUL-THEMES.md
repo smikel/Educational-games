@@ -1,6 +1,6 @@
 # Little Thinkers: visual theme map
 
-Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden, the Clock Quest railway theme and Word Detective’s firefly lanterns are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
+Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden, the Clock Quest railway theme, Word Detective’s firefly lanterns and the Tiny Parcel Depot are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
 
 ## Visual direction
 
@@ -16,7 +16,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | Missing Number (`maths`) | Monster Picnic | A little monster has an empty place on its lunch tray. Optional countable food groups explain the missing number without replacing the equation. |
 | Maths Match (`match`) | Fox’s Lost & Found | Turn over identical luggage tags to match equations and answers. The backs give nothing away. |
 | Pattern Pop (`pattern`) | Caterpillar DJ | Each beat or bead marks an equally spaced step. Repeat the sequence with shape and spacing as well as colour. |
-| Column Maths (`columns`) | Tiny Parcel Depot | Bundle ten single parcels when regrouping. Keep the written digits, exchanged values and column alignment exactly as on paper. |
+| Column Maths (`columns`) | Tiny Parcel Depot (built) | Bundle ten single parcels when regrouping. Keep the written digits, exchanged values and column alignment exactly as on paper. |
 | Fraction Trail (`fractions`) | Frog’s Lily-Pad Trail | Hop between labelled, equally spaced positions. The pads point to ticks; their artwork never changes a fraction’s size. |
 | Clock Quest (`clock`) | Little Railway Station (built) | Read a big station clock and use illustrated tickets for timetables and elapsed time. Keep accurate hands and a clean face. |
 | Treasure Map (`map`) | Otter Island | Find shell, buoy and flag landmarks. Coordinates and grid lines are more prominent than scenery. |
@@ -70,7 +70,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 
 1. **Clock Quest (built)**: the railway theme makes both analogue reading and elapsed-time play feel like part of the same game. Prioritise the clock face and ticket strips over decorative scenery.
 2. **Word Detective (built)**: firefly lanterns give a familiar mechanic more character with no change to its 4–7-letter modes or guess rules.
-3. **Column Maths**: use the parcel depot as an optional place-value visual next to the written method, never as a substitute for the written notation.
+3. **Column Maths (built)**: the optional parcel bins show ten in two rows of five. The active place follows the box being filled. In 402 − 178, complete the exchange above the digits (3 hundreds, 9 tens, 12 ones) before subtracting.
 4. **Story Sleuth**: a two-slot clue desk pairs answers and evidence and can be reused by Mixed Practice.
 5. **Number Machines and Dialogue Studio**: labelled operation modules and speech-vs-caption both have a clear teaching purpose.
 

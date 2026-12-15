@@ -141,9 +141,11 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   const root = make('section', 'math-game columns-game');
   root.setAttribute('aria-label', 'Column Maths');
   const status = make('div', 'play-status');
+  const depot = make('strong', 'parcel-depot', 'Tiny Parcel Depot');
   const lesson = make('div', 'column-lesson');
   const task = make('strong', 'column-task');
   const guide = make('p', 'column-guide');
+  guide.id = 'column-step-guide';
   guide.setAttribute('aria-live', 'polite');
   lesson.append(task, guide);
   const board = make('div', 'column-board');
@@ -152,6 +154,11 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   feedback.setAttribute('role', 'status');
   const counterPane = make('section', 'column-counters');
   counterPane.setAttribute('aria-label', 'Place value counters');
+  const bins = make('div', 'counter-bins');
+  const explain = make('p', 'counter-message');
+  explain.setAttribute('role', 'status');
+  const controls = make('div', 'counter-controls');
+  counterPane.append(bins, explain, controls);
   const helpLine = make('div', 'column-help-line');
   const toggle = button('outline-btn column-toggle', 'Show counters', () => {
     counterMode = !counterMode;
@@ -176,8 +183,10 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   const resetCounters = () => {
     counts = counterStart(problem,step);
     taken = false;
-    counterAction = null;
     counterText = '';
+    // Reset only the optional moves; never undo the checked paper working.
+    step.entries.slice(0, selected).forEach(applyCheckedMove);
+    counterAction = null;
   };
 
   function begin(nextMode = mode) {
@@ -194,7 +203,9 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     board.setAttribute('aria-label', problem.top + (problem.op === '+' ? ' plus ' : ' minus ') + problem.bottom);
     const subtracting = problem.op === '−';
     board.classList.toggle('column-subtraction', subtracting);
-    const active = finished ? -1 : step.index;
+    // The source of an exchange can be two places away from the answer.
+    const active = finished ? -1 : step.entries[selected].index;
+    board.classList.toggle('column-short', problem.first === 1);
     const notes = finished ? step.after : validNotes;
     const answers = empty();
     problem.steps.slice(0, stepIndex + (finished ? 1 : 0)).forEach(s => { answers[s.index] = s.answer; });
@@ -207,11 +218,13 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       const current = !finished && step.entries[selected];
       if (current && current.slot === slot && current.index === index) {
         const el = button(cls + ' selected', '', () => { pad.children[0]?.focus?.({preventScroll:true}); });
+        el.setAttribute('aria-describedby', guide.id);
         activeBox = el;
         return el;
       }
       if (stored !== null) {
         const past = make('span', cls + ' done', stored);
+        past.setAttribute('role', 'img');
         past.setAttribute('aria-label', name + ' ' + stored);
         return past;
       }
@@ -234,6 +247,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       const editing = !finished && subtracting && step.entries[selected].slot === 'note' && step.entries[selected].index === i;
       if (subtracting && (notes[i] !== null || editing)) {
         el.classList.add('crossed');
+        digit.setAttribute('role', 'img');
         digit.setAttribute('aria-label', problem.upper[i] + ', crossed out');
       }
       el.append(digit);
@@ -245,59 +259,75 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     row('column-answers', '', i => box('answer', i, answers[i]));
   }
 
+  function moveParcels(id) {
+    const moved = moveCounters(problem, step, counts, taken, id);
+    if (!moved) return;
+    counts = moved.counts;
+    taken = moved.taken;
+    counterAction = moved;
+    counterText = moved.message;
+  }
+  function applyCheckedMove(field) {
+    // A hand-packed tray may already be ahead. Don't exchange the same ten twice.
+    const [action] = counterActions(problem, step, counts, taken);
+    if (action?.index === field.index && (action.id === 'bundle' || action.id === 'split'))
+      moveParcels(action.id);
+  }
   function paintCounters(focusAction = false) {
     toggle.textContent = counterMode ? 'Hide counters' : 'Show counters';
     toggle.setAttribute('aria-expanded', String(counterMode));
     counterPane.hidden = !counterMode || finished;
     if (counterPane.hidden) return;
-    const bins = make('div','counter-bins');
+    bins.replaceChildren();
     for (let i = 0; i < 3; i++) {
       const bin = make('div','counter-bin');
       bin.setAttribute('data-place',places[i]);
       bin.setAttribute('data-count',String(counts[i]));
-      if (i === step.index) bin.classList.add('counter-active');
+      if (i === step.entries[selected].index) bin.classList.add('counter-active');
       if (counterAction?.from === i) bin.classList.add('counter-from');
       if (counterAction?.to === i) bin.classList.add('counter-to');
-      const tally = make('p','counter-tally',counts[i] + ' ' + places[i]);
-      const balls = make('div','counter-balls');
-      balls.setAttribute('aria-hidden','true');
-      for (let j = 0; j < counts[i]; j++) balls.append(make('span','counter-ball',placeValues[i]));
-      if (counts[i] === 0) balls.append(make('span','counter-zero','—'));
-      bin.append(tally, balls);
+      const tally = make('p', 'counter-tally', counts[i] + ' ' + (counts[i] === 1 ? unit[i] : places[i]));
+      const parcels = make('div', 'parcel-stack');
+      parcels.setAttribute('aria-hidden', 'true');
+      // Two rows of five make a visible ten. Keep loose parcels separate.
+      if (counts[i] === 0) parcels.append(make('span', 'counter-zero', '—'));
+      for (let start = 0; start < counts[i]; start += 10) {
+        const size = Math.min(counts[i] - start, 10);
+        const tray = make('div', size === 10 ? 'parcel-tray packed' : 'parcel-tray');
+        for (let j = 0; j < size; j++) tray.append(make('span', 'parcel', placeValues[i]));
+        parcels.append(tray);
+      }
+      bin.append(tally, parcels);
       bins.append(bin);
     }
-    const explain = make('p','counter-message',counterText || (problem.op === '+'
-      ? 'These are the counters for this addition. Group ten when you can.'
-      : 'Start with the top number. Split a group if there aren’t enough to take away.'));
-    explain.setAttribute('role','status');
-    const controls = make('div','counter-controls');
+    explain.textContent = counterText || (problem.op === '+'
+      ? 'The ' + step.place + ' tray includes both rows. Pack ten together when you can.'
+      : 'Split a bundle if you need more ' + step.place + ', then take away ' + problem.lower[step.index] + '.');
+    controls.replaceChildren();
     const allowed = counterActions(problem,step,counts,taken);
     let nextControl;
     allowed.forEach(action => {
       nextControl = button('outline-btn', action.label, () => {
-        const moved = moveCounters(problem,step,counts,taken,action.id);
-        if (!moved) return;
-        counts = moved.counts;
-        taken = moved.taken;
-        counterAction = moved;
-        counterText = moved.message;
+        moveParcels(action.id);
         paintCounters(true);
       });
       controls.append(nextControl);
     });
-    if (counterAction) {
+    const checked = step.entries.slice(0, selected);
+    if (counterAction && (taken || !checked.some(field => field.index === counterAction.from))) {
       controls.append(button('counter-reset','Reset counters', () => { resetCounters(); paintCounters(true); }));
     }
-    counterPane.replaceChildren(bins,explain,controls);
-    if (focusAction) (nextControl ?? controls.children[0])?.focus?.({preventScroll:true});
+    if (focusAction) (nextControl ?? controls.children[0] ?? activeBox).focus();
   }
   function refresh() {
     const f = step.entries[selected];
     const value = values[selected];
     activeBox.textContent = value || (f.size === 2 ? '··' : '?');
     const title = f.slot === 'answer' ? 'answer' : (problem.op === '+' ? 'carry' : 'working');
-    activeBox.setAttribute('aria-label', places[f.index] + ' ' + title + ': ' + (value || 'blank'));
-    task.textContent = step.place[0].toUpperCase() + step.place.slice(1) + ' · ' +
+    activeBox.setAttribute('aria-label', places[f.index] + ' ' + title + ': ' + (value || 'blank') +
+      (f.size === 2 ? ', two digits' : ''));
+    const place = places[f.index];
+    task.textContent = place[0].toUpperCase() + place.slice(1) + ' · ' +
       (f.slot === 'answer' ? 'Answer below the line' : (problem.op === '+' ? 'Carry above the line' : 'Exchange and update the top'));
     guide.textContent = describeBox(problem, step, f);
     clear.disabled = !value;
@@ -324,8 +354,9 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     finished = tried = false;
     validNotes = step.before.slice();
     values = step.entries.map(() => '');
-    status.replaceChildren(make('span', '', 'Sum ' + (problemIndex + 1) + ' of ' + round.length),
-      make('span', '', problem.op === '+' ? 'Add' : 'Subtract'));
+    const ticket = make('span', '', 'Sum ' + (problemIndex + 1) + ' of ' + round.length);
+    ticket.append(make('small', '', problem.op === '+' ? 'Add' : 'Subtract'));
+    status.replaceChildren(depot, ticket);
     resetCounters();
     drawBoard();
     actions.replaceChildren(hint, clear, check);
@@ -333,6 +364,10 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     feedback.textContent = '';
     refresh();
     paintCounters();
+  }
+  function focusBox() {
+    activeBox.focus({preventScroll: true});
+    activeBox.scrollIntoView?.({block:'nearest'});
   }
   function submit() {
     if (finished) return;
@@ -344,16 +379,18 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       refresh();
       feedback.textContent = 'Try this box again. The boxes you already checked stay put.';
       onAttempt?.(false);
-      activeBox.focus({preventScroll: true});
+      focusBox();
       return;
     }
     if (f.slot === 'note') validNotes[f.index] = f.value;
     if (selected + 1 < step.entries.length) {
+      applyCheckedMove(f);
       selected++;
       drawBoard();
       refresh();
+      paintCounters();
       feedback.textContent = 'Right. Go to the highlighted box.';
-      activeBox.focus({preventScroll: true});
+      focusBox();
       return;
     }
     if (!tried) firstTry++;
@@ -363,23 +400,26 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
       stepIndex++;
       newStep();
       feedback.textContent = 'Correct! Move one column left.';
-      activeBox.focus({preventScroll: true});
+      focusBox();
       return;
     }
     drawBoard();
     const last = problemIndex + 1 === round.length;
-    status.replaceChildren(make('span', '', last ? 'Round solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
+    status.replaceChildren(depot, make('span', '', last ? 'Round solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
     task.textContent = last ? 'Nice work!' : 'That sum is finished';
     guide.textContent = problem.top + ' ' + problem.op + ' ' + problem.bottom + ' = ' + problem.result;
     feedback.textContent = last ? 'You solved all ' + round.length + ' sums!' : 'You checked every column.';
     const next = button('primary-btn', last ? 'Play again' : 'Next sum', () => {
       if (last) begin();
       else { problemIndex++; stepIndex = 0; newStep(); }
-      activeBox.focus({preventScroll: true});
+      focusBox();
     });
     actions.replaceChildren(next);
     if (last) actions.append(button('outline-btn', mode === 'year3' ? 'Try 3-digit exchanges' : 'Back to easier sums',
-      () => begin(mode === 'year3' ? 'extension' : 'year3')));
+      () => {
+        begin(mode === 'year3' ? 'extension' : 'year3');
+        focusBox();
+      }));
     root.replaceChildren(status, board, lesson, actions, feedback);
     next.focus({preventScroll: true});
     if (last) onComplete?.({game: 'columns', total, firstTry});
@@ -388,7 +428,9 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
   for (const digit of '1234567890') pad.append(button('column-key', digit, () => enter(digit)));
   root.addEventListener('keydown', event => {
     if (finished || event.ctrlKey || event.altKey || event.metaKey) return;
-    if (/^\d$/.test(event.key)) enter(event.key);
+    if (event.key === 'Enter' && event.target === activeBox) {
+      if (!check.disabled) submit();
+    } else if (/^\d$/.test(event.key)) enter(event.key);
     else if (event.key === 'Backspace' || event.key === 'Delete') erase();
     else return;
     event.preventDefault();
