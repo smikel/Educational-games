@@ -24,7 +24,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Efficient calculation with four operations | AC9M4N06 | [x] Game ready | Missing Number, Berry Baskets | Use a balance to make friendly sums, differences and products. Scale an exact division or split arrays. |
 | Number | Rounding to check a calculation | AC9M4N07 | [x] Game ready | Plan Lab | Round to tens while keeping group counts exact. Check costs and change against a target. |
 | Number | Everyday costs and quantities | AC9M4N08 | [x] Game ready | Plan Lab | Plan fair seating, share decorations and decide whether a budget covers transport. |
-| Number | Building rules with decisions | AC9M4N09 | [x] Game ready | Number Machines, Pattern Pop (Year 3 revision) | Build two branches, feed each result back in and predict what happens when the rule switches. |
+| Number | Building rules with decisions | AC9M4N09 | [x] Game ready | Number Machines, Pattern Pop | Build two branches, feed each result back in and predict what happens when the rule switches. |
 | Algebra | Unknowns and equal expressions | AC9M4A01 | [x] Game ready | Missing Number | Adjust a missing part on either pan. Keep a sum or a gap unchanged and give the value of one side. |
 | Algebra | Multiplication to 10 × 10 and division | AC9M4A02 | [x] Game ready | Berry Baskets, Missing Number, Maths Match (Year 3 revision) | Build products up to 10 × 10, split rows at five and work out missing factors and divisors. |
 | Measurement | Reading partly marked scales | AC9M4M01 | [x] Game ready | Measure Lab | Read ruler ticks, pour to a mark and compare masses, temperatures and times. |
@@ -91,7 +91,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M4N06 | Choose efficient methods across all four operations, including exact division and digital tools. | Playable practice linked | Missing Number, Berry Baskets |
 | AC9M4N07 | Explain estimates and rounding checks, including money transactions. | Playable practice linked | Plan Lab |
 | AC9M4N08 | Model everyday costs and quantities with equations, choose methods and interpret results. | Playable practice linked | Plan Lab |
-| AC9M4N09 | Write branching steps to generate addition or multiplication patterns. | Playable practice linked | Number Machines, Pattern Pop (Year 3 revision) |
+| AC9M4N09 | Write branching steps to generate addition or multiplication patterns. | Playable practice linked | Number Machines, Pattern Pop |
 | AC9M4A01 | Use operation properties to solve missing terms in addition and subtraction equations. | Playable practice linked | Missing Number |
 | AC9M4A02 | Use facts through 10 × 10 and their inverses for larger mental calculations. | Playable practice linked | Berry Baskets, Missing Number, Maths Match (Year 3 revision) |
 | AC9M4M01 | Read incomplete scales and digital tools for length, mass, capacity, temperature and duration. | Playable practice linked | Measure Lab |

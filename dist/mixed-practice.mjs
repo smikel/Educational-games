@@ -8,7 +8,7 @@ import { makeMapRound6, renderMap6, makeMarketRound, renderMarket6, makeClockRou
 import { makeFractionRound6, renderFraction6 } from './fraction-line.mjs';
 import { makeDurationRound, renderDuration } from './clock-duration.mjs';
 import { makeRound, hintFor, checkAnswer, equationGroups } from './math.mjs';
-import { makePatternRound, patternHint } from './pattern.mjs';
+import { makePatternPractice, patternHint } from './pattern.mjs';
 import { makeBalanceRound, renderBalance } from './equation-balance.mjs';
 import { makeBerryRound, renderBerry } from './berries.mjs';
 import { makePlaceRound, renderPlace } from './place-lab.mjs';
@@ -54,7 +54,7 @@ function arithmetic(q, change, ui) {
 }
 function numberPattern(q, change, ui) {
   const context = ui.element('p','mix-context', q.sequence.join(' · ') + ' · ?');
-  return pickChoice('What comes next?', context, q.choices, q.answer, patternHint(q), q.fact, change, ui);
+  return pickChoice(q.prompt, context, q.choices, q.answer, patternHint(q), q.fact, change, ui);
 }
 function word(q, change, ui) {
   const context = ui.element('div','mix-context');
@@ -203,7 +203,7 @@ const pools = [
       : {questions:makeRound('year3',rng),draw:arithmetic}},
     subjectLevel('fractions',{3:[makeFractionRound,fractionBoard],4:[makeFractionRound4,renderFraction4],
       5:[makeFractionRound5,renderFraction5],6:[makeFractionRound6,renderFraction6]}),
-    adaptable('pattern',(_year,rng)=>makePatternRound(rng),numberPattern),
+    adaptable('pattern',makePatternPractice,numberPattern),
     adaptable('place-lab',makePlaceRound,renderPlace),
     adaptable('berries',makeBerryRound,renderBerry),
     adaptable('number-machines',makeMachineRound,machineBoard),

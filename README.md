@@ -5,7 +5,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
 - **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left and check one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting. **Show counters** opens the Tiny Parcel Depot. Pack ten parcels or split a bundle without changing its value. On the paper, write each replacement above the crossed-out digit. Type a number and press Enter in the active box, or use the keypad and **Check box**. After a round, **Try 3-digit exchanges** includes borrowing through zero.
 - **Maths Match:** addition and subtraction first; mix in simple times tables after a round.
-- **Pattern Pop:** count up or back with a constant jump of 2, 5 or 10.
+- **Pattern Pop:** ten different patterns per round. Year 3 counts forwards and backwards in 2s, 5s and 10s. Year 4 introduces doubling, growing and alternating jumps. Year 5 practises multiples, common multiples and halving. Year 6 works in decimals. Mix it up uses the same year-specific questions.
 - **Fraction Trail:** find, compare and combine parts of a whole on number lines.
 - **Clock Quest:** read and set analogue clocks, or estimate and compare durations in the Year 3 How long? mode.
 - **Word Workshop:** choose prefixes and spell words when adding a suffix.

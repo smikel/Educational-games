@@ -8,7 +8,7 @@ import { mountMix } from './mixed-practice.mjs';
 import { mountMath } from './math.mjs';
 import { mountSpelling } from './spelling.mjs';
 import { mountMatch } from './match.mjs';
-import { mountPattern } from './pattern.mjs';
+import { mountPattern, patternDescriptions } from './pattern.mjs';
 import { mountColumns } from './columns.mjs';
 import { mountChance } from './chance.mjs';
 import { mountPlanLab } from './plan-lab.mjs';
@@ -121,6 +121,7 @@ catalogueClear.addEventListener('click', () => {
 });
 function paintYear() {
   yearSelect.value = String(year);
+  home.querySelector('a[href="#pattern"] small').textContent = patternDescriptions[year];
   yearBadge.textContent = 'YEAR ' + year;
   paintCatalogue();
 }

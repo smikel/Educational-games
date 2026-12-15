@@ -25,7 +25,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Number | Fractions and percentages of quantities | AC9M6N07 | [x] Game ready | Garden Market | Find a quarter or percentage discount and pay the remaining price. |
 | Number | Estimating discounts | AC9M6N08 | [x] Game ready | Garden Market | Round a price first, then estimate the amount payable after the discount. |
 | Number | Comparing offers and staying on budget | AC9M6N09 | [x] Game ready | Garden Market | Compare savings, optimise a two-pack basket and account for a single delivery fee. |
-| Algebra | Growing patterns with fractions and decimals | AC9M6A01 | [x] Game ready | Number Machines | Grow quarter-tile strips and test decimal patterns with changing additive and multiplicative steps. |
+| Algebra | Growing patterns with fractions and decimals | AC9M6A01 | [x] Game ready | Number Machines, Pattern Pop | Grow quarter-tile strips and test decimal patterns with changing additive and multiplicative steps. |
 | Algebra | Unknowns with brackets and operations | AC9M6A02 | [x] Game ready | Number Machines | Find a missing key in two bracketed rules. Test the operation order and work backwards. |
 | Algebra | Algorithms and their output | AC9M6A03 | [x] Game ready | Number Machines | Build two branches, test the switch at a boundary and explain equal jumps versus doubling. |
 | Measurement | Metric conversions with decimals | AC9M6M01 | [x] Game ready | Measure Lab | Move the decimal point to convert lengths, masses and capacities, then solve a parcel, trail or juice problem. |
@@ -88,7 +88,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | AC9M6N07 | Find fractional, decimal and percentage shares of amounts, including discounts. | Playable practice linked | Garden Market |
 | AC9M6N08 | Estimate with rational numbers and percentages, including money. | Playable practice linked | Garden Market |
 | AC9M6N09 | Model practical and financial problems with rational numbers and percentages; justify decisions. | Playable practice linked | Garden Market |
-| AC9M6A01 | Find and apply rules in growing designs and rational-number sequences. | Playable practice linked | Number Machines |
+| AC9M6A01 | Find and apply rules in growing designs and rational-number sequences. | Playable practice linked | Number Machines, Pattern Pop |
 | AC9M6A02 | Resolve missing values with brackets and mixed operations. | Playable practice linked | Number Machines |
 | AC9M6A03 | Build branching rules for number sets and explain the patterns they produce. | Playable practice linked | Number Machines |
 | AC9M6M01 | Choose decimal measurements and convert metric lengths, masses and capacities. | Playable practice linked | Measure Lab |

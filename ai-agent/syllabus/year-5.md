@@ -17,7 +17,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
 | Number | Ordering decimals past hundredths | AC9M5N01 | [x] Game ready | Place Value Lab | Build and regroup thousandths, order mixed decimal lengths and place flags on number lines below and above one. |
-| Number | Factors, multiples and divisibility | AC9M5N02 | [x] Game ready | Berry Baskets, Number Machines | Make factor pairs, then test which numbers divide two targets or are multiples of both. |
+| Number | Factors, multiples and divisibility | AC9M5N02 | [x] Game ready | Berry Baskets, Number Machines, Pattern Pop | Make factor pairs, test divisibility and continue sequences of common multiples. |
 | Number | Comparing related fractions | AC9M5N03 | [x] Game ready | Fraction Trail | Compare two equal trails by renaming their fractions with a common denominator. |
 | Number | Percentages, decimals and fractions | AC9M5N04 | [x] Game ready | Fraction Trail | Hop to part of 100% and match both the fraction and the decimal. |
 | Number | Adding and subtracting related fractions | AC9M5N05 | [x] Game ready | Fraction Trail | Rename a jump in smaller parts before moving forwards or back. |
@@ -81,7 +81,7 @@ Each official content-description code appears once per subject. Descriptions ar
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
 | AC9M5N01 | Compare, order and plot decimals beyond hundredths, including values above one. | Playable practice linked | Place Value Lab |
-| AC9M5N02 | Factor whole numbers and test multiples and divisibility. | Playable practice linked | Berry Baskets, Number Machines |
+| AC9M5N02 | Factor whole numbers and test multiples and divisibility. | Playable practice linked | Berry Baskets, Number Machines, Pattern Pop |
 | AC9M5N03 | Use factors to order related fractions and mixed numbers on a line. | Playable practice linked | Fraction Trail |
 | AC9M5N04 | Compare percentages against a 100% whole and equate them to fractions and decimals. | Playable practice linked | Fraction Trail |
 | AC9M5N05 | Choose strategies for adding and subtracting fractions with related denominators. | Playable practice linked | Fraction Trail |

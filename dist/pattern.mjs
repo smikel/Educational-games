@@ -1,4 +1,10 @@
-import { practiceRound } from './practice-round.mjs';
+export const patternDescriptions = {
+  3: 'Count forwards and backwards in 2s, 5s and 10s.',
+  4: 'Spot doubles and jumps that grow or take turns.',
+  5: 'Find common multiples and halve numbers.',
+  6: 'Follow growing patterns with decimal jumps.'
+};
+
 function mixed(items, rng) {
   const copy = items.slice();
   for (let i = copy.length - 1; i > 0; i--) {
@@ -9,11 +15,24 @@ function mixed(items, rng) {
 }
 
 // Five terms show four jumps, so even the alternating rule repeats twice.
-export function makePatternRound(rng = Math.random, mode = 'year3') {
+function patternRules(rng, mode) {
   const pick = (min, max) => min + Math.floor(rng() * (max - min + 1));
+  if (mode === 'year5') {
+    const up = pick(7, 9), down = pick(6, 9), step = pick(3, 5);
+    // Each pair is coprime: their product is the least common multiple.
+    const factors = [[3,4],[3,5],[4,5],[5,6]][pick(0,3)];
+    const common = factors[0] * factors[1];
+    return [
+      {kind:'up', start:up * pick(1, 5), jumps:[up]},
+      {kind:'down', start:down * pick(8, 13), jumps:[-down]},
+      {kind:'growing', start:step * pick(1, 4), jumps:[1,2,3,4,5].map(n => n * step)},
+      {kind:'halve', start:32 * pick(3, 6), jumps:[]},
+      {kind:'common', start:common * pick(1, 3), jumps:[common], factors}
+    ];
+  }
   const pair = mixed(rng() < 0.5 ? [2, 4] : [3, 5], rng);
   const difference = pick(2, 3);
-  const rules = mode === 'year3' ? [
+  return mode === 'year3' ? [
     {kind: 'up', start: 2 * pick(1, 5), jumps: [2]},
     {kind: 'up', start: 5 * pick(1, 5), jumps: [5]},
     {kind: 'up', start: 10 * pick(1, 5), jumps: [10]},
@@ -26,28 +45,54 @@ export function makePatternRound(rng = Math.random, mode = 'year3') {
     {kind: 'double', start: pick(1, 2), jumps: []},
     {kind: 'alternate', start: pick(4, 20), jumps: pair}
   ];
-  return rules.map(({kind, start, jumps}) => {
+}
+
+// Keep the whole calculation in integer tenths for Year 6. Convert once for
+// display and checking, including the distractors and the hint.
+export function makePatternRound(rng = Math.random, mode = 'year3', previous = []) {
+  const units = mode === 'year6' ? 10 : 1;
+  const value = n => n / units;
+  return patternRules(rng, mode).map(({kind, start, jumps, factors}, i) => {
+    // Each slot practises a distinct rule. Shift a repeated start by one
+    // group so the second pass stays different even with a fixed random seed.
+    if (previous[i]?.sequence[0] === value(start)) {
+      start += kind === 'halve' ? 32 : Math.abs(jumps[0] ?? 1);
+    }
     const sequence = [start];
     for (let i = 0; i < 5; i++) {
-      sequence.push(kind === 'double' ? sequence[i] * 2 : sequence[i] + jumps[i % jumps.length]);
+      sequence.push(kind === 'double' ? sequence[i] * 2 :
+        kind === 'halve' ? sequence[i] / 2 : sequence[i] + jumps[i % jumps.length]);
     }
     const answer = sequence.pop();
     const last = sequence[4];
     // Include a plausible slip, like repeating the previous jump instead of alternating.
     const slip = kind === 'alternate' ? last + jumps[1]
       : kind === 'growing' ? last + jumps[3]
-      : kind === 'double' ? last + last / 2 : last + 2 * jumps[0];
+      : kind === 'double' ? last + last / 2
+      : kind === 'halve' ? answer + 1 : last + 2 * jumps[0];
     const distractors = [slip, ...mixed([1, -1, 2, -2, 3, -3, 5, -5], rng).map(x => answer + x)];
     const others = [...new Set(distractors)].filter(x => x > 0 && x !== answer && !sequence.includes(x)).slice(0, 3);
     const choices = mixed([answer, ...others], rng);
     const finalJump = answer - last;
-    const action = kind === 'double' ? '× 2' : finalJump < 0 ? '− ' + (-finalJump) : '+ ' + finalJump;
-    return {kind, jumps, sequence, answer, choices, fact: last + ' ' + action + ' = ' + answer};
+    const action = kind === 'double' ? '× 2' : kind === 'halve' ? '÷ 2' :
+      finalJump < 0 ? '− ' + value(-finalJump) : '+ ' + value(finalJump);
+    const prompt = factors ? 'Which multiple of both ' + factors.join(' and ') + ' comes next?' :
+      'Which number comes next?';
+    return {kind, prompt, jumps:jumps.map(value), sequence:sequence.map(value),
+      answer:value(answer), choices:choices.map(value), fact:value(last) + ' ' + action + ' = ' + value(answer)};
   });
+}
+
+export function makePatternPractice(year, rng = Math.random) {
+  const mode = 'year' + year;
+  const first = makePatternRound(rng, mode);
+  return [...first, ...makePatternRound(rng, mode, first)];
 }
 
 export function patternHint(q) {
   const {jumps, kind, sequence} = q;
+  if (kind === 'halve') return 'Each number is half the last. Check your answer by doubling it.';
+  if (kind === 'common') return 'Find the gap between the first two numbers. That gap is a multiple of both numbers in the question.';
   if (kind === 'growing') return 'Look at the jumps: +' + jumps.slice(0, 4).join(', +') + '. How much bigger is each jump?';
   if (kind === 'double') return 'Each number is twice the last. Try adding the last number to itself.';
   if (kind === 'alternate') return 'Look at the jumps: +' + jumps.join(', +') + ', +' + jumps.join(', +') + '. Which jump comes next?';
@@ -55,7 +100,7 @@ export function patternHint(q) {
   return 'Look at the jumps. From ' + sequence[0] + ' to ' + sequence[1] + ' is ' + move + ' ' + Math.abs(jumps[0]) + '. Keep going!';
 }
 
-export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = Math.random } = {}) {
+export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundStart, rng = Math.random } = {}) {
   function make(tag, cls, text) {
     const el = host.ownerDocument.createElement(tag);
     el.className = cls;
@@ -82,7 +127,7 @@ export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = 
   }
 
   function start(focus) {
-    round = practiceRound(() => makePatternRound(rng));
+    round = makePatternPractice(year, rng);
     onRoundStart?.();
     index = firstTry = 0;
     show(focus);
@@ -92,7 +137,7 @@ export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = 
     const card = make('div', 'prompt-card round-end');
     const title = make('h2', '', 'Pattern pro!');
     title.tabIndex = -1;
-    card.append(title, make('p', '', 'You cracked all ' + round.length + ' number patterns!'));
+    card.append(title, make('p', '', 'You cracked all ' + round.length + ' number patterns! ' + firstTry + ' without hints or retries.'));
     const actions = make('div', 'game-actions');
     actions.append(button('primary-btn', 'Play again', () => start(true)));
     root.replaceChildren(progress(round.length), card, actions);
@@ -122,18 +167,18 @@ export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = 
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-atomic', 'true');
     const actions = make('div', 'game-actions');
+    let solved = false, tried = false;
     const hint = () => {
+      tried = true;
       feedback.className = 'math-feedback hint';
       feedback.textContent = patternHint(q);
     };
     actions.append(button('outline-btn', 'Hint', hint));
-    let solved = false, tried = false;
     const buttons = q.choices.map(item => {
       const el = button('number-choice pattern-choice', item, () => {
         if (solved || el.disabled) return;
         onAttempt?.(item === q.answer);
         if (item !== q.answer) {
-          tried = true;
           el.classList.add('retry');
           el.disabled = true;
           hint();
@@ -164,7 +209,7 @@ export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = 
       return el;
     });
     choices.append(...buttons);
-    root.replaceChildren(status, make('p', 'game-intro', 'Which number comes next?'), card, choices, feedback, actions);
+    root.replaceChildren(status, make('p', 'game-intro', q.prompt), card, choices, feedback, actions);
     if (focus) track.focus();
   }
 

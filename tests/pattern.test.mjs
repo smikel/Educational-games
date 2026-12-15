@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { makePatternRound, patternHint } from '../dist/pattern.mjs';
+import { makePatternRound, makePatternPractice, patternHint } from '../dist/pattern.mjs';
 
 test('the six numbers follow one taught rule, with one matching choice', () => {
   let seed = 8;
@@ -41,4 +41,43 @@ test('the six numbers follow one taught rule, with one matching choice', () => {
   assert.equal(slots.size, 4);
 });
 
-
+test('ten different, solvable patterns per year, even when random draws repeat', () => {
+  let state = 43;
+  const random = () => ((state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 2 ** 32);
+  for (const year of [3,4,5,6]) {
+    for (let i = 0; i < 502; i++) {
+      const tasks = makePatternPractice(year, i === 0 ? () => 0 : i === 1 ? () => .999999 : random);
+      assert.equal(tasks.length,10);
+      assert.equal(new Set(tasks.map(q => q.sequence.join(','))).size,10);
+      if (year === 3) assert.deepEqual(tasks.map(q => q.jumps[0]), [2,5,10,-5,-10,2,5,10,-5,-10]);
+      if (year === 4 || year === 6) assert.deepEqual(tasks.map(q => q.kind),
+        ['up','down','growing','double','alternate','up','down','growing','double','alternate']);
+      if (year === 5) assert.deepEqual(tasks.map(q => q.kind),
+        ['up','down','growing','halve','common','up','down','growing','halve','common']);
+      for (const q of tasks) {
+        const {sequence, choices, answer, kind} = q;
+        assert.equal(choices.length,4);
+        assert.equal(new Set(choices).size,4);
+        assert.ok(choices.includes(answer) && choices.every(x => !sequence.includes(x)));
+        const scale = year === 6 ? 10 : 1;
+        assert.ok([...sequence, ...choices].every(x => x > 0 && Number.isInteger(x * scale)));
+        assert.equal(sequence.some(x => !Number.isInteger(x)), year === 6);
+        const terms = [...sequence,answer].map(x => x * scale);
+        const jumps = terms.slice(1).map((v,j) => v - terms[j]);
+        if (kind === 'double') assert.ok(terms.slice(1).every((v,j) => v === terms[j]*2));
+        else if (kind === 'halve') assert.ok(terms.slice(1).every((v,j) => v === terms[j]/2));
+        else if (kind === 'alternate') assert.ok(jumps.every((v,j) => v === jumps[j%2]));
+        else if (kind === 'growing') assert.ok(jumps.every((v,j) => v === (j+1)*jumps[0]));
+        else assert.ok(jumps.every(v => v === jumps[0]));
+        if (kind === 'common') {
+          const [a,b] = q.prompt.match(/\d+/g).map(Number);
+          assert.ok(terms.every(v => v%a === 0 && v%b === 0));
+          for (let n = sequence.at(-1)+1; n < answer; n++) assert.ok(n%a || n%b);
+        }
+        assert.ok(patternHint(q).length > 10);
+        assert.ok(q.fact.endsWith('= ' + answer));
+        assert.doesNotMatch(q.fact + patternHint(q),/\.\d{2}/);
+      }
+    }
+  }
+});
