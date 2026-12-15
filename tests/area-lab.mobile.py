@@ -72,7 +72,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
     def press(label):
         hit(game.get_by_role('button',name=label,exact=True))
     def answer(index,label):
-        group=board.locator('.y3-row[role=group]').nth(index)
+        group=board.locator('.y3-row[role=group]:not(.al-controls)').nth(index)
         hit(group.get_by_role('button',name=label,exact=True))
     def score(key):
         return int(page.locator('#buddy-'+key).inner_text())
@@ -83,14 +83,12 @@ def play(browser,url,w,h,assist=False,maximum=False):
         assert board.locator('.al-picture').evaluate_all('fs => fs.every(f=>f.getAttribute("aria-label"))')
     for year,tasks in (largest if maximum else rounds).items():
         page.locator('#year-level').select_option(str(year))
-        if year in (3,5):
-            hit(page.locator('#home a[href="#skills"]'))
-            page.wait_for_selector('#game a[href="#area-lab"]')
-            assert game.locator('a[href="#area-lab"]').count()==1
-            hit(game.locator('a[href="#area-lab"]'))
-        else:
-            hit(page.locator('#home a[href="#area-lab"]'))
+        hit(page.get_by_role('button',name='Maths',exact=True))
+        hit(page.locator('#home a[href="#area-lab"]'))
         page.wait_for_selector('.al-board')
+        # Each seeded batch has the same five scored puzzles, then the shared
+        # round wrapper replays them after checking for unseen variants.
+        tasks=[*tasks,*tasks[1:]]
         for index,(action,*answers) in enumerate(tasks):
             assert check.is_disabled()
             layout()
@@ -109,6 +107,23 @@ def play(browser,url,w,h,assist=False,maximum=False):
                     if flag=='#': hit(cells.nth(i))
                 if wrong and year==3: hit(cells.first)
                 if wrong and year==4: hit(cells.nth(5))
+                if year==4 and index==5:
+                    before=board.locator('.al-status').inner_text()
+                    assert before=='Tiles placed: 6'
+                    toggle=board.get_by_role('button',name='Inspect tile sides')
+                    hit(toggle)
+                    first=cells.first
+                    if w<500: first.tap()
+                    else: first.press('Space')
+                    details=board.locator('.al-inspection').inner_text()
+                    expected=['Top: fence','Right: shared join','Bottom: shared join','Left: fence']
+                    assert all(label in details for label in expected),details
+                    assert first.get_attribute('data-paved')=='true' and first.get_attribute('data-examined')=='true'
+                    assert board.locator('.al-status').inner_text()==before
+                    assert cells.evaluate_all('cells => cells.some(cell=>cell.disabled && cell.dataset.paved==="false")')
+                    hit(toggle)
+                    assert board.locator('.al-inspection').is_hidden()
+                    assert board.locator('.al-status').inner_text()==before
             if action.startswith('f'):
                 sequence=action[1:]
                 if maximum: sequence=sequence[::-1].translate(str.maketrans('LRDU','RLUD'))
@@ -117,7 +132,9 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 press(directions[sequence[0]])
                 press('Undo')
                 assert game.get_by_role('button',name='Undo').is_disabled()
-                for ch in sequence: press(directions[ch])
+                for ch in sequence:
+                    if w<500: press(directions[ch])
+                    else: board.get_by_role('button',name='Up',exact=True).press('Arrow'+directions[ch])
                 assert 'Loop closed' in board.locator('.al-status').inner_text()
             if action.startswith(('r','d')):
                 name='Rows' if action.startswith('r') else 'Down'
@@ -139,7 +156,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 expected={3:'A dot',4:'striped path',5:'square units',6:'full rows'}[year]
                 assert expected in feedback.inner_text(),feedback.inner_text()
                 assert check.is_disabled()
-                assert score('carrots')==6*(year-3)+index
+                assert score('carrots')==11*(year-3)+index
                 if year==3: hit(cells.first)
                 if year==4: hit(cells.nth(5))
                 if year==5: answer(0,answers[0])
@@ -150,11 +167,11 @@ def play(browser,url,w,h,assist=False,maximum=False):
             press('Check')
             assert 'Yes!' in feedback.inner_text(),(year,index,game.inner_text())
             assert feedback.evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight+1')
-            assert score('carrots')==6*(year-3)+index+1
+            assert score('carrots')==11*(year-3)+index+1
             assert score('stars')==year-3
-            press('Start challenges' if index==0 else 'Finish' if index==5 else 'Next')
+            press('Start challenges' if index==0 else 'Finish' if index==10 else 'Next')
         assert score('stars')==year-2
-        earned=3 if assist else 5
+        earned=8 if assist else 10
         assert str(earned)+' without hints' in game.locator('.round-end').inner_text()
         if assist:
             assert page.locator('#buddy-closet').is_hidden()
@@ -168,7 +185,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
     assert page.locator('#year-level').input_value()=='6'
     hit(page.locator('#home a[href="#area-lab"]'))
     page.wait_for_selector('.al-board')
-    assert score('carrots')==24 and score('stars')==4
+    assert score('carrots')==44 and score('stars')==4
     assert not errors,errors
     print(w,'×',h,'Years 3–6 passed, assisted:',assist,'maximum:',maximum,flush=True)
     context.close()

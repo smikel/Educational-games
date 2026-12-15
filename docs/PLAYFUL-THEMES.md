@@ -26,7 +26,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | Berry Baskets (`berries`) | Strawberry Stand (built) | Smiling strawberries form exact rows; blueberries distinguish split groups by shape. Baskets show one visible berry per item. |
 | Measure Lab (`measures`) | Moth’s Tailor Shop | Line up ribbon at ruler zero or fill a marked jug. Major and minor ticks, scale values and units stay clear. |
 | Data Lab (`data-lab`) | Penguin Weather Bureau | Sort weather cards and plot them on a labelled chart. The penguin stays off the axes. |
-| Area Lab (`area-lab`) | Turtle Courtyard | Lay square paving to show area, then trace the boundary for perimeter. Keep square units and length units distinct. |
+| Area Lab (`area-lab`) | Turtle Courtyard (built) | Lay square paving and walk a turtle along the actual boundary. In fenced court challenges, select a placed tile to see its solid fence sides and dashed shared joins without moving anything or revealing the total. |
 | Solid Lab (`solid-lab`) | Tiny Toy Factory | Build toy cubes by layer or fold flat carton panels. Crisp edges make visible and hidden cubes distinguishable. |
 | Place Value Lab (`place-lab`) | Squirrel Acorn Bank | Sort acorns into labelled ones, tens and hundreds trays. Show the exchange of ten into one bundle without tiny-count clutter. |
 | Angle Lab (`angle-lab`) | Doughnut Bakery (built) | Frosting follows the exact turn around the centre. Rays and degree marks stay clear for acute, obtuse, reflex and full turns. |

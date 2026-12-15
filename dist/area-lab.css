@@ -1,5 +1,7 @@
-/* Green tiles are area, ochre sides are perimeter. Shapes also use dots and line weight. */
-.al-board{font-variant-numeric:tabular-nums;background:#f6f4df;border-color:#cdbb86}
+/* Turtle courtyard: equal paving squares inside, a solid fence outside. */
+.al-board{font-variant-numeric:tabular-nums;background:#fbf6e8;border-color:#c9b795}
+.al-yard-banner{display:flex;align-items:center;justify-content:center;gap:.45rem;margin:0 auto .35rem;color:#294a37;font-size:1rem;font-weight:780}
+.al-yard-turtle{display:block;width:2.5rem;height:1.85rem;flex:none}
 .al-caption,.al-status{text-align:center;font-weight:700;line-height:1.3;color:#2a5240}
 .al-status{margin:.34rem auto 0;font-size:.93rem;min-height:1.3em}
 .al-picture{max-width:16rem;margin:.34rem auto;display:grid;place-items:center}
@@ -11,12 +13,28 @@
 .al-grid{display:grid;gap:0;grid-template-columns:repeat(var(--across),1fr);max-width:calc(3.25rem * var(--across));margin:.55rem auto .3rem;border:1px solid #b08b68}
 #game .al-grid button.al-cell{display:grid;place-items:center;aspect-ratio:1;width:100%;min-width:44px;min-height:44px;border:1px solid #a6b19d;border-radius:0;background:#fffcde;color:#835529;font-size:1.55rem;font-weight:700;line-height:1;padding:0;box-shadow:none;touch-action:manipulation}
 #game .al-grid button.al-path{background:repeating-linear-gradient(135deg,#efead7 0 6px,#cecab0 6px 9px)}
-#game .al-grid button.al-cell[aria-pressed=true]{background:#b7e39a;color:#184d40}
-#game .al-grid button.al-path[aria-pressed=true]{background:#ffd2c4;color:#90392c}
+#game .al-grid button.al-cell[data-paved=true]{background:#cce4b5;color:#24523e}
+#game .al-grid button.al-path[data-paved=true]{background:#ffd2c4;color:#90392c}
+.al-cell:not(.al-path)[data-paved=true] .al-stamp{width:48%;aspect-ratio:1;background:#b5d395;border:1.5px solid #669252;border-radius:21%;transform:rotate(45deg)}
+#game .al-grid button.al-cell[data-examined=true]{background:#fff1be;box-shadow:inset 0 0 0 2px #fff9e4}
+#game .al-grid button.al-cell[data-examined=true] .al-stamp{background:#f6d98c;border-color:#8c681e}
 #game .al-grid button.al-cell.al-side-0{border-top:4px solid #86461b}
 #game .al-grid button.al-cell.al-side-1{border-right:4px solid #86461b}
 #game .al-grid button.al-cell.al-side-2{border-bottom:4px solid #86461b}
 #game .al-grid button.al-cell.al-side-3{border-left:4px solid #86461b}
+#game .al-grid button.al-cell.al-join-0{border-top:3px dashed #3d624e}
+#game .al-grid button.al-cell.al-join-1{border-right:3px dashed #3d624e}
+#game .al-grid button.al-cell.al-join-2{border-bottom:3px dashed #3d624e}
+#game .al-grid button.al-cell.al-join-3{border-left:3px dashed #3d624e}
+.al-inspect-tools{display:flex;justify-content:center;margin:.4rem auto 0}
+#game .al-board .al-inspect{min-width:44px;min-height:44px;padding:.35rem .7rem;color:#34523b;background:#fffdf4;border:1px solid #829779;border-radius:.65rem;font-size:1rem;font-weight:740;touch-action:manipulation}
+#game .al-board .al-inspect[aria-pressed=true]{background:#34523b;color:white;border-color:#244630}
+.al-inspection:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .45rem;max-width:19rem;margin:.45rem auto;padding:.48rem;border:1px solid #bdc8ad;border-radius:.55rem;background:#fffdf4;color:#304935;font-size:.94rem;line-height:1.25}
+.al-inspection p,.al-inspection strong{grid-column:1/-1;margin:0}
+.al-inspection[hidden]{display:none}
+.al-inspection span{display:flex;align-items:center;gap:.35rem}
+.al-inspection span::before{content:'';flex:none;width:.9rem;border-top:3px solid #86461b}
+.al-inspection .al-inspection-join::before{border-top:3px dashed #3d624e}
 #game .al-grid button.al-cell:focus-visible{z-index:1;outline-offset:-4px}
 #game .al-board button:active:not(:disabled){scale:none;transform:none}
 #game .y3-maths .al-board .y3-row button{min-width:44px;min-height:44px;padding:.3rem .08rem;font-size:1rem}

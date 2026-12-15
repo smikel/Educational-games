@@ -1,7 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { measurePlot, fenceLoop, moveFence, checkDesign, clippedMeasures, makeAreaRound } from '../dist/area-lab.mjs';
+import { measurePlot, fenceLoop, moveFence, checkDesign, clippedMeasures, makeAreaRound, paverSides } from '../dist/area-lab.mjs';
 import { mathsCoverage } from '../dist/maths-coverage.mjs';
+import { practiceRound } from '../dist/practice-round.mjs';
 
 const pairs = p => p.flatMap((r,y)=>[...r].flatMap((c,x)=>c==='#'?[[x,y]]:[]));
 // Independent check: start with four edges per square. Subtract two for each
@@ -36,6 +37,19 @@ test('Area Lab: all 4,096 player designs use square units for fill and never bil
   assert.throws(()=>fenceLoop(['#.#']));
   assert.throws(()=>fenceLoop(['###','#.#','###']));
   assert.throws(()=>fenceLoop(['...']));
+});
+
+test('Turtle Courtyard: a tile inspection counts every exposed unit edge but never an internal join',()=>{
+  for(const p of plots) {
+    const sides=pairs(p).flatMap(([x,y])=>paverSides(p,x,y));
+    const len=sides.filter(side=>side==='fence').length;
+    assert.equal(len,reference(p).perimeter,p.join('/'));
+    assert.equal(sides.filter(side=>side==='join').length,reference(p).area*4-len,p.join('/'));
+  }
+  assert.deepEqual(paverSides(['##','#.'],0,0),['fence','join','join','fence']);
+  assert.deepEqual(paverSides(['##','#.'],1,0),['fence','fence','fence','join']);
+  assert.deepEqual(paverSides(['#.','.#'],0,0),['fence','fence','fence','fence'],'diagonal contact does not remove an edge');
+  assert.deepEqual(paverSides(['#.','.#'],1,0),[],'only placed stones can be inspected');
 });
 
 const range=[0,.249,.25,.334,.45,.5,.62,.68,.75,.999999];
@@ -147,4 +161,15 @@ test('Area Lab: progression separates arrays, informal estimates, scaled regular
     }
   }
   assert.deepEqual(makeAreaRound(undefined,()=>0),makeAreaRound(3,()=>0));
+});
+
+test('Area Lab: the in-game journey still has one unscored warmup and ten scored challenges for every year',()=>{
+  for(const year of [3,4,5,6]) {
+    for(const sample of range) {
+      const round=practiceRound(()=>makeAreaRound(year,()=>sample));
+      assert.equal(round.length,11);
+      assert.equal(round.filter(task=>task.practice).length,1);
+      assert.ok(round[0].practice);
+    }
+  }
 });

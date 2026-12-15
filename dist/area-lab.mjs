@@ -3,8 +3,15 @@ import {mountJourney} from './year3-maths.mjs';
 
 function rectangle(w,h) { return Array(h).fill('#'.repeat(w)); }
 const steps=[[0,-1],[1,0],[0,1],[-1,0]];
+const sideNames=['Top','Right','Bottom','Left'];
 const corners=[[0,0],[1,0],[1,1],[0,1]];
 const present=(plot,x,y)=>plot[y]?.[x]==='#';
+
+// Inspect one tile, not the whole answer. A corner touch does not make a join.
+export function paverSides(plot,x,y) {
+  if(!present(plot,x,y)) return [];
+  return steps.map(([dx,dy])=>present(plot,x+dx,y+dy)?'join':'fence');
+}
 
 // Each shared side contributes zero to perimeter. Exposed sides run clockwise.
 // A design can have several pieces; a fence puzzle must have exactly one loop.
@@ -166,11 +173,16 @@ function picture(host,plot,{track,travel=0,clip=false,dimensions=false,label=''}
   if(track) {
     const done=travel<0?track.slice(travel-1).reverse():track.slice(0,travel+1);
     const [x,y]=position(track,travel);
-    alt+='. Starting corner ('+track[0].join(', ')+'). Current corner ('+x+', '+y+'). Right increases the first number; down increases the second.';
+    alt+='. Starting corner ('+track[0].join(', ')+'). Turtle is at corner ('+x+', '+y+'). Right increases the first number; down increases the second.';
     art+='<polyline points="'+done.map(pt).join(' ')+'" stroke="#234d83" stroke-width="6" stroke-linejoin="round" fill="none"/>';
     art+=track.slice(0,-1).map(([a,b])=>'<circle cx="'+px(a)+'" cy="'+px(b)+'" r="3.5" fill="#6b401c"/>').join('');
     art+='<circle cx="'+px(track[0][0])+'" cy="'+px(track[0][1])+'" r="6" fill="#fff" stroke="#234d83" stroke-width="2.5"/>';
-    art+='<circle cx="'+px(x)+'" cy="'+px(y)+'" r="8" fill="#ffbd42" stroke="#5f3719" stroke-width="2.5"/>';
+    art+='<g transform="translate('+pt([x,y])+')" data-turtle-position="'+x+','+y+'">'+
+      '<circle r="9.5" fill="#fff8d7" stroke="#3d4d2b" stroke-width="1.7"/>'+
+      '<path d="M-6 0-8 2-5 2M-3-4-5-6M3-4 5-6M-3 4-5 6M3 4 5 6" fill="none" stroke="#285340" stroke-width="1.4" stroke-linecap="round"/>'+
+      '<ellipse cx="0" cy="0" rx="5.3" ry="4.6" fill="#bcd392" stroke="#285340" stroke-width="1.3"/>'+
+      '<circle cx="6" cy="0" r="2.2" fill="#8dbc83" stroke="#285340" stroke-width="1"/><circle cx="6.7" cy="-.5" r=".55" fill="#24392f"/>'+
+      '</g>';
   }
   if(dimensions) {
     art+='<g fill="#23483a" font-size="16" font-weight="750" text-anchor="middle"><text x="'+rw/2+'" y="-6">'+w+' m</text>'+
@@ -220,6 +232,11 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
   }
   const result=(ok,message)=>({ok,message});
   const {plot,unit,w,h}=q;
+  const bridge=add('div','al-yard-banner');
+  const turtle=element('img','al-yard-turtle');
+  turtle.src=new URL('./courtyard-turtle.svg',import.meta.url).href;
+  turtle.alt='';
+  bridge.append(turtle,element('span','','Turtle Courtyard'));
 
   if(q.kind==='cover' || q.kind==='design') {
     const design=q.kind==='design';
@@ -227,9 +244,10 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
     const selected=blank.map(row=>Array(row.length).fill(false));
     const shape=()=>selected.map(row=>row.map(v=>v?'#':'.').join(''));
     const scale=q.scale??1;
+    let inspecting=false, inspected=null;
     if(design) {
-      prompt=q.perimeter?'Make one garden with a single fence: '+q.area+' m² inside and '+q.perimeter+' m of fence.':
-        'Make one flower bed with '+q.area+' equal tiles.';
+      prompt=q.perimeter?'Pave one courtyard: '+q.area+' m² inside and one fence of '+q.perimeter+' m.':
+        'Pave one courtyard with '+q.area+' equal tiles.';
       caption(q.perimeter?'One square = 1 m². One edge = 1 m.':'Join your tiles along their sides.');
       tip=q.perimeter?'Tiles side by side share a join. No fence goes on the join. Try moving an end tile.':
         'Start with a row. Add the rest above or below it, touching along sides.';
@@ -240,7 +258,7 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
       const tile=unit==='tile';
       const side=scale+' '+unit;
       const area=m.area*scale*scale,edge=m.perimeter*scale;
-      prompt=tile?'Tile Bunny’s mat. Tap each dot once.':
+      prompt=tile?'Pave the turtle’s mat. Tap each dot once.':
         unit==='cm'?'Cover the dotted patch on a card.':'Plant the dotted garden plots.';
       caption(tile?'Use equal square tiles, without gaps.':'Each square is '+side+' on each side.');
       tip=tile?'One row has '+plot[0].length+' tiles. Count a whole row at a time.':
@@ -249,6 +267,17 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
         m.area+' squares'+(scale===2?' of 4 m²':'')+' cover '+area+' '+unit+'².'+
           (q.border?' The '+m.perimeter+' outside edges need '+edge+' '+unit+' of border.':'');
     }
+    let inspectButton;
+    if(design&&q.perimeter) {
+      const tools=add('div','al-inspect-tools');
+      inspectButton=button('Inspect tile sides',()=>{
+        inspecting=!inspecting;
+        inspected=null;
+        update(false);
+      },'al-inspect');
+      inspectButton.setAttribute('aria-pressed','false');
+      tools.append(inspectButton);
+    }
     const grid=add('div','al-grid');
     grid.setAttribute('role','group');
     grid.setAttribute('aria-label',design?'Design a garden':'Cover the dotted squares');
@@ -256,31 +285,70 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
     const buttons=[];
     blank.forEach((row,y)=>[...row].forEach((target,x)=>{
       const cell=button('',()=>{
+        if(inspecting) {
+          if(selected[y][x]) inspected={x,y};
+          update(false);
+          return;
+        }
         selected[y][x]=!selected[y][x];
         update();
       },'al-cell'+(target==='.'?' al-path':''));
       cell.setAttribute('aria-label','Row '+(y+1)+', column '+(x+1)+(design?'':target==='.'?', striped path':', dotted patch'));
-      buttons.push({cell,x,y});
+      const stamp=element('span','al-stamp');
+      stamp.setAttribute('aria-hidden','true');
+      cell.append(stamp);
+      buttons.push({cell,stamp,x,y});
       grid.append(cell);
     }));
     const status=design?live():null;
-    function update() {
+    const inspection=inspectButton?add('div','al-inspection'):null;
+    if(inspection) {
+      inspection.setAttribute('role','status');
+      inspection.setAttribute('aria-atomic','true');
+      inspection.hidden=true;
+    }
+    function update(advance=true) {
       const current=shape();
-      for(const {cell,x,y} of buttons) {
+      if(inspectButton) inspectButton.setAttribute('aria-pressed',String(inspecting));
+      grid.dataset.mode=inspecting?'inspect':'pave';
+      for(const {cell,stamp,x,y} of buttons) {
         const filled=selected[y][x];
-        cell.setAttribute('aria-pressed',String(filled));
-        cell.textContent=filled?(blank[y][x]==='.'?'×':'✿'):design?'+':blank[y][x]==='.'?'':'•';
-        if(design) steps.forEach(([dx,dy],i)=>{
-          cell.classList.toggle('al-side-'+i,filled&&!present(current,x+dx,y+dy));
-        });
+        const examined=inspecting&&inspected?.x===x&&inspected?.y===y;
+        cell.dataset.paved=String(filled);
+        cell.dataset.examined=String(examined);
+        cell.setAttribute('aria-pressed',String(inspecting?examined:filled));
+        cell.disabled=inspecting&&!filled;
+        if(design) cell.setAttribute('aria-label','Row '+(y+1)+', column '+(x+1)+(inspecting&&filled?', paved tile':''));
+        stamp.textContent=filled?(blank[y][x]==='.'?'×':''):design?'+':blank[y][x]==='.'?'':'•';
+        if(design) {
+          const sides=paverSides(current,x,y);
+          steps.forEach((_,i)=>{
+            cell.classList.toggle('al-side-'+i,sides[i]==='fence');
+            cell.classList.toggle('al-join-'+i,examined&&sides[i]==='join');
+          });
+        }
       }
-      if(design) status.textContent='Tiles placed: '+measurePlot(current).area;
-      refresh();
+      if(design) {
+        const placed='Tiles placed: '+measurePlot(current).area;
+        if(status.textContent!==placed) status.textContent=placed;
+      }
+      if(inspection) {
+        inspection.hidden=!inspecting;
+        if(inspected) {
+          const {x,y}=inspected;
+          const sides=paverSides(current,x,y);
+          inspection.replaceChildren(element('strong','','Tile at row '+(y+1)+', column '+(x+1)),
+            ...sides.map((kind,i)=>element('span','al-inspection-'+kind,sideNames[i]+': '+(kind==='fence'?'fence':'shared join'))));
+        } else inspection.replaceChildren(element('p','',current.some(row=>row.includes('#'))?
+          'Pick a placed tile to see its fence sides and joins.':
+          'No tiles yet. Turn off inspection and lay a tile first.'));
+      }
+      if(advance) refresh();
     }
     ready=()=>selected.some(row=>row.includes(true));
     update();
     if(design) {
-      note('Tap to plant or remove a tile. Join sides, not just corners.'+(q.perimeter?' Count the thick outside edges.':''));
+      note('Tap to lay or lift a paving tile. Join sides, not just corners.'+(q.perimeter?' Solid lines mark outside edges.':''));
       checkMoves=()=>checkDesign(shape(),q.area,q.perimeter);
     } else {
       const m=measurePlot(plot);
@@ -302,26 +370,38 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
     const loop=fenceLoop(plot);
     const distance=loop.length-1,area=measurePlot(plot).area;
     let moved=0;
-    prompt='Follow the fence all the way round. Use the arrows to move the gold dot.';
-    caption(informal?'One step = one stick.':'One step = 1 m.');
+    prompt='Walk the turtle around the fence. One move follows one outside edge.';
+    caption((informal?'One step = one stick.':'One step = 1 m.')+' Use the direction buttons or arrow keys.');
     const frame=add('div','al-picture');
     const controls=add('div','y3-row al-controls');
     const status=live();
-    const arrows=['Up','Right','Down','Left'].map((name,i)=>{
-      const b=button(['↑','→','↓','←'][i],()=>{
-        const next=moveFence(loop,moved,i);
-        if(next===moved) {
-          status.textContent='Stay on the dotted edge. Use Undo to go back.';
-          return;
-        }
-        moved=next;
-        update();
-      });
+    function walk(i) {
+      if(ready()) return;
+      const next=moveFence(loop,moved,i);
+      if(next===moved) {
+        status.textContent='Stay on the dotted edge. Use Undo to go back.';
+        return;
+      }
+      moved=next;
+      update();
+      if(ready()) undo.focus({preventScroll:true});
+    }
+    const directionNames=['Up','Right','Down','Left'];
+    const arrows=directionNames.map((name,i)=>{
+      const b=button(['↑','→','↓','←'][i],()=>walk(i));
       b.setAttribute('aria-label',name);
       return b;
     });
     const undo=button('Undo',()=>{moved-=Math.sign(moved);update();});
     controls.append(arrows[3],arrows[0],arrows[2],arrows[1],undo);
+    controls.setAttribute('role','group');
+    controls.setAttribute('aria-label','Walk the turtle using direction buttons or arrow keys');
+    controls.addEventListener('keydown',event=>{
+      const direction=event.key.startsWith('Arrow')?directionNames.indexOf(event.key.slice(5)):-1;
+      if(direction<0||arrows.every(btn=>btn.disabled)||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey) return;
+      event.preventDefault();
+      walk(direction);
+    });
     ready=()=>Math.abs(moved)===distance;
     function update(){
       picture(frame,plot,{track:loop,travel:moved});
@@ -383,7 +463,7 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
       why='Length × width gives '+target+' m². Going around all four sides uses '+q.perimeter+' m. Turning the design also works.';
     } else if(sharing||inverse) {
       prompt=sharing?'Lay '+target+' tiles in rows of '+w+'. Set the number of rows.':
-        'Bunny has '+target+' m² of grass. Make a rectangle '+w+' m across. Set the other side.';
+        'The turtle has '+target+' m² of grass. Make a rectangle '+w+' m across. Set the other side.';
       tip='How many groups of '+w+' make '+target+'? Divide the total by '+w+'.';
       why=target+' ÷ '+w+' = '+h+'. '+h+' rows of '+w+' make '+target+(sharing?' tiles.':' square metres.');
     } else {
