@@ -17,7 +17,7 @@ def run(browser, width):
         'node', '--input-type=module', '-e', """
         import {dialogueSession,captionDraft,initialEdit} from './dist/english-dialogue-studio-rounds.mjs';
         const d={};
-        for(const y of [3,4,5]) {
+        for(const y of [3,4,5,6]) {
           d[y]=dialogueSession(y,()=>Number(process.argv[1]));
           for(const q of d[y]) for(const step of q.steps) {
             step.clean=captionDraft(step,step.fields.map(f=>f.key));
@@ -38,7 +38,7 @@ def run(browser, width):
     page.on('requestfailed',lambda req: errors.append(req.url))
     page.on('request',lambda req: errors.append(req.url) if not req.url.startswith('https://dialogue.test/') else None)
     page.route('https://dialogue.test/**',serve)
-    panel = page.locator('.dialogue-studio-game')
+    panel = page.locator('.dialogue-studio-game:visible')
     carrots = stars = 0
 
     def button(label):
@@ -57,7 +57,7 @@ def run(browser, width):
         if os.getenv('DIALOGUE_SCREENSHOTS'):
             page.screenshot(path=str(Path(os.environ['DIALOGUE_SCREENSHOTS'])/f'dialogue-{width}-{name}.png'),full_page=True)
 
-    for year in [3,4,5]:
+    for year in [3,4,5,6]:
         page.goto(f'https://dialogue.test/?year={year}')
         if width==320:
             tap('English')
@@ -103,16 +103,26 @@ def run(browser, width):
                         v = next(x for x in f['options'] if x!=v)
                     if not names or v:
                         pick(j,v)
+                    if j==0:
+                        chosen_draft=v
                 assert button('Check').is_enabled()
                 if wrong:
                     tap('Check')
                     assert button('Check').is_disabled()
                     assert panel.locator('.ds-fix').get_attribute('aria-label')==first['label']
-                    assert panel.locator('.english-feedback').inner_text()==first['hint']
+                    assert panel.locator('.english-feedback').inner_text()==first.get('corrections',{}).get(chosen_draft,first['hint'])
                     assert int(page.locator('#buddy-carrots').inner_text())==carrots
                     pick(0,first['key'])
                 assert panel.locator('.ds-draft').inner_text()==s['clean']
                 assert button('Check').is_enabled()
+                if year==6 and i==2 and n==0:
+                    tap('Year 5 review')
+                    layout('comma')
+                    assert panel.get_attribute('data-year')=='5'
+                    tap('Year 6: Audience edits')
+                    layout('audience')
+                    assert panel.locator('.ds-draft').inner_text()==s['clean']
+                    assert button('Check').is_enabled()
                 layout(s['kind'])
                 if i==2 or i==0:
                     capture(s['kind'])
@@ -142,16 +152,21 @@ def run(browser, width):
     page.goto('https://dialogue.test/?year=6')
     page.locator('#home a[href="#dialogue-studio"]').tap()
     panel.wait_for()
+    layout('audience')
+    assert page.locator('#game-level-note').is_hidden()
+    tap('Year 5 review')
     layout('comma')
-    assert page.locator('#game-level-note').inner_text()=='Year 5 practice'
+    assert button('Year 5 review').get_attribute('aria-pressed')=='true'
     page.reload()
     panel.wait_for()
-    assert page.locator('#game-level-note').inner_text()=='Year 5 practice'
-    assert int(page.locator('#buddy-stars').inner_text())==3
-    assert int(page.locator('#buddy-carrots').inner_text())==33
+    layout('audience')
+    assert page.locator('#year-badge').inner_text()=='YEAR 6'
+    assert button('Year 6: Audience edits').get_attribute('aria-pressed')=='true'
+    assert int(page.locator('#buddy-stars').inner_text())==4
+    assert int(page.locator('#buddy-carrots').inner_text())==44
     assert not errors, errors
     ctx.close()
-    print(f'{width}px Dialogue Studio: native levels, touch edits, undo, report, Year 6 revision label, awards and reload passed.')
+    print(f'{width}px Dialogue Studio: native levels, audience draft and reason, preserved Year 5 review, awards and reload passed.')
 
 
 if __name__ == '__main__':

@@ -8,7 +8,7 @@ Australian Curriculum v9 gives the year-by-year progression. NSW groups the corr
 | Subject | Game ready at this year | Partly covered | Game needed | Adult-led practice |
 | --- | ---: | ---: | ---: | ---: |
 | Maths | 23 | 0 | 0 | 1 |
-| English | 16 | 2 | 0 | 5 |
+| English | 17 | 2 | 0 | 4 |
 
 A ready game gives suitable practice at this level, not proof of mastery. A partial row only covers some of the skill or links earlier practice. Adult-led does not count as a completed mini-game.
 
@@ -45,7 +45,7 @@ A ready game gives suitable practice at this level, not proof of mastery. A part
 
 | Strand | Key concept | Syllabus reference | Status | Game | Practice or next work |
 | --- | --- | --- | --- | --- | --- |
-| Language | Formality and social distance | AC9E6LA01, EN3-OLC-01 | [~] Practise together | — | Role-play asking for support from a close friend and a public official. Compare what sounds respectful. |
+| Language | Formality and social distance | AC9E6LA01, EN3-OLC-01 | [x] Game ready | Dialogue Studio | Keep the same facts when drafting messages for familiar and more formal settings. Match each wording choice to its audience. |
 | Language | Spotting bias in different voices | AC9E6LA02, EN3-RECOM-01 | [x] Game ready | Story Sleuth | Compare reports of one event and highlight wording or missing information that reveals a slant. |
 | Language | How writers adapt a familiar form | AC9E6LA03, EN3-RECOM-01 | [x] Game ready | Bunny Post | Rework a short source for new readers, retaining its central fact while changing how it starts and finishes. |
 | Language | Repetition that holds ideas together | AC9E6LA04, EN3-CWT-01 | [x] Game ready | Paragraph Patch | Trace linked words to rebuild a paragraph. Reject one sentence that echoes a word but breaks the idea. |
@@ -131,7 +131,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | What it covers | Game coverage | Games |
 | --- | --- | --- | --- |
-| AC9E6LA01 | Explain how formality and social distance affect language choices. | Practise together | — |
+| AC9E6LA01 | Explain how formality and social distance affect language choices. | Playable practice linked | Dialogue Studio |
 | AC9E6LA02 | Distinguish neutral from subjective expression, explain their uses and detect bias. | Playable practice linked | Story Sleuth |
 | AC9E6LA03 | Explain how writers adapt the usual stages, phases and language of subject-area texts to suit their aims. | Playable practice linked | Bunny Post |
 | AC9E6LA04 | Connect ideas deliberately through repetition and associations between words. | Playable practice linked | Paragraph Patch |
@@ -159,6 +159,7 @@ Each official content-description code appears once per subject. Descriptions ar
 
 | Code | Not yet evidenced in a game |
 | --- | --- |
+| AC9E6LA01 | Independently rehearse the same message for several relationships and settings, then respond to a real listener’s feedback. |
 | AC9E6LA03 | Explain larger structural changes, including altered stages and phases in other subjects, beyond rewriting an opening and conclusion. |
 | AC9E6LA05 | Compare different kinds of embedded clause and their effect, beyond attaching a relative clause to its noun. |
 | AC9E6LA07 | Compare a table, picture and graph with the surrounding text. Explain what each contributes rather than just locating a detail. |

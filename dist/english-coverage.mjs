@@ -249,8 +249,8 @@ export const englishCoverage = {
   ],
   6: [
     { id: 'en6-la01', strand: 'Language', concept: 'Formality and social distance',
-      evidence: ['AC9E6LA01', 'EN3-OLC-01'], status: 'together', games: [],
-      practice: 'Role-play asking for support from a close friend and a public official. Compare what sounds respectful.' },
+      evidence: ['AC9E6LA01', 'EN3-OLC-01'], status: 'playable', games: ['dialogue-studio'],
+      practice: 'Keep the same facts when drafting messages for familiar and more formal settings. Match each wording choice to its audience.' },
     { id: 'en6-la02', strand: 'Language', concept: 'Spotting bias in different voices',
       evidence: ['AC9E6LA02', 'EN3-RECOM-01'], status: 'playable', games: ['sleuth'],
       practice: 'Compare reports of one event and highlight wording or missing information that reveals a slant.' },

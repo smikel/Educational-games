@@ -14,7 +14,10 @@ const symbols = {
   '?’':'Question + close','’?':'Close + question',',’':'Comma + close','’,':'Close + comma',
   '‘My':'Open + capital','‘my':'Open + small','My':'No quote'
 };
+const panelLabel=step=>step.kind==='audience'?(step.publicDraft?'More formal message':'Conversational message'):editLabels[step.kind];
+
 const coach = {
+  audience:'A friend may know your shorthand. A new reader may need exact names or times. Match the wording to the situation without changing the facts.',
   contract:'An apostrophe can take a missing letter’s place. For example, it is becomes it’s.',
   direct:'Keep the exact words inside single speech marks. Try each change in the speech bubble.',
   report:'A report tells the meaning without quotes. Use the speaker’s name and pronouns from the original bubble.',
@@ -22,7 +25,7 @@ const coach = {
   names:'For a shared item, mark the last name. For separate items, mark both names.'
 };
 
-export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,onAttempt,onComplete}={}) {
+function mountDialogueRound(host,{year=3,rng=Math.random,onRoundStart,onAttempt,onComplete}={}) {
   const doc = host.ownerDocument;
   const root = el('section','english-game dialogue-studio-game');
   root.setAttribute('aria-label','Dialogue Studio');
@@ -61,7 +64,7 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
     art.width=60;
     art.height=52;
     const words=el('div','ds-title');
-    words.append(el('span','ds-kicker','GECKO COMIC BOOTH'),el('strong','',q.title));
+    words.append(el('span','ds-kicker',q.year===6?'GECKO AUDIENCE EDITOR':'GECKO COMIC BOOTH'),el('strong','',q.title));
     card.append(art,words);
     return card;
   }
@@ -69,14 +72,18 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
     const caption = el('div','ds-correct');
     caption.dataset.style=step.kind;
     const line = captionDraft(step,step.fields.map(f=>f.key));
-    caption.append(el('span','ds-panel-label',editLabels[step.kind]),el('strong','',line),el('p','',step.rule));
+    caption.append(el('span','ds-panel-label',panelLabel(step)));
+    if (step.kind==='audience') caption.append(el('span','ds-recipient',step.speaker));
+    caption.append(el('strong','',line),el('p','',step.rule));
     return caption;
   }
   function pair(q) {
     const page = el('article','ds-pair');
     const panels=el('div','ds-pair-panels');
     panels.append(...q.steps.map(solved));
-    page.append(sceneCard(q),panels);
+    page.append(sceneCard(q));
+    if(q.year===6) page.append(el('p','ds-brief',q.steps[0].bubble));
+    page.append(panels);
     const changes=reportChanges(q.steps[1]);
     if(changes.length) {
       const explain=el('div','ds-edits');
@@ -143,14 +150,15 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
       status.replaceChildren(label+' · Edit '+(n+1)+'/2',dots);
       const source = el('div','ds-comic-source');
       const bubble = el('div','ds-bubble');
-      const original = step.kind==='direct'||step.kind==='report'?'Original speech':'Scene clue';
+      const original = step.kind==='audience'?'Audience and brief':
+        step.kind==='direct'||step.kind==='report'?'Original speech':'Scene clue';
       bubble.append(el('span','ds-panel-label',original),el('small','',step.speaker),el('p','',step.bubble));
       source.append(sceneCard(q),bubble);
       const preview = el('div','ds-preview');
       preview.dataset.style=step.kind;
       const draft = el('p','ds-draft');
       draft.setAttribute('aria-live','polite');
-      preview.append(el('span','ds-panel-label',editLabels[step.kind]+' · draft'),draft);
+      preview.append(el('span','ds-panel-label',panelLabel(step)+' · draft'),draft);
       const form = el('div','ds-form');
       const feedback = el('p','english-feedback help');
       feedback.setAttribute('role','status');
@@ -160,11 +168,11 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
         picks = history.pop();
         paint();
       });
-      function guide(i,wrong) {
+      function guide(i,wrong,note) {
         assisted = true;
         if (wrong) onAttempt?.(false);
         [...form.children].forEach((row,j)=>row.classList.toggle('ds-fix',j===i));
-        feedback.textContent = step.fields[i]?.hint || 'Your edits look ready. Tap Check.';
+        feedback.textContent = note ?? step.fields[i]?.hint ?? 'Your edits look ready. Tap Check.';
         focus(feedback);
       }
       const hint = button('outline-btn','Hint',()=>{
@@ -177,7 +185,7 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
         if (!result.ready) return;
         if (!result.correct) {
           check.disabled = true;
-          guide(result.miss,true);
+          guide(result.miss,true,result.note);
         } else if (n===0) edit(1);
         else done();
       });
@@ -220,6 +228,10 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
       function paint() {
         feedback.textContent = '';
         draft.textContent = captionDraft(step,picks);
+        if (step.kind==='audience') {
+          preview.hidden=picks[0]===null;
+          form.children[1].hidden=picks[0]===null;
+        }
         for (const [i,f] of step.fields.entries()) {
           form.children[i].classList.remove('ds-fix');
           buttons[i].forEach((b,j)=>{
@@ -251,4 +263,46 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
   host.replaceChildren(root);
   start();
   return ()=>root.remove();
+}
+
+export function mountDialogueStudio(host, options={}) {
+  if (options.year!==6) return mountDialogueRound(host,options);
+
+  // Year 6 has its own bank. Keep earlier work as visibly labelled review,
+  // and don't discard either draft when a learner changes editions.
+  const doc=host.ownerDocument;
+  const switcher=doc.createElement('div');
+  switcher.className='ds-levels';
+  switcher.setAttribute('role','group');
+  switcher.setAttribute('aria-label','Dialogue Studio level');
+  const years=[6,5];
+  const panes=years.map(year=>{
+    const pane=doc.createElement('div');
+    pane.hidden=true;
+    pane.id='dialogue-level-'+year;
+    return pane;
+  });
+  let active=-1;
+  const clear=[];
+  const buttons=['Year 6: Audience edits','Year 5 review'].map((label,i)=>{
+    const button=doc.createElement('button');
+    button.type='button';
+    button.textContent=label;
+    button.setAttribute('aria-controls',panes[i].id);
+    button.addEventListener('click',()=>show(i));
+    switcher.append(button);
+    return button;
+  });
+  function show(i) {
+    if (i===active) return;
+    active=i;
+    panes.forEach((panel,j)=>{
+      panel.hidden=j!==i;
+      buttons[j].setAttribute('aria-pressed',String(j===i));
+    });
+    if (!clear[i]) clear[i]=mountDialogueRound(panes[i],{...options,year:years[i]});
+  }
+  host.replaceChildren(switcher,...panes);
+  show(0);
+  return ()=>{ clear.forEach(remove=>remove()); switcher.remove(); panes.forEach(pane=>pane.remove()); };
 }

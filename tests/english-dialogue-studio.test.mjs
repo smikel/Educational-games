@@ -74,11 +74,11 @@ function* edits([f,...remaining]) {
 }
 const answer=s=>s.fields.map(f=>f.key);
 
-test('Dialogue Studio has three exact levels; Year 6 is revision, not new Comma Press credit',()=>{
+test('Dialogue Studio has four native levels without changing the Year 6 Comma Press link',()=>{
   assert.equal(typeof mountDialogueStudio,'function');
-  for (const bad of [0,2,6,7,4.5,'3',null,undefined,NaN]) assert.throws(()=>dialogueRound(bad),RangeError);
-  const codes={3:['AC9E3LA11'],4:['AC9E4LA07','AC9E4LA12'],5:['AC9E5LA09']};
-  for (const year of levels) {
+  for (const bad of [0,2,7,4.5,'3',null,undefined,NaN]) assert.throws(()=>dialogueRound(bad),RangeError);
+  const codes={3:['AC9E3LA11'],4:['AC9E4LA07','AC9E4LA12'],5:['AC9E5LA09'],6:['AC9E6LA01']};
+  for (const year of [...levels,6]) {
     assert.equal(gameYear('dialogue-studio',year),year);
     const rows=englishCoverage[year].filter(r=>r.games.includes('dialogue-studio'));
     assert.deepEqual(rows.map(r=>r.evidence[0]),codes[year]);
@@ -87,8 +87,6 @@ test('Dialogue Studio has three exact levels; Year 6 is revision, not new Comma 
       assert.ok(englishScopeGaps[year].some(([code,text])=>code===row.evidence[0] && text.length>65));
     }
   }
-  assert.equal(gameYear('dialogue-studio',6),5);
-  assert.ok(englishCoverage[6].every(r=>!r.games.includes('dialogue-studio')));
   assert.deepEqual(englishCoverage[6].find(r=>r.evidence[0]==='AC9E6LA09').games,['press']);
 });
 
@@ -210,7 +208,7 @@ test('Each level has fifteen scenes and draws eleven distinct titles with one pr
     }
     assert.ok(sequences.size>12);
   }
-  assert.throws(()=>dialogueSession(6,()=>0),RangeError);
+  assert.throws(()=>dialogueSession(7,()=>0),RangeError);
   assert.throws(()=>dialogueSession(4,()=>0,11),RangeError);
 });
 
@@ -225,4 +223,70 @@ test('Narration review names the real substitutions without applying them to the
       assert.notEqual(old,substitute);
     }
   }
+});
+
+
+// Independent answer key: number, timing, permission and certainty should
+// survive the change in wording. The two columns are conversational/formal.
+const audienceAnswers = {
+  'Microphone loan':['Can we borrow a mic for Thursday’s rehearsal?','Could we borrow one microphone for Thursday’s rehearsal, please?'],
+  'Seed tray':['Can we move the bean tray to the greenhouse on Friday?','Could you confirm whether we may move the bean tray to the greenhouse on Friday?'],
+  'Library atlas':['Can I bring the atlas back on Monday instead of Friday?','May I return the atlas on Monday rather than Friday?'],
+  'Science fair stools':['Can we get two stools for Saturday’s science fair?','Could you provide two stools for Saturday’s science fair?'],
+  'Drum music':['Can you send me the drum part before Wednesday?','Would you please send one copy of the drum part before Wednesday?'],
+  'Model pick-up':['Pick up the model at our usual door at 3:15.','Please collect the reptile model at the east entrance at 3:15 pm.'],
+  'Weather display':['Our display’s in room 5 on Tuesday, not room 2.','On Tuesday, the weather display will be in room 5 instead of room 2.'],
+  'Battery box':['Bring the blue kit to our bench by ten.','Please bring the blue battery box to the electronics bench by 10 am.'],
+  'Fence gate':['Use the fence gate this Saturday.','For this Saturday’s event, please enter via Gate C.'],
+  'Badge rack':['The badges are on rack 4 in the hall, not 3.','Year 6 badges are in the hall on rack 4, not rack 3.'],
+  'Rain plan':['If it’s still raining at two, we might take the picnic inside.','At 2 pm the picnic may move indoors if rain continues. The location is not confirmed.'],
+  'Bee survey':['We spotted 12 bees in our ten-minute count.','We recorded 12 bees in one ten-minute survey of the school garden.'],
+  'Robot result':['Our mini-robot came second!','Our mini-robot placed second in the challenge.'],
+  'Friday sessions':['They’ve cancelled the first Friday session. The later one’s still on.','Friday’s first session is cancelled. The later session will run as planned.'],
+  'Club invitation':['Come by at three on Wednesday if you can! Everyone in the club is welcome.','All club members are invited to attend at 3 pm on Wednesday. Attendance is optional.']
+};
+
+test('Year 6: 15 audience pairs preserve their briefs and check wording and reason independently',()=>{
+  let combinations=0;
+  for (const scene of bank(6)) {
+    const [one,two]=scene.steps;
+    assert.equal(one.bubble,two.bubble);
+    assert.notEqual(one.speaker,two.speaker);
+    assert.notEqual(one.publicDraft,two.publicDraft);
+    for (const step of scene.steps) {
+      assert.equal(step.kind,'audience');
+      const key=audienceAnswers[scene.title][Number(step.publicDraft)];
+      const otherAudience=audienceAnswers[scene.title][Number(!step.publicDraft)];
+      const selected=answer(step);
+      assert.equal(captionDraft(step,selected),key);
+      assert.equal(checkDialogue(step,[key]).ready,false);
+      assert.equal(checkDialogue(step,initialEdit(step)).ready,false);
+      for (const values of edits(step.fields)) {
+        combinations++;
+        const graded=checkDialogue(step,values);
+        assert.equal(graded.correct,values[0]===key && values[1]===step.rule);
+        if (values[0]===otherAudience) assert.match(graded.note,/That version suits/);
+        if (!audienceAnswers[scene.title].includes(values[0])) assert.match(graded.note,/Keep the facts in the brief/);
+      }
+    }
+  }
+  assert.equal(combinations,270);
+});
+
+test('Year 6: one coached scene, ten distinct checks and both possible audience orders',()=>{
+  const orders = new Set();
+  const titles = new Set();
+  let seed=759;
+  const pick=()=>(seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32;
+  for (const rng of [()=>0,()=>.99999,...Array(30).fill(pick)]) {
+    const deck=dialogueSession(6,rng);
+    assert.equal(deck.length,11);
+    assert.deepEqual(deck.map(q=>q.practice),[true,...Array(10).fill(false)]);
+    assert.equal(deck[0].steps[0].publicDraft,false);
+    assert.equal(new Set(deck.map(q=>q.title)).size,11);
+    assert.deepEqual([0,1,2].map(i=>deck.slice(1).filter(q=>q.group===i).length).sort(),[3,3,4]);
+    deck.slice(1).forEach(q=>{orders.add(q.steps[0].publicDraft); titles.add(q.title);});
+  }
+  assert.equal(orders.size,2);
+  assert.equal(titles.size,15);
 });

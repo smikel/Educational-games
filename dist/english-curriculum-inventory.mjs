@@ -204,6 +204,7 @@ export const englishScopeGaps = {
     ['AC9E5LY09', 'Spell unfamiliar words independently using roots, spelling patterns and affixes, then justify the choice.']
   ],
   6: [
+    ['AC9E6LA01', 'Independently rehearse the same message for several relationships and settings, then respond to a real listener’s feedback.'],
     ['AC9E6LA03', 'Explain larger structural changes, including altered stages and phases in other subjects, beyond rewriting an opening and conclusion.'],
     ['AC9E6LA05', 'Compare different kinds of embedded clause and their effect, beyond attaching a relative clause to its noun.'],
     ['AC9E6LA07', 'Compare a table, picture and graph with the surrounding text. Explain what each contributes rather than just locating a detail.'],

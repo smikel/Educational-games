@@ -84,3 +84,14 @@
 @media(max-width:22rem){
   .ds-scene-picker{grid-template-columns:minmax(0,1fr);gap:.24rem}
 }
+
+/* The audience stays alongside the brief. Reveal the reason choices after
+   a draft is picked so there are fewer full sentences on short phones. */
+.ds-levels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.35rem;margin:0 0 .6rem}
+#game .ds-levels button{min-width:44px;min-height:44px;padding:.4rem .38rem;color:#294940;font-size:.93rem}
+#game .ds-levels button[aria-pressed=true]{color:white;background:#275748;border-color:#183f33}
+.dialogue-studio-game[data-phase=audience] .ds-options{display:grid;grid-template-columns:minmax(0,1fr);gap:.32rem}
+#game .dialogue-studio-game[data-phase=audience] .ds-option{text-align:left;font-size:.97rem;line-height:1.33}
+.ds-preview[data-style=audience]{background:#f8f1e5;color:#4b3725;border-color:#b6a27b}
+.ds-recipient{display:block;color:inherit;font-size:.92rem;font-weight:690;line-height:1.25;margin:.19rem 0 .3rem}
+.ds-brief{padding:.35rem .48rem;background:#f6f0fa;border-radius:.42rem;margin:.3rem 0 .52rem}

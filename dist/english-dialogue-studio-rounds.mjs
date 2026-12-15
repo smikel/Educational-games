@@ -1,6 +1,9 @@
 // Fictional scenes. Each has a second edit, not another mark on the same
 // quiz answer. All letter rails use unique letters as unambiguous targets.
+import {audienceCards} from './english-dialogue-audience.mjs';
+
 const cards = {
+  6:audienceCards,
   3:[
     [
       ['Treasure hunt',['I','am','a','ready to start.'],['Do','not','o','forget the map.']],
@@ -188,16 +191,45 @@ function caption([,opening,action,a,b,noun],group,rng) {
   return [first,second];
 }
 
+function audience([,brief,friend,publicRole,chat,formal,other,chatReason,formalReason,mismatch],practice,rng) {
+  function edit(publicDraft) {
+    const reason=publicDraft?formalReason:chatReason;
+    const draft=publicDraft?formal:chat;
+    const alternative=publicDraft?chat:formal;
+    const select=field('Choose the draft',[chat,formal,other],draft,reason,rng);
+    select.corrections={
+      [alternative]:(publicDraft?'That version suits the familiar reader. ':'That version suits the more formal setting. ')+reason,
+      [other]:mismatch+' Keep the facts in the brief.'
+    };
+    return {
+      kind:'audience',publicDraft,speaker:publicDraft?publicRole:friend,bubble:brief,
+      prompt:publicDraft?'Choose a more formal, self-contained message. Keep the facts.':
+        'Choose a more conversational message. Keep the facts.',
+      fields:[
+        select,
+        field('Why does it fit?',[chatReason,formalReason,mismatch],reason,
+          'Use the reason that fits this reader and situation. '+reason,rng)
+      ],
+      rule:reason
+    };
+  }
+  // The coached scene models chat followed by a more formal version;
+  // independent scenes vary which audience the learner sees first.
+  const publicFirst=!practice && rng()<.5;
+  return [edit(publicFirst),edit(!publicFirst)];
+}
+
 function scene(year,group,row,practice,rng) {
   let steps;
   if (year===3) steps=group===0?row.slice(1).map(contraction):[possession(row,group===2),possession(row,group!==2)];
   if (year===4) steps=speak(row,group,rng);
   if (year===5) steps=caption(row,group,rng);
+  if (year===6) steps=audience(row,practice,rng);
   return {title:row[0],year,group,steps,practice};
 }
 
 export function dialogueRound(year,rng=Math.random) {
-  if (!Number.isInteger(year) || !Object.hasOwn(cards,year)) throw new RangeError('Choose Year 3 to 5.');
+  if (!Number.isInteger(year) || !Object.hasOwn(cards,year)) throw new RangeError('Choose Year 3 to 6.');
   const pools = cards[year].map(group=>shuffle(group,rng));
   const practice = scene(year,0,pools[0][1],true,rng);
   const checks = pools.map(([row],i)=>scene(year,i,row,false,rng));
@@ -207,7 +239,7 @@ export function dialogueRound(year,rng=Math.random) {
 // Draw without replacement. The practice scene is not repeated as a
 // scored scene, and the three skills contribute 3, 3 and 4 checks.
 export function dialogueSession(year,rng=Math.random,size=10) {
-  if (!Number.isInteger(year) || !Object.hasOwn(cards,year)) throw new RangeError('Choose Year 3 to 5.');
+  if (!Number.isInteger(year) || !Object.hasOwn(cards,year)) throw new RangeError('Choose Year 3 to 6.');
   if (!Number.isInteger(size) || size<1 || size>10) throw new RangeError('Choose 1 to 10 checks.');
   const pools = cards[year].map(rows=>shuffle(rows,rng));
   const steps = [scene(year,0,pools[0].shift(),true,rng)];
@@ -238,11 +270,12 @@ export function checkDialogue(step,picks) {
   if (!ready) return {ready:false,correct:false,note:'Finish each edit before checking.'};
   const miss = step.fields.findIndex((f,i)=>f.key!==picks[i]);
   return miss<0?{ready:true,correct:true,note:step.rule}:
-    {ready:true,correct:false,miss,note:step.fields[miss].hint};
+    {ready:true,correct:false,miss,note:step.fields[miss].corrections?.[picks[miss]] ?? step.fields[miss].hint};
 }
 
 export function captionDraft(s,picks) {
   const [a,b,c] = picks;
+  if (s.kind==='audience') return a??'Choose a line to see your draft.';
   if (s.kind==='contract') return (a?s.first+s.word.replace(a,'’'):s.first+' '+s.word)+' '+s.tail;
   if (s.kind==='owner') return 'The '+(a?s.word.replace(a,a+'’'):s.word)+' '+s.tail;
   if (s.kind==='comma') {

@@ -49,7 +49,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | Story Sounds (`story-sounds`) | Cricket Rehearsal Stage | Tap beat pads for rhythm or edit the word sheet. Keep sound optional and give each beat a visual equivalent. |
 | Word Builders (`word-builders`) | Red Panda’s Block Table | Snap word parts together, then read the complete word on a clean line so block seams don’t hide letter changes. |
 | Paragraph Garden (`paragraph-garden`) | Ladybird Allotment | Sort full sentence slips into labelled topic beds, then choose the verb that fits. The beds don’t reveal the answer. |
-| Dialogue Studio (`dialogue-studio`) | Gecko Comic Booth (built) | Edit the speech bubble or narrator caption, then compare the solved edits and the words that changed. The 10 scored scenes are drawn without repeats. |
+| Dialogue Studio (`dialogue-studio`) | Gecko Comic Booth (built) | Edit the speech bubble or narrator caption, then compare the solved edits and the words that changed. Year 6 shows contrasting drafts for two audiences that keep the same facts. The 10 scored scenes are drawn without repeats. |
 | Text Trails (`text-trails`) | Twin Observatories | Bookmark a clue in each source, then connect the two bookmarks to a conclusion. Keep the source dates and attribution. |
 | Spelling Studio (`spelling-studio`) | Pottery Label Shop | Stamp letters onto a pot’s label, then try the same spelling rule on a second pot. Use plain, clear letterforms. |
 | Bunny Post (`post`) | Snail Mail | Read the envelope to identify the audience, arrange the message on stationery and stamp it at the end. Keep the existing route. |
