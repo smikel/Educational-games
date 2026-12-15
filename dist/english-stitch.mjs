@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { patches6 } from './english-stitch-year6.mjs';
 import { writingDesk } from './english-make-page.mjs';
 
@@ -128,7 +129,7 @@ export function mountStitch(host, { onRoundStart, onAttempt, onComplete, rng = M
     return bar;
   }
   function start() {
-    round = makeStitchRound(rng, stitchPack ?? (year === 6 ? patches6 : patches));
+    round = practiceRound(() => makeStitchRound(rng, stitchPack ?? (year === 6 ? patches6 : patches)));
     index = firstTry = 0;
     onRoundStart?.();
     show();

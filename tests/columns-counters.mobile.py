@@ -8,7 +8,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 ROUNDS = json.loads(subprocess.check_output(['node','--input-type=module','-e',
-  "import {makeColumnRound as r} from './dist/columns.mjs';console.log(JSON.stringify([r(()=>0),r(()=>0,'extension')]))"],
+  "import {makeColumnRound as r} from './dist/columns.mjs';import {practiceRound as ten} from './dist/practice-round.mjs';console.log(JSON.stringify([ten(()=>r(()=>0)),ten(()=>r(()=>0,'extension'))]))"],
   cwd=ROOT))
 MIME = {'.html':'text/html','.mjs':'application/javascript','.css':'text/css','.svg':'image/svg+xml'}
 
@@ -89,7 +89,7 @@ def run(browser,width):
             if qi<len(round_)-1: tap('Next sum')
         assert page.locator('.column-guide').inner_text().endswith(str(round_[-1]['result']))
         if not mode: tap('Try 3-digit exchanges')
-    assert page.locator('#buddy-carrots').inner_text() == '21'
+    assert int(page.locator('#buddy-carrots').inner_text()) == sum(len(p['steps']) for run in ROUNDS for p in run)
     assert page.locator('#buddy-stars').inner_text() == '2'
     page.reload()
     page.locator('.column-board').wait_for()

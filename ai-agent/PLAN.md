@@ -27,6 +27,9 @@ Keep the Column Maths entry order consistent with paper: answer then carry for a
 - [x] Make the catalogue easier to scan with Maths, English and Puzzles filters and title/skill search; keep Mixed Practice prominent and preserve year eligibility and review labels.
 - [x] Keep Sudoku and 2048 only in Puzzles for fun. Retain their boards, but leave them out of the year-level picker, randomized learning activities and new garden rewards.
 - [x] Give Mixed Practice more year-specific English variety by rotating in quick Spelling Studio challenges, with an extra transfer step in Years 4–6.
+- [x] Give Mixed Practice 12 independent Reading Evidence cases (Years 3–6), checking a conclusion and its strongest support.
+- [x] Replace one-step mixed vocabulary prompts with 12 Context Clues cases (Years 3–6), from nearby synonyms or examples to figurative usage. The standalone Word Garden is unchanged.
+- [x] Standard learning and Mixed Practice rounds give ten challenges, with retries and any warm-up outside the count. Single-board puzzles and authored mini-projects retain their endings.
 - [ ] Optional learner playtest on a physical phone; use feedback to identify genuinely useful adjustments, no further year bands requested.
 - See [status](STATUS.md) for evidence and [curriculum roadmap](YEAR-LEVELS.md) for progression and definition of done.
 

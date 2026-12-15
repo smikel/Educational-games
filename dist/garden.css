@@ -1,15 +1,46 @@
 .garden{padding:.2rem 0 1.25rem}
-.garden-intro{margin:.15rem 0 .7rem;max-width:38ch;color:var(--muted)}
-.garden-art{border-radius:1rem;overflow:hidden;border:1px solid #78a88b;background:#e4f7f2}
+#game .garden-intro{margin:0 0 .75rem;max-width:49ch;color:#405e51;font-size:.98rem;line-height:1.45}
+.garden-art{
+  border:1px solid #7d9f80;border-radius:1.2rem;overflow:hidden;background:#cee1bf;
+  box-shadow:0 3px 0 #ccd9ae,0 .45rem 1.3rem #4d64451e
+}
 .garden-scene{display:block;width:100%;height:auto}
-.garden-progress{font-weight:800;color:var(--strong);margin:.85rem 0 .5rem}
-.garden-list{display:grid;gap:.55rem;grid-template-columns:1fr 1fr}
-.garden-item{display:flex;align-items:center;gap:.45rem;min-height:54px;padding:.4rem .55rem;border:1px solid #75ab8b;border-radius:.65rem;color:var(--ink);text-align:left;background:#fffdf7}
-.garden-item[aria-pressed=true]{background:#e8f6e5;border-color:#508264}
-.garden-locked{border-style:dashed;background:#faf8f1;color:var(--muted)}
-.garden-icon{font-size:1.35rem;line-height:1;flex:none}
-.garden-label{font-size:.88rem;line-height:1.2}
-.garden-label small{display:block;margin-top:.15rem;color:#4d6455}
+.garden-collection{margin-top:1.15rem}
+.garden-collection-header{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
+#game .garden-collection h2{margin:0;font-size:clamp(1.2rem,4.8vw,1.44rem);letter-spacing:-.03em;color:#274e42}
+#game .garden-progress{margin:.25rem 0 .65rem;color:#496250;font-size:.88rem;font-weight:650}
+.garden-stamps{display:flex;gap:.25rem}
+.garden-stamps span{width:.69rem;height:.69rem;border:1px solid #81977b;border-radius:50%;background:#f4f5e9}
+.garden-stamps [data-earned=true]{border-color:#4b785a;background:#608862}
+.garden-list{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
+#game .garden-item{
+  display:flex;align-items:center;gap:.57rem;min-width:0;min-height:65px;padding:.42rem .53rem;
+  border:1px solid #a9b99a;border-radius:.78rem;color:#204a3e;text-align:left;background:#fffdf5;
+}
+#game .garden-item[aria-pressed=true]{background:#e6f0dc;border-color:#759b70}
+#game .garden-item[aria-pressed=false]{background:#fff8e8;border-color:#c5a96e}
+#game .garden-locked{border-style:dashed;border-color:#c5beac;background:#f6f2e7;color:#4b5f53}
+.garden-icon{
+  display:grid;place-items:center;flex:0 0 2.55rem;height:2.55rem;padding:.18rem;
+  border-radius:.62rem;background:#edf1db;color:#345846;
+}
+.garden-icon svg{width:100%;height:100%;overflow:visible}
+.garden-icon[data-reward=flowers]{background:#f1ddd3}
+.garden-icon[data-reward=veggies]{background:#f2e2bf}
+.garden-icon[data-reward=pond]{background:#d8eeea}
+.garden-icon[data-reward=wings]{background:#f0deec}
+.garden-icon[data-reward=lantern]{background:#f7e9bb}
+.garden-icon[data-reward=tree]{background:#f0e0e2}
+.garden-locked .garden-icon{opacity:.76}
+.garden-label{min-width:0;font-size:.93rem;line-height:1.17}
+.garden-label small{display:block;margin-top:.18rem;color:#4d6254;font-size:.78rem;font-weight:600}
+@media (max-width:390px){
+  .garden-list{gap:.4rem}
+  #game .garden-item{min-height:60px;padding:.34rem .4rem;gap:.42rem}
+  .garden-icon{flex-basis:1.96rem;height:1.96rem;padding:.12rem}
+  .garden-label{font-size:.85rem}
+  .garden-label small{font-size:.72rem}
+}
 .quick-pick{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .65rem;margin:.35rem 0 .85rem}
 .quick-pick a,.quick-pick button,.buddy-prize a{display:inline-flex;align-items:center;gap:.3rem;min-height:44px;padding:.35rem .7rem;border:1px solid #7caa8f;border-radius:.6rem;background:#eef8e8;color:var(--strong);font-weight:750;text-decoration:none}
 .quick-pick button{background:#fff8e2;border-color:#c1a76a;color:#5a461c}

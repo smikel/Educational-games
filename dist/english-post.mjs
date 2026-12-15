@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { makePostRound, checkPost, finalCopy, otherReader } from './english-post-rounds.mjs';
 import { makePostMaps } from './english-post-map-rounds.mjs';
 import { showPostMap, readPostMap } from './english-post-map.mjs';
@@ -66,7 +67,7 @@ export function mountPost(host, {year = 3, rng = Math.random, onRoundStart, onAt
   }
   function start() {
     if (!host.contains(root)) return;
-    round = mapping ? makePostMaps(year,rng) : makePostRound(year,rng);
+    round = mapping ? makePostMaps(year,rng) : practiceRound(() => makePostRound(year,rng));
     index = firstTry = 0;
     sent = [];
     onRoundStart?.();
@@ -104,7 +105,7 @@ export function mountPost(host, {year = 3, rng = Math.random, onRoundStart, onAt
     const modes = task.practice && supportsMaps ? paths() : null;
     let field = task.fields?.[0], assisted = false, solved = false, original = year === 6;
     const active = () => host.contains(root) && round[index] === task;
-    const status = make('div','play-status',task.practice ? 'Practice' : 'Check '+index+' of 3');
+    const status = make('div','play-status',task.practice ? 'Practice' : 'Check '+index+' of '+(round.length-1));
     const dots = make('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     round.forEach((_,n) => dots.append(make('i', n < index ? 'done' : n === index ? 'active' : '')));

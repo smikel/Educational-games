@@ -50,7 +50,8 @@ def run(browser, width):
     page.get_by_role('button',name='Surprise me').tap()
     page.locator('.equation').wait_for()
     assert page.locator('#game-title').inner_text() == 'Missing Number'
-    for pos in range(5):
+    for pos in range(10):
+        assert page.locator('#buddy-stars').inner_text() == '2'
         a,op,b,eq,c = page.locator('.equation').locator('span').all_inner_texts()
         val = (int(c)-int(a) if op=='+' else int(a)-int(c)) if b=='?' else (int(c)-int(b) if op=='+' else int(c)+int(b))
         opts = page.get_by_role('group',name='Choose the missing number')
@@ -58,10 +59,10 @@ def run(browser, width):
             next(x for x in opts.get_by_role('button').all() if x.inner_text() != str(val)).tap()
             assert page.locator('#buddy-carrots').inner_text() == '6'
         opts.get_by_role('button',name=str(val),exact=True).tap()
-        if pos < 4:
+        if pos < 9:
             page.get_by_role('button',name='Next puzzle').tap()
     assert page.locator('#buddy-stars').inner_text() == '3'
-    assert page.locator('#buddy-carrots').inner_text() == '11'
+    assert page.locator('#buddy-carrots').inner_text() == '16'
     assert page.locator('#buddy').get_attribute('data-outfit') == 'spelling'
     assert 'Butterflies' in page.locator('#buddy-garden-link').inner_text()
     page.locator('#buddy-garden-link').tap()

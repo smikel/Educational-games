@@ -37,7 +37,7 @@ def exercise(browser,width):
     assert all(page.locator('#home a[href="#'+r+'"]').is_visible() for r in ['maths','spelling','columns'])
     hit(page.locator('a[href="#mix"]'))
     after_change('Mix it up')
-    assert 'Challenge 1 of 6' in page.locator('.play-status').inner_text()
+    assert 'Challenge 1 of 10' in page.locator('.play-status').inner_text()
     # The independent English bank can grow without fixing its fixture to one exact story.
     english=page.evaluate('''async () => {
       const {createMixedRounds}=await import('/dist/mixed-practice.mjs');
@@ -46,7 +46,8 @@ def exercise(browser,width):
         .map(q=>[q.activity,q.question.answer]));
     }''')
     seen=[]
-    for i,activity in enumerate(['Missing Number','Word Workshop','Clock hands','Measure Lab','Story Sleuth','Data Lab']):
+    for i,activity in enumerate(['Missing Number','Word Workshop','Clock hands','Measure Lab','Story Sleuth','Data Lab',
+                                 'Plan Lab','Clock Quest','Map Maker','Chance Lab']):
         label=page.locator('.mix-topic').inner_text()
         assert label.endswith(activity)
         seen.append(label.split(' · ')[0])
@@ -70,22 +71,39 @@ def exercise(browser,width):
             press('8 cm')
         elif i==4:
             press(english[activity])
-        else:
+        elif i==5:
             for animal in ['Fox','Owl','Owl','Fox','Bee','Owl']:
                 hit(page.get_by_role('button',name='Record '+animal+',',exact=False))
             press('Owl')
+        elif i==6:
+            press('50'); press('Make tens'); press('4'); press('7'); press('Yes')
+        elif i==7:
+            press('1 minute'); press('+1 min'); press('Same')
+        elif i==8:
+            hit(page.locator('.mm-cell').nth(2)); hit(page.locator('.mm-cell').nth(0)); press('right')
+        else:
+            press('Impossible')
+            press('Check')
+            assert page.locator('#buddy-stars').inner_text()=='0'
+            assert 'Challenge 10 of 10' in page.locator('.play-status').inner_text()
+            assert not page.get_by_role('button',name='Finish',exact=True).is_visible()
+            press('Certain')
         assert page.get_by_role('button',name='Check',exact=True).is_enabled(), (i,activity,page.locator('.dl-status').all_text_contents(), page.locator('.y3-digital').all_text_contents())
         press('Check')
         assert page.locator('.y3-feedback.y3-success').is_visible()
         assert page.evaluate('document.documentElement.scrollWidth')==width
-        press('Finish' if i==5 else 'Next')
+        assert page.locator('#buddy-stars').inner_text()=='0'
+        press('Finish' if i==9 else 'Next')
     assert len(set(seen))==6
     assert page.get_by_role('heading',name='Mix complete!').is_visible()
     assert page.locator('#buddy-stars').inner_text()=='1'
-    assert page.locator('#buddy-carrots').inner_text()=='6'
-    assert '5 without hints' in page.locator('.round-end').inner_text()
+    assert page.locator('#buddy-carrots').inner_text()=='10'
+    assert '8 without hints' in page.locator('.round-end').inner_text()
+    assert page.get_by_role('link',name='Choose another game').is_visible()
     press('Play again')
     assert not page.locator('.mix-topic').inner_text().startswith(seen[-1]+' ·')
+    assert 'Challenge 1 of 10' in page.locator('.play-status').inner_text()
+    assert page.get_by_role('link',name='Choose another game').count()==0
     hit(page.locator('#back'))
     page.locator('#year-level').select_option('6')
     assert page.locator('a[href="#columns"] .catalogue-revision').inner_text()=='Year 3 review'
@@ -105,14 +123,15 @@ def exercise(browser,width):
     # Generate the four easier/mixed sums and then an exact 402 − 178 extension.
     prior=page.evaluate("""async () => {
         const {makeColumnRound}=await import('/dist/columns.mjs');
-        return makeColumnRound(()=>0).map(q=>q.steps.flatMap(s=>s.entries.map(f=>f.value)));
+        const {practiceRound}=await import('/dist/practice-round.mjs');
+        return practiceRound(()=>makeColumnRound(()=>0)).map(q=>q.steps.flatMap(s=>s.entries.map(f=>f.value)));
     }""")
     def enter(value):
         for digit in str(value):press(digit)
         press('Check box')
     for i,values in enumerate(prior):
         for value in values:enter(value)
-        if i<4:press('Next sum')
+        if i<len(prior)-1:press('Next sum')
     seq=[0,.18]+[0]*14+[0,.65,.75]
     page.evaluate('values => {window.draws=values;}',seq)
     press('Try 3-digit exchanges')
@@ -140,7 +159,7 @@ def exercise(browser,width):
     }""")
     assert not errors,errors
     context.close()
-    print(str(width)+'px: home, six-topic round, retries and rewards, clocks and 402 − 178 passed.')
+    print(str(width)+'px: home, ten-puzzle/six-topic round, retries and rewards, clocks and 402 − 178 passed.')
 
 def spelling_in_mix(browser, year, width, answer, transfer=None):
     with browser.new_context(viewport={'width':width,'height':820},has_touch=True,is_mobile=True) as context:
@@ -174,7 +193,7 @@ def spelling_in_mix(browser, year, width, answer, transfer=None):
         expect(page.locator('#buddy-carrots')).to_have_text('1')
         assert page.evaluate('document.documentElement.scrollWidth')==width
         page.get_by_role('button',name='Next',exact=True).tap()
-        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 6')
+        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 10')
         print(f'{width}px: Year {year} mixed spelling challenge and feedback passed')
 
 
@@ -228,7 +247,7 @@ def evidence_in_mix(browser, year, width, answer, evidence, incorrect):
         expect(page.locator('#buddy-carrots')).to_have_text('1')
         assert page.evaluate('document.documentElement.scrollWidth')==width
         hit(page.get_by_role('button',name='Next',exact=True))
-        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 6')
+        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 10')
         hit(page.locator('#back'))
         page.evaluate("history.replaceState(null,'','/')")
         page.reload()
@@ -240,11 +259,95 @@ def evidence_in_mix(browser, year, width, answer, evidence, incorrect):
         assert not errors, errors
         print(f'{width}px: Year {year} evidence and answer selection, retries, reward and restored year passed')
 
+
+def context_clues_in_mix(browser, year, width, meaning, mismatch, clue, inaccurate):
+    mobile=width<500
+    with browser.new_context(viewport={'width':width,'height':660},has_touch=mobile,is_mobile=mobile) as context:
+        page=context.new_page()
+        page.route('https://learning.test/**',serve)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto('https://learning.test/')
+        page.locator('#year-level').select_option(str(year))
+        page.evaluate('''() => {
+          const draws=[.999,0,.999,.999,.999,.999,.999,0];
+          Math.random=()=>draws.shift()??.999;
+        }''')
+        def hit(target):
+            if mobile: target.tap()
+            else: target.press('Enter')
+        hit(page.locator('a[href="#mix"]'))
+        expect(page.locator('.mix-topic')).to_have_text('Words and sentences · Context Clues')
+        check=page.get_by_role('button',name='Check',exact=True)
+        expect(check).to_be_disabled()
+        meanings=page.get_by_role('group',name='Choose the word meaning')
+        clues=page.get_by_role('group',name='Choose the context clue')
+        wrong_meaning=meanings.get_by_role('button',name=mismatch,exact=True)
+        right_meaning=meanings.get_by_role('button',name=meaning,exact=True)
+        good_clue=clues.get_by_role('button',name=clue,exact=True)
+        bad_clue=clues.get_by_role('button',name=inaccurate,exact=True)
+        hit(wrong_meaning)
+        expect(check).to_be_disabled()
+        hit(bad_clue)
+        hit(check)
+        expect(page.get_by_role('status').filter(has_text='Try another meaning')).to_be_visible()
+        hit(right_meaning)
+        hit(check)
+        expect(page.get_by_role('status').filter(has_text='Your meaning fits.')).to_be_visible()
+        expect(page.locator('#buddy-carrots')).to_have_text('0')
+        hit(good_clue)
+        expect(right_meaning).to_have_attribute('aria-pressed','true')
+        hit(check)
+        expect(page.locator('.y3-success')).to_contain_text('Yes!')
+        expect(page.locator('#buddy-carrots')).to_have_text('1')
+        assert page.evaluate('document.documentElement.scrollWidth')==width
+        onwards=page.get_by_role('button',name='Next',exact=True)
+        expect(onwards).to_be_focused()
+        hit(onwards)
+        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 10')
+        assert not errors, errors
+        print(f'{width}px: Year {year} context clues; meaning and evidence retries, feedback, and onward navigation passed')
+
+
+def normal_ten_round(browser, width):
+    mobile=width<500
+    with browser.new_context(viewport={'width':width,'height':720},has_touch=mobile,is_mobile=mobile) as context:
+        page=context.new_page()
+        page.route('https://learning.test/**',serve)
+        page.add_init_script('Math.random=()=>.6;')
+        page.goto('https://learning.test/')
+        def hit(locator):
+            locator.tap() if mobile else locator.press('Enter')
+        def press(name):
+            hit(page.get_by_role('button',name=name,exact=True))
+        hit(page.locator('a[href="#maths"]').filter(visible=True))
+        for i in range(10):
+            expect(page.locator('.play-status')).to_contain_text(f'Question {i+1} of 10')
+            a,op,b,equals,c=page.locator('.equation span').all_inner_texts()
+            correct=(int(c)-int(b if a=='?' else a) if op=='+'
+                     else int(c)+int(b) if a=='?' else int(a)-int(c))
+            if i==9:
+                choices=page.get_by_role('group',name='Choose the missing number').get_by_role('button')
+                wrong=next(choices.nth(j) for j,text in enumerate(choices.all_inner_texts()) if text!=str(correct))
+                hit(wrong)
+                expect(page.locator('.play-status')).to_contain_text('Question 10 of 10')
+                expect(page.locator('#buddy-stars')).to_have_text('0')
+            press(str(correct))
+            if i<9: press('Next puzzle')
+        expect(page.get_by_role('heading',name='10 solved!')).to_be_visible()
+        expect(page.locator('#buddy-stars')).to_have_text('1')
+        expect(page.locator('#buddy-carrots')).to_have_text('10')
+        hit(page.get_by_role('link',name='Choose another game'))
+        expect(page.locator('#year-level')).to_have_value('3')
+        expect(page.locator('a[href="#mix"]')).to_be_visible()
+        print(f'{width}px: ten standalone Missing Number puzzles, wrong attempt, reward and catalogue return passed')
+
 if __name__=='__main__':
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None)
         try:
             for width in [320,390,1280]: exercise(browser,width)
+            for width in [320,1280]: normal_ten_round(browser,width)
             spelling_in_mix(browser,3,320,"igh")
             spelling_in_mix(browser,6,390,"ch","chorus")
             evidence_in_mix(browser,3,320,"Six bean shoots",
@@ -264,5 +367,16 @@ if __name__=='__main__':
                             "Most respondents wanted soup, but the poll may not represent the whole school.",
                             "The survey link was printed only on receipts for hot lunches.",
                             "The school has more than 300 students.")
+            context_clues_in_mix(browser,3,320,'Very thirsty','Very sleepy',
+                                 'Their mouth was dry and they asked for water.','The race finished beside the oval.')
+            context_clues_in_mix(browser,4,390,'Not keen to do it','Unable to hear',
+                                 'They kept offering their spot to someone else and only went after a friend encouraged them.',
+                                 'The audition was held in the music room.')
+            context_clues_in_mix(browser,5,390,'How high or low a sound is','How loud a sound is',
+                                 'The singers tried the same note higher while keeping the volume the same.',
+                                 'The class met for rehearsal shortly after lunch.')
+            context_clues_in_mix(browser,6,1280,'Not strong enough to support the claim','Printed on light paper',
+                                 'The writer quoted one passenger and did not compare any travel records.',
+                                 'The newspaper printed the explanation beside a large photo.')
         finally: browser.close()
 

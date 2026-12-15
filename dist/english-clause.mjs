@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import {makeTrailRound} from './english-clause-trails.mjs';
 import {showTrail,trailBook} from './english-clause-trails-view.mjs';
 
@@ -162,7 +163,7 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
   }
   function start() {
     deck = trails ? makeTrailRound(year,rng) :
-      year >= 5 ? makeClauseRound5(rng, clausePack) : makeClauseRound(rng, clausePack);
+      practiceRound(() => year >= 5 ? makeClauseRound5(rng, clausePack) : makeClauseRound(rng, clausePack));
     step = firstTry = 0;
     total = deck.filter(q => !q.practice).length;
     onRoundStart?.();

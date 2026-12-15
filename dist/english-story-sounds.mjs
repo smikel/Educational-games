@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import {storySoundsRound,checkEdit,toggleBeat,draftLines} from './english-story-sounds-rounds.mjs';
 
 const coach = {
@@ -32,7 +33,7 @@ export function mountStorySounds(host,{year=3,rng=Math.random,onRoundStart,onAtt
     if (r.top<80 || r.bottom>doc.documentElement.clientHeight-12) node.scrollIntoView({block:'start'});
   }
   function start() {
-    deck = storySoundsRound(year,rng);
+    deck = practiceRound(() => storySoundsRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -101,7 +102,7 @@ export function mountStorySounds(host,{year=3,rng=Math.random,onRoundStart,onAtt
   }
   function show() {
     const q = deck[index];
-    const status = el('div','play-status',q.practice?'Practice':'Check '+index+' of 3');
+    const status = el('div','play-status',q.practice?'Practice':'Check '+index+' of '+(deck.length-1));
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     deck.forEach((_,i)=>dots.append(el('i',i<index?'done':i===index?'active':'')));

@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { makeWordGardenRound, plantWord, checkWordGarden } from './english-word-garden-rounds.mjs';
 
 const guides = {
@@ -49,14 +50,14 @@ export function mountWordGarden(host,{year=3,rng=Math.random,onRoundStart,onAtte
   let tasks,index,firstTry;
   function start() {
     if (!host.contains(root)) return;
-    tasks = makeWordGardenRound(year,rng);
+    tasks = practiceRound(() => makeWordGardenRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
   }
   function finish() {
     const total = tasks.length-1;
-    const title = el('h2','','Eight flowers!');
+    const title = el('h2','',total+' flowers!');
     const card = el('div','prompt-card english-end');
     const bed = el('div','wg-collection');
     const notes = el('div','wg-notes');
@@ -93,7 +94,7 @@ export function mountWordGarden(host,{year=3,rng=Math.random,onRoundStart,onAtte
     const active = ()=>host.contains(root) && tasks[index]===task;
     let bed = [null,null], selected = 0, solved = false, assisted = false, lastMiss;
     const history = [];
-    const status = el('div','play-status',task.practice?'Practice':'Check '+index+' of 3');
+    const status = el('div','play-status',task.practice?'Practice':'Check '+index+' of '+(tasks.length-1));
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     tasks.forEach((_,i)=>dots.append(el('i',i<index?'done':i===index?'active':'')));

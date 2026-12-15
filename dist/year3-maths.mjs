@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import {makeFractionRound6,renderFraction6} from './fraction-line.mjs';
 import {makeDurationRound, renderDuration} from './clock-duration.mjs';
 import {makeMarketRound, makeClockRound6, makeMapRound6, renderMarket6, renderClock6, renderMap6} from './year6-maths.mjs';
@@ -306,7 +307,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
   root.setAttribute('aria-label', journeyNames[game][0]);
   let round, index, firstTry, total;
   function start(focus) {
-    round = generate(rng);
+    round = game === 'mix' ? generate(rng) : practiceRound(() => generate(rng));
     total = round.filter(q => !q.practice).length;
     index = firstTry = 0;
     onRoundStart?.();

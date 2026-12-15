@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { counterStart, counterActions, moveCounters, placeValues, describeBox } from './column-counters.mjs';
 
 // Index order matches the paper: hundreds, tens, ones.
@@ -181,7 +182,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
 
   function begin(nextMode = mode) {
     mode = nextMode;
-    round = makeColumnRound(rng, mode);
+    round = practiceRound(() => makeColumnRound(rng, mode));
     total = round.reduce((sum, q) => sum + q.steps.length, 0);
     firstTry = problemIndex = stepIndex = 0;
     onRoundStart?.();
@@ -370,7 +371,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
     status.replaceChildren(make('span', '', last ? 'Round solved!' : 'Sum ' + (problemIndex + 1) + ' solved!'));
     task.textContent = last ? 'Nice work!' : 'That sum is finished';
     guide.textContent = problem.top + ' ' + problem.op + ' ' + problem.bottom + ' = ' + problem.result;
-    feedback.textContent = last ? 'You worked through all ' + total + ' columns!' : 'You checked every column.';
+    feedback.textContent = last ? 'You solved all ' + round.length + ' sums!' : 'You checked every column.';
     const next = button('primary-btn', last ? 'Play again' : 'Next sum', () => {
       if (last) begin();
       else { problemIndex++; stepIndex = 0; newStep(); }

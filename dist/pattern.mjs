@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 function mixed(items, rng) {
   const copy = items.slice();
   for (let i = copy.length - 1; i > 0; i--) {
@@ -81,7 +82,7 @@ export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = 
   }
 
   function start(focus) {
-    round = makePatternRound(rng);
+    round = practiceRound(() => makePatternRound(rng));
     onRoundStart?.();
     index = firstTry = 0;
     show(focus);
@@ -91,7 +92,7 @@ export function mountPattern(host, { onComplete, onAttempt, onRoundStart, rng = 
     const card = make('div', 'prompt-card round-end');
     const title = make('h2', '', 'Pattern pro!');
     title.tabIndex = -1;
-    card.append(title, make('p', '', 'You cracked five number patterns!'));
+    card.append(title, make('p', '', 'You cracked all ' + round.length + ' number patterns!'));
     const actions = make('div', 'game-actions');
     actions.append(button('primary-btn', 'Play again', () => start(true)));
     root.replaceChildren(progress(round.length), card, actions);

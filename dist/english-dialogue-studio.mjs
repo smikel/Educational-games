@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import {dialogueRound,initialEdit,checkDialogue,captionDraft} from './english-dialogue-studio-rounds.mjs';
 
 // A visible reading of each symbol also distinguishes similar-looking marks
@@ -42,7 +43,7 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
     if (r.top<80 || r.bottom>doc.documentElement.clientHeight-12) node.scrollIntoView({block:'start'});
   }
   function start() {
-    deck = dialogueRound(year,rng);
+    deck = practiceRound(() => dialogueRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -60,7 +61,7 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
   }
   function finish() {
     const total = deck.length-1;
-    const title = el('h2','','Eight captions edited!');
+    const title = el('h2','','Dialogue complete!');
     const card = el('div','prompt-card english-end');
     card.append(title,el('p','',firstTry+' of '+total+' checks solved without help. Revisit a scene to compare the captions.'));
     const tabs = el('div','ds-tabs');
@@ -84,7 +85,7 @@ export function mountDialogueStudio(host,{year=3,rng=Math.random,onRoundStart,on
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     deck.forEach((_,i)=>dots.append(el('i',i<index?'done':i===index?'active':'')));
-    const label = q.practice?'Practice':'Check '+index+' of 3';
+    const label = q.practice?'Practice':'Check '+index+' of '+(deck.length-1);
     let assisted = false;
     function done() {
       if (!q.practice && !assisted) firstTry++;

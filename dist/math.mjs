@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import {makeBalanceRound,renderBalance} from './equation-balance.mjs';
 import {mountJourney} from './year3-maths.mjs';
 
@@ -175,7 +176,7 @@ export function mountMath(host, options = {}) {
 
   function start(nextMode, focus) {
     mode = nextMode;
-    round = makeRound(mode, rng);
+    round = practiceRound(() => makeRound(mode, rng));
     index = firstTry = 0;
     onRoundStart?.();
     showQuestion(focus);
@@ -183,7 +184,7 @@ export function mountMath(host, options = {}) {
 
   function finish(fact) {
     const end = make('div', 'prompt-card round-end');
-    const title = make('h2', '', 'Five solved!');
+    const title = make('h2', '', round.length + ' solved!');
     title.tabIndex = -1;
     end.append(title, make('p', '', `${fact}. You found every missing number!`));
     const actions = make('div', 'game-actions');

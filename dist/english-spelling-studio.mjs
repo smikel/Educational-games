@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { spellingStudioRound, setStamp, liftStamp, checkPrinting } from './english-spelling-studio-rounds.mjs';
 
 const guides = {
@@ -46,14 +47,14 @@ export function mountSpellingStudio(host,{year=3,rng=Math.random,onRoundStart,on
   }
   function start() {
     if (!host.contains(root)) return;
-    deck = spellingStudioRound(year,rng);
+    deck = practiceRound(() => spellingStudioRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
   }
   function finish() {
     const total = deck.length-1;
-    const heading = el('h2','','Four labels printed!');
+    const heading = el('h2','',total+' labels printed!');
     const card = el('div','prompt-card english-end');
     const roll = el('div','ss-roll');
     const notes = el('div','ss-notes');
@@ -79,7 +80,7 @@ export function mountSpellingStudio(host,{year=3,rng=Math.random,onRoundStart,on
 
   function show() {
     const task = deck[index];
-    const status = el('div','play-status',task.practice?'Practice':'Check '+index+' of 3');
+    const status = el('div','play-status',task.practice?'Practice':'Check '+index+' of '+(deck.length-1));
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     deck.forEach((_,i)=>dots.append(el('i',i<index?'done':i===index?'active':'')));

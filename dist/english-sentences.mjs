@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { makeSentenceRound, checkSentence, matchingLetters } from './english-sentences-rounds.mjs';
 
 const coach = {
@@ -33,7 +34,7 @@ export function mountSentences(host, {year = 3, rng = Math.random, onRoundStart,
   let tasks, index, firstTry, revisions;
   function start() {
     if (!host.contains(root)) return;
-    tasks = makeSentenceRound(year,rng);
+    tasks = practiceRound(() => makeSentenceRound(year,rng));
     index = firstTry = 0;
     revisions = [];
     onRoundStart?.();
@@ -41,7 +42,7 @@ export function mountSentences(host, {year = 3, rng = Math.random, onRoundStart,
   }
   function finish() {
     const total = revisions.length - 1;
-    const title = el('h2','','Four edits finished');
+    const title = el('h2','',total+' edits finished');
     const card = el('div','prompt-card english-end');
     card.append(title,el('p','',firstTry+' of '+total+' checks solved without help.'));
     const list = el('div','sentence-notebook');
@@ -73,7 +74,7 @@ export function mountSentences(host, {year = 3, rng = Math.random, onRoundStart,
     const original = q.switches.map(s=>s.start);
     const moves = [];
     let settings = [...original], assisted = false, solved = false, lastMiss = null;
-    const status = el('div','play-status',q.practice ? 'Practice' : 'Check '+index+' of 3');
+    const status = el('div','play-status',q.practice ? 'Practice' : 'Check '+index+' of '+(tasks.length-1));
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     tasks.forEach((_,i)=>dots.append(el('i',i<index ? 'done' : i===index ? 'active' : '')));

@@ -1,3 +1,4 @@
+import { practiceRound } from '../dist/practice-round.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildColumnProblem, makeColumnRound, checkColumn, mountColumns} from '../dist/columns.mjs';
@@ -95,7 +96,7 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
   const type = val => { for (const digit of String(val)) host.find(el => el.className === 'column-key' && el.textContent === digit)[0].click(); };
   for (let r = 0; r < 2; r++) {
     assert.equal(starts, r + 1);
-    const round = makeColumnRound(() => 0);
+    const round = practiceRound(() => makeColumnRound(() => 0));
     for (const [p, q] of round.entries()) {
       for (const [s, step] of q.steps.entries()) {
         let before = attempts.length;
@@ -128,10 +129,10 @@ test('digit pad, hints, corrections, retry, replay and cleanup give only earned 
       if (p < round.length - 1) tap('Next sum');
     }
     assert.equal(completions.length, r + 1);
-    assert.deepEqual(completions[r], {game:'columns', total:11, firstTry:r === 0 ? 10 : 11});
+    assert.deepEqual(completions[r], {game:'columns', total:22, firstTry:r === 0 ? 21 : 22});
     if (!r) tap('Play again');
   }
-  assert.equal(attempts.length, 23);
+  assert.equal(attempts.length, 45);
   cleanup();
   assert.equal(host.children.length, 0);
 });

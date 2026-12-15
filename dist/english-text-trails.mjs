@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
 import { makeCaseRound } from './english-text-cases.mjs';
 import { showCase, caseReview } from './english-text-cases-view.mjs';
@@ -80,7 +81,7 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
   }
   function start() {
     if (!host.contains(root)) return;
-    deck = secondary ? extra.make(year,rng) : makeTrailRound(year,rng);
+    deck = secondary ? extra.make(year,rng) : practiceRound(() => makeTrailRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -118,7 +119,7 @@ export function mountTextTrails(host,{year=3,rng=Math.random,onRoundStart,onAtte
     let solved = false, assisted = false, answer = null, lastMiss;
     const pins = [null,null];
     const active = ()=>host.contains(root) && deck[index]===task;
-    const status = el('div','play-status',task.practice?'Practice':'Check '+index+' of 3');
+    const status = el('div','play-status',task.practice?'Practice':'Check '+index+' of '+(deck.length-1));
     const map = el('span','tt-map');
     map.innerHTML = track(index);
     status.append(map);

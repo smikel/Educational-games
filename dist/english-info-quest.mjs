@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import {infoQuestRound,readBookmark,checkBookmark,directoryClue} from './english-info-quest-pages.mjs';
 
 const starts = {
@@ -51,7 +52,7 @@ export function mountInfoQuest(host,{year=3,rng=Math.random,onRoundStart,onAttem
     return svg;
   }
   function start() {
-    deck = infoQuestRound(year,rng);
+    deck = practiceRound(() => infoQuestRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -74,7 +75,7 @@ export function mountInfoQuest(host,{year=3,rng=Math.random,onRoundStart,onAttem
   }
   function finish() {
     const total = deck.length-1;
-    const heading = el('h2','','Four finds saved!');
+    const heading = el('h2','',total+' finds saved!');
     const end = el('div','prompt-card english-end');
     end.append(heading,el('p','',firstTry+' of '+total+' checks solved without help. Tap a tab to revisit a find.'));
     const tabs = el('div','iq-tabs');
@@ -93,7 +94,7 @@ export function mountInfoQuest(host,{year=3,rng=Math.random,onRoundStart,onAttem
   }
   function show() {
     const q = deck[index];
-    const status = el('div','play-status',q.practice?'Practice':'Check '+index+' of 3');
+    const status = el('div','play-status',q.practice?'Practice':'Check '+index+' of '+(deck.length-1));
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     deck.forEach((_,i)=>dots.append(el('i',i<index?'done':i===index?'active':'')));

@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import * as year3 from './english-year3.mjs';
 import * as year4 from './english-year4.mjs';
 import * as year5 from './english-year5.mjs';
@@ -170,7 +171,7 @@ function mount(host, options, route, build) {
   let round, steps;
 
   function start(moveFocus) {
-    steps = build(rng, book);
+    steps = isWord ? practiceRound(() => build(rng, book)) : build(rng, book);
     round = englishRound(steps);
     onRoundStart?.();
     show(moveFocus);

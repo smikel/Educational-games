@@ -1,3 +1,4 @@
+import { practiceRoundSize } from './practice-round.mjs';
 import { gameTitles } from './game-titles.mjs';
 import { availableYears, gameYear } from './year-level.mjs';
 import { mountJourney, fractionBoard, makeFractionRound, makeClockRound, clockBoard } from './year3-maths.mjs';
@@ -21,7 +22,7 @@ import { makeMapMakerRound, renderMapMaker } from './map-maker.mjs';
 import { makeDataRound, renderData } from './data-lab.mjs';
 import { makeChanceRound, renderChance } from './chance.mjs';
 import { makeWorkshopRound, makeSleuthRound } from './english.mjs';
-import { makeWordGardenRound } from './english-word-garden-rounds.mjs';
+import { contextClueRounds } from './english-context-clues.mjs';
 import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
 import { makeSentenceRound, checkSentence } from './english-sentences-rounds.mjs';
 import { spellingStudioRound } from './english-spelling-studio-rounds.mjs';
@@ -67,12 +68,6 @@ function reading(q, change, ui) {
   return pickChoice('Which line supports this idea: ' + q.inference, context, q.choices, q.answer, q.hint, q.explain, change, ui);
 }
 
-function vocabulary(q, change, ui) {
-  const [clue, answer] = q.plots[0];
-  const context = ui.element('div','mix-context');
-  for (const line of [...q.excerpt,clue]) context.append(ui.element('p','',line));
-  return pickChoice('Which word or meaning fits?',context,q.seeds,answer,q.hint,q.explain,change,ui);
-}
 function sentence(q, change, {element, optionsGroup}) {
   const board = element('div','y3-board');
   const settings = q.switches.map(item=>item.start);
@@ -127,29 +122,40 @@ function spellingPattern(q, change, {element, optionsGroup}) {
   };
 }
 
-function readingEvidence(q, change, {element, optionsGroup}) {
+function explainFromText(q, change, {element, optionsGroup}) {
+  const wordClue = Boolean(q.word);
+  const choiceLabel = wordClue ? 'Choose the word meaning' : 'Choose a conclusion';
+  const evidenceLabel = wordClue ? 'Choose the context clue' : 'Choose the best evidence';
   const board = element('div','y3-board');
   const passage = element('div','mix-context');
   passage.append(element('p','y3-label',q.title));
   let conclusion, evidence;
   const update = () => change(conclusion !== undefined && Number.isInteger(evidence));
-  const conclusions = optionsGroup('Choose a conclusion',q.conclusions,String,value=>{
+  const conclusions = optionsGroup(choiceLabel,q.conclusions,String,value=>{
     conclusion = value;
     update();
   });
-  const clues = optionsGroup('Choose the best evidence',q.lines.map((_,i)=>i),i=>q.lines[i],value=>{
+  const clues = optionsGroup(evidenceLabel,q.lines.map((_,i)=>i),i=>q.lines[i],value=>{
     evidence = value;
     update();
   });
   conclusions.classList.add('mix-stacked');
   clues.classList.add('mix-stacked');
-  passage.append(element('p','', 'Read the passage. Tap the sentence that best supports your answer.'), clues);
-  board.append(passage, element('p','y3-label','Choose a conclusion'), conclusions);
+  passage.append(element('p','', wordClue
+    ? 'Read the passage. Tap the other sentence that best helps you work out the word.'
+    : 'Read the passage. Tap the sentence that best supports your answer.'), clues);
+  board.append(passage, element('p','y3-label',choiceLabel), conclusions);
   return {
-    board, prompt:q.question, tip:'Find the sentence that gives the clearest reason for your answer.',
+    board, prompt:q.question,
+    tip:wordClue ? 'Try each meaning in the sentence, then look for a detail in another sentence that fits.'
+      : 'Find the sentence that gives the clearest reason for your answer.',
     why:q.why, check:()=>{
-      if (conclusion !== q.answer) return {ok:false,message:'Check your conclusion: what can you tell from the passage?'};
-      if (evidence !== q.evidence) return {ok:false,message:'Your conclusion fits. Pick the sentence that supports it most directly.'};
+      if (conclusion !== q.answer) return {ok:false,message:wordClue
+        ? 'Try another meaning. Read the word in its sentence and see which meaning fits here.'
+        : 'Check your conclusion: what can you tell from the passage?'};
+      if (evidence !== q.evidence) return {ok:false,message:wordClue
+        ? 'Your meaning fits. Choose the other sentence that gives the strongest clue.'
+        : 'Your conclusion fits. Pick the sentence that supports it most directly.'};
       return {ok:true};
     }
   };
@@ -223,29 +229,38 @@ const pools = [
   ]],
   ['Words and sentences', [
     adaptable('workshop',(year,rng)=>makeWorkshopRound(rng,year),word),
-    adaptable('word-garden',makeWordGardenRound,vocabulary),
+    {...adaptable('word-garden',contextClueRounds,explainFromText,'Context Clues'), rotate:true},
     adaptable('sentences',makeSentenceRound,sentence),
     adaptable('spelling-studio',spellingStudioRound,spellingPattern)
   ]],
   ['Reading', [
     adaptable('sleuth',(year,rng)=>makeSleuthRound(rng,year).filter(q=>q.kind==='evidence'),reading),
     adaptable('text-trails',makeTrailRound,pairedReading),
-    {...adaptable('sleuth',evidenceRounds,readingEvidence,'Reading Evidence'), rotate:true}
+    {...adaptable('sleuth',evidenceRounds,explainFromText,'Reading Evidence'), rotate:true}
   ]]
 ];
 
-export function createMixedRounds(year, rng = Math.random) {
+export function createMixedRounds(year, rng = Math.random, size = practiceRoundSize) {
+  if (size !== practiceRoundSize && size !== pools.length) throw new RangeError('Choose a full mixed round or one pass through the six topics.');
   if (!availableYears.includes(year)) throw new RangeError('Choose Year 3 to 6.');
   const groups = pools.map(([topic,sources]) => ({
     topic, sources:sources.filter(s=>gameYear(s.route,year)===year && (!s.years || s.years.includes(year))), bag:[], last:null
   }));
-  let lastTopic;
+  let lastTopic, bonusStart = 0;
   const questionKeys = new Map();
-  const usedCases = new Set();
+  const usedCasesBySource = new Map();
   return () => {
     const order = shuffled(groups,rng);
-    // The final topic of one round isn't also the start of the next.
+    // The first six cover every topic. Rotate the four extra slots so each
+    // topic gets the same number of turns across three completed rounds.
     if (order[0].topic === lastTopic) order.push(order.shift());
+    const extraCount = size - groups.length;
+    if (extraCount) {
+      const extra = Array.from({length:extraCount},(_,i)=>groups[(bonusStart+i)%groups.length]);
+      bonusStart = (bonusStart+extraCount)%groups.length;
+      if (extra[0] === order.at(-1)) extra.push(extra.shift());
+      order.push(...extra);
+    }
     lastTopic = order.at(-1).topic;
     return order.map(group => {
       if (!group.bag.length) {
@@ -260,6 +275,8 @@ export function createMixedRounds(year, rng = Math.random) {
       const identify = q => JSON.stringify(q, (key,value)=>['choices','options','hours','minutes'].includes(key) ? undefined : value);
       let question;
       if (source.rotate) {
+        if (!usedCasesBySource.has(source)) usedCasesBySource.set(source,new Set());
+        const usedCases = usedCasesBySource.get(source);
         if (candidates.every(q=>usedCases.has(q.id))) usedCases.clear();
         const next = candidates.find(q=>!usedCases.has(q.id) && q.id!==questionKeys.get(source)) ??
           candidates.find(q=>!usedCases.has(q.id));

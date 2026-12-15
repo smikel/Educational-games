@@ -211,6 +211,7 @@ outfitSelect.addEventListener('change', () => {
   saveBunny();
 });
 function setUpRound() {
+  game.querySelector('.round-catalogue-link')?.remove();
   bunny = {...bunny, mood:0};
   buddyPrize.hidden = true;
   gardenAtRoundStart = gardenTotals();
@@ -238,6 +239,13 @@ function showProgress() {
   rounds.textContent = count === 1 ? '★  1 puzzle round played' : '★  ' + count + ' puzzle rounds played';
 }
 function completed(result) {
+  if (!game.querySelector('.round-catalogue-link')) {
+    const catalogue = document.createElement('a');
+    catalogue.className = 'outline-btn round-catalogue-link';
+    catalogue.href = '#home';
+    catalogue.textContent = 'Choose another game';
+    game.append(catalogue);
+  }
   const reward = finishBuddy(bunny, previousRoute, result);
   bunny = reward.state;
   if (Object.hasOwn(games, previousRoute) && !['garden','skills','mix'].includes(previousRoute) && !gardenGames.includes(previousRoute)) {

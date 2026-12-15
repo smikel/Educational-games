@@ -1,3 +1,4 @@
+import { practiceRound } from './practice-round.mjs';
 import { labels, studioArt } from './english-studio-art.mjs';
 import { makeStudioRound, checkStudio } from './english-studio-rounds.mjs';
 import { makePictureStories } from './english-studio-story-rounds.mjs';
@@ -50,7 +51,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
     return box;
   }
   function start() {
-    round = stories ? makePictureStories(year,rng) : makeStudioRound(year, rng);
+    round = stories ? makePictureStories(year,rng) : practiceRound(() => makeStudioRound(year,rng));
     index = firstTry = 0;
     onRoundStart?.();
     show();
@@ -81,7 +82,7 @@ export function mountStudio(host, {year = 3, rng = Math.random, onRoundStart, on
     const active = () => host.contains(root) && round[index] === q;
     const strip = q.type === 'strip', frame = q.type === 'frame';
     let chosen = [], caption, assisted = false, solved = false;
-    const status = el('div','play-status', q.practice ? 'Practice' : 'Check ' + index + ' of 3');
+    const status = el('div','play-status', q.practice ? 'Practice' : 'Check ' + index + ' of ' + (round.length-1));
     const dots = el('span','math-progress');
     dots.setAttribute('aria-hidden','true');
     round.forEach((_,i) => dots.append(el('i',i < index ? 'done' : i === index ? 'active' : '')));
