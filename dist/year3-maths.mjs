@@ -213,15 +213,18 @@ export function clockFace(time) {
     const a = i * Math.PI / 6;
     return `<text x="${100 + 71 * Math.sin(a)}" y="${106 - 71 * Math.cos(a)}">${i || 12}</text>`;
   }).join('');
-  face.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true">
-    <circle cx="100" cy="100" r="96" fill="#fffdf6" stroke="#27695c" stroke-width="5"/>
-    <g stroke="#41655b" stroke-linecap="round">${ticks}</g>
+  face.innerHTML = `<svg viewBox="0 -17 200 219" aria-hidden="true">
+    <path d="M68 14v-6q0-5 5-5h54q5 0 5 5v6" fill="#a75d44" stroke="#253844" stroke-width="2.4"/>
+    <path d="M87 4V-7q0-5 5-5h16q5 0 5 5V4" fill="#e8be74" stroke="#253844" stroke-width="2.4"/>
+    <circle cx="100" cy="100" r="97" fill="#273d4b" stroke="#263743" stroke-width="3"/>
+    <circle cx="100" cy="100" r="94" fill="#fffdf6" stroke="#d2a368" stroke-width="4"/>
+    <g stroke="#3a505b" stroke-linecap="round">${ticks}</g>
     <g stroke-linecap="round">
-      <path class="clock-hour-hand" d="M100 100V55" transform="rotate(${hour} 100 100)" stroke="#153f34" stroke-width="9"/>
+      <path class="clock-hour-hand" d="M100 100V55" transform="rotate(${hour} 100 100)" stroke="#253844" stroke-width="9"/>
       <path d="M100 102V15" transform="rotate(${minute} 100 100)" stroke="#fffdf6" stroke-width="7"/>
-      <path class="clock-minute-hand" d="M100 102V15" transform="rotate(${minute} 100 100)" stroke="#a83923" stroke-width="4.2"/>
+      <path class="clock-minute-hand" d="M100 102V15" transform="rotate(${minute} 100 100)" stroke="#aa3e28" stroke-width="4.2"/>
     </g>
-    <g fill="#153f34" stroke="#fffdf6" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-size="18" font-weight="800">${numbers}</g>
+    <g fill="#243546" stroke="#fffdf6" stroke-width="3" stroke-linejoin="round" paint-order="stroke" text-anchor="middle" font-size="18" font-weight="800">${numbers}</g>
     <circle cx="100" cy="100" r="5" fill="#f4c752" stroke="#254b40" stroke-width="2"/>
   </svg>`;
   return face;
@@ -261,7 +264,7 @@ export function clockBoard(q, change) {
         (goodMinute ? 'Minutes right! ' : '') + 'Use the number the short hand just passed, not the next one.'};
     };
   } else {
-    prompt = 'Set Bunny’s clock.';
+    prompt = 'Set the station clock.';
     let shown = q.start;
     visual.setAttribute('aria-live', 'polite');
     display.textContent = q.answer;
@@ -411,7 +414,7 @@ export function mountClock(host, options) {
   let active;
   const tabs = choices.map(([name],i)=>button(name,()=>select(i)));
   bar.append(...tabs);
-  const stage=element('div','cd-stage');
+  const stage=element('div','cd-stage clock-station');
   host.replaceChildren(bar,stage);
   function select(i) {
     if (active===i) return;

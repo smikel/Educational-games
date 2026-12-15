@@ -1,6 +1,6 @@
 # Little Thinkers: visual theme map
 
-Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Only Doughnut Angle Lab, the Berry Baskets illustrations and the updated garden are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
+Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden and the Clock Quest railway theme are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
 
 ## Visual direction
 
@@ -18,7 +18,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | Pattern Pop (`pattern`) | Caterpillar DJ | Each beat or bead marks an equally spaced step. Repeat the sequence with shape and spacing as well as colour. |
 | Column Maths (`columns`) | Tiny Parcel Depot | Bundle ten single parcels when regrouping. Keep the written digits, exchanged values and column alignment exactly as on paper. |
 | Fraction Trail (`fractions`) | Frog’s Lily-Pad Trail | Hop between labelled, equally spaced positions. The pads point to ticks; their artwork never changes a fraction’s size. |
-| Clock Quest (`clock`) | Little Railway Station | Read a big station clock and use illustrated tickets for timetables and elapsed time. Keep accurate hands and a clean face. |
+| Clock Quest (`clock`) | Little Railway Station (built) | Read a big station clock and use illustrated tickets for timetables and elapsed time. Keep accurate hands and a clean face. |
 | Treasure Map (`map`) | Otter Island | Find shell, buoy and flag landmarks. Coordinates and grid lines are more prominent than scenery. |
 | Data Safari (`safari`) | Tiny Wildlife Rangers | Record real sightings in the chart. Only pictographs get one animal icon per count; ordinary bars keep standard axes. |
 | Garden Market (`market`) | Picnic Food Trucks | Read clear price tags, compare offers and fill a receipt. Use exact cents and genuine change, not decorative coin counts. |
@@ -68,7 +68,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 
 ## Recommended build order
 
-1. **Clock Quest**: the railway theme makes both analogue reading and elapsed-time play feel like part of the same game. Prioritise the clock face and ticket strips over decorative scenery.
+1. **Clock Quest (built)**: the railway theme makes both analogue reading and elapsed-time play feel like part of the same game. Prioritise the clock face and ticket strips over decorative scenery.
 2. **Word Detective**: firefly lanterns give a familiar mechanic more character with no change to its 4–7-letter modes or guess rules.
 3. **Column Maths**: use the parcel depot as an optional place-value visual next to the written method, never as a substitute for the written notation.
 4. **Story Sleuth**: a two-slot clue desk pairs answers and evidence and can be reused by Mixed Practice.

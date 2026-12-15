@@ -214,3 +214,22 @@
  .fl-label,.fl-story,#game .y3-maths .fl-board .y3-row button,#game .y3-maths .fl-slots button{font-size:.91rem}
  #game .y3-maths .fl-recipe button{grid-template-columns:4.72rem minmax(0,1fr) 2.95rem}
 }
+
+/* Clock Quest's station props sit behind the teaching marks and real answer controls. */
+.clock-station :is(.y3-clock,.cd-board,.y6-clock){
+  background:#f5eadb;border-color:#c9ab8c;
+}
+.clock-station :is(.y3-digital,.cd-timer,.y4-time,.y4-minutes>span){
+  color:#fff4d0;background:#263c4c;
+}
+.clock-station .cd-story{
+  background:#fffbf2;color:#3d3e3c;border:1px dashed #b88c68;
+}
+.clock-station .y6-schedule>.y6-service:first-child{
+  background:#263c4c;color:#fff4d0;border-radius:.55rem .55rem .2rem .2rem;padding-block:.42rem;
+}
+#game .clock-station .y6-service:not(:first-child):not([aria-pressed=true]):not(.y6-chosen){
+  background:#fffbf2;border:1px solid #b99270;
+}
+#game .clock-station .cd-deck button:not([aria-pressed=true]){background:#fffbf2;border-color:#b99270}
+.clock-station .y6-schedule{gap:.34rem}
