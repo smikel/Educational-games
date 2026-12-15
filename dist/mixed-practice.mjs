@@ -25,6 +25,7 @@ import { makeWordGardenRound } from './english-word-garden-rounds.mjs';
 import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
 import { makeSentenceRound, checkSentence } from './english-sentences-rounds.mjs';
 import { spellingStudioRound } from './english-spelling-studio-rounds.mjs';
+import { evidenceRounds } from './english-reading-evidence.mjs';
 
 function shuffled(items, rng) {
   const copy = [...items];
@@ -126,6 +127,34 @@ function spellingPattern(q, change, {element, optionsGroup}) {
   };
 }
 
+function readingEvidence(q, change, {element, optionsGroup}) {
+  const board = element('div','y3-board');
+  const passage = element('div','mix-context');
+  passage.append(element('p','y3-label',q.title));
+  let conclusion, evidence;
+  const update = () => change(conclusion !== undefined && Number.isInteger(evidence));
+  const conclusions = optionsGroup('Choose a conclusion',q.conclusions,String,value=>{
+    conclusion = value;
+    update();
+  });
+  const clues = optionsGroup('Choose the best evidence',q.lines.map((_,i)=>i),i=>q.lines[i],value=>{
+    evidence = value;
+    update();
+  });
+  conclusions.classList.add('mix-stacked');
+  clues.classList.add('mix-stacked');
+  passage.append(element('p','', 'Read the passage. Tap the sentence that best supports your answer.'), clues);
+  board.append(passage, element('p','y3-label','Choose a conclusion'), conclusions);
+  return {
+    board, prompt:q.question, tip:'Find the sentence that gives the clearest reason for your answer.',
+    why:q.why, check:()=>{
+      if (conclusion !== q.answer) return {ok:false,message:'Check your conclusion: what can you tell from the passage?'};
+      if (evidence !== q.evidence) return {ok:false,message:'Your conclusion fits. Pick the sentence that supports it most directly.'};
+      return {ok:true};
+    }
+  };
+}
+
 function pairedReading(q,change,{element,optionsGroup}) {
   const board = element('div','y3-board');
   const pins = [null,null];
@@ -200,7 +229,8 @@ const pools = [
   ]],
   ['Reading', [
     adaptable('sleuth',(year,rng)=>makeSleuthRound(rng,year).filter(q=>q.kind==='evidence'),reading),
-    adaptable('text-trails',makeTrailRound,pairedReading)
+    adaptable('text-trails',makeTrailRound,pairedReading),
+    {...adaptable('sleuth',evidenceRounds,readingEvidence,'Reading Evidence'), rotate:true}
   ]]
 ];
 
@@ -211,6 +241,7 @@ export function createMixedRounds(year, rng = Math.random) {
   }));
   let lastTopic;
   const questionKeys = new Map();
+  const usedCases = new Set();
   return () => {
     const order = shuffled(groups,rng);
     // The final topic of one round isn't also the start of the next.
@@ -227,8 +258,18 @@ export function createMixedRounds(year, rng = Math.random) {
       const candidates = shuffled(questions.filter(q=>!q.practice),rng);
       // Choices can be shuffled; identify by the rest of the prompt instead.
       const identify = q => JSON.stringify(q, (key,value)=>['choices','options','hours','minutes'].includes(key) ? undefined : value);
-      const question = candidates.find(q=>identify(q) !== questionKeys.get(source)) ?? candidates[0];
-      questionKeys.set(source,identify(question));
+      let question;
+      if (source.rotate) {
+        if (candidates.every(q=>usedCases.has(q.id))) usedCases.clear();
+        const next = candidates.find(q=>!usedCases.has(q.id) && q.id!==questionKeys.get(source)) ??
+          candidates.find(q=>!usedCases.has(q.id));
+        usedCases.add(next.id);
+        questionKeys.set(source,next.id);
+        question = {...next,conclusions:shuffled(next.conclusions,rng)};
+      } else {
+        question = candidates.find(q=>identify(q) !== questionKeys.get(source)) ?? candidates[0];
+        questionKeys.set(source,identify(question));
+      }
       return {topic:group.topic, activity:source.label ?? gameTitles[source.route], question, draw};
     });
   };

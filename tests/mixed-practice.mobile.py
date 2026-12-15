@@ -178,6 +178,68 @@ def spelling_in_mix(browser, year, width, answer, transfer=None):
         print(f'{width}px: Year {year} mixed spelling challenge and feedback passed')
 
 
+def evidence_in_mix(browser, year, width, answer, evidence, incorrect):
+    mobile = width < 500
+    with browser.new_context(viewport={'width':width,'height':820},has_touch=mobile,is_mobile=mobile) as context:
+        page=context.new_page()
+        page.set_default_timeout(5000)
+        page.route('https://learning.test/**',serve)
+        errors=[]
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        # Draw Reading first, then the new Reading Evidence activity and first passage.
+        page.add_init_script('''{
+          window.chooseEvidenceRound = () => {
+            const draws=[0,.999,.999,.999,.999,0,.999];
+            Math.random=()=>draws.shift()??.999;
+          };
+        }''')
+        page.goto('https://learning.test/')
+        page.locator('#year-level').select_option(str(year))
+        def hit(target):
+            target.tap() if mobile else target.click()
+        page.evaluate('chooseEvidenceRound()')
+        hit(page.locator('a[href="#mix"]'))
+        expect(page.locator('.mix-topic')).to_have_text('Reading · Reading Evidence')
+        check=page.get_by_role('button',name='Check',exact=True)
+        expect(check).to_be_disabled()
+        choices=page.get_by_role('group',name='Choose a conclusion')
+        clues=page.get_by_role('group',name='Choose the best evidence')
+        def choice(label):
+            return choices.get_by_role('button',name=label,exact=True)
+        good_clue=clues.get_by_role('button',name=evidence,exact=True)
+        wrong_clue=clues.get_by_role('button',name=incorrect,exact=True)
+        hit(choice(answer))
+        expect(check).to_be_disabled()
+        hit(wrong_clue)
+        hit(check)
+        expect(page.locator('.y3-feedback')).to_contain_text('Your conclusion fits.')
+        expect(page.locator('#buddy-carrots')).to_have_text('0')
+        hit(choice(answer))
+        hit(good_clue)
+        wrong_answer=choices.get_by_role('button').filter(has_not_text=answer).first
+        hit(wrong_answer)
+        hit(check)
+        expect(page.locator('.y3-feedback')).to_contain_text('Check your conclusion')
+        expect(page.locator('#buddy-carrots')).to_have_text('0')
+        hit(choice(answer))
+        expect(good_clue).to_have_attribute('aria-pressed','true')
+        hit(check)
+        expect(page.locator('.y3-success')).to_contain_text('Yes!')
+        expect(page.locator('#buddy-carrots')).to_have_text('1')
+        assert page.evaluate('document.documentElement.scrollWidth')==width
+        hit(page.get_by_role('button',name='Next',exact=True))
+        expect(page.locator('.play-status')).to_contain_text('Challenge 2 of 6')
+        hit(page.locator('#back'))
+        page.evaluate("history.replaceState(null,'','/')")
+        page.reload()
+        expect(page.locator('#year-level')).to_have_value(str(year))
+        page.evaluate('chooseEvidenceRound()')
+        hit(page.locator('a[href="#mix"]'))
+        expect(page.locator('.mix-topic')).to_have_text('Reading · Reading Evidence')
+        expect(page.locator('#buddy-carrots')).to_have_text('1')
+        assert not errors, errors
+        print(f'{width}px: Year {year} evidence and answer selection, retries, reward and restored year passed')
+
 if __name__=='__main__':
     with sync_playwright() as p:
         browser=p.chromium.launch(executable_path=os.getenv('CHROMIUM_PATH') or None)
@@ -185,5 +247,22 @@ if __name__=='__main__':
             for width in [320,390,1280]: exercise(browser,width)
             spelling_in_mix(browser,3,320,"igh")
             spelling_in_mix(browser,6,390,"ch","chorus")
+            evidence_in_mix(browser,3,320,"Six bean shoots",
+                            "On Friday, Maya counted six shoots above the soil.",
+                            "She wrote the date on a yellow label.")
+            evidence_in_mix(browser,4,390,"To stay away from the magpie",
+                            "The magpie swooped each time she walked near the gate.",
+                            "Priya usually stood by the front gate for the bus.")
+            evidence_in_mix(browser,5,390,"The sunny tray lost more water during the trial.",
+                            "After an hour, the sunny tray held less water than the shaded tray.",
+                            "The class did not test whether the same result would happen in winter.")
+            evidence_in_mix(browser,6,390,
+                            "Most respondents wanted soup, but the poll may not represent the whole school.",
+                            "The survey link was printed only on receipts for hot lunches.",
+                            "The school has more than 300 students.")
+            evidence_in_mix(browser,6,1280,
+                            "Most respondents wanted soup, but the poll may not represent the whole school.",
+                            "The survey link was printed only on receipts for hot lunches.",
+                            "The school has more than 300 students.")
         finally: browser.close()
 

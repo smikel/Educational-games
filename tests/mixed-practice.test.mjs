@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import { createMixedRounds } from '../dist/mixed-practice.mjs';
+import { evidenceRounds } from '../dist/english-reading-evidence.mjs';
 import { buildColumnProblem } from '../dist/columns.mjs';
 import { hands, timeLabel } from '../dist/year3-maths.mjs';
 
@@ -27,7 +28,7 @@ for (const year of [3,4,5,6]) {
           if (year!==6) assert.notEqual(activity,'Garden Market');
         }
       }
-      assert.deepEqual([...stories].sort(),['Story Sleuth','Text Trails']);
+      assert.deepEqual([...stories].sort(),['Reading Evidence','Story Sleuth','Text Trails']);
       assert.ok(english.has('Spelling Studio'));
       assert.ok(numbers.has('Fraction Trail'));
       assert.ok(numbers.has('Place Value Lab'));
@@ -47,3 +48,26 @@ test('regroup across zero keeps 3, 9, 12 in their own columns',()=>{
   assert.equal(q.result,224);
 });
 
+
+for (const year of [3,4,5,6]) {
+  test('mixed Year ' + year + ' uses every year-specific evidence passage before repeating',()=>{
+    const draw = createMixedRounds(year,()=>.99);
+    const bank = evidenceRounds(year);
+    const ids = [];
+    for (let i=0;i<15;i++) {
+      const task = draw().find(q=>q.activity==='Reading Evidence');
+      if (!task) continue;
+      const q = task.question;
+      ids.push(q.id);
+      assert.ok(bank.some(item=>item.id===q.id));
+      assert.equal(q.conclusions.length,3);
+      assert.equal(new Set(q.conclusions).size,3);
+      assert.equal(q.conclusions.filter(option=>option===q.answer).length,1);
+      assert.ok(q.lines[q.evidence] && q.why);
+    }
+    assert.deepEqual(new Set(ids.slice(0,3)),new Set(bank.map(q=>q.id)));
+    assert.equal(ids.length,5);
+    assert.notEqual(ids[2],ids[3]);
+    assert.notEqual(ids[3],ids[4]);
+  });
+}
