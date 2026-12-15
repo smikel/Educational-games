@@ -3,7 +3,7 @@ const input = new URL('../dist/index.html', import.meta.url);
 const output = new URL('../index.html', import.meta.url);
 let home = (await readFile(input, 'utf8'))
   .replace('<!doctype html>', '<!doctype html>\n<!-- Generated from dist/index.html by scripts/sync-pages.mjs. -->');
-for (const file of ['app.mjs', 'styles.css', 'spelling-lengths.css', 'icon.svg', 'clock-train.svg', 'firefly-lantern.svg', 'parcel.svg', 'sleuth.svg']) {
+for (const file of ['app.mjs', 'styles.css', 'spelling-lengths.css', 'icon.svg', 'clock-train.svg', 'firefly-lantern.svg', 'parcel.svg', 'sleuth.svg', 'pocket-robot.svg']) {
   for (const attr of ['href', 'src']) {
     home = home.replaceAll(attr + '="./' + file + '"', attr + '="./dist/' + file + '"');
   }

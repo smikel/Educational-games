@@ -92,10 +92,11 @@ def play(browser,url,w,h,assist=False,maximum=False):
         assert game.locator('button').evaluate_all('bs => bs.every(b=>b.getBoundingClientRect().width>=44 && b.getBoundingClientRect().height>=44)'),game.inner_text()
         assert board.locator('button').evaluate_all('bs => bs.every(b=>b.scrollWidth<=b.clientWidth+1)'),game.inner_text()
         assert board.locator('button').evaluate_all('bs => bs.every(b=>b.innerText.trim() || b.getAttribute("aria-label"))')
+    answer_groups=board.locator('.nm-controls [role=group], .nm-finish [role=group]')
     def choose(i,name):
-        hit(board.get_by_role('group').nth(i).get_by_role('button',name=name,exact=True))
+        hit(answer_groups.nth(i).get_by_role('button',name=name,exact=True))
     def wrong_choice(i,right):
-        for btn in board.get_by_role('group').nth(i).get_by_role('button').all():
+        for btn in answer_groups.nth(i).get_by_role('button').all():
             if btn.inner_text()!=right:
                 hit(btn)
                 return
@@ -103,9 +104,13 @@ def play(browser,url,w,h,assist=False,maximum=False):
     def run():
         press('Run machine')
         assert check.is_disabled()
-        assert board.get_by_role('group').count()==4
+        assert answer_groups.count()==4
         assert '?' not in board.locator('tbody').inner_text()
-    for year,tasks in (largest if maximum else rounds).items():
+    for year,base in (largest if maximum else rounds).items():
+        # Fixed RNG leaves the same five challenge types; the common round
+        # wrapper uses them twice when no fresh generated variants exist.
+        tasks=base+base[1:]
+        prior_reward=11*(year-3)
         page.locator('#year-level').select_option(str(year))
         if year in (3,5) or maximum:
             hit(page.locator('#home a[href="#skills"]'))
@@ -120,7 +125,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
         for index,(a,b,prediction,why) in enumerate(tasks):
             assert check.is_disabled()
             assert board.get_by_role('button',name='Run machine').is_disabled()
-            assert board.get_by_role('group').count()==2
+            assert answer_groups.count()==2
             layout()
             if assist and index==2:
                 press('Hint')
@@ -137,11 +142,17 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 press('Check')
                 assert 'Row ' in feedback.inner_text(),game.inner_text()
                 assert check.is_disabled()
-                assert score('carrots')==6*(year-3)+index
+                assert score('carrots')==prior_reward+index
                 choose(0,a)
-                assert board.get_by_role('group').count()==2
+                assert answer_groups.count()==2
                 assert board.locator('tbody').inner_text().count('?')==4
             run()
+            trace=board.get_by_role('group',name='Inspect trial')
+            assert trace.get_by_role('button').count()==4
+            hit(trace.get_by_role('button',name='Trial 4'))
+            assert board.locator('tbody tr.nm-inspected').inner_text()==board.locator('tbody tr').nth(3).inner_text()
+            assert board.locator('.nm-route-result').inner_text().startswith('✓ Matches the goal')
+            assert check.is_disabled()
             if assist and index==1:
                 assert bad!=board.locator('tbody').inner_text()
                 wrong_choice(2,prediction)
@@ -152,7 +163,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 wrong_choice(3,why)
                 press('Check')
                 assert 'explanation' in feedback.inner_text(),game.inner_text()
-                assert score('carrots')==6*(year-3)+index
+                assert score('carrots')==prior_reward+index
             if year==6 and index==1:
                 assert board.locator('.nm-strip i').count()==(21 if maximum else 15)
             choose(2,prediction)
@@ -164,11 +175,11 @@ def play(browser,url,w,h,assist=False,maximum=False):
             press('Check')
             assert 'Yes!' in feedback.inner_text(),(year,index,game.inner_text())
             assert feedback.evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight+1')
-            assert score('carrots')==6*(year-3)+index+1
+            assert score('carrots')==prior_reward+index+1
             assert score('stars')==year-3
-            press('Start challenges' if index==0 else 'Finish' if index==5 else 'Next')
+            press('Start challenges' if index==0 else 'Finish' if index==10 else 'Next')
         assert score('stars')==year-2
-        earned=3 if assist else 5
+        earned=8 if assist else 10
         assert str(earned)+' without hints' in game.locator('.round-end').inner_text(),game.inner_text()
         if assist:
             assert page.locator('#buddy-closet').is_hidden()
@@ -182,7 +193,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
     assert page.locator('#year-level').input_value()=='6'
     hit(page.locator('#home a[href="#number-machines"]'))
     page.wait_for_selector('.nm-board')
-    assert score('carrots')==24 and score('stars')==4
+    assert score('carrots')==44 and score('stars')==4
     assert not errors,errors
     print(w,'×',h,'Years 3–6 passed, assisted:',assist,'maximum:',maximum,flush=True)
     context.close()

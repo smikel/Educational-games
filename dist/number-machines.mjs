@@ -59,7 +59,7 @@ function brackets(inputs, key, subtract) {
   const expression = n => '(' + n + (subtract ? ' − □) ÷ 2' : ' + □) × 3');
   const result = outside(inside(inputs[0],key));
   return {
-    kind:'brackets', inputs,
+    kind:'brackets', inputs, subtract, first,
     prompt:'Find the missing key.',
     wiring:expression(inputs[0]) + ' = ' + result + '. Every row uses the same key.',
     slots:[menu('First step', [first,other]), menu('Key: □', [key,key+1,key-1])],
@@ -72,7 +72,7 @@ function brackets(inputs, key, subtract) {
     step(input, order, k) {
       const innerFirst = order === first;
       const midway = innerFirst ? inside(input,k) : outside(input);
-      return {via:'via ' + midway, out:innerFirst ? outside(midway) : inside(midway,k)};
+      return {via:'via ' + midway, midway, out:innerFirst ? outside(midway) : inside(midway,k)};
     }
   };
 }
@@ -271,6 +271,36 @@ export function checkMachine(q, blocks, prediction, reason) {
   return {ok:true};
 }
 
+// Trace only the visible trial being inspected. A branch shows the block
+// that actually ran; a bracket program keeps its true intermediate value.
+export function inspectTrial(q, blocks, trace, index) {
+  const row = trace?.[index], goal = q.goal?.[index];
+  if (!row || !goal || !blocks) return null;
+  const [a,b] = blocks;
+  const fmt = value => formatNumber(value,q.tiles);
+  let path, operation;
+  if (q.kind === 'loop') {
+    path = row.via + ' branch';
+    operation = row.via === 'Yes' ? a : b;
+  } else if (q.kind === 'gate') {
+    path = row.via === 'Match' ? 'Digit matches' : 'Other digit';
+    operation = 'Match ' + a;
+  } else if (q.kind === 'sieve') {
+    path = {A:'Only test A',B:'Only test B',Both:'Both tests',Neither:'Neither test'}[row.via];
+    operation = 'Pass if: ' + b;
+  } else {
+    const inside = (q.subtract ? '−' : '+') + b;
+    const outside = q.subtract ? '÷2' : '×3';
+    const steps = a === q.first ? [inside,outside] : [outside,inside];
+    path = steps[0] + ' → ' + fmt(row.midway) + ' → ' + steps[1];
+    operation = 'Two steps';
+  }
+  return {input:fmt(row.input), path, operation, output:fmt(row.out),
+    goal:fmt(goal.out), matches:row.out === goal.out};
+}
+
+const robotAsset = new URL('./pocket-robot.svg', import.meta.url).href;
+
 export function machineBoard(q, update, {element, button, optionsGroup}) {
   const board = element('div','y3-board nm-board');
   const blocks = [null,null];
@@ -281,14 +311,26 @@ export function machineBoard(q, update, {element, button, optionsGroup}) {
   const finish = element('div','nm-finish');
   const run = button('Run machine', trial, 'nm-run');
   run.disabled = true;
-  report.setAttribute('aria-live','polite');
-  report.setAttribute('aria-atomic','true');
   let prediction, reason;
-  board.append(element('div','nm-wires',q.wiring));
+  const banner = element('div','nm-banner');
+  const robot = element('img','nm-robot');
+  robot.src = robotAsset;
+  robot.alt = '';
+  robot.width = robot.height = 56;
+  const title = element('div','nm-title');
+  title.append(element('span','nm-stamp','ASSEMBLY LINE'),
+    element('strong','','Pocket Robot'),
+    element('span','nm-instructions','Fit two blocks, then follow the trials.'));
+  banner.append(robot,title);
+  board.append(banner,element('div','nm-wires',q.wiring));
   if (q.practice) board.append(element('div','nm-coach',q.coach));
   for (const [i,slot] of q.slots.entries()) {
     const row = element('div','nm-slot');
-    row.append(label(slot.name), optionsGroup(slot.name, slot.values, String, value => {
+    const caption = label(slot.name);
+    const chip = element('span','nm-module',String(i+1));
+    chip.setAttribute('aria-hidden','true');
+    caption.prepend(chip);
+    row.append(caption, optionsGroup(slot.name, slot.values, String, value => {
       if (blocks[i] === value) return;
       blocks[i] = value;
       prediction = reason = undefined;
@@ -304,6 +346,7 @@ export function machineBoard(q, update, {element, button, optionsGroup}) {
 
   function drawTable(trace) {
     const table = element('table','nm-table');
+    table.setAttribute('aria-label','Four machine trials');
     const head = table.createTHead().insertRow();
     for (const title of ['Goal','Input → Out','Path']) {
       const cell = element('th','',title);
@@ -326,10 +369,42 @@ export function machineBoard(q, update, {element, button, optionsGroup}) {
       row.insertCell().textContent = fmt(input) + ' → ' + (actual ? fmt(actual.out) : '?');
       row.insertCell().textContent = actual ? actual.via : '–';
     }
-    report.replaceChildren(table);
+    report.replaceChildren();
+    if (trace) {
+      const panel = element('div','nm-inspect');
+      panel.setAttribute('aria-label','Inspect the trial route');
+      const route = element('div','nm-route');
+      route.setAttribute('aria-live','polite');
+      const focusRow = (index) => {
+        const row = inspectTrial(q,blocks,trace,index);
+        for (const [i,b] of [...body.rows].entries()) b.classList.toggle('nm-inspected',i === index);
+        const stage = (kind,text,detail='') => {
+          const item = element('div','nm-stage');
+          item.append(element('span','nm-stage-label',kind),element('strong','',text));
+          if (detail) item.append(element('span','nm-stage-detail',detail));
+          return item;
+        };
+        const line = element('div','nm-belt');
+        line.append(stage('IN',row.input),stage('RULE',row.path,row.operation),stage('OUT',row.output));
+        const result = element('p','nm-route-result',
+          row.matches ? '✓ Matches the goal: ' + row.goal : '× Goal was ' + row.goal + '. Try a different block.');
+        result.dataset.match = String(row.matches);
+        route.replaceChildren(line,result);
+      };
+      const firstMismatch = trace.findIndex((row,i) => row.out !== q.goal[i].out);
+      const initial = Math.max(firstMismatch,0);
+      const tabs = optionsGroup('Inspect trial', [0,1,2,3], i=>'Trial '+(i+1), focusRow);
+      tabs.classList.add('nm-trials');
+      tabs.children[initial].setAttribute('aria-pressed','true');
+      panel.append(tabs,route);
+      focusRow(initial);
+      report.append(table,panel);
+    } else {
+      report.append(table);
+    }
   }
 
-  function trial() {
+  function trial(event) {
     const trace = runMachine(q,blocks);
     if (!trace) return;
     drawTable(trace);
@@ -342,6 +417,7 @@ export function machineBoard(q, update, {element, button, optionsGroup}) {
     );
     run.disabled = true;
     update(false);
+    if (event?.detail === 0) report.querySelector('.nm-trials button[aria-pressed=true]')?.focus({preventScroll:true});
   }
 
   return {board,prompt:q.prompt,tip:q.tip,why:q.why,check:() => checkMachine(q,blocks,prediction,reason)};

@@ -172,7 +172,7 @@ The year table links to ACARA and QCAA. NSW [Stage 2 additive relations A](https
 
 ## Number Machines · #number-machines · Years 3–6
 
-Five gaps and two partial rows gained exact-year practice. One additional existing row links to new examples. Each year has a worked example and five independent challenges. Choose two blocks, run four trials, predict a new input and explain the pattern. The machine follows the player's actual branches, even when wrong. Editing a block clears the old trial and prediction. Only Check submits an attempt.
+Five gaps and two partial rows gained exact-year practice. One additional existing row links to new examples. Each year has one worked example and ten scored challenges. Choose two blocks for the Pocket Robot, run four trials, inspect the actual branch or arithmetic order, predict a new input and explain the pattern. The machine follows the player's actual branches, even when wrong. Editing a block clears the old trial and prediction. Only Check submits an attempt.
 
 - **Year 3 · AC9M3N07:** [build decision rules](https://www.mathematicshub.edu.au/planning-tool/3/number/follow-and-create-algorithms/) for twos, fives and tens. Swap the exits. Make a sequence change from equal jumps to doubles or the reverse.
 - **Year 4 · AC9M4N02 and AC9M4N09:** [test ones digits](https://www.mathematicshub.edu.au/planning-tool/4/number/odd-and-even/) and [branch on parity or a threshold](https://www.mathematicshub.edu.au/planning-tool/4/number/follow-and-create-algorithms/). Use pairs to explain odd jumps, doubling and tripling.

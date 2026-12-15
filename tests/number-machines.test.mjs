@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {makeMachineRound,runMachine,checkMachine} from '../dist/number-machines.mjs';
+import {makeMachineRound,runMachine,checkMachine,inspectTrial} from '../dist/number-machines.mjs';
+import {practiceRound} from '../dist/practice-round.mjs';
 import {mathsCoverage} from '../dist/maths-coverage.mjs';
 import {mathsScopeGaps} from '../dist/maths-curriculum-inventory.mjs';
 
@@ -142,4 +143,55 @@ test('Skill links advertise only reviewed practice; scope notes retain limitatio
   assert.deepEqual(links.flatMap(r=>r.evidence),official);
   assert.ok(links.every(r=>r.status==='playable' && r.practice));
   for (const code of official.filter(c=>c!=='AC9M5N02')) assert.ok(mathsScopeGaps[Number(code[4])].some(([id])=>id===code));
+});
+
+
+test('Pocket Robot exposes the actual selected rule and result, not the answer', () => {
+  const [gate, , loop] = fixed(3);
+  const wrong = runMachine(gate,['0','Pass']);
+  assert.deepEqual(inspectTrial(gate,['0','Pass'],wrong,0),{
+    input:'5',path:'Other digit',operation:'Match 0',output:'Stop',goal:'Pass',matches:false,
+  });
+  assert.equal(inspectTrial(gate,['0','Pass'],wrong,2).path,'Digit matches');
+  assert.equal(inspectTrial(gate,['0','Pass'],wrong,2).matches,true);
+  const right = runMachine(gate,['0 or 5','Pass']);
+  assert.equal(inspectTrial(gate,['0 or 5','Pass'],right,0).output,'Pass');
+  assert.equal(inspectTrial(gate,['0 or 5','Pass'],right,4),null);
+  assert.equal(inspectTrial(gate,['0 or 5','Pass'],null,0),null);
+  const failed = runMachine(loop,['+1','×2']);
+  assert.deepEqual(inspectTrial(loop,['+1','×2'],failed,2),{
+    input:'4',path:'Yes branch',operation:'+1',output:'5',goal:'8',matches:false,
+  });
+  const success = runMachine(loop,['+2','×2']);
+  assert.deepEqual(inspectTrial(loop,['+2','×2'],success,3),{
+    input:'8',path:'No branch',operation:'×2',output:'16',goal:'16',matches:true,
+  });
+});
+
+test('Robot explains filters, real operation order and quarter tiles', () => {
+  const [sieve] = fixed(5);
+  const r = runMachine(sieve,['Multiple of 3','Both']);
+  assert.deepEqual(inspectTrial(sieve,['Multiple of 3','Both'],r,1),{
+    input:'3',path:'Only test B',operation:'Pass if: Both',output:'Stop',goal:'Stop',matches:true,
+  });
+  const [,tile,,,add,sub] = fixed(6);
+  const tiles = runMachine(tile,['+1/4','+2/4']);
+  assert.equal(inspectTrial(tile,['+1/4','+2/4'],tiles,3).output,'6/4');
+  const addWrong = runMachine(add,['Multiply by 3',2]);
+  assert.deepEqual(inspectTrial(add,['Multiply by 3',2],addWrong,0), {
+    input:'4',path:'×3 → 12 → +2',operation:'Two steps',output:'14',goal:'18',matches:false,
+  });
+  const subRight = runMachine(sub,['Subtract □',4]);
+  assert.equal(inspectTrial(sub,['Subtract □',4],subRight,0).path,'−4 → 14 → ÷2');
+});
+
+test('The robot uses one warm-up and ten scored challenges in every year', () => {
+  for (const year of years) for (const seed of [0,.99999999, .61]) {
+    const round = practiceRound(()=>fixed(year,seed));
+    assert.equal(round.filter(q=>q.practice).length,1);
+    assert.equal(round.filter(q=>!q.practice).length,10);
+    for (const q of round) {
+      assert.ok(q.goal.length===4 && (q.coach!==null)===q.practice);
+    }
+  }
 });

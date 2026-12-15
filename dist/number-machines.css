@@ -22,3 +22,46 @@
   .nm-label,.nm-coach,.nm-wires,.nm-table,.nm-table td:last-child,#game .y3-maths .nm-board button{font-size:.93rem}
   .nm-table th{font-size:.87rem}
 }
+
+/* The machine is the diagram: inputs, applied work and outputs, not extra decoration. */
+.nm-tile-robot{display:block;width:36px;height:36px}
+#game .y3-maths .nm-board{border-color:#c4b9dc;background:#f4effb;box-shadow:inset 0 1px #fff}
+.nm-banner{display:flex;align-items:center;gap:.7rem;padding:.35rem .65rem;margin-bottom:.45rem;
+  background:linear-gradient(125deg,#e8dcf8 0 68%,#d9eced 100%);border:1px solid #c9b7e3;border-radius:.8rem}
+.nm-robot{width:56px;height:56px;flex:0 0 auto}
+.nm-title{display:grid;gap:.02rem;line-height:1.18;min-width:0}
+.nm-stamp{color:#5b427c;font-size:.68rem;font-weight:820;letter-spacing:.11em}
+.nm-title strong{color:#372052;font-size:clamp(1.13rem,4.2vw,1.5rem)}
+.nm-instructions{font-size:.87rem;color:#543d69}
+.nm-wires{background:#463160;color:#fff9ee;min-height:2rem;display:flex;align-items:center}
+.nm-module{display:inline-grid;place-items:center;margin-inline-end:.35rem;width:1.34rem;height:1.34rem;border-radius:50%;
+  background:#e7d8ff;color:#48276f;font-size:.8rem;border:1px solid #aa90ce}
+.nm-controls .nm-slot:nth-child(2) .nm-module{background:#d3eee8;color:#234d45;border-color:#78a99e}
+.nm-table tr.nm-inspected td{background:#eee2f9;color:#3c2156}
+.nm-table tr.nm-inspected td:first-child{box-shadow:inset 3px 0 #725299}
+.nm-inspect{margin-top:.45rem;background:#fbf7ff;border-radius:.65rem;padding:.36rem;border:1px solid #c7b6de}
+#game .nm-board .nm-trials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+#game .y3-maths .nm-board .nm-trials button{font-size:.86rem;line-height:1.08;color:#4c316b;background:#eee4f8;border-color:#b9a6d5}
+#game .y3-maths .nm-board .nm-trials button[aria-pressed=true]{background:#4f316e;color:#fff;border-color:#3b244e;box-shadow:inset 0 0 0 2px #d2bbe9}
+.nm-belt{display:grid;grid-template-columns:minmax(2.7rem,.85fr) minmax(0,2.1fr) minmax(2.7rem,.85fr);gap:.38rem;
+  margin:.35rem 0 .25rem;padding:.35rem;border-radius:.53rem;border:1px solid #c7bad9;
+  background:repeating-linear-gradient(90deg,#e7ddf3 0 7px,#ded2ed 7px 10px)}
+.nm-stage{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;line-height:1.15;min-width:0;
+  padding:.26rem .14rem;border:1px solid #a68fbe;border-radius:.42rem;background:#fff;position:relative}
+.nm-stage:nth-child(2){background:#fff5d7;border-color:#bc9851}
+.nm-stage:not(:last-child)::after{content:"›";position:absolute;right:-.35rem;top:50%;transform:translateY(-50%);
+  color:#4c3464;background:#f3e7fc;border-radius:50%;font-weight:850;font-size:.78rem;line-height:1;width:.45rem;z-index:1}
+.nm-stage strong{font-size:.95rem;color:#35234f;max-width:100%;overflow-wrap:anywhere}
+.nm-stage-label{font-size:.64rem;letter-spacing:.08em;font-weight:840;color:#584570;margin:0 0 .13rem}
+.nm-stage-detail{color:#63502c;font-size:.78rem;margin-top:.12rem}
+.nm-route-result{margin:.2rem .23rem 0;font-size:.86rem;line-height:1.2;font-weight:700}
+.nm-route-result[data-match=true]{color:#20594d}
+.nm-route-result[data-match=false]{color:#793148}
+@media(max-width:360px){
+  .nm-banner{gap:.48rem;padding:.29rem .43rem}
+  .nm-robot{width:49px;height:49px}
+  .nm-instructions,.nm-route-result{font-size:.8rem}
+  .nm-belt{gap:.28rem;padding:.28rem}
+  .nm-stage strong{font-size:.87rem}
+  .nm-stage-detail{font-size:.73rem}
+}

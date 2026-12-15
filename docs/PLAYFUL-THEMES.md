@@ -30,7 +30,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | Solid Lab (`solid-lab`) | Tiny Toy Factory | Build toy cubes by layer or fold flat carton panels. Crisp edges make visible and hidden cubes distinguishable. |
 | Place Value Lab (`place-lab`) | Squirrel Acorn Bank | Sort acorns into labelled ones, tens and hundreds trays. Show the exchange of ten into one bundle without tiny-count clutter. |
 | Angle Lab (`angle-lab`) | Doughnut Bakery (built) | Frosting follows the exact turn around the centre. Rays and degree marks stay clear for acute, obtuse, reflex and full turns. |
-| Number Machines (`number-machines`) | Pocket Robot Assembly Line | Run tokens through labelled operation modules one at a time. The player can see inputs, operation order and output. |
+| Number Machines (`number-machines`) | Pocket Robot Assembly Line (built) | Inspect any of four trials. Follow the actual branch, operation or intermediate result before predicting a new output. |
 | Map Maker (`map-maker`) | Mini Town Workshop | Stamp little landmarks onto a high-contrast grid. Move, turn or flip the outline, with the art travelling with the shape. |
 | Plan Lab (`plan-lab`) | Camp Planner’s Clipboard | Estimate, Plan, Solve and Check sit on four illustrated tabs; story quantities remain visible at each stage. |
 
@@ -72,6 +72,6 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 2. **Word Detective (built)**: firefly lanterns give a familiar mechanic more character with no change to its 4–7-letter modes or guess rules.
 3. **Column Maths (built)**: the optional parcel bins show ten in two rows of five. The active place follows the box being filled. In 402 − 178, complete the exchange above the digits (3 hundreds, 9 tens, 12 ones) before subtracting.
 4. **Story Sleuth (built)**: one practice case, then five new cases. Each pair counts as two checks. Keep the question and answer visible when selecting evidence. Reopen the five solved files to see the exact clue and explanation without repeating the round.
-5. **Number Machines and Dialogue Studio**: labelled operation modules and speech-vs-caption both have a clear teaching purpose.
+5. **Number Machines (built) and Dialogue Studio**: trace the robot’s actual branch and work, and distinguish speech marks from reported speech.
 
 For each build, confirm the answer rule and exact quantities are unchanged, compare one existing and revised question, and verify plain-text or keyboard use works just as before.
