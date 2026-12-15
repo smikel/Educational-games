@@ -1,6 +1,6 @@
 # Little Thinkers: visual theme map
 
-Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden, the Clock Quest railway theme, Word Detective’s firefly lanterns and the Tiny Parcel Depot are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
+Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-play puzzles and three shared routes. This covers one theme per game, not a new visual identity for every exercise. **Doughnut Angle Lab, the Berry Baskets illustrations, the updated garden, the Clock Quest railway theme, Word Detective’s firefly lanterns the Tiny Parcel Depot and the Raccoon Detective Desk are already built** on the review branch. The proposals below do not change the catalogue names, unless we decide that a new subtitle is clearer. Keep route IDs, existing progress and the 10-question learning rounds.
 
 ## Visual direction
 
@@ -40,7 +40,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 | --- | --- | --- |
 | Word Detective (`spelling`) | Firefly Lanterns (built) | Each guessed letter lights a pane. Positional feedback uses marks and accessible labels as well as colour. |
 | Word Workshop (`workshop`) | Woodland Signmaker | Join word-part stamps and see the resulting word on a little carved sign. Keep spelling changes visible in plain text. |
-| Story Sleuth (`sleuth`) | Raccoon Detective Desk | Read the passage as a case file and pin the answer and its supporting sentence in separate slots. |
+| Story Sleuth (`sleuth`) | Raccoon Detective Desk (built) | Read the passage as a case file and pin the answer and its supporting sentence in separate slots. |
 | Clause Quest (`clause`) | Cable-Car Couplings | Two cars carry clauses; the chosen connector links them. Tap or use keys and read the whole joined sentence without side-scrolling. |
 | Paragraph Patch (`stitch`) | Patchwork Picnic Quilt | Each sentence is a fabric strip. Tap strips into order, then switch to a clean view of the finished paragraph. |
 | Comma Press (`press`) | Puffin Printing Press | Mark a proof sheet before printing an edition. Commas remain ordinary punctuation with a clear edit location. |
@@ -71,7 +71,7 @@ Design proposal for all **42 catalogue routes**: 20 maths, 17 English, two free-
 1. **Clock Quest (built)**: the railway theme makes both analogue reading and elapsed-time play feel like part of the same game. Prioritise the clock face and ticket strips over decorative scenery.
 2. **Word Detective (built)**: firefly lanterns give a familiar mechanic more character with no change to its 4–7-letter modes or guess rules.
 3. **Column Maths (built)**: the optional parcel bins show ten in two rows of five. The active place follows the box being filled. In 402 − 178, complete the exchange above the digits (3 hundreds, 9 tens, 12 ones) before subtracting.
-4. **Story Sleuth**: a two-slot clue desk pairs answers and evidence and can be reused by Mixed Practice.
+4. **Story Sleuth (built)**: one practice case, then five new cases. Each pair counts as two checks. Keep the question and answer visible when selecting evidence. Reopen the five solved files to see the exact clue and explanation without repeating the round.
 5. **Number Machines and Dialogue Studio**: labelled operation modules and speech-vs-caption both have a clear teaching purpose.
 
 For each build, confirm the answer rule and exact quantities are unchanged, compare one existing and revised question, and verify plain-text or keyboard use works just as before.

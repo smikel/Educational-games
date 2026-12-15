@@ -9,7 +9,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 - **Fraction Trail:** find, compare and combine parts of a whole on number lines.
 - **Clock Quest:** read and set analogue clocks, or estimate and compare durations in the Year 3 How long? mode.
 - **Word Workshop:** choose prefixes and spell words when adding a suffix.
-- **Story Sleuth:** infer an answer and choose the sentence that best supports it.
+- **Story Sleuth:** solve one guided case, then five new cases with the raccoon detective. Each has two scored checks: choose an answer and pin the line that supports it. Reopen the solved files to see why each clue fits.
 - **Sudoku:** solve a 4 × 4 or 6 × 6 board with no timer. Both boards remember their place on this device if you leave or refresh the page.
 - **Word Detective:** choose four, five, six or seven letters (five by default); each round has six guesses and optional Hard mode.
 - **Year 4 and up:** Treasure Map (grid references, directions and route planning) and Clause Quest (join ideas by time or reason). Year 4 extends Fraction Trail, Clock Quest, Word Workshop and Story Sleuth.
@@ -24,7 +24,7 @@ The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-are
 
 Mix it up and regular learning practice have ten scored challenges. Warm-ups are extra. A hint, wrong answer, or part of a multi-step challenge does not advance the challenge counter in the scored round. Mix it up covers all six learning topics and rotates the four extra slots. Small authored question banks can repeat after using available variants.
 
-Shorter, authored activities keep their own endings: Story Sleuth pairs each conclusion with its evidence; the Clause Quest trail, Picture Studio story album, Bunny Post whole-text map, Text Trails case/newsroom modes, Comma Press newspaper, and Paragraph Patch writing desk keep their complete project shape. Paragraph Garden and Word Builders keep the steps in their short books. Word Detective is one word with six guesses, and Maths Match is one six-pair memory board. Sudoku and 2048 remain free-play puzzles, outside learning rounds.
+Shorter, authored activities keep their own endings: the Clause Quest trail, Picture Studio story album, Bunny Post whole-text map, Text Trails case/newsroom modes, Comma Press newspaper, and Paragraph Patch writing desk keep their complete project shape. Paragraph Garden and Word Builders keep the steps in their short books. Word Detective is one word with six guesses, and Maths Match is one six-pair memory board. Sudoku and 2048 remain free-play puzzles, outside learning rounds.
 
 ## Run locally
 

@@ -44,7 +44,7 @@ def run(browser, width):
         assert page.evaluate('document.documentElement.scrollWidth') == width
         assert page.locator('.english-game button:visible').evaluate_all(
             '(xs) => xs.every(x => { const b=x.getBoundingClientRect();return b.width>=44 && b.height>=44 })')
-    for route, steps in [('workshop',6), ('sleuth',8), ('clause',6)]:
+    for route, steps in [('workshop',12), ('sleuth',12), ('clause',12)]:
         page.locator('a[href="#' + route + '"]').first.tap()
         page.wait_for_selector('.english-question')
         for index in range(steps):
@@ -112,7 +112,7 @@ def run(browser, width):
     page.locator('a[href="#sleuth"]').first.tap()
     page.wait_for_selector(".english-line")
     assert page.locator('.english-line').count() == 3
-    assert int(page.locator('#buddy-carrots').inner_text()) == 20
+    assert int(page.locator('#buddy-carrots').inner_text()) == 36
     assert int(page.locator('#buddy-stars').inner_text()) == 3
     assert not issues, issues
     print(f'{width}px touch: Year 4 menu, three full English rounds, corrections, scoring, replay and return to Year 3 passed.')

@@ -49,7 +49,7 @@ def run(browser, width):
 
     carrots = stars = 0
     printed = []
-    for route, count, practice in [('press',7,3), ('workshop',6,2), ('sleuth',8,2), ('stitch',4,1)]:
+    for route, count, practice in [('press',7,3), ('workshop',12,2), ('sleuth',12,2), ('stitch',11,1)]:
         page.locator('a[href="#' + route + '"]').first.tap()
         page.wait_for_selector('.english-question')
         for i in range(count):
@@ -138,7 +138,7 @@ def run(browser, width):
             assert page.locator('.press-page p').all_inner_texts() == printed
             assert page.locator('.press-page h3').inner_text() == 'The Burrow Times'
         if route == 'stitch':
-            assert page.locator('.stitch-quilt.finished .sewn').count() == 4
+            assert page.locator('.stitch-quilt.finished .sewn').count() == count
         if width == 390:
             assert page.locator('#buddy').get_attribute('data-outfit') == route
             assert page.locator('.gear-' + route).is_visible()

@@ -47,7 +47,7 @@ def run(browser, width):
         assert page.locator('.english-game button:visible').evaluate_all(
             '(xs) => xs.every(x => { const b=x.getBoundingClientRect();return b.width>=44 && b.height>=44 })')
     carrots = stars = 0
-    for route, count, practice in [('workshop',6,2), ('sleuth',8,2), ('clause',6,2), ('stitch',4,1)]:
+    for route, count, practice in [('workshop',12,2), ('sleuth',12,2), ('clause',12,2), ('stitch',11,1)]:
         page.locator('a[href="#' + route + '"]').first.tap()
         page.wait_for_selector('.english-question')
         for i in range(count):
@@ -111,7 +111,7 @@ def run(browser, width):
         total = count - practice
         assert f'{total - (2 if width == 320 else 0)} of {total}' in page.locator('.english-end').inner_text()
         if route == 'stitch':
-            assert page.locator('.stitch-quilt.finished .sewn').count() == 4
+            assert page.locator('.stitch-quilt.finished .sewn').count() == count
         if width == 390:
             assert page.locator('#buddy').get_attribute('data-outfit') == route
             assert page.locator('.gear-' + route).is_visible()

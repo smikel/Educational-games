@@ -38,7 +38,7 @@ def run(browser, width):
     page.route('http://little.test/**', serve)
     page.goto('http://little.test/')
     carrots, stars = 0, 0
-    for route, steps in [('workshop', 6), ('sleuth', 8)]:
+    for route, steps in [('workshop', 12), ('sleuth', 12)]:
         page.locator(f'a[href="#{route}"]').first.tap()
         page.wait_for_selector('.english-question')
         hint = width == 320
@@ -91,7 +91,7 @@ def run(browser, width):
     page.wait_for_selector('.spell-row')
     assert page.locator('.spell-row').count() == 6
     assert page.locator('.spell-row').first.locator('.spell-tile').count() == 5
-    assert int(page.locator('#buddy-carrots').inner_text()) == 14
+    assert int(page.locator('#buddy-carrots').inner_text()) == 24
     assert int(page.locator('#buddy-stars').inner_text()) == 2
     assert not problems, problems
     print(f'{width}px touch: both games, practice, retries, hints/first try, outfits, navigation, reload and Word Detective passed.')

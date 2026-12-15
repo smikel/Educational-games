@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { workshop, cases } from '../dist/english-year3.mjs';
 import { makeWorkshopRound, makeSleuthRound, englishRound } from '../dist/english.mjs';
+import { practiceRoundSize } from '../dist/practice-round.mjs';
 
 function seeded(seed) {
   return () => (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 2**32;
@@ -49,6 +50,30 @@ test('every Year 3 prompt has a unique answer and all affixes form the expected 
   assert.deepEqual(words, desired);
   assert.equal(words.size, Object.values(workshop.prefix).flat().length + Object.values(workshop.suffix).flat().length);
   assert.equal(questions.size, Object.values(cases).flat().length);
+});
+
+test('standalone Sleuth keeps five distinct pairs after practice, even with repeated draws', () => {
+  for (const year of [3, 4, 5, 6]) {
+    for (const rng of [() => 0, () => .99999, seeded(year)]) {
+      const deck = makeSleuthRound(rng, year, practiceRoundSize / 2);
+      assert.equal(deck.length, 12);
+      assert.equal(englishRound(deck).score.total, 10);
+      const questions = new Set();
+      for (let i = 0; i < deck.length; i += 2) {
+        const [answer, clue] = deck.slice(i, i + 2);
+        assert.equal(answer.kind, 'infer');
+        assert.equal(clue.kind, 'evidence');
+        assert.equal(answer.practice, i === 0);
+        assert.equal(clue.practice, i === 0);
+        assert.equal(answer.caseNumber, 1 + i / 2);
+        assert.equal(clue.caseNumber, answer.caseNumber);
+        assert.equal(clue.inference, answer.answer);
+        assert.deepEqual(clue.choices, answer.lines);
+        questions.add(answer.question);
+      }
+      assert.equal(questions.size, 6);
+    }
+  }
 });
 
 test('retry, duplicate taps and invalid choices cannot unlock a skipped puzzle or duplicate a carrot', () => {

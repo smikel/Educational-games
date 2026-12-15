@@ -1,4 +1,4 @@
-import { practiceRound } from './practice-round.mjs';
+import { practiceRound, practiceRoundSize } from './practice-round.mjs';
 import * as year3 from './english-year3.mjs';
 import * as year4 from './english-year4.mjs';
 import * as year5 from './english-year5.mjs';
@@ -94,11 +94,21 @@ export function makeWorkshopRound(rng = Math.random, book = year3) {
   return [...warm.map(item => ({ ...item, practice: true })), ...shuffled(checks, rng)];
 }
 
-export function makeSleuthRound(rng = Math.random, book = year3) {
+// Mixed Practice uses one draw from each pool. In the standalone game,
+// extend the deck by whole cases, never by unpaired individual questions.
+export function makeSleuthRound(rng = Math.random, book = year3, scoredCases) {
   if (typeof book === 'number') book = books[book] ?? year3;
-  const pools = book.storyPools ?? ['warm', 'feelings', 'cause', 'meaning'].map(key => book.cases[key]);
-  return pools.flatMap((rows, index) => {
-    const [lines, question, answer, alt1, alt2, clue, nudge, explain] = pick(rows, rng);
+  const [warm, ...pools] = book.storyPools ?? ['warm', 'feelings', 'cause', 'meaning'].map(key => book.cases[key]);
+  const count = scoredCases ?? pools.length;
+  if (!Number.isSafeInteger(count) || count < 1) throw new RangeError('Choose a whole number of cases.');
+  const plan = [...pools];
+  while (pools.length && plan.length < count) plan.push(...shuffled(pools, rng));
+  const used = new Set();
+  return [warm, ...plan.slice(0, count)].flatMap((rows, index) => {
+    const fresh = rows.filter(row => !used.has(row));
+    const row = pick(fresh.length ? fresh : rows, rng);
+    used.add(row);
+    const [lines, question, answer, alt1, alt2, clue, nudge, explain] = row;
     const shared = { lines, practice: !index, caseNumber: index + 1, inference: answer };
     return [
       { ...shared, kind: 'infer', question, answer, choices: shuffled([answer, alt1, alt2], rng),
@@ -171,10 +181,23 @@ function mount(host, options, route, build) {
   let round, steps;
 
   function start(moveFocus) {
-    steps = isWord ? practiceRound(() => build(rng, book)) : build(rng, book);
+    steps = isWord ? practiceRound(() => build(rng, book)) : build(rng, book, practiceRoundSize / 2);
     round = englishRound(steps);
     onRoundStart?.();
     show(moveFocus);
+  }
+
+  function pin(label, text) {
+    const note = el('p', 'sleuth-pin');
+    note.append(el('strong', '', label), ' ', text);
+    return note;
+  }
+
+  function caseNotes(answer, clue) {
+    const notes = el('div', 'sleuth-notes');
+    notes.append(pin('Answer', answer.answer));
+    if (clue) notes.append(pin('Clue · line ' + (answer.lines.indexOf(clue.answer) + 1), clue.answer));
+    return notes;
   }
 
   function finish() {
@@ -184,6 +207,17 @@ function mount(host, options, route, build) {
     card.append(title, el('p', '', firstTry + ' of ' + total + ' checks solved without help.'),
       el('p', '', firstTry === total ? 'Every check right first time!' : 'You kept trying and solved them all.'));
     root.replaceChildren(card, button('primary-btn', 'Play again', () => start(true)));
+    if (!isWord) {
+      const files = el('div', 'sleuth-files');
+      files.append(el('h3', '', 'Review your cases'));
+      for (let i = 2; i < steps.length; i += 2) {
+        const answer = steps[i], clue = steps[i + 1];
+        const file = el('details', 'english-card');
+        file.append(el('summary', '', answer.question), caseNotes(answer, clue), el('p', '', clue.explain));
+        files.append(file);
+      }
+      root.append(files);
+    }
     onComplete?.({ game: route, solved: total, firstTry, total });
     focus(title);
   }
@@ -199,37 +233,46 @@ function mount(host, options, route, build) {
       : 'Check ' + (checks + 1) + ' of ' + round.score.total;
     const status = el('div', 'play-status', subtitle);
     const dots = el('span', 'math-progress');
-    dots.setAttribute('aria-hidden', 'true');
-    steps.forEach((_, i) => dots.append(el('i', i < step ? 'done' : i === step ? 'active' : '')));
-    status.append(dots);
+    const task = el('span', '', isClue ? 'Find the clue' : 'Find the answer');
+    if (isWord) {
+      dots.setAttribute('aria-hidden', 'true');
+      steps.forEach((_, i) => dots.append(el('i', i < step ? 'done' : i === step ? 'active' : '')));
+      status.append(dots);
+    } else {
+      const label = el('div', 'sleuth-tab');
+      const number = q.practice ? 'Practice' : 'Case ' + (q.caseNumber - 1) + ' of ' + round.score.total / 2;
+      label.append(el('strong', '', number), task);
+      status.replaceChildren(label, el('span', 'sleuth-count', q.practice ? (step + 1) + ' of 2' : subtitle));
+    }
     const instructions = el('p', 'english-coach');
     if (q.practice) {
       if (q.kind === 'root') instructions.textContent = step === 0
         ? 'A root carries meaning. Greek phon means sound in telephone. Keep familiar letters when you spell a new word.'
         : 'Try a Latin root. A spectator watches, so spect means look. Which word part matches what is happening?';
-      else if (book.roots) instructions.textContent = isClue
-        ? 'Find the writer’s own words that show that point of view.'
-        : 'Two people can see the same event differently. Compare the words they use, not just the facts.';
+      else if (book.roots) instructions.textContent = 'Compare the speakers’ words. How does each see the event?';
       else if (q.kind === 'family') instructions.textContent = 'A word can change jobs. For example, decide is an action, but a decision names the result.';
       else if (q.kind === 'plural') instructions.textContent = 'Not every plural just adds s. A tooth becomes teeth, but one sheep and two sheep look the same.';
       else if (q.kind === 'sound') instructions.textContent = 'Homophones sound alike. Read the whole sentence to decide which meaning and spelling you need.';
       else if (q.kind === 'ending') instructions.textContent = 'Check the join. In happy + ly, y becomes i. In slow + ly, keep the whole base word.';
       else if (isPrefix) instructions.textContent = 'A prefix goes first. re- = again, un- = not or undo, pre- = before, mis- = wrongly.';
       else if (isWord) instructions.textContent = 'Add -ing at the end. Drop a silent e (dance → dancing). After one short vowel and one final consonant, often double it (rub → rubbing).';
-      else if (book.wordPools) instructions.textContent = isClue ? 'Choose the evidence, not a repeated claim.' : 'Compare the claim with the observations. Which details support it, and what are the limits?';
-      else instructions.textContent = isClue ? 'Choose the sentence that helped you work it out.' : book.storyPools ? 'Read the whole text. Ask what it is trying to tell you. Look past details that describe only one small part.' : 'Read all three lines. Use what you know to work out what the story doesn’t say.';
+      else if (book.wordPools) instructions.textContent = 'Compare the claim with what was observed. What can you tell for sure?';
+      else instructions.textContent = book.storyPools ? 'Read for the main idea, not just one detail.' : 'Use all three lines to spot what the story doesn’t say.';
     }
     const card = el('div', 'english-card');
     const question = el('h3', 'english-question', q.question);
+    if (isClue) question.textContent = book.roots ? 'Which line shows that point of view?'
+      : book.wordPools ? 'Which line gives the best evidence?' : 'Which line best supports your answer?';
     const choices = el('div', 'english-choices ' + q.kind);
     choices.setAttribute('role', 'group');
-    choices.setAttribute('aria-label', q.question);
+    choices.setAttribute('aria-label', question.textContent);
     const feedback = el('p', 'english-feedback');
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-atomic', 'true');
     const actions = el('div', 'game-actions');
     const blank = el('strong', 'english-gap', '___');
     const equation = el('div', 'english-builder');
+    const answer = isClue ? steps[step - 1] : q;
     if (isWord) {
       const [before, after] = q.text.split('___');
       const sentence = el('p', 'english-context');
@@ -242,10 +285,22 @@ function mount(host, options, route, build) {
           el('span', isPrefix ? 'base' : 'part', isPrefix ? q.base : (q.ending ?? 'ing')));
         card.append(equation);
       }
-    } else if (isClue) {
-      card.append(el('p', 'english-choice-recap', 'You chose: ' + q.inference));
     } else {
-      for (const line of q.lines) card.append(el('p', 'english-line', line));
+      // Keep the original question with its answer while looking for the
+      // supporting line. The line numbers match the untouched story order.
+      if (isClue) {
+        const notes = caseNotes(answer);
+        notes.id = 'sleuth-answer';
+        choices.setAttribute('aria-describedby', notes.id);
+        card.append(el('h3', 'sleuth-prompt', answer.question), notes);
+      } else {
+        card.append(question);
+        q.lines.forEach((line, i) => {
+          const row = el('p', 'english-line', line);
+          row.dataset.line = i + 1;
+          card.append(row);
+        });
+      }
     }
     function help(label) {
       feedback.className = 'english-feedback help';
@@ -254,7 +309,7 @@ function mount(host, options, route, build) {
     function fresh() {
       return host.contains(root) && round === currentRound && round.index === step;
     }
-    const optionsList = q.choices.map(value => {
+    const optionsList = q.choices.map((value, i) => {
       const choice = button('english-option', value, () => {
         if (!fresh()) return;
         const correct = round.tryAnswer(value);
@@ -264,16 +319,24 @@ function mount(host, options, route, build) {
           choice.disabled = true;
           choice.classList.add('missed');
           help('Try again. ');
-          optionsList.find(node => !node.disabled)?.focus({preventScroll:true});
+          optionsList.find(node => !node.disabled)?.focus({preventScroll:isWord});
           return;
         }
-        dots.children[step].className = 'done';
         choice.classList.add('right');
         for (const other of optionsList) other.disabled = true;
         if (isWord) {
+          dots.children[step].className = 'done';
           blank.textContent = q.word;
           blank.classList.add('solved');
           if (isPrefix) equation.firstChild.textContent = value.slice(0, -1);
+        } else {
+          choices.hidden = true;
+          instructions.hidden = true;
+          task.textContent = isClue ? 'Case closed' : 'Answer pinned';
+          if (isClue) {
+            question.hidden = true;
+            card.querySelector('.sleuth-notes').replaceWith(caseNotes(answer, q));
+          } else card.append(caseNotes(q));
         }
         feedback.className = 'english-feedback solved';
         feedback.textContent = q.explain;
@@ -286,8 +349,18 @@ function mount(host, options, route, build) {
           else show(true);
         });
         actions.replaceChildren(next);
+        if (!isWord) {
+          choices.removeAttribute('aria-describedby');
+          feedback.id = 'sleuth-feedback';
+          next.setAttribute('aria-describedby', feedback.id);
+        }
         next.focus();
       });
+      if (isClue) {
+        choice.dataset.line = i + 1;
+        choice.setAttribute('aria-label', value);
+        choice.setAttribute('aria-description', 'Line ' + (i + 1));
+      }
       return choice;
     });
     choices.append(...optionsList);
@@ -296,10 +369,14 @@ function mount(host, options, route, build) {
       round.help();
       help('');
     }));
-    if (!q.practice) actions.append(el('small', 'english-reminder', 'Hints are for practice. Try first for a perfect round.'));
+    if (!q.practice) actions.append(el('small', 'english-reminder', isWord
+      ? 'Hints are for practice. Try first for a perfect round.' : 'A hint counts as help for this check.'));
     root.replaceChildren(status);
-    if (q.practice) root.append(instructions);
-    root.append(card, question, choices, feedback, actions);
+    if (q.practice && !isClue) root.append(instructions);
+    root.append(card);
+    if (isWord || isClue) root.append(question);
+    if (isWord) root.append(choices, feedback, actions);
+    else root.append(feedback, choices, actions);
     if (moveFocus) focus(status);
   }
 
