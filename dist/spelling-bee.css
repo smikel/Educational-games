@@ -1,0 +1,17 @@
+.bee-game{max-width:39rem;margin:0 auto;padding:clamp(.8rem,3vw,1.6rem);border:1px solid #e8c977;border-radius:1.4rem;background:#fff8df;color:#3d2b16}
+.bee-intro,.bee-step,.bee-clue p,.bee-feedback{margin:.2rem 0 .85rem}
+.bee-intro span{font-size:1.25em;margin-right:.28em}
+.bee-step{font-weight:800;color:#73511e}
+.bee-clue{border-radius:.9rem;background:#fffdf3;padding:.85rem 1rem;margin-bottom:.85rem}
+.bee-clue p{margin:.25rem 0 0}
+.bee-tools,.bee-entry{display:flex;flex-wrap:wrap;gap:.55rem}
+.bee-game button,.bee-game input{min-height:44px;border-radius:.75rem;font:inherit}
+.bee-game button{background:#ffdc87;color:#392510;border:1px solid #98712c;font-weight:750;padding:.4rem .8rem;cursor:pointer}
+.bee-game button[data-check],.bee-game button[data-next]{background:#59370e;color:#fff; border-color:#59370e}
+.bee-game button:disabled{opacity:.65;cursor:default}
+.bee-game :focus-visible{outline:3px solid #6546ab;outline-offset:2px}
+.bee-game label{display:block;font-weight:800;margin-bottom:.32rem}
+.bee-game input{min-width:0;flex:1 1 10rem;padding:.5rem .75rem;border:1px solid #98712c;background:white;color:#3d2b16}
+.bee-game form{margin-top:.65rem}
+.bee-feedback{min-height:1.5em;margin-top:.8rem;font-weight:750;overflow-wrap:anywhere}
+#bee-hint:empty{display:none}
