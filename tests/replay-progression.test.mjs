@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { readReplayProgress, replayRound, nextPracticeYear, replayIdentity } from '../dist/replay-progression.mjs';
+import { readReplayProgress, replayRound, replayIdentity } from '../dist/replay-progression.mjs';
 import { loadBuddy, finishBuddy } from '../dist/buddy.mjs';
 
 const games = ['pattern','geography','fractions','map','match','spelling'];
@@ -51,22 +51,26 @@ test('mastery validates unassisted scores, survives interleaving, resets before 
   assert.equal(p.mastery['pattern:3'],2);
   for (const invalid of [undefined,{firstTry:10,total:10},{...perfect,total:0},{...perfect,firstTry:11},{...perfect,firstTry:10.5}]) {
     const r=play(p,'pattern',3,invalid ?? {});
-    assert.equal(r.nextLevel,null);
+    assert.equal(r.nextChallenge,false);
     assert.equal(r.progress.mastery['pattern:3'],2);
   }
   p=play(p,'pattern',3,{...perfect,firstTry:9}).progress;
   assert.equal(p.mastery['pattern:3'],undefined);
   p=play(p).progress; p=play(p).progress;
-  const r=play(p); assert.equal(r.nextLevel,4); assert.equal(r.justMastered,true);
+  const r=play(p); assert.equal(r.nextChallenge,true); assert.equal(r.justMastered,true);
   const after=play(r.progress,'pattern',3,{...perfect,firstTry:9});
-  assert.equal(after.nextLevel,4); assert.equal(after.justMastered,false);
-  assert.equal(play(r.progress,'pattern',4).nextLevel,null);
+  assert.equal(after.nextChallenge,true); assert.equal(after.justMastered,false);
+  assert.equal(play(r.progress,'pattern',4).nextChallenge,false);
 });
-test('offers only actual next levels and no fake progression past the top', () => {
-  assert.equal(nextPracticeYear('map',4),6);
-  assert.equal(nextPracticeYear('pattern',6),null);
-  assert.equal(nextPracticeYear('match',3),null);
-  assert.equal(nextPracticeYear('unknown',3),null);
+test('the top year still has its own challenge and a harder round does not count as another perfect normal round', () => {
+  let r=play(empty(),'pattern',6);
+  r=play(r.progress,'pattern',6);
+  r=play(r.progress,'pattern',6);
+  assert.equal(r.nextChallenge,true);
+  assert.equal(r.progress.mastery['pattern:6'],3);
+  assert.equal(r.progress.mastery['pattern:5'],undefined);
+  const harder=play(empty(),'pattern',6,{...perfect,masteryEligible:false});
+  assert.equal(harder.progress.mastery['pattern:6'],undefined);
 });
 test('completion with no additional star preserves previous rewards and can still unlock an outfit', () => {
   const buddy=loadBuddy({stars:17,carrots:21,closet:['maths'],outfit:'maths'});

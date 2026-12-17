@@ -1,4 +1,5 @@
 import { availableYears, gameYear } from './year-level.mjs';
+import { hasChallenge } from './within-year-challenges.mjs';
 
 export const replayProgressKey = 'little-thinkers-replay-progress-v1';
 export const repeatStarLimit = 2;
@@ -24,12 +25,8 @@ export function readReplayProgress(value, learningGames) {
   return {last, repeat: last ? bounded(saved?.repeat, repeatStarLimit + 1) : 0, mastery};
 }
 
-export function nextPracticeYear(route, year) {
-  return availableYears.find(level => level > year && gameYear(route, level) === level) ?? null;
-}
-
 export function replayRound({progress, route, year, usesVariety, result}) {
-  if (!usesVariety) return {progress, getsStar:true, encourageVariety:false, nextLevel:null};
+  if (!usesVariety) return {progress, getsStar:true, encourageVariety:false, nextChallenge:false};
   const id = replayIdentity(route, year);
   const repeat = progress.last === id ? Math.min(progress.repeat + 1, repeatStarLimit + 1) : 1;
   const key = route + ':' + year;
@@ -48,7 +45,7 @@ export function replayRound({progress, route, year, usesVariety, result}) {
     progress: {last:id, repeat, mastery},
     getsStar: repeat <= repeatStarLimit,
     encourageVariety: repeat >= repeatStarLimit,
-    nextLevel: mastery[key] >= masteryTarget ? nextPracticeYear(route, year) : null,
+    nextChallenge: mastery[key] >= masteryTarget && hasChallenge(route,year),
     justMastered: previous < masteryTarget && mastery[key] === masteryTarget,
   };
 }

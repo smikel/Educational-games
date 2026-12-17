@@ -11,7 +11,7 @@ Go to **Play at**, select a year, and tap **Geography**. The app supports Years 
 
 The [NSW Department of Education syllabus information](https://education.nsw.gov.au/teaching-and-learning/curriculum/hsie/leading-hsie-k-12/leading-hsie-k-6/hsie-k-6-syllabus-information) sets out implementation from 2027. See its [geography microlearning](https://education.nsw.gov.au/teaching-and-learning/curriculum/hsie/professional-learning-hsie-k-12/hsie-k-6-professional-learning-catalogue/hsie-k-6-microlearning) for descriptions of the outcomes. During the 2015 syllabus transition, the activities also practise selected map and environment skills in the [Geography K–10 Syllabus (2015)](https://www.nsw.gov.au/education-and-training/nesa/curriculum/hsie/geography-k-10-2015). This is not a question-by-question crosswalk.
 
-Maps, rainfall data and field reports are fictional and labelled in the games. Geography uses the shared local Bunny’s Garden rewards and replay rules, and does not change Mix it up or Surprise me. The games have no timer, audio, accounts, location requests or external assets. Every map square is a keyboard button with a grid reference and symbol name; rainfall bars have numeric values in a table.
+Maps, rainfall data and field reports are fictional and labelled in the games. Geography uses the shared local Bunny’s Garden rewards and replay rules, and does not change ordinary Mix it up or Surprise me. Its optional harder companion uses a second linked check in the same year, not a different Geography title. The games have no timer, audio, accounts, location requests or external assets. Every map square is a keyboard button with a grid reference and symbol name; rainfall bars have numeric values in a table.
 
 ## Run and test
 

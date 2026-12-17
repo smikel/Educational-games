@@ -141,3 +141,5 @@
 .round-next-steps .replay-next{background:#e7f3e5;border-color:#759276;text-decoration:none}
 .replay-note{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .7rem;margin:.4rem 0;color:var(--strong)}
 .replay-note p{margin:0;font-size:.88rem}
+
+.within-year-round{display:grid;gap:.65rem;max-width:44rem;margin:auto}.within-year-round p,.within-year-round h2,.within-year-round h3{margin:0}.within-options{display:grid;gap:.45rem}.within-options button{text-align:left;min-height:44px;white-space:normal}.within-options [aria-disabled=true]{opacity:.7}.within-scene{padding:.75rem;border-radius:.6rem;background:#f1f4df;color:#23382b}.within-progress{font-weight:700}.within-feedback{min-height:1.4em}

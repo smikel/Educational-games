@@ -1,3 +1,5 @@
+import { hasChallenge, automaticChallengeRoutes } from './within-year-challenges.mjs';
+import { mountWithinYear } from './within-year-view.mjs';
 import { mountGeography } from './geography.mjs';
 import { geographyLevels } from './geography-data.mjs';
 import { mountWordBuilders } from './english-word-builders.mjs';
@@ -39,7 +41,7 @@ import { mountFractions, mountClock, mountMap, mountSafari, mountMarket } from '
 import { mountWorkshop, mountSleuth, mountClause, mountStitch, mountPress } from './english.mjs';
 import { availableYears, availableAt, gameYear, chooseYear, yearStorageKey } from './year-level.mjs';
 import { mountGarden, readGarden, readGardenGames, earnedGarden, newGarden, gardenStarHint, gardenRewards, gardenKey, gardenGamesKey, surpriseRoute } from './garden.mjs';
-import { readReplayProgress, replayRound, replayProgressKey, repeatStarLimit, replayIdentity } from './replay-progression.mjs';
+import { readReplayProgress, replayRound, replayProgressKey, repeatStarLimit, replayIdentity, masteryTarget } from './replay-progression.mjs';
 import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
 const home = document.getElementById('home');
@@ -244,8 +246,8 @@ function chooseAnother(route) {
   const options = learningGames.filter(name => name !== route && gameYear(name, year) === year);
   return options.find(name => !gardenGames.includes(name)) ?? options[0];
 }
-function changeChallenge(route, level) {
-  challenge = level ? {route, level} : null;
+function changeChallenge(route, enabled) {
+  challenge = enabled ? {route} : null;
   showRoute(true, true);
 }
 function paintReplayNote(route, lessonYear, duringRound) {
@@ -257,6 +259,14 @@ function paintReplayNote(route, lessonYear, duringRound) {
     back.textContent = 'Back to usual practice';
     back.addEventListener('click', () => changeChallenge(route, null));
     replayNote.append(back);
+  }
+  else if (duringRound && hasChallenge(route,lessonYear) && (!automaticChallengeRoutes.has(route) || replayProgress.mastery[route+':'+lessonYear] >= masteryTarget)) {
+    const tryIt = document.createElement('button');
+    tryIt.type = 'button';
+    tryIt.className = 'outline-btn';
+    tryIt.textContent = 'Try a harder challenge';
+    tryIt.addEventListener('click', () => changeChallenge(route, true));
+    replayNote.append(tryIt);
   }
   if (duringRound && learningGames.includes(route) && replayProgress.last === replayIdentity(route, lessonYear) && replayProgress.repeat >= repeatStarLimit) {
     const note = document.createElement('p');
@@ -322,12 +332,12 @@ function completed(route, lessonYear, result) {
         nextSteps.append(suggestion);
       }
     }
-    if (variety.nextLevel !== null) {
+    if (!challenge && hasChallenge(route,lessonYear) && (variety.nextChallenge || !automaticChallengeRoutes.has(route))) {
       const harder = document.createElement('button');
       harder.type = 'button';
       harder.className = 'outline-btn';
-      harder.textContent = 'Try Year ' + variety.nextLevel + ': ' + routeName(route, variety.nextLevel);
-      harder.addEventListener('click', () => changeChallenge(route, variety.nextLevel));
+      harder.textContent = 'Try a harder challenge';
+      harder.addEventListener('click', () => changeChallenge(route, true));
       nextSteps.append(harder);
     }
     const catalogue = document.createElement('a');
@@ -357,7 +367,7 @@ function completed(route, lessonYear, result) {
   if (reward.unlocked) details.push('Perfect round! Unlocked: ' + outfitNames[reward.unlocked] + '.');
   else if (variety.getsStar) details.push('One more star for Bunny.');
   if (variety.encourageVariety) details.push('Finish a different game for your next star. You can still earn carrots here.');
-  if (variety.justMastered && variety.nextLevel !== null) details.push('Three rounds right first time! Ready to try a new level?');
+  if (variety.justMastered && variety.nextChallenge && !challenge) details.push('Three rounds right first time! Try a harder challenge at this level.');
   const nextDecoration = gardenStarHint(gardenTotals());
   if (nextDecoration && !variety.encourageVariety) details.push(nextDecoration);
   buddyPrizeDetail.textContent = details.join(' ');
@@ -381,15 +391,16 @@ function showRoute(moveFocus, force = false) {
   if (isHome) paintGardenHome();
   play.hidden = isHome;
   buddy.hidden = isFun || route === 'skills';
-  const lessonYear = challenge?.level ?? gameYear(route, year);
-  yearBadge.textContent = isFun ? 'JUST FOR FUN' : challenge ? 'YEAR ' + lessonYear + ' CHALLENGE' : 'YEAR ' + year;
+  const lessonYear = gameYear(route, year);
+  yearBadge.textContent = isFun ? 'JUST FOR FUN' : 'YEAR ' + year;
   document.documentElement.dataset.game = route;
+  document.documentElement.dataset.challengeMode = challenge ? 'within-year' : '';
   levelNote.hidden = isHome || isFun || (!challenge && lessonYear === year);
   const routeTitle = routeName(route, lessonYear);
   paintReplayNote(route, lessonYear, true);
   if (!isHome) {
     gameTitle.textContent = routeTitle;
-    levelNote.textContent = challenge ? 'Year ' + lessonYear + ' challenge · Your usual year stays the same' : 'Year ' + lessonYear + ' practice';
+    levelNote.textContent = challenge ? 'Year ' + lessonYear + (lessonYear !== year ? ' review' : '') + ' · Harder companion challenge' : 'Year ' + lessonYear + ' practice';
   }
   if (route === 'garden') {
     paintBunny();
@@ -407,7 +418,8 @@ function showRoute(moveFocus, force = false) {
     const onRoundStart = () => {
       if (mount === activeMount) setUpRound(route, lessonYear);
     };
-    unmount = games[route](game, {
+    unmount = (challenge ? mountWithinYear : games[route])(game, {
+      route,
       onRoundStart,
       onAttempt: correct => { if (mount === activeMount) attempt(correct); },
       onComplete: result => {
@@ -416,7 +428,7 @@ function showRoute(moveFocus, force = false) {
           if (completions.has(result)) return;
           completions.add(result);
         }
-        completed(route, lessonYear, result);
+        if (!challenge) completed(route, lessonYear, result);
       },
       year:lessonYear,
     });
