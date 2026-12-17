@@ -65,7 +65,7 @@ export function mountSentences(host, {year = 3, rng = Math.random, onRoundStart,
     const actions = el('div','game-actions');
     actions.append(compare,button('primary-btn','Play again',start));
     root.replaceChildren(card,actions,list);
-    onComplete?.({game:'sentences',total,solved:total,firstTry});
+    onComplete?.({game:'sentences',total,solved:total,firstTry, masteryEligible:true});
     focus(title);
   }
   function show() {

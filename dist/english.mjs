@@ -284,7 +284,7 @@ function mount(host, options, route, build) {
       }
       root.append(files);
     }
-    onComplete?.({ game: route, solved: total, firstTry, total });
+    onComplete?.({ game: route, solved: total, firstTry, total, masteryEligible:true });
     focus(title);
   }
 

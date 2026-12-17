@@ -85,7 +85,7 @@ export function mountWordGarden(host,{year=3,rng=Math.random,onRoundStart,onAtte
     card.append(title,el('p','',firstTry+' of '+total+' checks solved without help. Tap the flowers to revisit a pair.'),bed);
     review(tasks.length-1);
     root.replaceChildren(card,notes,button('primary-btn','Play again',start));
-    onComplete?.({game:'word-garden',total,solved:total,firstTry});
+    onComplete?.({game:'word-garden',total,solved:total,firstTry, masteryEligible:true});
     focus(title);
   }
 

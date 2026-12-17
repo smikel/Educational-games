@@ -98,7 +98,7 @@ def exercise(browser, width, entry):
         assert page.evaluate("""Object.keys(localStorage).every(key=>[
             'little-thinkers-bunny-v1', 'little-thinkers-year-v1',
             'little-thinkers-catalogue-subject-v1', 'little-thinkers-progress-v1',
-            'little-thinkers-garden-games-v1'].includes(key))""")
+            'little-thinkers-garden-games-v1', 'little-thinkers-replay-progress-v1'].includes(key))""")
         hit(page.get_by_role('link', name='Mix it up', exact=False))
         expect(page.get_by_role('heading', name='Mix it up', exact=True)).to_be_visible()
         assert not errors, errors

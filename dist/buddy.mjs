@@ -13,13 +13,13 @@ export function answerBuddy(state, correct) {
   if (typeof correct !== 'boolean') return state;
   return { ...state, mood:Math.max(-2, Math.min(3, state.mood + (correct ? 1 : -1))), carrots:saturate(state.carrots + Number(correct)) };
 }
-export function finishBuddy(state, route, result) {
+export function finishBuddy(state, route, result, {awardStar = true} = {}) {
   const perfect = route === 'spelling' ? result?.won === true
     : route === 'match' ? result?.pairs > 0 && result.turns === result.pairs
     : result?.total > 0 && result.firstTry === result.total;
   const unlocked = perfect && idList.includes(route) && !state.closet.includes(route) ? route : '';
   return {
-    state: { ...state, stars:saturate(state.stars + 1), closet:unlocked ? [...state.closet, unlocked] : state.closet, outfit:unlocked || state.outfit },
+    state: { ...state, stars:saturate(state.stars + Number(awardStar)), closet:unlocked ? [...state.closet, unlocked] : state.closet, outfit:unlocked || state.outfit },
     unlocked
   };
 }

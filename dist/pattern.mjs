@@ -179,7 +179,7 @@ export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundSta
     actions.append(button('primary-btn', 'Play again', () => start(true)));
     root.replaceChildren(progress(round.length), card, actions);
     title.focus();
-    onComplete?.({game: 'pattern', solved: round.length, total: round.length, firstTry});
+    onComplete?.({game: 'pattern', solved: round.length, total: round.length, firstTry, masteryEligible:true});
   }
 
   function show(focus) {

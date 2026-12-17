@@ -74,7 +74,7 @@ export function mountSpellingStudio(host,{year=3,rng=Math.random,onRoundStart,on
     card.append(heading,el('p','',firstTry+' of '+total+' checks solved without help. Tap a label to read the words again.'));
     read(deck.length-1);
     root.replaceChildren(card,roll,notes,button('primary-btn','Play again',start));
-    onComplete?.({game:'spelling-studio',total,solved:total,firstTry});
+    onComplete?.({game:'spelling-studio',total,solved:total,firstTry, masteryEligible:true});
     focus(heading);
   }
 

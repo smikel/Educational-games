@@ -195,7 +195,7 @@ export function mountMath(host, options = {}) {
     );
     root.replaceChildren(progress(round.length), end, actions);
     title.focus();
-    onComplete?.({game: 'math', mode, solved: round.length, firstTry, total: round.length});
+    onComplete?.({game: 'math', mode, solved: round.length, firstTry, total: round.length, masteryEligible:mode === 'year3'});
   }
 
   function showQuestion(focus) {
@@ -273,6 +273,7 @@ export function mountMath(host, options = {}) {
     }));
     choices.append(...buttons);
     actions.append(button('outline-btn', 'Hint', () => {
+      tried = true;
       feedback.className = 'math-feedback hint';
       feedback.textContent = hintFor(q);
     }));

@@ -325,7 +325,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
     const nextStep = renderRoundReview?.(review, {element});
     if (nextStep) end.append(nextStep);
     root.replaceChildren(end, button('Play again', () => start(true), 'primary-btn'));
-    onComplete?.({game, total, solved:total, firstTry});
+    onComplete?.({game, total, solved:total, firstTry, masteryEligible:options.historyMode == null || options.historyMode === 0});
     heading.focus();
   }
   function show(focus) {

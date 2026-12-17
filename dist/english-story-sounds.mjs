@@ -97,7 +97,7 @@ export function mountStorySounds(host,{year=3,rng=Math.random,onRoundStart,onAtt
     open(deck.length-1);
     root.dataset.phase = 'review';
     root.replaceChildren(end,tabs,book,button('primary-btn','Play again',start));
-    onComplete?.({game:'story-sounds',total,solved:total,firstTry});
+    onComplete?.({game:'story-sounds',total,solved:total,firstTry, masteryEligible:true});
     focus(heading);
   }
   function show() {

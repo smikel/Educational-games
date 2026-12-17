@@ -89,7 +89,7 @@ export function mountInfoQuest(host,{year=3,rng=Math.random,onRoundStart,onAttem
     open(deck.length-1);
     root.dataset.phase = 'review';
     root.replaceChildren(end,tabs,page,button('primary-btn','Play again',start));
-    onComplete?.({game:'info-quest',total,solved:total,firstTry});
+    onComplete?.({game:'info-quest',total,solved:total,firstTry, masteryEligible:true});
     focus(heading);
   }
   function show() {

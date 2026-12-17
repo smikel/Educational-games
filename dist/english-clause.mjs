@@ -176,7 +176,7 @@ export function mountClause(host, { onRoundStart, onAttempt, onComplete, rng = M
     if (trails) card.append(trailBook(deck,el,button));
     root.replaceChildren(card, button('primary-btn', 'Play again', start));
     if (year===4) root.append(modes());
-    onComplete?.({ game: 'clause', solved: total, total, firstTry });
+    onComplete?.({ game: 'clause', solved: total, total, firstTry, masteryEligible:true});
     title.tabIndex = -1;
     title.focus();
   }

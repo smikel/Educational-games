@@ -104,7 +104,7 @@ export function mountGeography(root, {year=3,rng=Math.random,onAttempt,onComplet
     result.append(h,make('p','',solved+' of '+questions.length+' missions solved.'),button('Play again',()=>start(true),'primary-btn'));
     wrap.replaceChildren(result);
     h.focus();
-    onComplete?.({game:'geography',total:questions.length,solved,firstTry});
+    onComplete?.({game:'geography',total:questions.length,solved,firstTry,masteryEligible:true});
   }
   function draw(moveFocus) {
     const q = questions[index];
