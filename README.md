@@ -1,6 +1,6 @@
 # Little Thinkers
 
-Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. Word Detective keeps six guesses, with a choice of four to seven letters. There is no timer, player account, tracker or server-side progress record.
+Phone-friendly games for Years 3–6, with Year 3 as the default. Word Detective keeps six guesses, with a choice of four to seven letters. There is no timer, player account, tracker or server-side progress record.
 
 - **Missing Number:** make a friendly ten, find a missing addend or minuend, and count back. Optional warm-up and 2, 4, 5 and 10 times tables.
 - **Column Maths:** start with two-digit addition, then one carry. Try subtraction without regrouping before an exchange. Finish with three-digit addition without regrouping. Work right to left and check one highlighted box at a time: write the answer before carrying, and finish exchanging before subtracting. **Show counters** opens the Tiny Parcel Depot. Pack ten parcels or split a bundle without changing its value. On the paper, write each replacement above the crossed-out digit. Type a number and press Enter in the active box, or use the keypad and **Check box**. After a round, **Try 3-digit exchanges** includes borrowing through zero.
@@ -10,6 +10,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 - **Clock Quest:** read and set analogue clocks, or estimate and compare durations in the Year 3 How long? mode.
 - **Word Workshop:** choose prefixes and spell words when adding a suffix.
 - **Story Sleuth:** solve one guided case, then five new cases with the raccoon detective. Each has two scored checks: choose an answer and pin the line that supports it. Reopen the solved files to see why each clue fits.
+- **Geography:** Choose Year 3 for Landform Lookout, Year 4 for Climate Detective, Year 5 for Habitat Rescue, or Year 6 for Conservation Council. Five missions per expedition, no timer. See [the NSW syllabus links and scope](docs/GEOGRAPHY.md).
 - **Spelling Bee:** spell five words at your own pace. Optional audio, written clues and first-letter hints make it playable with or without sound. Nothing is saved or counted toward learning rewards.
 - **Sudoku:** solve a 4 × 4 or 6 × 6 board with no timer. Both boards remember their place on this device if you leave or refresh the page.
 - **Word Detective:** choose four, five, six or seven letters (five by default); each round has six guesses and optional Hard mode.
@@ -19,7 +20,7 @@ Thirty-seven phone-friendly games for Years 3–6, with Year 3 as the default. W
 
 The [NSW K–10 Mathematics syllabus](https://curriculum.nsw.edu.au/learning-areas/mathematics/mathematics-k-10-2022/outcomes) groups Years 3 and 4 as Stage 2. These games practise selected early skills, particularly MA2-AR-01, MA2-AR-02 and early MA2-MR-01. See [NSW teaching guidance](https://education.nsw.gov.au/teaching-and-learning/curriculum/mathematics/leading-mathematics-k-12/leading-mathematics-k-6/mathematics-3-6-syllabus-information). They practise selected Stage 2 skills, not the whole curriculum.
 
-**Find a game:** Tap Maths, English or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top. In a mixed round, Spelling Studio can ask players to repair a spelling in context and, in later years, apply the rule to another word. Context Clues asks players to choose a word’s meaning and the sentence that supports it, from direct clues in Year 3 to figurative uses in Year 6. Reading Evidence asks players to pick an answer and its strongest supporting sentence, from finding a fact in Year 3 to judging what a comparison can show in Year 6. Spelling Bee, Sudoku and 2048 are optional Puzzles for fun, separate from the selected year, Mixed Practice, Surprise me and learning rewards. Sudoku and 2048 keep their own boards on this device.
+**Find a game:** Tap Maths, English, Geography or Puzzles, or search by title or skill (try “borrowing”, “clock” or “wordle”). The catalogue only shows games available for your selected year, with a review badge if a game uses an earlier year's practice. **Mix it up** stays at the top. In a mixed round, Spelling Studio can ask players to repair a spelling in context and, in later years, apply the rule to another word. Context Clues asks players to choose a word’s meaning and the sentence that supports it, from direct clues in Year 3 to figurative uses in Year 6. Reading Evidence asks players to pick an answer and its strongest supporting sentence, from finding a fact in Year 3 to judging what a comparison can show in Year 6. Spelling Bee, Sudoku and 2048 are optional Puzzles for fun, separate from the selected year, Mixed Practice, Surprise me and learning rewards. Sudoku and 2048 keep their own boards on this device.
 
 ## Round length
 

@@ -1,0 +1,41 @@
+.geo-journey{--geo-sea:#134e5c;--geo-cloud:#eef6f3;--geo-line:#a8c4b8;color:#17382f}
+.geo-head{padding:.4rem .08rem .8rem}
+.geo-kicker,.geo-progress{margin:0;color:var(--geo-sea);font-size:.77rem;font-weight:850;letter-spacing:.055em}
+.geo-intro,.geo-note,.geo-scene{margin:.35rem 0 0}
+.geo-note{font-size:.85rem;color:#3d6658}
+.geo-paper,.geo-finish{border:1px solid var(--geo-line);border-radius:1rem;padding:clamp(.75rem,3.4vw,1.1rem);background:#fffdfa}
+#game .geo-mission{margin:.26rem 0 0;font-size:clamp(1.55rem,5vw,2.1rem);letter-spacing:-.025em}
+.geo-paper h3{margin:.8rem 0 .3rem;font-size:1rem}
+.geo-prompt{font-size:1.09rem;font-weight:780;margin:.65rem 0}
+.geo-mapper{max-width:28rem;margin:.6rem auto;padding:.62rem;border-radius:.85rem;background:var(--geo-cloud)}
+.geo-north{font-size:.82rem;font-weight:800;margin:0 0 .4rem;text-align:right}
+.geo-map{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.25rem}
+#game .geo-cell{display:grid;justify-items:center;padding:.32rem;min-height:3.35rem;border-color:#77998e}
+#game .geo-cell[data-feature=sea],#game .geo-cell[data-feature=lake],#game .geo-cell[data-feature=river]{background:#d9f0f8;color:#194f65}
+#game .geo-cell[data-feature=beach],#game .geo-cell[data-feature=cliff]{background:#f6e6bf;color:#594225}
+#game .geo-cell[data-feature=forest],#game .geo-cell[data-feature=farm],#game .geo-cell[data-feature=hill]{background:#e4efdb;color:#2f5739}
+#game .geo-cell[data-feature=town]{background:#f2e6ef;color:#593956}
+#game .geo-journey button[aria-pressed=true]{outline:2px solid #1f6b59;outline-offset:-3px}
+#game .geo-journey button:focus-visible{outline:3px solid #592c86;outline-offset:2px}
+.geo-coordinate{font-size:.76rem}
+.geo-icon{font-size:1.45rem;line-height:1.2}
+.geo-legend{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.15rem .3rem;margin-top:.48rem}
+.geo-key{font-size:.81rem}
+.geo-rain{width:100%;border-spacing:.28rem;text-align:left;table-layout:fixed;margin:.6rem 0}
+.geo-rain caption{text-align:left;font-weight:800;margin-bottom:.25rem;font-size:.88rem;color:var(--geo-sea)}
+.geo-rain th,.geo-rain td{padding:.2rem;overflow-wrap:anywhere;font-size:.84rem}
+.geo-rain th:first-child{width:26%}
+.geo-rain-track{display:block;width:100%;height:.48rem;background:#e5ebe7;border-radius:1rem}
+.geo-rain-bar{display:block;height:100%;background:#28756d;border-radius:1rem}
+.geo-rain td:last-child .geo-rain-bar{background:#845728}
+.geo-choices{display:grid;gap:.35rem}
+#game .geo-choice{text-align:left;min-height:2.85rem}
+#game .geo-choice:has(.geo-cost){display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+.geo-cost,.geo-budget{font-weight:800;color:#2e5c4e}
+.geo-cost{flex-shrink:0}
+.geo-budget,.geo-hint{border-radius:.55rem;background:var(--geo-cloud);padding:.48rem .62rem}
+.geo-feedback{min-height:1.25em;margin:.5rem 0;font-weight:700;color:#6f3e14}
+.geo-success{color:#205b3f}
+.geo-actions{display:flex;flex-wrap:wrap;gap:.4rem}
+#game .geo-actions .primary-btn{background:var(--geo-sea)}
+#game .geo-actions button:disabled{opacity:.55}

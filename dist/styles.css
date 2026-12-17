@@ -1,3 +1,4 @@
+@import './geography.css';
 @import './columns.css';
 @import './2048.css';
 @import './sudoku.css';
@@ -124,7 +125,7 @@
 
 /* Keep choosing a game shorter than scrolling through the entire catalogue. */
 .catalogue-picker{display:grid;gap:.45rem;margin:1rem 0 .25rem}
-.catalogue-filters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
+.catalogue-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(6rem,31%),1fr));gap:.35rem}
 .catalogue-filters button,.catalogue-search button{min-height:2.75rem;padding:.35rem .42rem;border:1px solid #aab9a2;border-radius:.68rem;background:#fffdf7;color:var(--strong);font-weight:750}
 .catalogue-filters button[aria-pressed="true"]{background:#d7ecdd;border-color:#3b7557;box-shadow:inset 0 -2px #3b7557}
 .catalogue-search{display:flex;gap:.4rem}
