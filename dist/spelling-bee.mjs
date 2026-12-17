@@ -1,4 +1,8 @@
-// A short, optional spelling game. Nothing is saved or sent.
+import { createQuestionHistory } from './practice-round.mjs';
+import { extraBeeWords } from './spelling-bee-bank.mjs';
+
+// Optional word game. Only short word-history signatures stay on this device;
+// guesses are never saved or sent.
 const words = [
   ['honey', 'The sweet food made by bees.'],
   ['cloud', 'A soft-looking shape made of water drops in the sky.'],
@@ -19,14 +23,37 @@ const words = [
   ['treasure', 'Valuable things a pirate might hide in a chest.'],
   ['rainbow', 'An arch of colours sometimes seen after rain.']
 ];
+const beeBank = [...words, ...extraBeeWords];
 
-export function beeRound(rng = Math.random) {
-  const bag = words.slice();
+function shuffled(rows, rng) {
+  const bag = [...rows];
   for (let i = bag.length - 1; i > 0; i--) {
     const j = Math.floor(rng() * (i + 1));
     [bag[i], bag[j]] = [bag[j], bag[i]];
   }
-  return bag.slice(0, 5);
+  return bag;
+}
+
+export function createBeeReplay({rng = Math.random, storage} = {}) {
+  const history = createQuestionHistory('spelling-bee:words', {storage, key: ([word]) => word});
+  return () => {
+    const seen=history.seen();
+    const bag=shuffled(beeBank.filter(row=>!seen.has(history.id(row))),rng);
+    if(bag.length<5) {
+      const byId=new Map(beeBank.map(row=>[history.id(row),row]));
+      for(const id of seen) {
+        if(byId.has(id))bag.push(byId.get(id));
+        if(bag.length>=5)break;
+      }
+    }
+    const words=bag.slice(0,5);
+    history.record(words.map(history.id));
+    return words;
+  };
+}
+
+export function beeRound(rng = Math.random) {
+  return shuffled(beeBank,rng).slice(0,5);
 }
 
 export function checkSpelling(guess, word) {
@@ -55,7 +82,8 @@ export function mountSpellingBee(root) {
   const hear = get('[data-hear]'), hint = get('[data-hint]');
   const reveal = get('[data-reveal]'), next = get('[data-next]'), again = get('[data-again]');
   const speech = typeof window.SpeechSynthesisUtterance === 'function' && window.speechSynthesis;
-  let activeVoice, round = beeRound(), index = 0, finishedWord = false;
+  const nextRound = createBeeReplay();
+  let activeVoice, round = nextRound(), index = 0, finishedWord = false;
   function stopVoice() {
     if (activeVoice) {
       activeVoice = null;
@@ -137,7 +165,7 @@ export function mountSpellingBee(root) {
     again.focus();
   });
   again.addEventListener('click', () => {
-    round = beeRound();
+    round = nextRound();
     index = 0;
     get('.bee-clue').hidden = false;
     drawWord();

@@ -11,6 +11,17 @@ function mix(items, rng) {
 }
 const fr = (n,d) => n + '/' + d;
 const mixed = (n,d) => '1 ' + fr(n,d);
+const fractionLabel = (n,d) => n%d ? (n>=d ? Math.floor(n/d)+' ' : '')+fr(n%d,d) : String(n/d);
+const fractionSizes = [2,3,4,5,6,8,10,12];
+const smallFractions = fractionSizes.flatMap(d=>Array.from({length:d-1},(_,i)=>[i+1,d]));
+// A reversed drawing is not a new pair. Deterministically alternate which
+// side the larger value appears on while keeping mathematically equal pairs.
+const properPairs = smallFractions.flatMap(([a,b],i)=>smallFractions.slice(i+1)
+  .map(([c,d])=>(a+c+b+d)%2?[c,d,a,b]:[a,b,c,d]));
+const mixedPairs = properPairs.map(([a,b,c,d])=>[a+b,b,c+d,d]);
+const sumParts = fractionSizes.flatMap(d=>Array.from({length:d-1},(_,i)=>i+1).flatMap(a=>
+  Array.from({length:d-a-1},(_,i)=>i+a+1).map(b=>[a,b,d])));
+
 
 export function makeFractionRound4(rng = Math.random) {
   const [goal, parts] = sample([[2,3],[3,4],[2,5],[3,5],[4,5]], rng);
@@ -19,6 +30,15 @@ export function makeFractionRound4(rng = Math.random) {
   const d = sample([3,4,5],rng);
   const n = sample([1,d-1],rng);
   const k = sample([1,3],rng);
+  const comparison = pool => {
+    const [a,b,c,d] = sample(pool,rng);
+    const answer = a*d===c*b?'Equal':a*d>c*b?'Left':'Right';
+    return {kind:'compare-fractions',a,b,c,d,answer,options:['Left','Equal','Right']};
+  };
+  const [s,t,denominator] = sample(sumParts,rng);
+  const hundredths = 1 + Math.floor(rng()*99);
+  const decimalFromHundredths = n => (n/100).toFixed(2);
+
   return [
     {kind:'line-up', practice:true, goal:1, parts:2, d:4, answer:2},
     {kind:'line-up', goal, parts, d:parts * 2, answer:goal * 2},
@@ -28,7 +48,13 @@ export function makeFractionRound4(rng = Math.random) {
       options:mix(['0.' + fifths, '0.' + fifths*2, '0.' + (fifths*2+1)],rng)},
     {kind:'mixed-read', n, d, answer:mixed(n,d),
       options:mix([mixed(n,d), mixed(d-n,d), fr(n,d)],rng)},
-    {kind:'mixed-hop', n:k, d:4, answer:4 + k}
+    {kind:'mixed-hop', n:k, d:4, answer:4 + k},
+    comparison(properPairs),
+    comparison(mixedPairs),
+    {kind:'sum-fractions', a:s,b:t,d:denominator,answer:fractionLabel(s+t,denominator),
+      options:mix([s+t,s+t-1,s+t+1].map(n=>fractionLabel(n,denominator)),rng)},
+    {kind:'decimal-hundredths', n:hundredths,d:100,answer:decimalFromHundredths(hundredths),
+      options:mix([hundredths,hundredths-1,hundredths+1].map(decimalFromHundredths),rng)}
   ];
 }
 
@@ -45,21 +71,24 @@ export function makeClockRound4(rng = Math.random) {
     return {kind:'elapsed', start, end, activity, practice, answer:duration(length),
       options:mix([length, length + 10, length - 10].map(duration), rng)};
   };
-  const start = sample([9, 10, 13, 14], rng) * 60 + sample([35,40,45,50], rng);
-  const total = sample([75, 85, 95, 125, 135, 145, 155],rng);
-  const arrive = 720 - sample([10,15,20], rng);
-  const stay = sample([25,30,35],rng);
-  const finish = sample([10, 11, 14, 15],rng)*60 + sample([5,10,15],rng);
-  const trip = sample([25,35,45],rng);
+  // The scenarios vary by clock readings and time intervals, not by swapping
+  // labels or answer choices. Retain the original introductory difficulty.
+  const minute = (anchor, min, max) => sample([anchor, ...Array.from({length:max-min+1},(_,i)=>min+i).filter(n=>n!==anchor)],rng);
+  const start = sample([9,8,10,13,14,15,16],rng) * 60 + minute(35,30,50);
+  const total = minute(75,61,299);
+  const arrive = 720 - minute(10,5,40);
+  const stay = minute(Math.max(25,721-arrive),721-arrive,55);
+  const finish = sample([10,9,11,13,14,15,16,17],rng)*60 + minute(5,1,20);
+  const trip = minute(25,21,59);
   return [
     passage(8*60 + 50, 9*60 + 15, 'Bunny’s swim', true),
-    passage(start, start + sample([30,35,40,45],rng), 'the art club'),
+    passage(start, start + minute(30,30,58), 'the art club'),
     {kind:'convert', length:total, answer:duration(total),
       options:mix([total, total-10, total+60].map(duration),rng)},
     {kind:'advance', start:arrive, end:arrive+stay, length:stay, answer:stamp(arrive+stay)},
     {kind:'reverse', start:finish-trip, end:finish, length:trip, answer:stamp(finish-trip),
       options:mix([finish-trip, finish+trip, finish-trip+15].map(stamp),rng)},
-    passage(660 + sample([5,15,25],rng), 720 + sample([30,40,50],rng), 'the picnic')
+    passage(660 + minute(5,5,55), 720 + minute(30,5,55), 'the picnic')
   ];
 }
 
@@ -140,7 +169,30 @@ export function renderFraction4(q, change, ui) {
     if (q.practice) board.append(element('p','y3-coach','One half is two quarters. Tap Hop twice to line up the bunnies, then Check.'));
     hopBy(0);
   } else {
-    if (q.kind === 'equivalent') {
+    if (q.kind === 'compare-fractions') {
+      const left = fractionLabel(q.a,q.b), right = fractionLabel(q.c,q.d);
+      const extent = q.a>=q.b ? 2 : 1;
+      prompt = 'Which distance is greater, or are they equal?';
+      const comparison = element('div','y4-lessons');
+      comparison.append(
+        lane('Left: '+left,q.b,q.a,extent),
+        lane('Right: '+right,q.d,q.c,extent));
+      board.append(comparison);
+      tip = 'Compare where each trail ends. A larger bottom number makes each step smaller.';
+      why = left + (q.answer==='Equal'?' and '+right+' reach the same spot.':
+        q.answer==='Left'?' reaches farther than '+right+'.': ' finishes before '+right+'.');
+    } else if (q.kind === 'sum-fractions') {
+      const left=fr(q.a,q.d), right=fr(q.b,q.d);
+      prompt = 'What is '+left+' + '+right+'?';
+      board.append(lane('First distance: '+left,q.d,q.a),lane('Second distance: '+right,q.d,q.b));
+      tip = 'The steps are the same size. Add the top numbers. '+q.d+' steps make one whole.';
+      why = 'Together the trails cover '+fr(q.a+q.b,q.d)+', or '+q.answer+'.';
+    } else if (q.kind === 'decimal-hundredths') {
+      prompt = 'Write '+fr(q.n,100)+' as a decimal.';
+      board.append(element('p','y3-coach','One whole is 100 hundredths.'));
+      tip = 'The first place after the decimal point counts tenths. The second counts hundredths.';
+      why = q.n+' hundredths is '+q.answer+'.';
+    } else if (q.kind === 'equivalent') {
       prompt = 'Which fraction equals ' + fr(q.n,q.d) + '?';
       board.append(lane('Bunny’s trail',q.d,q.n));
       tip = 'Split every space in two. Double the number of spaces travelled and the total number of spaces.';
@@ -197,13 +249,15 @@ export function renderClock4(q, change, ui) {
       now = step ? now + step : q.start;
       value = stamp(now);
       pair.replaceChildren(panel('Lunch starts',q.start), panel('Your finish',now));
-      add5.disabled = now >= q.start + 60;
+      add1.disabled = now >= q.start + 60;
+      add5.disabled = now > q.start + 55;
       add15.disabled = now > q.start + 45;
       change(now !== q.start);
     };
     const row = element('div','y3-row');
     const add15 = button('+15 min',() => update(15)), add5 = button('+5 min',() => update(5));
-    row.append(add15,add5,button('Reset',() => update(0)));
+    const add1 = button('+1 min',() => update(1));
+    row.append(add15,add5,add1,button('Reset',() => update(0)));
     board.append(pair,row);
     update(0);
     tip = 'Count on from the start. At noon the clock changes from am to pm. Reset if you go too far.';

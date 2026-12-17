@@ -7,7 +7,7 @@ function* rounds(generate) {
   const random = () => ((state = Math.imul(1664525,state) + 1013904223 >>> 0) / 2**32);
   for (let i = 0; i < 1002; i++) {
     const data = generate(i === 0 ? () => 0 : i === 1 ? () => .9999999 : random);
-    assert.deepEqual(data.map(q => Boolean(q.practice)), [true,false,false,false,false,false]);
+    assert.ok(data[0].practice && data.slice(1).every(q=>!q.practice));
     for (const q of data.filter(t => t.options)) {
       assert.equal(new Set(q.options).size, q.options.length);
       assert.equal(q.options.filter(t => t === q.answer).length, 1);
@@ -54,10 +54,10 @@ test('Year 4 clock questions calculate exact elapsed minutes and stay inside the
     totals.add(units.length);
     assert.equal(advance.start + advance.length, advance.end);
     assert.equal(advance.answer,stamp(advance.end));
-    assert.ok(advance.start<720 && advance.end>720 && advance.length<60 && advance.length%5===0);
+    assert.ok(advance.start<720 && advance.end>720 && advance.length<60);
     assert.equal(reverse.answer,stamp(reverse.end-reverse.length));
   }
-  assert.equal(totals.size,7);
+  assert.ok(totals.size>=100);
 });
 
 function moved(key, instruction) {
@@ -99,4 +99,27 @@ test('Map coordinates and bearings agree; every rotated pond puzzle is solvable 
   }
   assert.equal(orientations.size,4);
   assert.equal(directions.size,4);
+});
+
+test('Fraction Trail uses expressed mathematical comparisons, totals and hundredths, with one correct result',()=>{
+  const proper=new Set(), beyondOne=new Set(), totals=new Set(), decimals=new Set();
+  const relations=new Set();
+  for (const [,,,,,,first,second,sum,decimal] of rounds(makeFractionRound4)) {
+    for(const [question,examples] of [[first,proper],[second,beyondOne]]) {
+      const {a,b,c,d,answer}=question;
+      const l=a/b, r=c/d;
+      assert.equal(answer,Math.abs(l-r)<1e-10?'Equal':l>r?'Left':'Right');
+      assert.ok([b,d].every(n=>n>=2&&n<=12));
+      relations.add(answer);
+      examples.add([a+'/'+b,c+'/'+d].sort().join(' | '));
+    }
+    assert.ok(first.a < first.b && first.c < first.d);
+    assert.ok(second.a > second.b && second.c > second.d);
+    assert.ok(Math.abs(rational(sum.answer)-(sum.a+sum.b)/sum.d)<1e-10);
+    assert.equal(Number(decimal.answer), decimal.n/100);
+    totals.add([sum.a,sum.b,sum.d].join('/'));
+    decimals.add(decimal.n);
+  }
+  assert.ok(proper.size>540 && beyondOne.size>540 && totals.size>120 && decimals.size===99);
+  assert.deepEqual([...relations].sort(),['Equal','Left','Right']);
 });

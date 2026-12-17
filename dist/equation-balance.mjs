@@ -3,20 +3,27 @@
 const pick=(values,rng)=>values[Math.floor(rng()*values.length)];
 const change=rng=>pick([3,-2,1,-4,2,-1,4,-3],rng);
 
+function numberBetween(min,max,first, rng, step=1) {
+  const i=Math.floor(rng()*(1+Math.floor((max-min)/step)));
+  return i===0?first:min+step*(i<=(first-min)/step?i-1:i);
+}
+
 export function makeBalanceRound(rng=Math.random) {
-  const plus=pick([246,158,329,436,264,373],rng);
-  const take=pick([347,422,381,264,538,455],rng);
-  const hundred=pick([400,300,500,600],rng);
-  const other=pick([76,42,81,67,55,93],rng);
-  const groups=pick([12,16,24,28,32],rng);
-  const divisor=pick([5,4,8,6],rng);
+  // Keep the same compensation and scaling strategies, but move across the
+  // full 2/3-digit range instead of reusing a handful of starting numbers.
+  const plus = numberBetween(121,887,246,rng);
+  const take = numberBetween(150,985,347,rng);
+  const hundred = pick([400,200,300,500,600,700,800,900],rng);
+  const other = numberBetween(25,185,76,rng);
+  const groups = numberBetween(12,40,12,rng,4);
+  const divisor = pick([5,4,8,6,3,7,9,10,11,12],rng);
   return [
     {op:'+',practice:true,source:[48,37],slot:1,friendly:50},
     {op:'+',source:[plus,100-change(rng)],slot:0,friendly:100,reverse:true},
     {op:'−',source:[take,100-change(rng)],slot:0,friendly:100},
     {op:'−',source:[hundred-change(rng),other],slot:1,friendly:hundred,reverse:true},
-    {op:'×',source:[pick([16,18,22,24,26,28,32,34],rng),5],slot:0,friendly:10},
-    {op:'÷',source:[divisor*groups,divisor],slot:0,friendly:divisor===5?10:divisor/2,reverse:true}
+    {op:'×',source:[numberBetween(12,48,16,rng,2),5],slot:0,friendly:10},
+    {op:'÷',source:[divisor*groups,divisor],slot:0,friendly:divisor%2?divisor*2:divisor/2,reverse:true}
   ];
 }
 

@@ -1,4 +1,5 @@
-import { practiceRound, practiceRoundSize } from './practice-round.mjs';
+import { createQuestionHistory, practiceRound, practiceRoundSize } from './practice-round.mjs';
+import { replayStoryPools } from './english-sleuth-bank.mjs';
 import * as year3 from './english-year3.mjs';
 import * as year4 from './english-year4.mjs';
 import * as year5 from './english-year5.mjs';
@@ -104,11 +105,17 @@ export function makeSleuthRound(rng = Math.random, book = year3, scoredCases) {
   const plan = [...pools];
   while (pools.length && plan.length < count) plan.push(...shuffled(pools, rng));
   const used = new Set();
-  return [warm, ...plan.slice(0, count)].flatMap((rows, index) => {
+  const cases = [warm, ...plan.slice(0, count)].map(rows => {
     const fresh = rows.filter(row => !used.has(row));
     const row = pick(fresh.length ? fresh : rows, rng);
     used.add(row);
-    const [lines, question, answer, alt1, alt2, clue, nudge, explain] = row;
+    return row;
+  });
+  return sleuthChecks(cases, book, rng);
+}
+
+function sleuthChecks(cases, book, rng) {
+  return cases.flatMap(([lines, question, answer, alt1, alt2, clue, nudge, explain], index) => {
     const shared = { lines, practice: !index, caseNumber: index + 1, inference: answer };
     return [
       { ...shared, kind: 'infer', question, answer, choices: shuffled([answer, alt1, alt2], rng),
@@ -117,6 +124,64 @@ export function makeSleuthRound(rng = Math.random, book = year3, scoredCases) {
         answer: lines[clue], choices: lines, hint: nudge, explain }
     ];
   });
+}
+
+function allSleuthPools(book, year) {
+  const [warm, ...original] = book.storyPools ?? ['warm', 'feelings', 'cause', 'meaning'].map(key => book.cases[key]);
+  const fresh = replayStoryPools(year);
+  // Keep every authored source case, including the original warmups.
+  return fresh.map((rows, index) => [...rows, ...original.slice(index).filter((_,i)=>i % 3 === 0).flat(), ...(index === 0 ? warm : [])]);
+}
+
+export function makeSleuthReplayCandidates(rng = Math.random, year = 3) {
+  const book = books[year] ?? year3;
+  year = books[year] ? year : 3;
+  const cases = allSleuthPools(book, year).map(rows => pick(rows, rng));
+  return sleuthChecks([cases[0], ...cases], book, rng);
+}
+
+export function sleuthCaseText([lines, question]) {
+  // Reordering choices or story lines is never a new case.
+  return JSON.stringify([[...lines].sort(), question]);
+}
+
+export function createSleuthReplay(year=3, {rng=Math.random, storage}={}) {
+  const book = books[year] ?? year3;
+  year = books[year] ? year : 3;
+  const pools = allSleuthPools(book, year);
+  const history = createQuestionHistory('sleuth:cases:'+year, {storage, key:sleuthCaseText});
+  return () => {
+    const seen=history.seen();
+    if(!seen.size) {
+      const authored=makeSleuthRound(rng,book,practiceRoundSize/2);
+      history.record(authored.filter(q=>q.kind==='infer').map(q=>history.id([q.lines,q.question])));
+      return authored;
+    }
+    const slots=pools.map(rows => shuffled(rows, rng));
+    const chosen=[], used=new Set();
+    // Draw two per skill group: one warm-up and five scored cases. Count the
+    // warm-up too, so it cannot reappear as a graded case on the next visit.
+    for (const group of shuffled(slots,rng)) {
+      const fresh = group.filter(row => !seen.has(history.id(row)));
+      if(fresh.length<2) {
+        const recency=new Map([...seen].map((id,index)=>[id,index]));
+        fresh.push(...group.filter(row=>seen.has(history.id(row)))
+          .sort((a,b)=>recency.get(history.id(a))-recency.get(history.id(b))));
+      }
+      const first=fresh[0];
+      const index=fresh.findIndex(row=>row[1]!==first[1]&&row[2]!==first[2]);
+      if(index>1) fresh.splice(1,0,...fresh.splice(index,1));
+      for(const row of fresh) {
+        const id=history.id(row);
+        if(used.has(id)) continue;
+        chosen.push(row);
+        used.add(id);
+        if(chosen.length%2===0)break;
+      }
+    }
+    history.record([...used]);
+    return sleuthChecks(shuffled(chosen,rng),book,rng);
+  };
 }
 
 // Hints and retries are unlimited. Only unassisted checks count towards the
@@ -179,9 +244,10 @@ function mount(host, options, route, build) {
   const root = el('section', 'english-game ' + route + '-game');
   root.setAttribute('aria-label', isWord ? 'Word Workshop' : 'Story Sleuth');
   let round, steps;
+  const replay = !isWord && !englishPack ? createSleuthReplay(year,{rng}) : null;
 
   function start(moveFocus) {
-    steps = isWord ? practiceRound(() => build(rng, book)) : build(rng, book, practiceRoundSize / 2);
+    steps = isWord ? practiceRound(() => build(rng, book)) : replay ? replay() : build(rng, book, practiceRoundSize / 2);
     round = englishRound(steps);
     onRoundStart?.();
     show(moveFocus);

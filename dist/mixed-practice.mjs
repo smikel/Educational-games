@@ -1,4 +1,4 @@
-import { practiceRoundSize } from './practice-round.mjs';
+import { createQuestionHistory, practiceRoundSize, questionIdentity } from './practice-round.mjs';
 import { gameTitles } from './game-titles.mjs';
 import { availableYears, gameYear } from './year-level.mjs';
 import { mountJourney, fractionBoard, makeFractionRound, makeClockRound, clockBoard } from './year3-maths.mjs';
@@ -21,7 +21,7 @@ import { makeAngleRound, renderAngle } from './angle-lab.mjs';
 import { makeMapMakerRound, renderMapMaker } from './map-maker.mjs';
 import { makeDataRound, renderData } from './data-lab.mjs';
 import { makeChanceRound, renderChance } from './chance.mjs';
-import { makeWorkshopRound, makeSleuthRound } from './english.mjs';
+import { makeWorkshopRound, makeSleuthRound, makeSleuthReplayCandidates } from './english.mjs';
 import { contextClueRounds } from './english-context-clues.mjs';
 import { makeTrailRound, checkTrail } from './english-text-trails-rounds.mjs';
 import { makeSentenceRound, checkSentence } from './english-sentences-rounds.mjs';
@@ -203,7 +203,7 @@ const pools = [
       : {questions:makeRound('year3',rng),draw:arithmetic}},
     subjectLevel('fractions',{3:[makeFractionRound,fractionBoard],4:[makeFractionRound4,renderFraction4],
       5:[makeFractionRound5,renderFraction5],6:[makeFractionRound6,renderFraction6]}),
-    adaptable('pattern',makePatternPractice,numberPattern),
+    adaptable('pattern',(year,rng)=>makePatternPractice(year,rng,{extended:true}),numberPattern),
     adaptable('place-lab',makePlaceRound,renderPlace),
     adaptable('berries',makeBerryRound,renderBerry),
     adaptable('number-machines',makeMachineRound,machineBoard),
@@ -240,12 +240,21 @@ const pools = [
   ]]
 ];
 
-export function createMixedRounds(year, rng = Math.random, size = practiceRoundSize) {
+export function createMixedRounds(year, rng = Math.random, size = practiceRoundSize, {persist = false, storage} = {}) {
   if (size !== practiceRoundSize && size !== pools.length) throw new RangeError('Choose a full mixed round or one pass through the six topics.');
   if (!availableYears.includes(year)) throw new RangeError('Choose Year 3 to 6.');
   const groups = pools.map(([topic,sources]) => ({
     topic, sources:sources.filter(s=>gameYear(s.route,year)===year && (!s.years || s.years.includes(year))), bag:[], last:null
   }));
+  if (persist) {
+    for (const group of groups) group.sources = group.sources.map(source =>
+      source.route==='sleuth' && !source.rotate ?
+      {...source,make:(_year,rng)=>({questions:makeSleuthReplayCandidates(rng,year).filter(q=>q.kind==='evidence'),draw:reading})} :
+      source);
+  }
+  const history = persist ? createQuestionHistory('mix:' + year, {
+    storage, key: ({route, question}) => route + ':' + questionIdentity(question)
+  }) : null;
   let lastTopic, bonusStart = 0;
   const questionKeys = new Map();
   const usedCasesBySource = new Map();
@@ -262,18 +271,45 @@ export function createMixedRounds(year, rng = Math.random, size = practiceRoundS
       order.push(...extra);
     }
     lastTopic = order.at(-1).topic;
-    return order.map(group => {
+    const seen = history?.seen();
+    const newIds = [];
+    const tasks = order.map(group => {
       if (!group.bag.length) {
         group.bag = shuffled(group.sources,rng);
         if (group.bag.length > 1 && group.bag[0] === group.last) group.bag.push(group.bag.shift());
       }
       const source = group.bag.shift();
       group.last = source;
-      const {questions,draw} = source.make(year,rng);
+      let {questions,draw} = source.make(year,rng);
       const candidates = shuffled(questions.filter(q=>!q.practice),rng);
       // Choices can be shuffled; identify by the rest of the prompt instead.
       const identify = q => JSON.stringify(q, (key,value)=>['choices','options','hours','minutes'].includes(key) ? undefined : value);
       let question;
+      if (history) {
+        const id = (s,q) => history.id({route:s.route,question:q});
+        const unseen = (s,list) => list.find(q=>!q.practice && !seen.has(id(s,q)));
+        let usedSource = source;
+        question = unseen(source,candidates);
+        // A fixed English deck can run dry; try alternatives in the same
+        // domain before revisiting a question. Keep the topic mix unchanged.
+        if (!question) {
+          const alternates = [source,...group.sources.filter(s=>s!==source)];
+          for (let attempt=0;attempt<12 && !question;attempt++) {
+            for (const alternate of alternates) {
+              const next = alternate.make(year,rng);
+              question = unseen(alternate,next.questions);
+              if (question) { usedSource=alternate;draw=next.draw;break; }
+            }
+          }
+        }
+        if (!question) question = candidates.find(q=>id(source,q)!==questionKeys.get(source)) ?? candidates[0];
+        const signature = id(usedSource,question);
+        questionKeys.set(usedSource,signature);
+        newIds.push(signature);
+        seen.add(signature);
+        if (usedSource.rotate) question={...question,conclusions:shuffled(question.conclusions,rng)};
+        return {topic:group.topic,activity:usedSource.label ?? gameTitles[usedSource.route],route:usedSource.route,question,draw};
+      }
       if (source.rotate) {
         if (!usedCasesBySource.has(source)) usedCasesBySource.set(source,new Set());
         const usedCases = usedCasesBySource.get(source);
@@ -289,6 +325,8 @@ export function createMixedRounds(year, rng = Math.random, size = practiceRoundS
       }
       return {topic:group.topic, activity:source.label ?? gameTitles[source.route], route:source.route, question, draw};
     });
+    history?.record(newIds);
+    return tasks;
   };
 }
 
@@ -338,7 +376,7 @@ function drawMixedFollowUp(outcomes, year, {element}) {
 
 export function mountMix(host, options = {}) {
   const year = options.year ?? 3;
-  const generate = createMixedRounds(year, options.rng);
+  const generate = createMixedRounds(year, options.rng, practiceRoundSize, {persist:true});
   return mountJourney(host,'mix',generate,
     ({question,draw},change,ui)=>draw(question,change,ui),
     {...options, renderRoundReview:(outcomes,ui)=>drawMixedFollowUp(outcomes,year,ui)});

@@ -81,3 +81,27 @@ test('ten different, solvable patterns per year, even when random draws repeat',
     }
   }
 });
+
+test('100 full rounds of actually distinct displayed patterns at each year level',async()=>{
+  const {createFreshRounds}=await import('../dist/practice-round.mjs');
+  const {makePatternPractice}=await import('../dist/pattern.mjs');
+  for(const year of [3,4,5,6]){
+    let seed=year;
+    const rng=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/2**32);
+    const local=new Map(), storage={getItem:k=>local.get(k), setItem:(k,v)=>local.set(k,v)};
+    const key=q=>JSON.stringify([q.prompt,q.sequence]);
+    const seen=new Set();
+    for(let i=0;i<100;i++){
+      let batch=0;
+      const draw=createFreshRounds('pattern:'+year,{key,storage});
+      const round=draw(()=>makePatternPractice(year,rng,{extended:batch++>0}));
+      assert.equal(round.length,10);
+      for(const q of round){
+        assert.ok(!seen.has(key(q)),`Year ${year} repeated ${key(q)}`);
+        seen.add(key(q));
+        assert.equal(q.choices.filter(c=>c===q.answer).length,1);
+      }
+    }
+    assert.equal(seen.size,1000);
+  }
+});

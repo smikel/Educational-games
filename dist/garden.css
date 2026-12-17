@@ -9,7 +9,7 @@
 .garden-collection-header{display:flex;align-items:center;justify-content:space-between;gap:.45rem}
 #game .garden-collection h2{margin:0;font-size:clamp(1.2rem,4.8vw,1.44rem);letter-spacing:-.03em;color:#274e42}
 #game .garden-progress{margin:.25rem 0 .65rem;color:#496250;font-size:.88rem;font-weight:650}
-.garden-stamps{display:flex;gap:.25rem}
+.garden-stamps{display:grid;grid-template-columns:repeat(7,.69rem);gap:.23rem}
 .garden-stamps span{width:.69rem;height:.69rem;border:1px solid #81977b;border-radius:50%;background:#f4f5e9}
 .garden-stamps [data-earned=true]{border-color:#4b785a;background:#608862}
 .garden-list{display:grid;gap:.6rem;grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -49,3 +49,5 @@
 .buddy-prize a.garden-discovery{border-color:#997428;background:#fff3c5;animation:garden-pop .43s ease-out}
 @keyframes garden-pop{0%{transform:scale(.92)}65%{transform:scale(1.04)}100%{transform:scale(1)}}
 @media (prefers-reduced-motion:reduce){.buddy-prize a.garden-discovery{animation:none}}
+
+#game .garden-next{margin:0 0 .65rem;color:#526041;font-size:.88rem;font-weight:700}

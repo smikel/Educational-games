@@ -1,3 +1,4 @@
+import { createQuestionHistory } from './practice-round.mjs';
 import { answers as words4, guesses as guesses4 } from './spelling-words-4.mjs';
 import { answers as words6, guesses as guesses6 } from './spelling-words-6.mjs';
 import { answers as words7, guesses as guesses7 } from './spelling-words-7.mjs';
@@ -72,6 +73,21 @@ export const WORD_LENGTHS = Object.freeze([4, 5, 6, 7]);
 export const answersForLength = length => supportedLength(length) ? WORD_BANKS[length] : EMPTY_BANK;
 const EMPTY_BANK = Object.freeze([]);
 const WORD_BANKS = Object.freeze({ 4: words4, 5: WORDS, 6: words6, 7: words7 });
+// Word Detective counts the actual answer, not the keyboard/guess pattern.
+export function createWordReplay({rng=Math.random, storage}={}) {
+  const histories = new Map();
+  return length => {
+    const bank = answersForLength(length);
+    if(!bank.length) throw new RangeError('Choose a four- to seven-letter word length.');
+    if(!histories.has(length)) histories.set(length, createQuestionHistory('spelling:answer:'+length,{storage,key:word=>word}));
+    const history = histories.get(length), seen = history.seen();
+    const available = bank.filter(word=>!seen.has(history.id(word)));
+    const answer = available.length ? available[Math.floor(rng()*available.length)]
+      : bank.find(word=>history.id(word)===seen.values().next().value) ?? bank[0];
+    history.record([history.id(answer)]);
+    return answer;
+  };
+}
 const hasNonLetters = /[^A-Z]/i;
 const supportedLength = length => WORD_LENGTHS.includes(length);
 const lengthWords = { 4: 'four', 5: 'five', 6: 'six', 7: 'seven' };
@@ -248,7 +264,7 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
   game.append(lengthBar, pendingChange, toolbar, message, lanternCase, legend, keyboard, finish);
   host.replaceChildren(game);
 
-  const decks = new Map(), lastAnswer = new Map();
+  const nextAnswer = createWordReplay({rng});
   let width = 5, round, typed, rejected, requestedLength;
   function cancelLengthChange() {
     requestedLength = null;
@@ -261,13 +277,7 @@ export function mountSpelling(host, { onComplete, onAttempt, onRoundStart, rng =
     if (!rows || width !== nextWidth) buildBoard(nextWidth);
     width = nextWidth;
     game.setAttribute('aria-label', 'Guess the ' + lengthWords[width] + '-letter word');
-    const deck = decks.get(width)?.length ? decks.get(width) : [...answersForLength(width)];
-    decks.set(width, deck);
-    let at = Math.floor(rng() * deck.length);
-    if (lastAnswer.get(width) === deck[at]) at = (at + 1) % deck.length;
-    const [answer] = deck.splice(at, 1);
-    lastAnswer.set(width, answer);
-    round = createRound(answer, hard);
+    round = createRound(nextAnswer(width), hard);
     onRoundStart?.();
     typed = '';
     rejected = false;

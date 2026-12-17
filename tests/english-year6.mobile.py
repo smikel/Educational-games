@@ -150,7 +150,7 @@ def run(browser, width):
     page.get_by_role('link', name='Bunny’s Garden', exact=True).tap()
     page.locator('.garden-scene').wait_for()
     assert page.locator('[data-plot="wings"]').is_visible()
-    assert page.locator('.garden-progress').inner_text() == '4 of 6 decorations earned'
+    assert page.locator('.garden-progress').inner_text() == '5 of 14 decorations earned'
     page.locator('#back').tap()
     page.wait_for_selector('#home')
     select.select_option('5')

@@ -97,7 +97,7 @@ def check(browser, width, height, entry, assisted):
     page.reload()
     assert page.locator('#year-level').input_value()=='6'
     hit(page.locator('#home a[href="#garden"]'))
-    assert page.locator('.garden-progress').inner_text().startswith('4 of ')
+    assert page.locator('.garden-progress').inner_text()== '5 of 14 decorations earned'
     assert 'Butterflies' in page.locator('.garden-list').inner_text()
     hit(page.locator('#back'))
     page.locator('#year-level').select_option('5')

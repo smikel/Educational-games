@@ -8,6 +8,14 @@ export const gardenRewards = Object.freeze([
   { id:'wings', label:'Butterflies', emoji:'🦋', unit:'games', goal:3 },
   { id:'lantern', label:'Star lantern', emoji:'🏮', unit:'stars', goal:6 },
   { id:'tree', label:'Blossom tree', emoji:'🌸', unit:'stars', goal:10 },
+  { id:'mushrooms', label:'Mushroom trio', unit:'stars', goal:2 },
+  { id:'ladybug', label:'Ladybird', unit:'stars', goal:5 },
+  { id:'windmill', label:'Pinwheel', unit:'stars', goal:8 },
+  { id:'birdhouse', label:'Birdhouse', unit:'stars', goal:15 },
+  { id:'picnic', label:'Doughnut picnic', unit:'stars', goal:25 },
+  { id:'observatory', label:'Tiny observatory', unit:'stars', goal:50 },
+  { id:'rainbow', label:'Rainbow arch', unit:'stars', goal:75 },
+  { id:'dragon', label:'Starlight dragon', unit:'stars', goal:100 },
 ].map(Object.freeze));
 export const gardenKey = 'little-thinkers-garden-v1';
 export const gardenGamesKey = 'little-thinkers-garden-games-v1';
@@ -22,6 +30,16 @@ export function readGardenGames(raw, routes) {
 
 export function earnedGarden(totals) {
   return gardenRewards.filter(item => Number.isSafeInteger(totals?.[item.unit]) && totals[item.unit] >= item.goal);
+}
+export function nextGardenStar(totals) {
+  return gardenRewards.filter(item => item.unit === 'stars' && item.goal > totals.stars)
+    .reduce((next, item) => !next || item.goal < next.goal ? item : next, null);
+}
+export function gardenStarHint(totals) {
+  const next = nextGardenStar(totals);
+  if (!next) return '';
+  const remaining = next.goal - totals.stars;
+  return remaining + ' more ' + (remaining === 1 ? 'star' : 'stars') + ' for ' + next.label + '.';
 }
 export function newGarden(before, after) {
   const old = new Set(earnedGarden(before).map(item => item.id));
@@ -56,7 +74,8 @@ export function mountGarden(host, { gardenTotals, gardenHidden, onGardenChange }
     '<div class="garden-art">' + gardenScene + '</div>' +
     '<div class="garden-collection"><div class="garden-collection-header">' +
     '<h2>Decorations</h2><div class="garden-stamps" aria-hidden="true">' + stamps + '</div></div>' +
-    '<p class="garden-progress" role="status"></p><div class="garden-list" aria-label="Garden collection"></div></div></section>';
+    '<p class="garden-progress" role="status"></p><p class="garden-next"></p>' +
+    '<div class="garden-list" aria-label="Garden collection"></div></div></section>';
   const list = host.querySelector('.garden-list');
   const buttons = new Map();
   for (const item of gardenRewards) {
@@ -98,6 +117,9 @@ export function mountGarden(host, { gardenTotals, gardenHidden, onGardenChange }
     };
   }
   paint();
+  const next = host.querySelector('.garden-next');
+  next.textContent = gardenStarHint(gardenTotals);
+  next.hidden = !next.textContent;
   host.querySelector('.garden-progress').textContent = earned.length + ' of ' + gardenRewards.length + ' decorations earned';
   return () => { for (const button of buttons.values()) button.onclick = null; };
 }

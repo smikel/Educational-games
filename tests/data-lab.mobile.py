@@ -35,7 +35,7 @@ def build(counts,labels='Fox Bee Owl'):
 ROUNDS={
     3:[record('Fox Owl Fox','Fox'), record('Fox Bee Fox Owl Fox Bee','Fox'), build([3,2,1]),
        record('1 2 1 1 0 2','1'), build([1,3,2],'0 1 2'), ['Columns','Fox','3']],
-    4:[build([1,2,3]),record('Fox Bee Owl Bee Fox Bee Owl Bee','Bee'), ['2']+build([1,2,1]),
+    4:[build([1,2,3]),record('Bee Owl Owl Owl Owl Owl Fox','Owl'), ['2']+build([1,2,1]),
        build([1,2,3],'0 1 2'), ['Columns','Column graph','Bee'], ['A','6']],
     5:[['Ticket 3','Bee'], ['Ticket 4','Ticket 5','Mid'], record('0 2 1 1 1 0','1'),
        build([1,3,2],'Low Mid High'), ['3','Peak in the middle'], ['Ticket 5','Ticket 6','Owl']],
@@ -45,7 +45,7 @@ ROUNDS={
 MAX_ROUNDS={
     3:[ROUNDS[3][0], record('Owl Bee Bee Fox Fox Bee','Bee'), build([2,3,1]),
        record('0 1 2 2 0 2','2'), build([2,1,3],'0 1 2'), ['Columns','Fox','2']],
-    4:[ROUNDS[4][0], record('Fox Bee Fox Owl Fox Bee Fox Owl','Fox'), ['2']+build([2,1,1]),
+    4:[ROUNDS[4][0], record('Fox '*7+'Fox Bee Bee Bee Owl','Fox'), ['2']+build([2,1,1]),
        build([3,1,2],'0 1 2'), ['Columns','Column graph','Owl'], ['B','4']],
     5:[ROUNDS[5][0], ['Ticket 3','Ticket 6','High'], record('1 0 2 0 1 0','0'),
        build([1,2,3],'Low Mid High'), ['5','Peak at the high end'], ['Ticket 3','Ticket 5','Fox']],
@@ -96,7 +96,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 press('Record Fox');press('Undo')
                 assert check.is_disabled()
             if assist and index==1:
-                wrong={3:record('Bee Fox Fox Owl Fox Bee','Fox'),4:record('Fox Bee Owl Bee Fox Bee Owl Bee','Owl'),
+                wrong={3:record('Bee Fox Fox Owl Fox Bee','Fox'),4:record('Bee Owl Owl Owl Owl Owl Fox','Bee'),
                        5:['Ticket 4','Mid'],6:['A','4']}[year]
                 for item in wrong: press(item)
                 press('Check')

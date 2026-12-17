@@ -1,3 +1,4 @@
+import { createFreshRounds } from './practice-round.mjs';
 export const patternDescriptions = {
   3: 'Count forwards and backwards in 2s, 5s and 10s.',
   4: 'Spot doubles and jumps that grow or take turns.',
@@ -47,12 +48,47 @@ function patternRules(rng, mode) {
   ];
 }
 
+// Apply familiar rules to new numbers, not just reordered answer buttons.
+function extendedRules(rng,mode) {
+  const pick = (min,max)=>min+Math.floor(rng()*(max-min+1));
+  if (mode==='year3') {
+    return [
+      {kind:'up',start:pick(0,300),jumps:[2]},
+      {kind:'up',start:pick(0,300),jumps:[5]},
+      {kind:'up',start:pick(0,300),jumps:[10]},
+      {kind:'down',start:pick(27,340),jumps:[-5]},
+      {kind:'down',start:pick(53,350),jumps:[-10]}
+    ];
+  }
+  if (mode==='year5') {
+    const step=pick(2,10);
+    const factors=[[2,3],[3,4],[3,5],[4,5],[5,6],[4,7],[3,7],[5,8]][pick(0,7)];
+    const common=factors[0]*factors[1];
+    return [
+      {kind:'up',start:pick(2,150),jumps:[pick(4,12)]},
+      {kind:'down',start:pick(70,220),jumps:[-pick(4,12)]},
+      {kind:'growing',start:pick(2,160),jumps:[1,2,3,4,5].map(n=>n*step)},
+      {kind:'halve',start:32*pick(2,32),jumps:[]},
+      {kind:'common',start:common*pick(1,18),jumps:[common],factors}
+    ];
+  }
+  const slope=pick(1,6), first=pick(2,8), step=pick(2,9);
+  const second=step===first?first+1:step;
+  return [
+    {kind:'up',start:pick(2,220),jumps:[pick(2,11)]},
+    {kind:'down',start:pick(58,260),jumps:[-pick(2,11)]},
+    {kind:'growing',start:pick(2,160),jumps:[1,2,3,4,5].map(i=>i*slope)},
+    {kind:'double',start:pick(1,12),jumps:[]},
+    {kind:'alternate',start:pick(2,150),jumps:[first,second]}
+  ];
+}
+
 // Keep the whole calculation in integer tenths for Year 6. Convert once for
 // display and checking, including the distractors and the hint.
-export function makePatternRound(rng = Math.random, mode = 'year3', previous = []) {
+export function makePatternRound(rng = Math.random, mode = 'year3', previous = [], {extended=false} = {}) {
   const units = mode === 'year6' ? 10 : 1;
   const value = n => n / units;
-  return patternRules(rng, mode).map(({kind, start, jumps, factors}, i) => {
+  return (extended?extendedRules:patternRules)(rng, mode).map(({kind, start, jumps, factors}, i) => {
     // Each slot practises a distinct rule. Shift a repeated start by one
     // group so the second pass stays different even with a fixed random seed.
     if (previous[i]?.sequence[0] === value(start)) {
@@ -83,10 +119,10 @@ export function makePatternRound(rng = Math.random, mode = 'year3', previous = [
   });
 }
 
-export function makePatternPractice(year, rng = Math.random) {
+export function makePatternPractice(year, rng = Math.random, options={}) {
   const mode = 'year' + year;
-  const first = makePatternRound(rng, mode);
-  return [...first, ...makePatternRound(rng, mode, first)];
+  const first = makePatternRound(rng, mode, [], options);
+  return [...first, ...makePatternRound(rng, mode, first, options)];
 }
 
 export function patternHint(q) {
@@ -127,7 +163,8 @@ export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundSta
   }
 
   function start(focus) {
-    round = makePatternPractice(year, rng);
+    let batch=0;
+    round = createFreshRounds('pattern:' + year, {key:q=>JSON.stringify([q.prompt,q.sequence])})(() => makePatternPractice(year, rng, {extended:batch++ > 0}));
     onRoundStart?.();
     index = firstTry = 0;
     show(focus);

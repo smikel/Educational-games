@@ -22,6 +22,39 @@ export function checkRecords(records,labels) {
   return {reject,counts:frequencies(entries,labels)};
 }
 
+const integers = (min,max) => Array.from({length:max-min+1}, (_,i)=>i+min);
+const triples = values => values.flatMap(a=>values.flatMap(b=>values.map(c=>[a,b,c])));
+const same = (a,b) => a.join(',')===b.join(',');
+function withBounds(items,first,last) {
+  return [first, ...items.filter(item=>!same(item,first)&&!same(item,last)), last];
+}
+const pictureTables = withBounds(triples(integers(1,4)).flatMap(levels =>
+  integers(1,5).filter(step=>!same(levels,[1,2,3])||step!==2)
+    .map(step=>[step,...levels])),[2,1,2,1],[2,2,1,1]);
+const columnTables = withBounds(triples(integers(1,4)).flatMap(levels =>
+  integers(2,6).map(step=>[step,...levels])),[2,1,2,3],[6,3,1,2]);
+const publishTables = withBounds(triples(integers(0,8)).filter(counts=>
+  counts.filter(n=>n%2===1).length===1),[4,5,8],[6,4,7]);
+const classTables = integers(1,4).flatMap(flat=>integers(3,6).flatMap(peak=>
+  Array.from({length:peak**4},(_,i)=>{
+    const outer=Array.from({length:4},(_,j)=>Math.floor(i/peak**j)%peak);
+    return outer.reduce((sum,n)=>sum+n,peak)===flat*5 ? [flat,outer[0],outer[1],peak,outer[2],outer[3]] : null;
+  }).filter(Boolean)
+));
+const peakTables = withBounds(classTables,[2,1,1,6,1,1],[2,1,2,4,2,1]);
+const pollTables = triples(integers(1,8)).filter(counts=>
+  counts.reduce((a,b)=>a+b)>=7 && counts.reduce((a,b)=>a+b)<=12 &&
+  counts.filter(n=>n===Math.max(...counts)).length===1
+);
+function shuffle(items,rng) {
+  const copy=[...items];
+  for(let i=copy.length-1;i>0;i--) {
+    const j=Math.floor(rng()*(i+1));
+    [copy[i],copy[j]]=[copy[j],copy[i]];
+  }
+  return copy;
+}
+
 export function makeDataRound(year=3,rng=Math.random) {
   const one=xs=>xs[Math.floor(rng()*xs.length)];
   const flip=()=>rng()>=.5;
@@ -70,16 +103,21 @@ export function makeDataRound(year=3,rng=Math.random) {
     ];
   }
   if(year===4) {
-    const poll=collect('Animal votes',animals,one([[0,1,2,1,0,1,2,1],[2,2,1,2,0,1,2,0],[0,1,0,2,0,1,0,2]]));
-    const step=one([2,3,4]);
-    const tallies=one([[1,2,3],[2,3,1],[3,1,2]]).map(n=>n*step);
+    const polls=shuffle(one(pollTables).flatMap((count,i)=>Array(count).fill(i)),rng);
+    const poll=collect('Animal votes',animals,polls);
+    const [iconKey,...iconLevels]=one(pictureTables);
+    const [step,...levels]=one(columnTables);
+    const [flat,...peak]=one(peakTables);
+    const counts=iconLevels.map(n=>n*iconKey);
+    const tallest=Math.max(...iconLevels);
+    const even=Array(5).fill(flat);
     return [
       build({title:'Sticker votes',labels:animals,counts:[2,4,6]},true,2,{practice:true}),
       poll,
-      build(poll,true,2,{setKey:true}),
-      build({title:'Plants by pod count',labels:pods,counts:tallies},false,step),
-      {kind:'publish',labels:animals,counts:one([[4,5,8],[3,8,6],[6,4,7]])},
-      paired('shape',['1','2','3','4','5'],one([[1,1,6,1,1],[1,2,4,2,1]]),[2,2,2,2,2])
+      build({title:'Sticker votes',labels:animals,counts},true,iconKey,{setKey:tallest}),
+      build({title:'Plants by pod count',labels:pods,counts:levels.map(n=>n*step)},false,step),
+      {kind:'publish',labels:animals,counts:one(publishTables)},
+      {kind:'paired',topic:'shape',labels:['1','2','3','4','5'],groups:peak[2]%3===0?[peak,even]:[even,peak]}
     ];
   }
   const visits=collect('Animal visits',animals,one([[0,1,0,2,0,1],[0,2,2,0,1,2],[2,1,1,0,0,1]]));
@@ -235,7 +273,10 @@ export function renderData(q,change,{element,button,optionsGroup}) {
     tip='Each '+key+' stands for '+q.step+'. Divide each count by '+q.step+' to find how many to add.';
     why=labels.map((name,i)=>name+': '+(counts[i]/q.step)+' × '+q.step+' = '+counts[i]).join('. ')+'.';
     table(counts,q.title);
-    if(q.setKey) ask('Tallest pile: 2 stars. Votes per star?',[1,2,4]);
+    if(q.setKey) {
+      const keys=[1,2,4].includes(q.step)?[1,2,4]:[2,q.step,q.step+1];
+      ask('Tallest pile: '+q.setKey+' '+(q.setKey===1?'star':'stars')+'. Votes per star?',keys);
+    }
     else label('One '+key+' = '+q.step);
     board.append(view);
     function control(i,d) {
@@ -256,7 +297,7 @@ export function renderData(q,change,{element,button,optionsGroup}) {
     }
     update();
     check=()=>{
-      if(q.setKey && picks[0]!==q.step) return result(false,'The biggest count is four. How much must each of two stars be worth?');
+      if(q.setKey && picks[0]!==q.step) return result(false,'Divide the biggest count ('+Math.max(...counts)+') by the stars in the tallest pile ('+q.setKey+').');
       const wrong=levels.findIndex((v,i)=>v*q.step!==counts[i]);
       return wrong===-1?result(true):result(false,'Check '+labels[wrong]+'. '+levels[wrong]+' × '+q.step+' = '+levels[wrong]*q.step+'. You need '+counts[wrong]+'.');
     };
@@ -340,10 +381,10 @@ export function renderData(q,change,{element,button,optionsGroup}) {
     if(q.topic==='shape') {
       prompt='Two classes scored a puzzle out of five. Which class has a middle peak?';
       description='Score · height = pupils';
-      target=a[2]>b[2]?0:1;
+      target=q.groups.findIndex(series=>new Set(series).size>1);
       number=q.groups[target][2];
       tip='A peak is taller than the bars beside it. One class has equal counts all the way across.';
-      why='Class '+names[target]+' has '+number+' pupils at score 3. The other class has two pupils at every score.';
+      why='Class '+names[target]+' has '+number+' pupils at score 3. The other class has '+q.groups[1-target][2]+' pupils at every score.';
     } else if(q.topic==='ratings') {
       prompt='Which camp had more High ratings?';
       description='Rating · height = campers';
@@ -369,7 +410,7 @@ export function renderData(q,change,{element,button,optionsGroup}) {
     board.append(legend);
     ask('Choose a group',names);
     const questions={
-      shape:['How many pupils at its peak?',[2,4,6]],
+      shape:['How many pupils at its peak?',number%2===0?[2,4,6]:[3,5,6]],
       ratings:['How many more High ratings?',[2,3,4]],
       scores:['Mode of that team?',labels],
       jumps:['Range of that team (m)?',[1,1.5,2]]

@@ -1,4 +1,4 @@
-import { practiceRound } from './practice-round.mjs';
+import { createFreshRounds } from './practice-round.mjs';
 import {makeBalanceRound,renderBalance} from './equation-balance.mjs';
 import {mountJourney} from './year3-maths.mjs';
 
@@ -176,7 +176,7 @@ export function mountMath(host, options = {}) {
 
   function start(nextMode, focus) {
     mode = nextMode;
-    round = practiceRound(() => makeRound(mode, rng));
+    round = createFreshRounds('missing-number:' + (options.year ?? 3) + ':' + mode)(() => makeRound(mode, rng));
     index = firstTry = 0;
     onRoundStart?.();
     showQuestion(focus);

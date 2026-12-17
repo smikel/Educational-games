@@ -57,7 +57,7 @@ test('One unknown balances both sides, reachable in at most four moves in every 
     assert.notEqual(solutions[0],q.source[q.slot]);
     assert.ok(checkBalance(q,solutions[0],target).ok);
     assert.ok(!checkBalance(q,solutions[0],target+1).ok);
-    assert.ok(!checkBalance(q,solutions[0],solutions[0]).ok);
+    assert.equal(checkBalance(q,solutions[0],solutions[0]).ok,solutions[0]===target);
     assert.ok(!checkBalance(q,null,target).ok);
     for (const n of moves.keys()) {
       const v=trial(q,n);

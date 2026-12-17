@@ -132,3 +132,27 @@ test('mixed follow-up separates hints from retries, preserves the same year, and
   assert.deepEqual(chooseMixedFollowUp([{task:first,hinted:true}],3),
     {route:'clock', skill:'Durations', seen:1, retries:0, hintOnly:1});
 });
+
+test('Year 4 Mix it up: 100 distinct ten-question rounds across reloads',async()=>{
+  const {questionIdentity}=await import('../dist/practice-round.mjs');
+  for(const initial of [4,42,2048]){
+    let state=initial;
+    const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/2**32);
+    const files=new Map(),storage={getItem:k=>files.get(k),setItem:(k,v)=>files.set(k,v)};
+    const seen=new Set();
+    for(let cycle=0;cycle<10;cycle++){
+      const draw=createMixedRounds(4,rng,10,{persist:true,storage});
+      for(let n=0;n<10;n++){
+        const round=draw();
+        assert.equal(round.length,10);
+        assert.deepEqual(round.slice(0,6).map(q=>q.topic).sort(),expected);
+        for(const q of round){
+          const key=q.route+':'+questionIdentity(q.question);
+          assert.ok(!seen.has(key),'Repeated '+q.activity+' in round '+(cycle*10+n+1)+' for seed '+initial);
+          seen.add(key);
+        }
+      }
+    }
+    assert.equal(seen.size,1000);
+  }
+});

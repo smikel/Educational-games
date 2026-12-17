@@ -36,7 +36,7 @@ import { englishCoverage } from './english-coverage.mjs';
 import { mountFractions, mountClock, mountMap, mountSafari, mountMarket } from './year3-maths.mjs';
 import { mountWorkshop, mountSleuth, mountClause, mountStitch, mountPress } from './english.mjs';
 import { availableYears, availableAt, gameYear, chooseYear, yearStorageKey } from './year-level.mjs';
-import { mountGarden, readGarden, readGardenGames, earnedGarden, newGarden, gardenRewards, gardenKey, gardenGamesKey, surpriseRoute } from './garden.mjs';
+import { mountGarden, readGarden, readGardenGames, earnedGarden, newGarden, gardenStarHint, gardenRewards, gardenKey, gardenGamesKey, surpriseRoute } from './garden.mjs';
 import { loadBuddy, answerBuddy, finishBuddy, dressBuddy, buddyExpression, outfitNames } from './buddy.mjs';
 
 const home = document.getElementById('home');
@@ -269,7 +269,9 @@ function completed(result) {
   gardenResultLink.classList.toggle('garden-discovery', discoveries.length > 0);
   paintBunny();
   saveBunny();
-  buddyPrizeDetail.textContent = reward.unlocked ? 'Perfect round! Unlocked: ' + outfitNames[reward.unlocked] + '.' : 'One more star for Bunny.';
+  const prizeText = reward.unlocked ? 'Perfect round! Unlocked: ' + outfitNames[reward.unlocked] + '.' : 'One more star for Bunny.';
+  const nextDecoration = gardenStarHint(gardenTotals());
+  buddyPrizeDetail.textContent = nextDecoration ? prizeText + ' ' + nextDecoration : prizeText;
   buddyPrize.hidden = false;
   count += 1;
   showProgress();

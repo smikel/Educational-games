@@ -1,4 +1,4 @@
-import { practiceRound } from './practice-round.mjs';
+import { createFreshRounds } from './practice-round.mjs';
 import { counterStart, counterActions, moveCounters, placeValues, describeBox } from './column-counters.mjs';
 
 // Index order matches the paper: hundreds, tens, ones.
@@ -191,7 +191,7 @@ export function mountColumns(host, {onComplete, onAttempt, onRoundStart, rng = M
 
   function begin(nextMode = mode) {
     mode = nextMode;
-    round = practiceRound(() => makeColumnRound(rng, mode));
+    round = createFreshRounds('columns:' + mode, {key:q=>JSON.stringify([q.top,q.op,q.bottom])})(() => makeColumnRound(rng, mode));
     total = round.reduce((sum, q) => sum + q.steps.length, 0);
     firstTry = problemIndex = stepIndex = 0;
     onRoundStart?.();

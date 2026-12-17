@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
-import {beeRound,checkSpelling} from '../dist/spelling-bee.mjs';
+import {beeRound,createBeeReplay,checkSpelling} from '../dist/spelling-bee.mjs';
 import {availableYears,availableAt} from '../dist/year-level.mjs';
 
 test('each bee round uses five different written clues and words',()=>{
@@ -21,4 +21,22 @@ test('the bee accepts typed words case-insensitively, not near misses',()=>{
 });
 test('the bee can be played from any year without adding year-specific lessons',()=>{
   for (const year of availableYears) assert.equal(availableAt('spelling-bee',year),true);
+});
+
+test('one hundred five-word Spelling Bee rounds never repeat a word or clue, even after reload',()=>{
+  const store=new Map(), words=new Set(), clues=new Set();
+  for(let n=0;n<100;n++){
+    const storage={getItem:key=>store.get(key),setItem:(key,value)=>store.set(key,value)};
+    const round=createBeeReplay({storage,rng:()=>0})();
+    assert.equal(round.length,5);
+    for(const [word,clue] of round){
+      assert.match(word,/^[a-z]{4,9}$/);
+      assert.ok(!clue.toLowerCase().includes(word),word);
+      assert.ok(!words.has(word),word);
+      assert.ok(!clues.has(clue),clue);
+      words.add(word);
+      clues.add(clue);
+    }
+  }
+  assert.equal(words.size,500);
 });

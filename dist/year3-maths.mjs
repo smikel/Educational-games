@@ -1,4 +1,4 @@
-import { practiceRound } from './practice-round.mjs';
+import { createFreshRounds } from './practice-round.mjs';
 import {makeFractionRound6,renderFraction6} from './fraction-line.mjs';
 import {makeDurationRound, renderDuration} from './clock-duration.mjs';
 import {makeMarketRound, makeClockRound6, makeMapRound6, renderMarket6, renderClock6, renderMap6} from './year6-maths.mjs';
@@ -310,7 +310,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
   root.setAttribute('aria-label', journeyNames[game][0]);
   let round, index, firstTry, total, review;
   function start(focus) {
-    round = game === 'mix' ? generate(rng) : practiceRound(() => generate(rng));
+    round = game === 'mix' ? generate(rng) : createFreshRounds(game + ':' + (options.year ?? 3) + ':' + (options.historyMode ?? 'default'))(() => generate(rng));
     total = round.filter(q => !q.practice).length;
     index = firstTry = 0;
     review = renderRoundReview ? [] : null;
@@ -428,7 +428,7 @@ export function mountClock(host, options) {
     tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
     if (!panes[i]) {
       const pane=element('div','cd-activity');
-      const dispose=mountJourney(pane,'clock',choices[i][1],choices[i][2],options);
+      const dispose=mountJourney(pane,'clock',choices[i][1],choices[i][2],{...options,historyMode:i});
       panes[i]={pane,dispose};
     } else options?.onRoundStart?.();
     stage.replaceChildren(panes[i].pane);

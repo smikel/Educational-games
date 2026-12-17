@@ -76,19 +76,18 @@ test('Year 4 has a unique picture key, integral scaled columns, one impossible w
   for(const [demo,poll,icons,bars,publish,compare] of rounds(4)) {
     assert.deepEqual(demo.counts,[2,4,6]);
     assert.notDeepEqual(icons.counts,demo.counts);
-    assert.deepEqual(poll.counts,icons.counts);
     assert.ok(icons.setKey && icons.picture && !bars.picture);
-    assert.deepEqual([1,2,4].filter(n=>Math.max(...icons.counts)/n===2),[icons.step]);
+    assert.equal(Math.max(...icons.counts)/icons.setKey,icons.step);
     steps.add(bars.step);
     assert.equal(publish.counts.filter(n=>n%2).length,1);
-    assert.ok(publish.counts.every(n=>n>=1 && n<=8));
+    assert.ok(publish.counts.every(n=>n>=0 && n<=8));
     const even=compare.groups.find(a=>new Set(a).size===1);
     const peak=compare.groups.find(a=>a!==even);
-    assert.deepEqual(even,[2,2,2,2,2]);
-    assert.ok([4,6].includes(peak[2]));
+    assert.ok(even.every(n=>n===even[0] && n>=1 && n<=4));
+    assert.ok(peak[2]>=3 && peak[2]<=6);
     assert.deepEqual(modeLabels(compare.labels,peak),['3']);
   }
-  assert.deepEqual(steps,new Set([2,3,4]));
+  assert.deepEqual(steps,new Set([2,3,4,5,6]));
 });
 
 test('Year 5 rejects duplicates and blanks before charting ordinal responses, including discrete and nominal tasks',()=>{

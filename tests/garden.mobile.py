@@ -31,7 +31,7 @@ def run(browser, width):
     Math.random=()=>0;
     """)
     page.goto('https://garden.test/')
-    assert page.locator('#garden-home-status').inner_text() == '1 of 6 decorations earned'
+    assert page.locator('#garden-home-status').inner_text() == '2 of 14 decorations earned'
     page.get_by_role('link',name='Bunny’s Garden',exact=True).tap()
     page.locator('.garden-scene').wait_for()
     assert page.locator('#buddy-stars').inner_text() == '2'
@@ -65,10 +65,11 @@ def run(browser, width):
     assert page.locator('#buddy-carrots').inner_text() == '16'
     assert page.locator('#buddy').get_attribute('data-outfit') == 'spelling'
     assert 'Butterflies' in page.locator('#buddy-garden-link').inner_text()
+    assert page.locator('#buddy-prize-detail').inner_text().endswith('2 more stars for Ladybird.')
     page.locator('#buddy-garden-link').tap()
     page.locator('.garden-scene').wait_for()
     assert page.locator('[data-plot="wings"]').is_visible()
-    assert page.locator('.garden-progress').inner_text() == '4 of 6 decorations earned'
+    assert page.locator('.garden-progress').inner_text() == '5 of 14 decorations earned'
     assert page.evaluate('document.documentElement.scrollWidth') == width
     assert page.get_by_role('button',name='Butterflies In the garden').evaluate('(b)=>b.offsetHeight') >= 44
     page.locator('#back').tap()
@@ -76,8 +77,43 @@ def run(browser, width):
     page.get_by_role('button',name='Surprise me').tap()
     page.locator('#game-title').wait_for()
     assert page.locator('#game-title').inner_text() != 'Missing Number'
+    page.evaluate("""() => {
+      const key = 'little-thinkers-bunny-v1';
+      const save = JSON.parse(localStorage.getItem(key));
+      localStorage.setItem(key, JSON.stringify({...save, stars:99}));
+    }""")
+    page.goto('https://garden.test/#maths')
+    page.reload()
+    page.locator('.equation').wait_for()
+    for mode in ['sudoku', '2048', 'spelling-bee']:
+        page.goto('https://garden.test/#' + mode)
+        page.locator('#buddy').wait_for(state='hidden')
+        save = page.evaluate("JSON.parse(localStorage.getItem('little-thinkers-bunny-v1'))")
+        assert save['stars'] == 99
+    page.goto('https://garden.test/#garden')
+    assert '1 more star for Starlight dragon.' in page.locator('.garden-next').inner_text()
+    assert not page.locator('[data-plot="dragon"]').is_visible()
+    page.goto('https://garden.test/#maths')
+    for pos in range(10):
+        a,op,b,eq,c = page.locator('.equation').locator('span').all_inner_texts()
+        val = (int(c)-int(a) if op=='+' else int(a)-int(c)) if b=='?' else (int(c)-int(b) if op=='+' else int(c)+int(b))
+        page.get_by_role('group',name='Choose the missing number').get_by_role('button',name=str(val),exact=True).tap()
+        if pos < 9:
+            page.get_by_role('button',name='Next puzzle').tap()
+    assert page.locator('#buddy-stars').inner_text() == '100'
+    assert 'Starlight dragon' in page.locator('#buddy-garden-link').inner_text()
+    page.locator('#buddy-garden-link').tap()
+    placed = page.get_by_role('button', name='Starlight dragon In the garden')
+    placed.wait_for()
+    assert page.locator('[data-plot="dragon"]').is_visible()
+    assert page.locator('.garden-next').is_hidden()
+    placed.tap()
+    page.reload()
+    assert not page.locator('[data-plot="dragon"]').is_visible()
+    page.get_by_role('button', name='Starlight dragon On the shelf').tap()
+    assert page.locator('[data-plot="dragon"]').is_visible()
     assert not errors, errors
-    print(f'{width}px touch: legacy rewards, live round, distinct game milestone, decorating and non-repeat surprise passed.')
+    print(f'{width}px touch: legacy rewards, live round, distinct game milestone, decorating, non-repeat surprise, 100th-round prize and no free-play currency passed.')
     ctx.close()
 
 if __name__ == '__main__':
