@@ -32,7 +32,8 @@ rounds={
     3:[('t######','6'),('t########','8'),('r2','4 ÷ 2'),
        ('t#..###','4 cm²'),('','A','2'),('t#####.......',)],
     4:[(walk,'10','6'),('t#####.#..','6 cm²','12 cm'),('fRDRRDLLLUU','10 m','4 m²'),
-       ('','8','11'),('','A','4'),('t###.###.....',)],
+       ('','8','11'),('','A','4'),('t###.###.....',),
+       ('','9 m²'),('','14 m'),('','3 m²'),('','13 m'),('','11 joins')],
     5:[(walk,'10 m','6 m²'),('t####','4 cm²','8 cm'),('fRDRURDDLLLUU','12 m','5 m²'),
        ('t#..###','16 m²','20 m'),('','A','4'),('t######.#....',)],
     6:[('d3','3 × 4'),('d3','Length × width','15 m²'),('','28 m²','$84'),('d4','20 ÷ 5'),
@@ -42,7 +43,8 @@ largest={
     3:[rounds[3][0],('t############','12'),('r4','16 ÷ 4'),
        ('t.#####','5 cm²'),('','B','1'),('t########....',)],
     4:[rounds[4][0],('t##..####','6 cm²','12 cm'),('fRRDDLLLURU','10 m','5 m²'),
-       ('','11','13'),('','B','4'),('t######......',)],
+       ('','11','13'),('','B','4'),('t######......',),
+       ('','27 m²'),('','28 m'),('','3 m²'),('','27 m'),('','40 joins')],
     5:[rounds[5][0],('t#########','9 cm²','12 cm'),('fRRRRDDLULDLLUU','14 m','7 m²'),
        ('t.#####','20 m²','20 m'),('','B','4'),('t#####.#.#...',)],
     6:[rounds[6][0],('d4','Length × width','28 m²'),('','45 m²','$135'),('d6','48 ÷ 8'),
@@ -88,7 +90,7 @@ def play(browser,url,w,h,assist=False,maximum=False):
         page.wait_for_selector('.al-board')
         # Each seeded batch has the same five scored puzzles, then the shared
         # round wrapper replays them after checking for unseen variants.
-        tasks=[*tasks,*tasks[1:]]
+        if year!=4: tasks=[*tasks,*tasks[1:]]
         for index,(action,*answers) in enumerate(tasks):
             assert check.is_disabled()
             layout()

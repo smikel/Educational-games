@@ -119,13 +119,23 @@ export function makeAreaRound(year=3,rng=Math.random) {
       design(...one([[7,14],[8,16],[7,16]]))
     ];
   }
+  const steppedYard=()=>{
+    // Every row starts on the left, so the board has one connected outline.
+    // Reject the simplest solid rectangles; those are covered in earlier years.
+    const w=3+Math.floor(rng()*3),h=4+Math.floor(rng()*3);
+    const rows=Array.from({length:h},()=>2+Math.floor(rng()*(w-1)));
+    rows[0]=w;
+    rows[1]=2;
+    return rows.map(n=>'#'.repeat(n)+'.'.repeat(w-n));
+  };
   if(year===4) return [
     trace(rectangle(3,2),'stick',true),
     {kind:'cover',plot:step(),unit:'cm',border:true},
     trace(bend(),'m'),
     {kind:'estimate',w:one([3,4]),h:3},
     compare(true),
-    design(...one([[6,10],[5,10],[6,12]]))
+    design(...one([[6,10],[5,10],[6,12]])),
+    ...['tiles','fence','finish','gate','joints'].map(task=>({kind:'yard',task,plot:steppedYard()}))
   ];
   return [
     {kind:'cover',plot:rectangle(3,2),practice:true,unit:'tile'},
@@ -423,6 +433,31 @@ export function renderArea(q,change,{element,button,optionsGroup}) {
       metric('Grass area?',area,unit,true);
     }
     if(q.practice) note('Try → → → ↓ ↓ ← ← ← ↑ ↑. That is 10 '+(informal?'sticks':'m')+' around and 6 '+(informal?'tiles':'m²')+' inside.');
+  } else if(q.kind==='yard') {
+    const {area,perimeter}=measurePlot(plot);
+    const blank=plot[0].length*plot.length-area;
+    picture(add('div','al-picture'),plot,{label:'Green tiles and empty grid cells.'});
+    caption('Every square covers 1 m². Every edge is 1 m long.');
+    const tasks={
+      tiles:['How many square metres are already paved?',area,' m²',
+        'Count only the green tiles. Try adding the rows.',
+        'The rows have '+plot.map(row=>row.replaceAll('.','').length).join(' + ')+' green tiles, or '+area+' m².'],
+      fence:['How many metres of fence go around the green yard?',perimeter,' m',
+        'Count the edges that meet an empty square or the outside. Skip green-to-green joins.',
+        'There are '+perimeter+' exposed edges, each 1 m long.'],
+      finish:['How many more square metres would fill the whole rectangle?',blank,' m²',
+        'Count the empty squares, not the tiles that are already in place.',
+        'There are '+blank+' empty squares in the grid. Each needs 1 m² of paving.'],
+      gate:['Leave one edge open for a 1 m gate. How much fence is needed?',perimeter-1,' m',
+        'Count the outside edges, then subtract the edge left open for the gate.',
+        'The full outline is '+perimeter+' m. With a 1 m gate, that uses '+(perimeter-1)+' m of fence.'],
+      joints:['How many joins are there between green tiles?',2*area-perimeter/2,' joins',
+        'Count where green tiles touch side to side. Count each shared edge only once.',
+        'There are '+(2*area-perimeter/2)+' shared edges. Touching at a corner does not count.']
+    };
+    let answer,units;
+    [prompt,answer,units,tip,why]=tasks[q.task];
+    number('Your answer',answer,units,tip);
   } else if(q.kind==='estimate') {
     const {area,estimate}=clippedMeasures(w,h);
     prompt='Two corners are clipped. Pick the closest estimates.';

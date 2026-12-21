@@ -57,7 +57,7 @@ test('Area Lab: each target has multiple legal layouts; inverses and turf budget
   const goals=new Set();
   for(const rand of range) {
     for(const year of [3,4,5]) {
-      const goal=makeAreaRound(year,()=>rand).at(-1);
+      const goal=makeAreaRound(year,()=>rand).find(q=>q.kind==='design');
       goals.add([goal.area,goal.perimeter].join('/'));
     }
     const [practice,rule,cost,inverse,cut,layout]=makeAreaRound(6,()=>rand);
@@ -131,7 +131,7 @@ test('Area Lab: progression separates arrays, informal estimates, scaled regular
     assert.deepEqual(linked[0].evidence,[year===3?'AC9M3N04':'AC9M'+year+'M02']);
     for(const n of range) {
       const qs=makeAreaRound(year,()=>n);
-      assert.equal(qs.length,6);
+      assert.equal(qs.length,year===4?11:6);
       assert.ok(qs[0].practice && qs.slice(1).every(q=>!q.practice));
       if(year===3) {
         assert.notDeepEqual(qs[0].plot,qs[1].plot);

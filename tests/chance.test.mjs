@@ -13,8 +13,8 @@ function* rounds(year) {
   for (let i=0;i<1002;i++) {
     const rng=i===0 ? ()=>0 : i===1 ? ()=>.99999999 : random;
     const round=makeChanceRound(year,rng);
-    assert.deepEqual(round.map(q=>Boolean(q.practice)),[true,false,false,false,false,false]);
-    for (const q of round) assert.ok(q.wheel.length>=4 && q.wheel.length<=8);
+    assert.deepEqual(round.map(q=>Boolean(q.practice)),[true,...Array(year===4?10:5).fill(false)]);
+    for (const q of round.filter(q=>q.kind!=='field')) assert.ok(q.wheel.length>=4 && q.wheel.length<=8);
     yield round;
   }
 }
@@ -142,5 +142,33 @@ test('All counts and ties are marked from actual records, including an atypical 
     const errors=records.map(r=>Math.abs(r.stars/r.total-count(task.wheel)/task.wheel.length));
     const best=records.filter((r,i)=>errors[i]-Math.min(...errors)<1e-10);
     assert.deepEqual(scoreExperiment(task,records),best.map(r=>r.total));
+  }
+});
+
+test('Year 4 replays 100 ten-question rounds with distinct visible decisions, not just shuffled choices',async()=>{
+  const {fieldDetails}=await import('../dist/chance-field.mjs');
+  const {createFreshRounds}=await import('../dist/practice-round.mjs');
+  for(const seed of [4,16,138]){
+    const rng=randomSource(seed),stored=new Map(),seen=new Set();
+    for(let round=0;round<100;round++){
+      // A new storage wrapper each round forces persisted reads rather than the in-memory cache.
+      const storage={getItem:k=>stored.get(k)??null,setItem:(k,v)=>stored.set(k,v)};
+      const tasks=createFreshRounds('chance:4',{storage})(()=>makeChanceRound(4,rng)).filter(q=>!q.practice);
+      assert.equal(tasks.length,10);
+      for(const q of tasks){
+        let key=JSON.stringify(q);
+        if(q.kind==='field'){
+          const {rows,prompt,answer,options}=fieldDetails(q);
+          key=JSON.stringify([prompt,rows]);
+          assert.ok(options.includes(answer));
+          if(q.type==='remove'||q.type==='add'){
+            const dir=(q.type==='remove'?-1:1)*(q.red*q.b-q.blue*q.a);
+            assert.equal(answer,dir===0?'No change':dir>0?'More likely':'Less likely');
+          }
+        }
+        assert.ok(!seen.has(key),key);seen.add(key);
+      }
+    }
+    assert.equal(seen.size,1000);
   }
 });

@@ -1,4 +1,5 @@
 // Chance Lab. Only choices and readings are checked, never a lucky outcome.
+import {fieldChallenges, fieldLesson} from './chance-field.mjs';
 import {mountJourney} from './year3-maths.mjs';
 
 const tokens = {
@@ -49,7 +50,8 @@ export function makeChanceRound(year=3,rng=Math.random) {
     draw(false,pick(['star','heart'])),
     draw(true,pick(['heart','star'])),
     compare(),
-    {kind:'independent',wheel:bag(2,4),batches:[8]}
+    {kind:'independent',wheel:bag(2,4),batches:[8]},
+    ...fieldChallenges(rng)
   ];
   if (year===5) {
     const possible = pick([['star','dot','dot','star'],['heart','gem','gem','heart'],['star','heart','heart','gem']]);
@@ -378,6 +380,7 @@ function experiment(q,change,ui,rng) {
 }
 
 export function renderChance(q,change,ui,rng) {
+  if(q.kind==='field') return fieldLesson(q,change,ui);
   return q.batches ? experiment(q,change,ui,rng) : lesson(q,change,ui);
 }
 
