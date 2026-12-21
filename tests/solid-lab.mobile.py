@@ -33,14 +33,12 @@ pyramid=('p','4 triangles','Square pyramid')
 rounds={
     3:[('l2','4'),('', 'Cube','Flat square faces'),('l2','8','Yes'),cylinder,
        ('c','A','8 cm³'),('m222','Equal heights')],
-    4:[('m12','3'),('m123123','12'),('m3311','8'),('l2','8'),('r','Triangular prism','Ridge'),('m222200','4')],
     5:[('n9','F'),('n7','F'),pyramid,tent,('n7,9','F'),('c','Same','12 cm³')],
     6:[('s','Square','Same size'),('s','Square','Smaller','No'),('s','Triangle','Same size','Yes'),
        ('s','Circle','Same size','No'),('l4','6','24 cm³'),('l3','4','12 m³')]
 }
 largest={
     3:[rounds[3][0],('', 'Ball','Curved all over'),('l3','6','No'),cylinder,('c','B','6 cm³'),('m22','Equal heights')],
-    4:[rounds[4][0],('m321321','12'),('m333111','12'),('l3','18'),('r','Square pyramid','Point'),('m222002','4')],
     5:[rounds[5][0],('n8','B'),tent,pyramid,('n10,4','E'),('c','Same','18 cm³')],
     6:[*rounds[6][:4],('l2','9','18 cm³'),('l4','3','12 m³')]
 }
@@ -75,7 +73,10 @@ def play(browser,url,w,h,assist=False,maximum=False):
         assert game.locator('button').evaluate_all('bs => bs.every(b=>b.getBoundingClientRect().width>=44 && b.getBoundingClientRect().height>=44)'),game.inner_text()
         assert board.locator('button').evaluate_all('bs => bs.every(b=>b.scrollWidth<=b.clientWidth+1)'),game.inner_text()
         assert board.locator('.sl-picture').evaluate_all('fs => fs.every(f=>f.getAttribute("aria-label"))')
-    for year,tasks in (largest if maximum else rounds).items():
+    # The zero/maximum RNG makes the small legacy decks cycle; the game
+    # still serves ten challenges. Year 4 has its own full replay test.
+    for completed,(year,base_tasks) in enumerate((largest if maximum else rounds).items()):
+        tasks=base_tasks+base_tasks[1:]
         page.locator('#year-level').select_option(str(year))
         if year in (3,5):
             hit(page.locator('#home a[href="#skills"]'))
@@ -110,7 +111,6 @@ def play(browser,url,w,h,assist=False,maximum=False):
                     for angle in ['Front','Top','Solid']:
                         press(angle)
                         assert board.locator('.sl-view').first.get_attribute('aria-label').startswith(angle)
-                if wrong: hit(stacks.nth(2))
             if action.startswith('n'):
                 def place(id):
                     hit(board.locator('.sl-net').locator(':scope > *').nth(id))
@@ -151,28 +151,26 @@ def play(browser,url,w,h,assist=False,maximum=False):
                 assert 'will not close' in board.locator('.sl-status').inner_text()
             if action=='r': answer(0,'Box')
             for i,value in enumerate(answers):
-                if wrong and i==0: value={3:'Ball',4:'12',5:'A',6:'Circle'}[year]
+                if wrong and i==0: value={3:'Ball',5:'A',6:'Circle'}[year]
                 answer(i,value)
             if wrong:
                 press('Check')
-                expected={3:'surfaces',4:'stack 3',5:'share an edge',6:'gold shape'}[year]
+                expected={3:'surfaces',5:'share an edge',6:'gold shape'}[year]
                 assert expected in feedback.inner_text(),feedback.inner_text()
                 assert check.is_disabled()
-                assert score('carrots')==6*(year-3)+index
-                if year==4:
-                    for _ in range(3): hit(stacks.nth(2))
-                else: answer(0,answers[0])
+                assert score('carrots')==11*completed+index
+                answer(0,answers[0])
             layout()
             if os.environ.get('SOLID_SCREENSHOTS'):
                 page.screenshot(path=os.environ['SOLID_SCREENSHOTS']+'/'+str(w)+('-max-' if maximum else '-')+str(year)+'-'+str(index)+'.png',full_page=True)
             press('Check')
             assert 'Yes!' in feedback.inner_text(),(year,index,game.inner_text())
             assert feedback.evaluate('e=>e.getBoundingClientRect().bottom<=innerHeight+1')
-            assert score('carrots')==6*(year-3)+index+1
-            assert score('stars')==year-3
-            press('Start challenges' if index==0 else 'Finish' if index==5 else 'Next')
-        assert score('stars')==year-2
-        earned=3 if assist else 5
+            assert score('carrots')==11*completed+index+1
+            assert score('stars')==completed
+            press('Start challenges' if index==0 else 'Finish' if index==10 else 'Next')
+        assert score('stars')==completed+1
+        earned=8 if assist else 10
         assert str(earned)+' without hints' in game.locator('.round-end').inner_text()
         if assist:
             assert page.locator('#buddy-closet').is_hidden()
@@ -186,9 +184,9 @@ def play(browser,url,w,h,assist=False,maximum=False):
     assert page.locator('#year-level').input_value()=='6'
     hit(page.locator('#home a[href="#solid-lab"]'))
     page.wait_for_selector('.sl-board')
-    assert score('carrots')==24 and score('stars')==4
+    assert score('carrots')==33 and score('stars')==3
     assert not errors,errors
-    print(w,'×',h,'Years 3–6 passed, assisted:',assist,'maximum:',maximum,flush=True)
+    print(w,'×',h,'Years 3, 5, and 6 passed, assisted:',assist,'maximum:',maximum,flush=True)
     context.close()
 
 if __name__=='__main__':

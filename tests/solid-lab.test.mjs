@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {cubeCount,cutFace,foldNet,frontView,layersOf,makeSolidRound,netCoordinates,prism,topView} from '../dist/solid-lab.mjs';
+import {cubeCount,cutFace,foldNet,frontView,layersOf,makeSolidRound,netCoordinates,prism,stackAnswer,topView} from '../dist/solid-lab.mjs';
+import {createFreshRounds,questionIdentity} from '../dist/practice-round.mjs';
 import {mathsCoverage} from '../dist/maths-coverage.mjs';
 
 function normalise(points) {
@@ -114,10 +115,10 @@ test('Solid Lab: reachable layer targets and grade-level practice, no volume-as-
     assert.deepEqual(links[0].evidence,['AC9M'+year+'SP01']);
     for(const x of variants) {
       const tasks=makeSolidRound(year,()=>x);
-      assert.equal(tasks.length,6);
+      assert.equal(tasks.length,year===4?13:6);
       assert.ok(tasks[0].practice && tasks.slice(1).every(t=>!t.practice));
       if(year===3) assert.equal(tasks.filter(t=>t.kind==='feature').length,2);
-      if(year===4) assert.equal(tasks.filter(t=>t.kind==='model').length,4);
+      if(year===4) assert.equal(tasks.filter(t=>t.kind==='inspect').length,9);
       if(year===5) assert.deepEqual(new Set(tasks.filter(t=>t.kind==='panels').map(t=>t.name)),new Set(['tent','pyramid']));
       if(year===6) assert.deepEqual(tasks.slice(0,4).map(q=>q.name),['square','pyramid','triangle','cylinder']);
       for(const q of tasks) {
@@ -134,4 +135,44 @@ test('Solid Lab: reachable layer targets and grade-level practice, no volume-as-
     }
   }
   assert.deepEqual(makeSolidRound(undefined,()=>.24),makeSolidRound(3,()=>.24));
+});
+
+test('Solid Lab Year 4: analysis answers agree with the individual cube coordinates',()=>{
+  for(let i=0;i<4**6;i++){
+    const plan=[0,1].map(row=>[0,1,2].map(col=>(i>>(2*(row*3+col)))&3));
+    const cubes=plan.flatMap((row,y)=>row.flatMap((h,x)=>Array.from({length:h},(_,z)=>[x,y,z])));
+    const centres=(a,b)=>new Set(cubes.map(c=>[c[a],c[b]].join(','))).size;
+    assert.equal(stackAnswer(plan,'total'),cubes.length);
+    assert.equal(stackAnswer(plan,'top'),centres(0,1));
+    assert.equal(stackAnswer(plan,'front'),centres(0,2));
+    assert.equal(stackAnswer(plan,'middle'),cubes.filter(c=>c[2]===1).length);
+    assert.equal(stackAnswer(plan,'highest'),cubes.filter(c=>c[2]===2).length);
+    assert.equal(stackAnswer(plan,'hidden'),cubes.length-centres(0,1));
+    assert.equal(stackAnswer(plan,'difference'),Math.abs(2*cubes.filter(c=>c[1]===0).length-cubes.length));
+    assert.equal(stackAnswer(plan,'level'),18-cubes.length);
+    assert.equal(stackAnswer(plan,'shorten'),cubes.filter(c=>c[2]<2).length);
+  }
+});
+
+test('Solid Lab Year 4: 100 complete rounds persist without duplicate tasks',()=>{
+  for(let seed=1;seed<=100;seed++){
+    let state=seed;
+    const rng=()=>((state=(Math.imul(state,1664525)+1013904223)>>>0)/2**32);
+    const area=new Map();
+    const seen=new Set();
+    for(let n=0;n<100;n++){
+      // A new storage wrapper models recreating the scheduler after a reload.
+      const storage={getItem:key=>area.get(key),setItem:(key,value)=>area.set(key,value)};
+      const take=createFreshRounds('solid-lab:4:default',{storage});
+      const round=take(()=>makeSolidRound(4,rng));
+      assert.equal(round.length,11);
+      assert.equal(round.filter(q=>q.practice).length,1);
+      for(const question of round.slice(1)){
+        const key=questionIdentity(question);
+        assert.ok(!seen.has(key),'unexpected repeat for seed '+seed);
+        seen.add(key);
+      }
+    }
+    assert.equal(seen.size,1000);
+  }
 });

@@ -44,6 +44,35 @@ export function cutFace(name,quarter) {
     rightPrism:name==='square'||name==='triangle'};
 }
 
+const stackQuestions=[
+  ['total','How many cubes are in the whole sculpture?','Count every cube, even those inside a stack.'],
+  ['top','How many squares are visible directly from above?','Only the top cube of each non-empty stack shows.'],
+  ['front','How many squares are visible directly from the front?','For each column, only the taller height shows from the front.'],
+  ['middle','How many cubes are in the second layer?','Start at the bottom: any stack at least two high contributes one cube.'],
+  ['highest','How many cubes are in the third layer?','Only stacks three high reach that layer.'],
+  ['hidden','How many cubes are hidden when viewed from above?','Every non-empty stack shows one cube. Count the cubes below those tops.'],
+  ['difference','What is the difference between the two rows’ cube counts?','Count each row separately and subtract the smaller count from the larger. Equal counts have a difference of zero.'],
+  ['level','How many cubes must you add to make all six stacks three high?','Work out what each stack still needs to reach three.'],
+  ['shorten','If you remove any cubes in the third layer, how many will remain?','Keep the first two layers. If there are no cubes in the third layer, nothing changes.'],
+];
+function samplePlan(rng) {
+  const n=Math.floor(rng()*4**6);
+  const heights=Array.from({length:6},(_,i)=>(n>>(2*i))&3);
+  // Every model must contain cubes, and both rows are relevant.
+  const back=heights.slice(0,3),front=heights.slice(3);
+  if(!back.some(Boolean)) back[1]=1;
+  if(!front.some(Boolean)) front[1]=2;
+  return [back,front];
+}
+export function stackAnswer(plan,goal) {
+  const total=cubeCount(plan);
+  const [base=0,middle=0,highest=0]=layersOf(plan);
+  const values={total,top:base,front:frontView(plan).reduce((sum,n)=>sum+n,0),
+    middle,highest,hidden:total-base,difference:Math.abs(cubeCount([plan[0]])-cubeCount([plan[1]])),
+    level:3*plan.flat().length-total,shorten:total-highest};
+  return values[goal];
+}
+
 export function makeSolidRound(year=3,rng=Math.random) {
   const pick=values=>values[Math.floor(rng()*values.length)];
   const layers=(w,d,h,practice=false)=>({kind:'layers',w,d,h,year,practice});
@@ -69,11 +98,10 @@ export function makeSolidRound(year=3,rng=Math.random) {
   }
   if(year===4) return [
     model('practice',[[1,2]],true),
-    model('stairs',pick([[[1,2,3],[1,2,3]],[[3,2,1],[3,2,1]]])),
-    model('chair',pick([[[3,3],[1,1]],[[3,3,3],[1,1,1]]])),
-    layers(pick([2,3]),2,pick([2,3])),
+    model('copy',samplePlan(rng)),
     {kind:'roof',name:pick(['tent','pyramid'])},
-    model('bench',pick([[[2,2,2],[2,0,0]],[[2,2,2],[0,0,2]]]))
+    layers(pick([2,3]),2,pick([2,3])),
+    ...stackQuestions.map(([goal])=>({kind:'inspect',goal,plan:samplePlan(rng)})),
   ];
   const ball=pick(['cube','ball']);
   return [
@@ -235,7 +263,7 @@ export function renderSolid(q,change,{element,button,optionsGroup}) {
     return group;
   }
   function number(question,n,hint,unit='') {
-    const start=Math.max(1,n-((n+question.length)%3));
+    const start=Math.max(n===0?0:1,n-((n+question.length)%3));
     const value=k=>k+unit;
     ask(question,[start,start+1,start+2].map(value),value(n),hint);
   }
@@ -332,6 +360,7 @@ export function renderSolid(q,change,{element,button,optionsGroup}) {
   } else if(q.kind==='model') {
     const {name,plan}=q;
     const goals={
+      copy:'Build a sculpture to match the model.',
       practice:'Make two steps. Build one cube on the left and two on the right.',
       stairs:'Copy the stairs. The front and back rows match.',
       chair:'Build a chair. The back is three high. The seat in front is one high.',
@@ -403,6 +432,32 @@ export function renderSolid(q,change,{element,button,optionsGroup}) {
       return result(true);
     };
 
+  } else if(q.kind==='inspect') {
+    const {goal,plan}=q;
+    const [,question,clue]=stackQuestions.find(([id])=>id===goal);
+    prompt=question;
+    tip=clue;
+    const target=scene();
+    const view=optionsGroup('Look from',['Solid','Front','Top','Layers'],String,name=>drawBlocks(target,plan,name));
+    view.firstElementChild.setAttribute('aria-pressed','true');
+    board.append(view);
+    drawBlocks(target,plan);
+    const n=stackAnswer(plan,goal);
+    const [back,front]=plan;
+    const [base=0,middle=0,top=0]=layersOf(plan);
+    const values={
+      total:base+' + '+middle+' + '+top+' cubes across the three layers',
+      top:n+' stacks have a top you can see',
+      front:'From the front, the column heights are '+frontView(plan).join(', '),
+      middle:n+' stacks reach the second layer',
+      highest:n+' stacks reach the third layer',
+      hidden:cubeCount(plan)+' cubes minus '+base+' visible tops',
+      difference:'The two rows contain '+cubeCount([back])+' and '+cubeCount([front])+' cubes',
+      level:'All six stacks three high would make 18 cubes. '+cubeCount(plan)+' are already there',
+      shorten:'The two lower layers have '+base+' and '+middle+' cubes',
+    };
+    number('How many?',n,clue);
+    why=values[goal]+'. Answer: '+n+'.';
   } else if(q.kind==='compare') {
     const plans=q.shapes.map(dims=>prism(...dims));
     const amounts=plans.map(cubeCount);
