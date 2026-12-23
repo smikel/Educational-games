@@ -115,19 +115,20 @@ export function makeSleuthRound(rng = Math.random, book = year3, scoredCases) {
   return sleuthChecks(cases, book, rng);
 }
 
+const sleuthPairLabel = ([a, b]) => 'Lines ' + (a + 1) + ' and ' + (b + 1);
+
 function sleuthChecks(cases, book, rng) {
   return cases.flatMap(([lines, question, answer, alt1, alt2, clue, nudge, explain], index) => {
     const shared = { lines, practice: !index, caseNumber: index + 1, inference: answer };
     const pair = Array.isArray(clue) ? clue : null;
     let evidence;
     if (pair) {
-      const label = (a, b) => 'Lines ' + (a + 1) + ' and ' + (b + 1);
-      // The wrong pairs each contain one useful line, not two irrelevant lines.
-      // At least one wrong option shares each correct clue.
-      const other = pick(lines.map((_, i) => i).filter(i => !pair.includes(i)), rng);
-      const choices = [pair, ...pair.map(i => [i, other].sort((a, b) => a - b))].map(([a, b]) => label(a, b));
+      // Accept all six pairs internally. The player picks the actual lines,
+      // not from a shortened list of suggested combinations.
+      const indices = lines.map((_, i) => i);
+      const choices = indices.flatMap(a => indices.slice(a + 1).map(b => sleuthPairLabel([a, b])));
       evidence = { cluePair: pair, question: 'Which two lines work together to support your answer?',
-        answer: choices[0], choices: shuffled(choices, rng) };
+        answer: sleuthPairLabel(pair), choices };
     } else {
       evidence = { question: book.roots ? 'Tap the line that best supports your reading.' : 'Tap the strongest clue in the story.',
         answer: lines[clue], choices: lines };
@@ -251,6 +252,7 @@ export function englishRound(steps) {
 function mount(host, options, route, build) {
   const { onRoundStart, onAttempt, onComplete, rng = Math.random, year = 3, englishPack, difficulty } = options;
   const isWord = route === 'workshop';
+  const usesTwoClues = !isWord && !englishPack && year === 4 && difficulty === 'challenge';
   const book = englishPack ?? books[year] ?? year3;
   const doc = host.ownerDocument;
   function el(tag, css, text) {
@@ -332,7 +334,7 @@ function mount(host, options, route, build) {
       : 'Check ' + (checks + 1) + ' of ' + round.score.total;
     const status = el('div', 'play-status', subtitle);
     const dots = el('span', 'math-progress');
-    const task = el('span', '', isClue ? 'Find the clue' : 'Find the answer');
+    const task = el('span', '', isPair ? 'Find the clues' : isClue ? 'Find the clue' : 'Find the answer');
     if (isWord) {
       dots.setAttribute('aria-hidden', 'true');
       steps.forEach((_, i) => dots.append(el('i', i < step ? 'done' : i === step ? 'active' : '')));
@@ -355,7 +357,7 @@ function mount(host, options, route, build) {
       else if (q.kind === 'ending') instructions.textContent = 'Check the join. In happy + ly, y becomes i. In slow + ly, keep the whole base word.';
       else if (isPrefix) instructions.textContent = 'A prefix goes first. re- = again, un- = not or undo, pre- = before, mis- = wrongly.';
       else if (isWord) instructions.textContent = 'Add -ing at the end. Drop a silent e (dance → dancing). After one short vowel and one final consonant, often double it (rub → rubbing).';
-      else if (!isWord && difficulty === 'challenge' && year === 4 && !englishPack) instructions.textContent = 'Two clues go together. Find the answer first, then match the two lines that support it.';
+      else if (usesTwoClues) instructions.textContent = 'Two clues go together. Find the answer first, then match the two lines that support it.';
       else if (book.wordPools) instructions.textContent = 'Compare the claim with what was observed. What can you tell for sure?';
       else instructions.textContent = book.storyPools ? 'Read for the main idea, not just one detail.' : 'Use all three lines to spot what the story doesn’t say.';
     }
@@ -396,10 +398,9 @@ function mount(host, options, route, build) {
       } else {
         card.append(question);
       }
-      if (!isClue || isPair) q.lines.forEach((line, i) => {
+      if (!isClue) q.lines.forEach((line, i) => {
         const row = el('p', 'english-line', line);
         row.dataset.line = i + 1;
-        if (isPair) row.prepend(el('span', 'sr-only', 'Line ' + (i + 1) + ': '));
         card.append(row);
       });
     }
@@ -410,60 +411,98 @@ function mount(host, options, route, build) {
     function fresh() {
       return host.contains(root) && round === currentRound && round.index === step;
     }
-    const optionsList = q.choices.map((value, i) => {
-      const choice = button('english-option', value, () => {
-        if (!fresh()) return;
-        const correct = round.tryAnswer(value);
-        if (correct == null) return;
-        onAttempt?.(correct);
-        if (!correct) {
+    function submit(value, choice) {
+      if (!fresh()) return;
+      const correct = round.tryAnswer(value);
+      if (correct == null) return;
+      onAttempt?.(correct);
+      if (!correct) {
+        if (isPair) {
+          failedPairs.add(value);
+          selected.clear();
+          updatePair();
+        } else {
           choice.disabled = true;
           choice.classList.add('missed');
-          help('Try again. ');
-          optionsList.find(node => !node.disabled)?.focus({preventScroll:isWord});
-          return;
         }
-        choice.classList.add('right');
-        for (const other of optionsList) other.disabled = true;
-        if (isWord) {
-          dots.children[step].className = 'done';
-          blank.textContent = q.word;
-          blank.classList.add('solved');
-          if (isPrefix) equation.firstChild.textContent = value.slice(0, -1);
-        } else {
-          choices.hidden = true;
-          instructions.hidden = true;
-          task.textContent = isClue ? 'Case closed' : 'Answer pinned';
-          if (isClue) {
-            question.hidden = true;
-            card.querySelector('.sleuth-notes').replaceWith(caseNotes(answer, q));
-          } else card.append(caseNotes(q));
-        }
-        feedback.className = 'english-feedback solved';
-        feedback.textContent = q.explain;
-        const last = step === steps.length - 1;
-        const nextLabel = last ? 'Finish' : q.kind === 'infer' ? 'Find the clue'
-          : q.practice && step === 1 ? 'Start the checks' : isWord ? 'Next word' : 'Next case';
-        const next = button('primary-btn', nextLabel, () => {
-          if (!fresh() || !round.advance()) return;
-          if (last) finish();
-          else show(true);
-        });
-        actions.replaceChildren(next);
-        if (!isWord) {
-          choices.removeAttribute('aria-describedby');
-          feedback.id = 'sleuth-feedback';
-          next.setAttribute('aria-describedby', feedback.id);
-        }
-        next.focus();
+        help('Try again. ');
+        optionsList.find(node => !node.disabled)?.focus({preventScroll:isWord});
+        return;
+      }
+      choice?.classList.add('right');
+      for (const other of optionsList) other.disabled = true;
+      if (isWord) {
+        dots.children[step].className = 'done';
+        blank.textContent = q.word;
+        blank.classList.add('solved');
+        if (isPrefix) equation.firstChild.textContent = value.slice(0, -1);
+      } else {
+        choices.hidden = true;
+        instructions.hidden = true;
+        if (isPair) selectionStatus.remove();
+        task.textContent = isClue ? 'Case closed' : 'Answer pinned';
+        if (isClue) {
+          question.hidden = true;
+          card.querySelector('.sleuth-notes').replaceWith(caseNotes(answer, q));
+        } else card.append(caseNotes(q));
+      }
+      feedback.className = 'english-feedback solved';
+      feedback.textContent = q.explain;
+      const last = step === steps.length - 1;
+      const nextLabel = last ? 'Finish' : q.kind === 'infer' ? (usesTwoClues ? 'Find the clues' : 'Find the clue')
+        : q.practice && step === 1 ? 'Start the checks' : isWord ? 'Next word' : 'Next case';
+      const next = button('primary-btn', nextLabel, () => {
+        if (!fresh() || !round.advance()) return;
+        if (last) finish();
+        else show(true);
       });
-      if (isClue && !isPair) {
+      actions.replaceChildren(next);
+      if (!isWord) {
+        choices.removeAttribute('aria-describedby');
+        feedback.id = 'sleuth-feedback';
+        next.setAttribute('aria-describedby', feedback.id);
+      }
+      next.focus();
+    }
+
+    const selected = new Set(), failedPairs = new Set();
+    const selectionStatus = isPair ? el('p', 'sleuth-selection', 'Pick two lines, then check.') : null;
+    selectionStatus?.setAttribute('role', 'status');
+    const checkPair = isPair ? button('primary-btn', 'Check clues', () => {
+      if (selected.size === 2) submit(currentPair());
+    }) : null;
+    const currentPair = () => sleuthPairLabel([...selected].sort((a, b) => a - b));
+    function updatePair() {
+      optionsList.forEach((node, index) => node.setAttribute('aria-pressed', String(selected.has(index))));
+      const repeated = selected.size === 2 && failedPairs.has(currentPair());
+      checkPair.disabled = selected.size !== 2 || repeated;
+      selectionStatus.textContent = repeated ? 'Try a different pair.'
+        : selected.size + ' of 2 lines selected.' + (selected.size === 2 ? ' Check clues when ready.' : '');
+    }
+
+    const optionsList = (isPair ? q.lines : q.choices).map((value, i) => {
+      const choice = button('english-option', value, () => {
+        if (!isPair) return submit(value, choice);
+        if (!fresh() || round.solved) return;
+        if (selected.has(i)) selected.delete(i);
+        else if (selected.size === 2) {
+          selectionStatus.textContent = 'You have two lines selected. Deselect one to change your pair.';
+          return;
+        } else selected.add(i);
+        updatePair();
+      });
+      if (isClue) {
         choice.dataset.line = i + 1;
-        choice.setAttribute('aria-label', value);
-        choice.setAttribute('aria-description', 'Line ' + (i + 1));
+        choice.setAttribute('aria-label', isPair ? 'Line ' + (i + 1) + ': ' + value : value);
+        if (isPair) choice.setAttribute('aria-pressed', 'false');
+        else choice.setAttribute('aria-description', 'Line ' + (i + 1));
       }
       return choice;
     });
+    if (isPair) {
+      checkPair.disabled = true;
+      actions.append(checkPair);
+    }
     choices.append(...optionsList);
     actions.append(button('outline-btn', 'Hint', () => {
       if (!fresh() || round.solved) return;
@@ -477,7 +516,11 @@ function mount(host, options, route, build) {
     root.append(card);
     if (isWord || isClue) root.append(question);
     if (isWord) root.append(choices, feedback, actions);
-    else root.append(feedback, choices, actions);
+    else {
+      root.append(feedback, choices);
+      if (isPair) root.append(selectionStatus);
+      root.append(actions);
+    }
     if (moveFocus) focus(status);
   }
 

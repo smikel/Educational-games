@@ -82,16 +82,26 @@ const reportPool = trials.flatMap(([article, action, ...outcomes]) =>
     'The triangle means ' + report + '. The result compares that version with ' + comparison + '.'];
   })));
 
-// Mix clue position without changing prose order: non-essential context can
-// introduce or close either text, and evidence is always indexed by its role.
+// Keep the set-up clue before the result, but let housekeeping and the
+// topic sentence occur in any gap. Rotate by the context group, not by the
+// outcome: each set of three possible answers gets the same layout.
 function placeContext([lines, question, answer, alt1, alt2, , hint, explain], i) {
   const [intro, first, second, aside] = lines;
   const forms = [
-    [[intro, first, second, aside], [1, 2]],
-    [[intro, aside, first, second], [2, 3]],
-    [[intro, first, aside, second], [1, 3]],
+    [intro, first, second, aside],
+    [first, intro, aside, second],
+    [aside, first, second, intro],
+    [first, second, intro, aside],
+    [intro, aside, first, second],
+    [first, aside, second, intro],
+    [aside, intro, first, second],
+    [first, second, aside, intro],
+    [intro, first, aside, second],
+    [aside, first, intro, second],
+    [first, intro, second, aside],
+    [first, aside, intro, second],
   ];
-  const [story, pair] = forms[i % forms.length];
-  return [story, question, answer, alt1, alt2, pair, hint, explain];
+  const story = forms[Math.floor(i / 3) % forms.length];
+  return [story, question, answer, alt1, alt2, [story.indexOf(first), story.indexOf(second)], hint, explain];
 }
 export const sleuthChallengePools = [noticePool.map(placeContext), reportPool.map(placeContext)];

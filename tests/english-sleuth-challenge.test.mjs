@@ -37,7 +37,30 @@ test('all 768 cases have distinct text, distinct answers, and two source lines i
     }
   }
   assert.equal(seen.size, 768);
-  assert.equal(clueOrders.size, 3);
+  assert.equal(clueOrders.size, 6);
+});
+
+test('filler and clue positions do not give away an outcome in either text family', () => {
+  for (const [family, rows] of sleuthChallengePools.entries()) {
+    const filler = family === 0 ? 'The welcome banner is being painted by the helpers.'
+      : 'The group left both versions on the bench for the next club meeting.';
+    const counts = Array.from({length:3}, () => [0, 0, 0, 0]);
+    const pairs = Array.from({length:3}, () => new Map());
+    rows.forEach(([lines, , , , , pair], i) => {
+      counts[i % 3][lines.indexOf(filler)]++;
+      const key = pair.join(',');
+      pairs[i % 3].set(key, (pairs[i % 3].get(key) ?? 0) + 1);
+    });
+    for (const byPosition of counts) {
+      assert.ok(Math.max(...byPosition) - Math.min(...byPosition) <= 2, byPosition.join(','));
+      assert.deepEqual(byPosition, counts[0]);
+    }
+    assert.equal(pairs[0].size, 6);
+    assert.deepEqual(pairs[0], pairs[1]);
+    assert.deepEqual(pairs[1], pairs[2]);
+    // History keys ignore original line order, including the layout of a case.
+    for (const row of rows) assert.equal(sleuthCaseText(row), sleuthCaseText([[...row[0]].reverse(), row[1]]));
+  }
 });
 
 test('100 challenge rounds survive recreated storage wrappers with no reused story or scored check', () => {
@@ -53,13 +76,9 @@ test('100 challenge rounds survive recreated storage wrappers with no reused sto
         assert.ok(!cases.has(id));
         cases.add(id);
         assert.deepEqual(evidence.lines, infer.lines);
-        assert.equal(evidence.choices.length, 3);
-        const pair = evidence.cluePair.map(index => index + 1);
-        assert.equal(evidence.answer, 'Lines ' + pair.join(' and '));
-        for (const distractor of evidence.choices.filter(choice => choice !== evidence.answer)) {
-          const indices = [...distractor.matchAll(/\d/g)].map(n => +n[0]);
-          assert.equal(indices.filter(n => pair.includes(n)).length, 1);
-        }
+        assert.deepEqual(evidence.choices, ['Lines 1 and 2', 'Lines 1 and 3', 'Lines 1 and 4',
+          'Lines 2 and 3', 'Lines 2 and 4', 'Lines 3 and 4']);
+        assert.equal(evidence.answer, 'Lines ' + evidence.cluePair.map(index => index + 1).join(' and '));
         if (s > 0) for (const task of [infer, evidence]) checks.add(JSON.stringify([id, task.question]));
       }
     }

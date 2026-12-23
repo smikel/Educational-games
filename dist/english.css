@@ -28,6 +28,12 @@
 #game .english-game .evidence .english-option,
 #game .english-game .infer .english-option { text-align: left; font-size: 1rem; }
 #game .english-game .evidence .english-option { font-weight: 600; }
+#game .sleuth-game .evidence .english-option[aria-pressed="true"] {
+  border-color: var(--en-accent); box-shadow: inset .2rem 0 var(--en-accent);
+}
+.sleuth-selection { margin: .5rem 0 0; min-height: 1.35em; }
+#game .sleuth-game .primary-btn:disabled { opacity: .6; cursor: default; }
+
 #game .english-game .english-option.missed { background: #fff1cf; color: #7a4b05; border-color: #d2a54d; text-decoration: line-through; }
 #game .english-game .english-option.right { background: #cff2d5; border-color: #588369; color: #1a5533; }
 #game .english-game .english-option.right::after { content: ' ✓'; font-weight: 900; }

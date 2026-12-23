@@ -50,33 +50,72 @@ def play(browser, width, link):
         expect(page.locator('#year-badge')).to_have_text('YEAR 4')
         expect(game).to_have_accessible_name('Story Sleuth')
         visited = set()
+        completed = []
         for i in range(6):
             expect(game.locator('.play-status')).to_contain_text('Practice' if not i else 'Check ' + str(i*2-1) + ' of 10')
             lines = tuple(game.locator('.english-line').all_inner_texts())
             assert lines not in visited
             visited.add(lines)
-            _, question, correct, _, _, pair, _, explain = BY_LINES[lines]
+            _, question, correct, _, _, pair, hint, explain = BY_LINES[lines]
+            if i:
+                completed.append((lines, correct, pair))
             expect(game.locator('.english-question')).to_have_text(question)
             answer(correct)
-            hit(game.get_by_role('button', name='Find the clue', exact=True))
+            hit(game.get_by_role('button', name='Find the clues', exact=True))
             expect(game.locator('.english-question')).to_have_text('Which two lines work together to support your answer?')
             expect(game.locator('.sleuth-pin')).to_have_text('Answer ' + correct)
-            expect(game.locator('.english-line[data-line]')).to_have_count(4)
+            group = game.get_by_role('group', name='Which two lines work together to support your answer?')
+            choices = group.get_by_role('button')
+            check = game.get_by_role('button', name='Check clues')
+            expect(choices).to_have_count(4)
+            expect(check).to_be_disabled()
             for j, line in enumerate(lines):
-                row = game.locator('.english-line[data-line]').nth(j)
-                expect(row).to_contain_text(line)
+                expect(choices.nth(j)).to_have_accessible_name('Line ' + str(j+1) + ': ' + line)
             assert page.evaluate('document.documentElement.scrollWidth') == width
             assert game.locator('button:visible').evaluate_all('buttons => buttons.every(b => b.offsetHeight >= 44)')
-            label = 'Lines ' + ' and '.join(str(j+1) for j in pair)
+            before = str(i*2 + 1)
+            phase = game.locator('.play-status').text_content()
+            if i == 0 and not touch:
+                expect(game.locator('.play-status')).to_be_focused()
+                page.keyboard.press('Tab')
+                expect(choices.first).to_be_focused()
+                page.keyboard.press('Space')
+                expect(choices.first).to_have_attribute('aria-pressed', 'true')
+                page.keyboard.press('Space')
+                expect(choices.first).to_have_attribute('aria-pressed', 'false')
             if i == 1:
-                wrong = next(x for x in game.locator('.evidence button').all_inner_texts() if x != label)
-                answer(wrong)
-                expect(game.get_by_role('status')).to_contain_text('Try again.')
-            answer(label)
+                wrong = next(j for j in range(4) if j not in pair)
+                hit(choices.nth(pair[0]))
+                expect(check).to_be_disabled()
+                hit(choices.nth(wrong))
+                expect(check).to_be_enabled()
+                expect(page.locator('#buddy-carrots')).to_have_text(before)
+                assert game.locator('.play-status').text_content() == phase
+                hit(choices.nth(wrong))
+                expect(check).to_be_disabled()
+                hit(choices.nth(wrong))
+                hit(check)
+                expect(game.locator('.english-feedback')).to_have_text('Try again. ' + hint)
+                expect(game.locator('.sleuth-pin')).to_have_count(1)  # Only the previous answer, no clue reveal.
+                expect(check).to_be_disabled()
+                expect(group.locator('[aria-pressed="true"]')).to_have_count(0)
+                expect(page.locator('#buddy-carrots')).to_have_text(before)
+                hit(choices.nth(wrong))
+                hit(choices.nth(pair[0]))
+                expect(check).to_be_disabled()  # Same wrong pair, in opposite tap order.
+                hit(choices.nth(wrong))
+                hit(choices.nth(pair[0]))
+            for clue in reversed(pair):
+                hit(choices.nth(clue))
+                expect(choices.nth(clue)).to_have_attribute('aria-pressed', 'true')
+            expect(check).to_be_enabled()
+            expect(page.locator('#buddy-carrots')).to_have_text(before)
+            assert game.locator('.play-status').text_content() == phase
+            hit(check)
             expect(game.locator('.sleuth-pin').first).to_have_text('Answer ' + correct)
             for j, clue in enumerate(pair):
                 expect(game.locator('.sleuth-pin').nth(j+1)).to_have_text('Clue · line ' + str(clue+1) + ' ' + lines[clue])
-            expect(game.get_by_role('status')).to_have_text(explain)
+            expect(game.locator('.english-feedback')).to_have_text(explain)
             next_button = game.locator('.primary-btn')
             expect(next_button).to_be_focused()
             hit(next_button)
@@ -87,8 +126,15 @@ def play(browser, width, link):
         expect(page.locator('#buddy-carrots')).to_have_text('12')
         reviews = game.locator('.sleuth-files details')
         expect(reviews).to_have_count(5)
-        hit(reviews.first.locator('summary'))
-        expect(reviews.first.locator('.sleuth-pin')).to_have_count(3)
+        for i, (lines, correct, pair) in enumerate(completed):
+            review = reviews.nth(i)
+            hit(review.locator('summary'))
+            pins = review.locator('.sleuth-pin')
+            expect(pins).to_have_count(3)
+            expect(pins.first).to_have_text('Answer ' + correct)
+            for j, clue in enumerate(pair):
+                expect(pins.nth(j+1)).to_have_text('Clue · line ' + str(clue+1) + ' ' + lines[clue])
+            hit(review.locator('summary'))
         snapshot = page.evaluate('JSON.parse(localStorage.getItem("little-thinkers-seen-v1:sleuth:cases:4:challenge"))')
         assert len(snapshot) == 6 and len(set(snapshot)) == 6
         assert page.evaluate('localStorage.getItem("little-thinkers-seen-v1:sleuth:cases:4")') == standard_before
