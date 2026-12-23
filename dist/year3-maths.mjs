@@ -1,4 +1,5 @@
 import { createFreshRounds } from './practice-round.mjs';
+import { createClockTripRounds, renderClockTrip } from './clock-trip-challenge.mjs';
 import {makeFractionRound6,renderFraction6} from './fraction-line.mjs';
 import {makeDurationRound, renderDuration} from './clock-duration.mjs';
 import {makeMarketRound, makeClockRound6, makeMapRound6, renderMarket6, renderClock6, renderMap6} from './year6-maths.mjs';
@@ -310,7 +311,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
   root.setAttribute('aria-label', journeyNames[game][0]);
   let round, index, firstTry, total, review;
   function start(focus) {
-    round = game === 'mix' ? generate(rng) : createFreshRounds(game + ':' + (options.year ?? 3) + ':' + (options.historyMode ?? 'default'))(() => generate(rng));
+    round = options.roundSource ? options.roundSource() : game === 'mix' ? generate(rng) : createFreshRounds(game + ':' + (options.year ?? 3) + ':' + (options.historyMode ?? 'default'))(() => generate(rng));
     total = round.filter(q => !q.practice).length;
     index = firstTry = 0;
     review = renderRoundReview ? [] : null;
@@ -390,7 +391,7 @@ export function mountJourney(host, game, generate, draw, options = {}) {
     heading.setAttribute('aria-level', '2');
     heading.tabIndex = -1;
     actions.append(hint, check);
-    const topic = q.activity ? [element('p', 'mix-topic', q.topic + ' · ' + q.activity)] : [];
+    const topic = q.activity ? [element('p', 'mix-topic', [q.topic, q.activity].filter(Boolean).join(' · '))] : [];
     root.replaceChildren(status, ...topic, heading, puzzle.board, actions, feedback);
     if (focus) heading.focus();
   }
@@ -407,9 +408,13 @@ export function mountFractions(host, options) {
 }
 export function mountClock(host, options) {
   const hands = ['Clock hands',makeClockRound,clockBoard];
+  const compareTrips = options?.year === 4 && options?.difficulty === 'challenge';
+  const elapsed = compareTrips
+    ? ['Compare trips', null, renderClockTrip]
+    : ['Elapsed time', makeClockRound4, renderClock4];
   const choices = options?.year === 6 ? [['Timetables',makeClockRound6,renderClock6],hands]
     : options?.year === 5 ? [['12- and 24-hour time',makeClockRound5,renderClock5],hands]
-    : options?.year === 4 ? [['Elapsed time',makeClockRound4,renderClock4],hands]
+    : options?.year === 4 ? [elapsed,hands]
     : [hands,['How long?',makeDurationRound,renderDuration]];
 
   // Keep each board in memory; changing activities doesn't restart the puzzle.
@@ -428,7 +433,8 @@ export function mountClock(host, options) {
     tabs.forEach((tab,j)=>tab.setAttribute('aria-pressed',String(j===i)));
     if (!panes[i]) {
       const pane=element('div','cd-activity');
-      const dispose=mountJourney(pane,'clock',choices[i][1],choices[i][2],{...options,historyMode:i});
+      const roundSource = compareTrips && i === 0 ? createClockTripRounds({rng:options.rng}) : undefined;
+      const dispose=mountJourney(pane,'clock',choices[i][1],choices[i][2],{...options,historyMode:i,roundSource});
       panes[i]={pane,dispose};
     } else options?.onRoundStart?.();
     stage.replaceChildren(panes[i].pane);

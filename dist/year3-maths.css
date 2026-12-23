@@ -233,3 +233,8 @@
 }
 #game .clock-station .cd-deck button:not([aria-pressed=true]){background:#fffbf2;border-color:#b99270}
 .clock-station .y6-schedule{gap:.34rem}
+
+.clock-trip-board .y4-clocks{align-items:start}
+.clock-trip-am{font-size:.83rem;font-weight:700}
+.clock-trip-legs{margin:.28rem 0 .48rem;padding:0;list-style:none;text-align:center;line-height:1.3}
+.clock-trip-board .y4-time-choices{margin-top:.6rem}

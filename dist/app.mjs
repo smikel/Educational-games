@@ -55,6 +55,7 @@ const difficultyNote = document.getElementById('difficulty-note');
 const challengeDescription = (route, lessonYear) => {
   if (route === 'pattern' && availableYears.includes(lessonYear)) return 'Fill gaps at the start or in the middle.';
   if (route === 'sleuth' && lessonYear === 4) return 'Put two clues together to prove your answer.';
+  if (route === 'clock' && lessonYear === 4) return 'Compare two trips across noon. Clock hands stays the same.';
   return '';
 };
 let activeDifficulty = 'default';
