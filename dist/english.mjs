@@ -1,5 +1,6 @@
 import { createQuestionHistory, practiceRound, practiceRoundSize } from './practice-round.mjs';
 import { replayStoryPools } from './english-sleuth-bank.mjs';
+import { sleuthChallengePools } from './english-sleuth-challenge.mjs';
 import * as year3 from './english-year3.mjs';
 import * as year4 from './english-year4.mjs';
 import * as year5 from './english-year5.mjs';
@@ -117,11 +118,24 @@ export function makeSleuthRound(rng = Math.random, book = year3, scoredCases) {
 function sleuthChecks(cases, book, rng) {
   return cases.flatMap(([lines, question, answer, alt1, alt2, clue, nudge, explain], index) => {
     const shared = { lines, practice: !index, caseNumber: index + 1, inference: answer };
+    const pair = Array.isArray(clue) ? clue : null;
+    let evidence;
+    if (pair) {
+      const label = (a, b) => 'Lines ' + (a + 1) + ' and ' + (b + 1);
+      // The wrong pairs each contain one useful line, not two irrelevant lines.
+      // At least one wrong option shares each correct clue.
+      const other = pick(lines.map((_, i) => i).filter(i => !pair.includes(i)), rng);
+      const choices = [pair, ...pair.map(i => [i, other].sort((a, b) => a - b))].map(([a, b]) => label(a, b));
+      evidence = { cluePair: pair, question: 'Which two lines work together to support your answer?',
+        answer: choices[0], choices: shuffled(choices, rng) };
+    } else {
+      evidence = { question: book.roots ? 'Tap the line that best supports your reading.' : 'Tap the strongest clue in the story.',
+        answer: lines[clue], choices: lines };
+    }
     return [
       { ...shared, kind: 'infer', question, answer, choices: shuffled([answer, alt1, alt2], rng),
-        hint: nudge, explain: 'Now find the line that best supports your answer.' },
-      { ...shared, kind: 'evidence', question: book.roots ? 'Tap the line that best supports your reading.' : 'Tap the strongest clue in the story.',
-        answer: lines[clue], choices: lines, hint: nudge, explain }
+        hint: nudge, explain: pair ? 'Now find two lines that work together to support your answer.' : 'Now find the line that best supports your answer.' },
+      { ...shared, kind: 'evidence', ...evidence, hint: nudge, explain }
     ];
   });
 }
@@ -145,7 +159,23 @@ export function sleuthCaseText([lines, question]) {
   return JSON.stringify([[...lines].sort(), question]);
 }
 
-export function createSleuthReplay(year=3, {rng=Math.random, storage}={}) {
+function createSleuthChallengeReplay(rng, storage) {
+  const history = createQuestionHistory('sleuth:cases:4:challenge', {storage, key:sleuthCaseText});
+  const casesPerPool = (practiceRoundSize / 2 + 1) / sleuthChallengePools.length;
+  return () => {
+    const seen = history.seen();
+    const recency = new Map([...seen].map((id, i) => [id, i]));
+    const chosen = sleuthChallengePools.flatMap(pool => shuffled(pool, rng)
+      .map(row => ({row, id:history.id(row)}))
+      .sort((a, b) => (recency.get(a.id) ?? -1) - (recency.get(b.id) ?? -1))
+      .slice(0, casesPerPool));
+    history.record(chosen.map(({id}) => id));
+    return sleuthChecks(shuffled(chosen.map(({row}) => row), rng), year4, rng);
+  };
+}
+
+export function createSleuthReplay(year=3, {rng=Math.random, storage, difficulty='default'}={}) {
+  if (year === 4 && difficulty === 'challenge') return createSleuthChallengeReplay(rng, storage);
   const book = books[year] ?? year3;
   year = books[year] ? year : 3;
   const pools = allSleuthPools(book, year);
@@ -219,7 +249,7 @@ export function englishRound(steps) {
 }
 
 function mount(host, options, route, build) {
-  const { onRoundStart, onAttempt, onComplete, rng = Math.random, year = 3, englishPack } = options;
+  const { onRoundStart, onAttempt, onComplete, rng = Math.random, year = 3, englishPack, difficulty } = options;
   const isWord = route === 'workshop';
   const book = englishPack ?? books[year] ?? year3;
   const doc = host.ownerDocument;
@@ -244,7 +274,7 @@ function mount(host, options, route, build) {
   const root = el('section', 'english-game ' + route + '-game');
   root.setAttribute('aria-label', isWord ? 'Word Workshop' : 'Story Sleuth');
   let round, steps;
-  const replay = !isWord && !englishPack ? createSleuthReplay(year,{rng}) : null;
+  const replay = !isWord && !englishPack ? createSleuthReplay(year,{rng,difficulty}) : null;
 
   function start(moveFocus) {
     steps = isWord ? practiceRound(() => build(rng, book)) : replay ? replay() : build(rng, book, practiceRoundSize / 2);
@@ -262,7 +292,9 @@ function mount(host, options, route, build) {
   function caseNotes(answer, clue) {
     const notes = el('div', 'sleuth-notes');
     notes.append(pin('Answer', answer.answer));
-    if (clue) notes.append(pin('Clue · line ' + (answer.lines.indexOf(clue.answer) + 1), clue.answer));
+    if (clue?.cluePair) {
+      for (const index of clue.cluePair) notes.append(pin('Clue · line ' + (index + 1), clue.lines[index]));
+    } else if (clue) notes.append(pin('Clue · line ' + (answer.lines.indexOf(clue.answer) + 1), clue.answer));
     return notes;
   }
 
@@ -293,6 +325,7 @@ function mount(host, options, route, build) {
     const q = round.current;
     const isClue = q.kind === 'evidence';
     const isPrefix = q.kind === 'prefix';
+    const isPair = !!q.cluePair;
     const step = round.index;
     const checks = steps.slice(0, step).filter(item => !item.practice).length;
     const subtitle = q.practice ? 'Practice · ' + (step + 1) + ' of 2'
@@ -322,12 +355,13 @@ function mount(host, options, route, build) {
       else if (q.kind === 'ending') instructions.textContent = 'Check the join. In happy + ly, y becomes i. In slow + ly, keep the whole base word.';
       else if (isPrefix) instructions.textContent = 'A prefix goes first. re- = again, un- = not or undo, pre- = before, mis- = wrongly.';
       else if (isWord) instructions.textContent = 'Add -ing at the end. Drop a silent e (dance → dancing). After one short vowel and one final consonant, often double it (rub → rubbing).';
+      else if (!isWord && difficulty === 'challenge' && year === 4 && !englishPack) instructions.textContent = 'Two clues go together. Find the answer first, then match the two lines that support it.';
       else if (book.wordPools) instructions.textContent = 'Compare the claim with what was observed. What can you tell for sure?';
       else instructions.textContent = book.storyPools ? 'Read for the main idea, not just one detail.' : 'Use all three lines to spot what the story doesn’t say.';
     }
     const card = el('div', 'english-card');
     const question = el('h3', 'english-question', q.question);
-    if (isClue) question.textContent = book.roots ? 'Which line shows that point of view?'
+    if (isClue && !isPair) question.textContent = book.roots ? 'Which line shows that point of view?'
       : book.wordPools ? 'Which line gives the best evidence?' : 'Which line best supports your answer?';
     const choices = el('div', 'english-choices ' + q.kind);
     choices.setAttribute('role', 'group');
@@ -361,12 +395,13 @@ function mount(host, options, route, build) {
         card.append(el('h3', 'sleuth-prompt', answer.question), notes);
       } else {
         card.append(question);
-        q.lines.forEach((line, i) => {
-          const row = el('p', 'english-line', line);
-          row.dataset.line = i + 1;
-          card.append(row);
-        });
       }
+      if (!isClue || isPair) q.lines.forEach((line, i) => {
+        const row = el('p', 'english-line', line);
+        row.dataset.line = i + 1;
+        if (isPair) row.prepend(el('span', 'sr-only', 'Line ' + (i + 1) + ': '));
+        card.append(row);
+      });
     }
     function help(label) {
       feedback.className = 'english-feedback help';
@@ -422,7 +457,7 @@ function mount(host, options, route, build) {
         }
         next.focus();
       });
-      if (isClue) {
+      if (isClue && !isPair) {
         choice.dataset.line = i + 1;
         choice.setAttribute('aria-label', value);
         choice.setAttribute('aria-description', 'Line ' + (i + 1));

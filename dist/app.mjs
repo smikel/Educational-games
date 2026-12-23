@@ -46,6 +46,18 @@ const play = document.getElementById('play');
 const game = document.getElementById('game');
 const gameTitle = document.getElementById('game-title');
 const levelNote = document.getElementById('game-level-note');
+const difficultyPicker = document.getElementById('difficulty-picker');
+const difficultySelect = document.getElementById('game-difficulty');
+const difficultyStart = document.getElementById('start-difficulty');
+const difficultyNote = document.getElementById('difficulty-note');
+// Offer a second level only when that game has distinct, tested content
+// for the actual year played, including games opened as earlier-year review.
+const challengeDescription = (route, lessonYear) => {
+  if (route === 'pattern' && availableYears.includes(lessonYear)) return 'Fill gaps at the start or in the middle.';
+  if (route === 'sleuth' && lessonYear === 4) return 'Put two clues together to prove your answer.';
+  return '';
+};
+let activeDifficulty = 'default';
 const rounds = document.getElementById('rounds');
 const storageKey = 'little-thinkers-progress-v1';
 const games = { mix: mountMix, maths: mountMath, spelling: mountSpelling, match: mountMatch, pattern: mountPattern, columns: mountColumns, fractions: mountFractions, clock: mountClock, workshop: mountWorkshop, sleuth: mountSleuth, map: mountMap, clause: mountClause, safari: mountSafari, stitch: mountStitch, market: mountMarket, press: mountPress, chance: mountChance, studio: mountStudio, berries: mountBerries, measures: mountMeasures, 'data-lab': mountDataLab, 'area-lab': mountAreaLab, 'solid-lab': mountSolidLab, 'place-lab': mountPlaceLab, 'angle-lab': mountAngleLab, 'number-machines': mountNumberMachines, 'map-maker': mountMapMaker, 'plan-lab': mountPlanLab, 'info-quest': mountInfoQuest, 'story-sounds': mountStorySounds, 'word-builders': mountWordBuilders, 'paragraph-garden': mountParagraphGarden, 'dialogue-studio': mountDialogueStudio, 'text-trails': mountTextTrails, 'spelling-studio': mountSpellingStudio, post: mountPost, sentences: mountSentences, 'word-garden': mountWordGarden, 'spelling-bee': mountSpellingBee, sudoku: mountSudoku, '2048': mount2048, garden: mountGarden, skills: mountSkills, geography: mountGeography };
@@ -282,6 +294,38 @@ function completed(result) {
   showProgress();
   try { localStorage.setItem(storageKey, String(count)); } catch {}
 }
+function mountLearningGame(route, lessonYear) {
+  lastPlayed = route;
+  unmount = games[route](game, {
+    onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year: lessonYear,
+    difficulty: activeDifficulty
+  });
+}
+function paintDifficulty(route, lessonYear) {
+  const description = challengeDescription(route, lessonYear);
+  difficultyPicker.hidden = !description;
+  if (!description) return;
+  const pending = difficultySelect.value !== activeDifficulty;
+  difficultyStart.hidden = !pending;
+  const playing = 'Year ' + lessonYear + ' · ' + (activeDifficulty === 'challenge' ? 'Challenge' : 'Standard');
+  difficultyNote.textContent = pending
+    ? playing + ' now. Start a fresh round to switch.' + (difficultySelect.value === 'challenge' ? ' ' + description : '')
+    : playing + '. ' + (activeDifficulty === 'challenge' ? description : 'Want a harder round? Try Challenge.');
+}
+difficultySelect.addEventListener('change', () => paintDifficulty(previousRoute, gameYear(previousRoute, year)));
+difficultyPicker.addEventListener('submit', event => {
+  event.preventDefault();
+  const route = previousRoute;
+  const lessonYear = gameYear(route, year);
+  const next = difficultySelect.value;
+  if (!challengeDescription(route, lessonYear) || !['default', 'challenge'].includes(next) || next === activeDifficulty) return;
+  unmount?.();
+  game.replaceChildren();
+  activeDifficulty = next;
+  mountLearningGame(route, lessonYear);
+  paintDifficulty(route, lessonYear);
+  difficultySelect.focus();
+});
 function showRoute(moveFocus) {
   let route = location.hash.slice(1);
   if (!Object.hasOwn(games, route) || !availableAt(route, year)) route = 'home';
@@ -298,6 +342,8 @@ function showRoute(moveFocus) {
   yearBadge.textContent = isFun ? 'JUST FOR FUN' : 'YEAR ' + year;
   document.documentElement.dataset.game = route;
   const lessonYear = gameYear(route, year);
+  activeDifficulty = difficultySelect.value = 'default';
+  paintDifficulty(route, lessonYear);
   levelNote.hidden = isHome || isFun || lessonYear === year;
   const routeTitle = route === 'geography' ? geographyLevels[year].title : titles[route];
   if (!isHome) {
@@ -315,8 +361,7 @@ function showRoute(moveFocus) {
   } else if (isFun) {
     unmount = games[route](game);
   } else if (!isHome) {
-    lastPlayed = route;
-    unmount = games[route](game, { onComplete: completed, onAttempt: attempt, onRoundStart: setUpRound, year: lessonYear });
+    mountLearningGame(route, lessonYear);
   }
   previousRoute = route;
   showProgress();

@@ -105,3 +105,76 @@ test('100 full rounds of actually distinct displayed patterns at each year level
     assert.equal(seen.size,1000);
   }
 });
+
+test('Challenge has solvable year-specific first and interior gaps, with four distinct choices', async () => {
+  const {makePatternChallenge} = await import('../dist/pattern.mjs');
+  for (const year of [3,4,5,6]) {
+    let state = 9 * year;
+    const random = () => ((state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 2 ** 32);
+    for (let sample = 0; sample < 502; sample++) {
+      const tasks = makePatternChallenge(year, sample === 0 ? () => 0 : sample === 1 ? () => .9999999 : random);
+      assert.equal(tasks.length, 10);
+      const scale = year === 6 ? 10 : 1;
+      for (const [i, q] of tasks.entries()) {
+        const {sequence, choices, answer, kind, gapIndex} = q;
+        assert.equal(sequence.length, 6);
+        assert.equal(sequence.filter(v => v === null).length, 1);
+        assert.equal(gapIndex, sequence.indexOf(null));
+        assert.ok(i < 5 ? gapIndex === 0 : gapIndex >= 1 && gapIndex <= 4);
+        assert.equal(choices.length, 4);
+        assert.equal(new Set(choices).size, 4);
+        assert.ok(choices.includes(answer));
+        assert.ok(choices.every(n => !sequence.includes(n)));
+        const scaled = sequence.map(n => n === null ? null : n * scale);
+        assert.ok([...scaled.filter(n => n !== null), ...choices.map(n => n * scale)].every(Number.isInteger));
+        const givenJumps = new Map(scaled.slice(1).flatMap((n, j) =>
+          n == null || scaled[j] == null ? [] : [[j + 1, n - scaled[j]]]));
+        const right = scaled[gapIndex + 1];
+        const [knownSlot, knownJump] = givenJumps.entries().next().value;
+        const recovered = kind === 'double' ? right / 2
+          : kind === 'halve' ? right * 2
+          : kind === 'alternate' ? right - [...givenJumps].find(([j]) => j % 2 === (gapIndex + 1) % 2)[1]
+          : kind === 'growing' ? right - (gapIndex + 1) * knownJump / knownSlot
+          : right - knownJump;
+        assert.equal(recovered, answer * scale, JSON.stringify(q));
+        if (year === 3) assert.ok([2,5,10].includes(Math.abs(knownJump)));
+        if (year === 5 && kind === 'common') {
+          const [a,b] = q.prompt.match(/\d+/g).map(Number);
+          assert.equal(recovered % a, 0);
+          assert.equal(recovered % b, 0);
+        }
+        assert.ok(patternHint(q).length > 10);
+      }
+    }
+  }
+});
+
+test('Challenge supplies 1,000 distinct visible patterns per tested year and seed without consuming Standard history', async () => {
+  const {createFreshRounds} = await import('../dist/practice-round.mjs');
+  const {makePatternChallenge} = await import('../dist/pattern.mjs');
+  const key = q => JSON.stringify([q.prompt, q.sequence]);
+  for (const year of [3,4,5,6]) {
+    for (let initial = 1; initial <= 20; initial++) {
+      let seed = (initial * 9551 + year) >>> 0;
+      const rng = () => ((seed = (Math.imul(seed,1664525) + 1013904223) >>> 0) / 2 ** 32);
+      const scope = 'pattern:' + year;
+      const local = new Map();
+      const storage = {getItem:k=>local.get(k), setItem:(k,v)=>local.set(k,v)};
+      createFreshRounds(scope, {key, storage})(() => makePatternPractice(year, rng));
+      const before = local.get('little-thinkers-seen-v1:' + scope);
+      const seen = new Set();
+      for (let i = 0; i < 100; i++) {
+        const draw = createFreshRounds(scope + ':challenge', {key, storage,
+          onShortfall:missed=>assert.fail('Challenge short by ' + missed)});
+        const round = draw(() => makePatternChallenge(year, rng));
+        assert.equal(round.length, 10);
+        for (const q of round) {
+          assert.ok(!seen.has(key(q)), 'Year ' + year + ' repeated a visible question');
+          seen.add(key(q));
+        }
+      }
+      assert.equal(seen.size, 1000);
+      assert.equal(local.get('little-thinkers-seen-v1:' + scope), before);
+    }
+  }
+});

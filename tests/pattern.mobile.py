@@ -1,4 +1,5 @@
 """Exercise the catalogue, full Pattern Pop rounds and a mixed puzzle in Chromium."""
+from decimal import Decimal
 from os import getenv
 from pathlib import Path
 from urllib.parse import urlparse
@@ -89,7 +90,12 @@ def exercise(browser, width):
             }""", year)
             hit(page.locator('.mix-start'))
             expect(game.locator('.mix-topic')).to_have_text('Number · Pattern Pop')
-            press(answers[1])
+            # Mixed Practice draws the extended deck, not the standalone
+            # opening deck. Work from the displayed constant-step sequence.
+            terms = list(map(Decimal, game.locator('.mix-context').inner_text().split(' · ')[:-1]))
+            step = terms[1] - terms[0]
+            assert all(b - a == step for a, b in zip(terms, terms[1:]))
+            press(format((terms[-1] + step).normalize(), 'f'))
             press('Check')
             expect(game.locator('.y3-success')).to_contain_text('Yes!')
             press('Next')

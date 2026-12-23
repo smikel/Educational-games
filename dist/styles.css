@@ -70,12 +70,18 @@
 
 .year-picker{display:flex;align-items:center;gap:.55rem;justify-content:flex-end;margin:-.15rem 0 .85rem;color:var(--strong);font-weight:750}
 .year-picker select{color:var(--ink);background:#fffaf1;border:1px solid var(--line);border-radius:.65rem;font:inherit;padding:.35rem .55rem;min-height:44px}
-.year-picker select:focus-visible{outline:3px solid #6a37a4;outline-offset:3px}
+.year-picker select:focus-visible,.difficulty-picker select:focus-visible{outline:3px solid #6a37a4;outline-offset:3px}
 .buddy[data-outfit=map] .gear-map,.buddy[data-outfit=clause] .gear-clause{display:inline}
 
 .buddy[data-outfit=safari] .gear-safari,.buddy[data-outfit=stitch] .gear-stitch{display:inline}
 
 .game-level-note{margin:-.4rem 0 .65rem;color:var(--muted);font-size:.88rem;font-weight:700}
+.difficulty-picker{margin:.3rem 0 .6rem;padding:.38rem .55rem;border:1px solid var(--line);border-radius:.75rem;background:var(--paper)}
+.difficulty-controls{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}.difficulty-controls label{font-weight:750;color:var(--strong)}
+.difficulty-controls select,.difficulty-controls button{min-height:44px;border:1px solid #8b9e89;border-radius:.65rem;padding:.28rem .5rem;font:inherit;color:var(--ink);background:white}
+.difficulty-controls button{background:var(--strong);color:white;font-weight:750}
+.difficulty-picker p{margin:.2rem 0 0;font-size:.86rem;color:var(--muted)}
+
 .buddy[data-outfit=market] .gear-market,.buddy[data-outfit=press] .gear-press{display:inline}
 
 

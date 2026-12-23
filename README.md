@@ -48,6 +48,8 @@ Open http://127.0.0.1:8000. Stop the server with Ctrl+C. There is nothing to ins
 
 Use the **Play at** selector on the home screen. Your selection stays in this browser. See [the Years 3–6 plan](ai-agent/YEAR-LEVELS.md) for the progression and verification checklist.
 
+**Difficulty within a year:** Open Pattern Pop in Years 3–6 or Story Sleuth in Year 4, choose **Challenge** in the game's **Difficulty** selector, then tap **Start round**. Pattern Pop hides a number at the start or inside the sequence; Story Sleuth asks you to combine two clues. Standard stays available, and selecting a different difficulty only ends the current round when you start the new one. Rewards are shared and the two question histories are separate. Other games keep their existing difficulty or game-specific modes.
+
 Choose **Surprise me** to try an eligible Maths or English game other than the one you just played.
 
 Bunny’s expression changes as you play. The carrots and stars you’ve earned decorate **Bunny’s Garden**. Finish rounds in three different games to bring butterflies, and choose which rewards to display. Nothing is spent or lost. Correct solutions give a carrot and completed rounds give a star. Perfect independent checks, first-try rounds, a solved word, and a matching round with no misses can unlock outfits. The browser stores completed-round counts, carrots, stars and outfits locally. Bunny’s progress does not include names, guesses or answers.

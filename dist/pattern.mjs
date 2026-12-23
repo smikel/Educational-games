@@ -125,8 +125,42 @@ export function makePatternPractice(year, rng = Math.random, options={}) {
   return [...first, ...makePatternRound(rng, mode, first, options)];
 }
 
+// Challenge uses the same year's rules, but asks for a hidden first or
+// interior term. The last term is visible, so this is not a harder number
+// range masquerading as a different exercise.
+export function makePatternChallenge(year, rng = Math.random) {
+  const units = year === 6 ? 10 : 1;
+  return makePatternPractice(year, rng, {extended:true}).map((q, index) => {
+    const sequence = [...q.sequence, q.answer];
+    // The two passes over each rule include a backward problem and an
+    // interior problem. An interior gap always has a neighbour either side.
+    const gapIndex = index < 5 ? 0 : 1 + Math.floor(rng() * 4);
+    const answer = sequence[gapIndex];
+    sequence[gapIndex] = null;
+    const inUnits = Math.round(answer * units);
+    const visible = new Set(sequence.filter(n => n !== null).map(n => Math.round(n * units)));
+    const steps = mixed([1,-1,2,-2,3,-3,4,-4,5,-5,6,-6,7,-7,8,-8,9,-9], rng);
+    const alternatives = steps.map(step => inUnits + step)
+      .filter(n => n >= 0 && !visible.has(n)).slice(0, 3);
+    const choices = mixed([inUnits, ...alternatives], rng).map(n => n / units);
+    const prompt = q.kind === 'common'
+      ? q.prompt.replace('comes next?', 'fills the gap?')
+      : 'Which number fills the gap?';
+    return {...q, sequence, gapIndex, answer, choices, prompt};
+  });
+}
+
 export function patternHint(q) {
   const {jumps, kind, sequence} = q;
+  if (q.gapIndex != null) {
+    if (kind === 'halve') return 'Each number halves. Work forwards by halving or backwards by doubling.';
+    if (kind === 'double') return 'Each number doubles. Work forwards by doubling or backwards by halving.';
+    if (kind === 'alternate') return 'Two jumps take turns. Find the jumps between numbers that are next to each other, then use the missing jump at the gap.';
+    if (kind === 'growing') return 'Number the jumps from left to right: jump 1, jump 2 and so on. Each jump is that many copies of the same step. Use a visible jump to find the step.';
+    const jump = Math.abs(jumps[0]);
+    return 'The pattern goes ' + (jumps[0] > 0 ? 'up' : 'down') + ' by ' + jump +
+      '. To work backwards from the next tile, ' + (jumps[0] > 0 ? 'subtract ' : 'add ') + jump + '.';
+  }
   if (kind === 'halve') return 'Each number is half the last. Check your answer by doubling it.';
   if (kind === 'common') return 'Find the gap between the first two numbers. That gap is a multiple of both numbers in the question.';
   if (kind === 'growing') return 'Look at the jumps: +' + jumps.slice(0, 4).join(', +') + '. How much bigger is each jump?';
@@ -136,7 +170,7 @@ export function patternHint(q) {
   return 'Look at the jumps. From ' + sequence[0] + ' to ' + sequence[1] + ' is ' + move + ' ' + Math.abs(jumps[0]) + '. Keep going!';
 }
 
-export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundStart, rng = Math.random } = {}) {
+export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundStart, rng = Math.random, difficulty = 'default' } = {}) {
   function make(tag, cls, text) {
     const el = host.ownerDocument.createElement(tag);
     el.className = cls;
@@ -152,6 +186,7 @@ export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundSta
   const root = make('section', 'math-game pattern-game');
   root.setAttribute('aria-label', 'Pattern Pop');
   let round, index, firstTry;
+  const challenge = difficulty === 'challenge';
 
   function progress(count) {
     const status = make('div', 'play-status');
@@ -164,7 +199,9 @@ export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundSta
 
   function start(focus) {
     let batch=0;
-    round = createFreshRounds('pattern:' + year, {key:q=>JSON.stringify([q.prompt,q.sequence])})(() => makePatternPractice(year, rng, {extended:batch++ > 0}));
+    round = createFreshRounds('pattern:' + year + (challenge ? ':challenge' : ''), {
+      key:q=>JSON.stringify([q.prompt,q.sequence])
+    })(() => challenge ? makePatternChallenge(year, rng) : makePatternPractice(year, rng, {extended:batch++ > 0}));
     onRoundStart?.();
     index = firstTry = 0;
     show(focus);
@@ -190,16 +227,16 @@ export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundSta
     track.style.setProperty('--period', '3');
     track.tabIndex = -1;
     track.setAttribute('role', 'img');
-    const describe = last => track.setAttribute('aria-label',
-      [...q.sequence, last].join(', '));
-    describe('what comes next?');
-    for (const number of q.sequence) track.append(make('span', 'pattern-tile', number));
+    const terms = challenge ? q.sequence : [...q.sequence, null];
+    const describe = hidden => track.setAttribute('aria-label',
+      terms.map(n => n === null ? hidden : n).join(', '));
+    describe(challenge ? 'missing number' : 'what comes next?');
     const gap = make('span', 'pattern-tile missing', '?');
-    track.append(gap);
+    for (const number of terms) track.append(number === null ? gap : make('span', 'pattern-tile', number));
     card.append(track);
     const choices = make('div', 'number-choices');
     choices.setAttribute('role', 'group');
-    choices.setAttribute('aria-label', 'Choose the next number');
+    choices.setAttribute('aria-label', challenge ? 'Choose the missing number' : 'Choose the next number');
     const feedback = make('p', 'math-feedback');
     feedback.setAttribute('role', 'status');
     feedback.setAttribute('aria-atomic', 'true');
@@ -232,7 +269,7 @@ export function mountPattern(host, { year = 3, onComplete, onAttempt, onRoundSta
         buttons.forEach(other => { other.disabled = true; });
         status.replaceWith(progress(index + 1));
         feedback.className = 'math-feedback success';
-        feedback.textContent = 'Yes! ' + q.fact + '.';
+        feedback.textContent = challenge ? 'Yes! ' + item + ' fits the pattern.' : 'Yes! ' + q.fact + '.';
         const last = index + 1 === round.length;
         const next = button('primary-btn', last ? 'Finish' : 'Next puzzle', () => {
           if (last) return finish();

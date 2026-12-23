@@ -177,6 +177,17 @@
       </aside>
       <details class="buddy-closet" id="buddy-closet" hidden><summary>Bunny’s wardrobe</summary><label for="bunny-outfit">Wear</label> <select id="bunny-outfit"></select></details>
       <div class="buddy-prize" id="buddy-prize" hidden role="status"><span class="prize-stars" aria-hidden="true">✦ ⭐ ✦</span><div><strong>Golden star earned!</strong><span id="buddy-prize-detail">One more star for Bunny.</span><a id="buddy-garden-link" href="#garden">Visit Bunny’s Garden</a></div></div>
+      <form class="difficulty-picker" id="difficulty-picker" hidden>
+        <div class="difficulty-controls">
+          <label for="game-difficulty">Difficulty</label>
+          <select id="game-difficulty" aria-describedby="difficulty-note">
+            <option value="default">Standard</option>
+            <option value="challenge">Challenge</option>
+          </select>
+          <button type="submit" id="start-difficulty" hidden>Start round</button>
+        </div>
+        <p id="difficulty-note" role="status"></p>
+      </form>
       <div id="game"></div></div></section>
   </main>
   <footer>Little puzzles. Big ideas.</footer>
